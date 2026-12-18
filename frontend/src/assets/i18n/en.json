@@ -62,7 +62,6 @@
       "maxPlayers": "Max Players:",
       "public": "Public:",
       "publicTooltip": "Game will appear in the public list",
-      "publicRequired": "Account required for public games",
       "allowSpectators": "Allow Spectators:",
       "spectatorsTooltip": "Spectators allowed only in private games",
       "reactionsEnabled": "Reactions Enabled:",

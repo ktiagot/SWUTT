@@ -4,7 +4,6 @@ import { lockRoomAndGetState, getRoomUnsafe, deleteRoomAndUnlock } from '../infr
 import { ICreateRoomParams } from '../domain/interfaces/ICreateRoomParams';
 import { addRoom, deleteRoom } from '../infrastructure/mongo/mongo-repository';
 import { Room } from '../domain/rooms/room';
-import { getUserIdFromToken } from '../domain/users/services/user-service';
 import { RegExpMatcher, englishDataset, englishRecommendedTransformers } from 'obscenity';
 import { logger } from '../infrastructure/logger';
 
@@ -21,18 +20,8 @@ class RoomManager {
         throw new GameError(GameErrorType.GameNotStarted, 'Room name required', GameErrorSeverity.Error);
       }
 
+      // Public rooms are listed for everyone; no account needed, but the name is filtered.
       if (params.public) {
-        //validate user is logged in
-        const creatorUserId: string | null = await getUserIdFromToken(params.creatorJwtToken);
-        if (!creatorUserId) {
-          throw new GameError(
-            GameErrorType.InvalidAction,
-            'You must be logged in to create public games',
-            GameErrorSeverity.Error,
-          );
-        }
-
-        //validate room name is not vulgar
         if (!this.validRoomName(params.roomName)) {
           throw new GameError(GameErrorType.InvalidAction, 'Inappropriate Room Name', GameErrorSeverity.Error);
         }

@@ -146,14 +146,6 @@ export class Room {
       );
     }
 
-    if (this.public && !userId) {
-      throw new GameError(
-        GameErrorType.InvalidAction,
-        'You must be logged in to join a public room.',
-        GameErrorSeverity.Error,
-      );
-    }
-
     let player = this.players.find((e) => e.id === playerParams.playerId);
 
     if (!player) {

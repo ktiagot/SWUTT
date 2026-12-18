@@ -62,7 +62,6 @@
       "maxPlayers": "Máx. Jogadores:",
       "public": "Público:",
       "publicTooltip": "Jogo aparecerá na lista pública",
-      "publicRequired": "Conta necessária para jogos públicos",
       "allowSpectators": "Permitir Espectadores:",
       "spectatorsTooltip": "Espectadores permitidos apenas em jogos privados",
       "reactionsEnabled": "Reações Habilitadas:",

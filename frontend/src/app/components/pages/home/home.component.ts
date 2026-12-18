@@ -90,10 +90,6 @@ export class HomeComponent implements OnInit, OnDestroy {
     this.subscriptions.add(
       this.userService.user$.subscribe((_user) => {
         this.loadInitialValues();
-
-        if (!this.userService.isLoggedIn) {
-          this.player.public = false;
-        }
       }),
     );
   }
