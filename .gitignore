@@ -47,3 +47,13 @@ ml-training/runs/
 /_*.jpg
 /_*.txt
 ml-service/_probe*.py
+
+# ---- Local only: startup scripts and working docs ----
+/start-all.bat
+/start-all.sh
+/stop-all.bat
+/stop-all.sh
+/SETUP.md
+/ARCHITECTURE.md
+/LEITURA_DE_CARTAS.md
+/.kiro/
