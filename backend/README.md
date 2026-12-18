@@ -295,8 +295,8 @@ redis-cli
 
 ## 📚 Documentação Adicional
 
-- [Guia de Setup e Deploy](../SETUP.md)
-- [Arquitetura do Sistema](../ARCHITECTURE.md)
+- [Visão geral do projeto](../README.md)
+- [Reconhecimento de cartas (ml-service)](../ml-service/README.md)
 
 ## 🔒 Segurança
 

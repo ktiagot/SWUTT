@@ -66,8 +66,9 @@ cd ml-service && python -m pytest
 
 ## Documentação
 
-- **[SETUP.md](SETUP.md)** — Guia completo de setup e deploy
-- **[ARCHITECTURE.md](ARCHITECTURE.md)** — Arquitetura detalhada do sistema
+- **[backend/README.md](backend/README.md)**: servidor de salas e sinalização
+- **[frontend/README.md](frontend/README.md)**: app Angular
+- **[ml-service/README.md](ml-service/README.md)**: reconhecimento de cartas (pipeline, configuração, índice)
 
 ## Licença
 
