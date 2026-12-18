@@ -100,7 +100,8 @@
       "firefoxWarning": "Firefox pode não suportar mudança de proporção",
       "bestQuality": "Máxima disponível",
       "currentResolution": "Resolução atual",
-      "identifyingCard": "Identificando carta..."
+      "identifyingCard": "Identificando carta...",
+      "settings": "Configura??es da c?mera (espelhar, girar 180?, qualidade)"
     },
     "joinError": "Erro ao entrar na partida: {{error}}"
   },

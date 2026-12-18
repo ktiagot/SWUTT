@@ -53,8 +53,14 @@
 
   <div class="absolute right-3.5 top-2">
     <div class="dropdown dropdown-end" [ngClass]="{ 'dropdown-bottom': !isBottomRow, 'dropdown-top': isBottomRow }">
-      <div tabindex="0" role="button" class="btn btn-xs btn-ghost border border-steel">
-        <ng-icon name="bootstrapGearFill" class="text-gray-800"></ng-icon>
+      <div
+        tabindex="0"
+        role="button"
+        class="btn btn-xs bg-black/60 hover:bg-black/80 border border-steel text-base-content"
+        [appTooltip]="'game.stream.settings' | translate"
+        [tooltipDirection]="'left'"
+      >
+        <ng-icon name="bootstrapGearFill" class="text-base"></ng-icon>
       </div>
       <ul tabindex="0" class="dropdown-content menu popupColors rounded-box z-[1] w-60 p-2 shadow">
         <li
