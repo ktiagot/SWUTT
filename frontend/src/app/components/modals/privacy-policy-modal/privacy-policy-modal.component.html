@@ -1,0 +1,93 @@
+<button class="hidden" onclick="privacyPolicyModal.showModal()" id="privacyPolicyToggle">toggle</button>
+<dialog id="privacyPolicyModal" class="modal">
+
+    <div class="modal-box bg-base-200 text-white absolute top-2">
+        <form method="dialog">
+            <button class="btn btn-sm btn-circle btn-ghost absolute right-2 top-2 btn-action"
+                id="closePrivacyPolicy">✕</button>
+        </form>
+
+        <h3 class="text-lg font-bold mb-2">{{ 'modals.privacyPolicy.title' | translate }}</h3>
+        <div>
+            <p class="mb-4">
+                <strong>{{ 'modals.privacyPolicy.effectiveDate' | translate }}</strong><br>
+                {{ 'modals.privacyPolicy.intro' | translate }}
+            </p>
+            <p class="mb-2">
+                <strong>{{ 'modals.privacyPolicy.section1Title' | translate }}</strong><br>
+                {{ 'modals.privacyPolicy.section1Text' | translate }}
+            </p>
+            <ol class="list-decimal pl-6 mb-2">
+                <li>{{ 'modals.privacyPolicy.section1Item1' | translate }}</li>
+                <li>{{ 'modals.privacyPolicy.section1Item2' | translate }}</li>
+            </ol>
+            <p class="mb-4">{{ 'modals.privacyPolicy.section1Consent' | translate }}</p>
+            <p class="mb-2">
+                <strong>{{ 'modals.privacyPolicy.section2Title' | translate }}</strong><br>
+                {{ 'modals.privacyPolicy.section2Intro' | translate }}
+            </p>
+            <ol class="list-decimal pl-6 mb-2">
+                <li>{{ 'modals.privacyPolicy.section2Item1' | translate }}</li>
+                <li>{{ 'modals.privacyPolicy.section2Item2' | translate }}</li>
+                <li>{{ 'modals.privacyPolicy.section2Item3' | translate }}</li>
+                <li>{{ 'modals.privacyPolicy.section2Item4' | translate }}</li>
+            </ol>
+            <p class="mb-4">{{ 'modals.privacyPolicy.section2Disclaimer' | translate }}</p>
+            <p class="mb-4">
+                <strong>{{ 'modals.privacyPolicy.section3Title' | translate }}</strong><br>
+                {{ 'modals.privacyPolicy.section3Text' | translate }}
+            </p>
+            <p class="mb-2">
+                <strong>{{ 'modals.privacyPolicy.section4Title' | translate }}</strong><br>
+                {{ 'modals.privacyPolicy.section4aTitle' | translate }}
+            </p>
+            <ol class="list-decimal pl-6 mb-2">
+                <li>{{ 'modals.privacyPolicy.section4aItem1' | translate }}</li>
+                <li>{{ 'modals.privacyPolicy.section4aItem2' | translate }}</li>
+            </ol>
+            <p class="mb-2">{{ 'modals.privacyPolicy.section4bTitle' | translate }}</p>
+            <ol class="list-decimal pl-6 mb-2">
+                <li>{{ 'modals.privacyPolicy.section4bItem1' | translate }}</li>
+                <li>{{ 'modals.privacyPolicy.section4bItem2' | translate }}</li>
+            </ol>
+            <p class="mb-2">{{ 'modals.privacyPolicy.section4cTitle' | translate }}</p>
+            <ol class="list-decimal pl-6 mb-2">
+                <li>{{ 'modals.privacyPolicy.section4cItem1' | translate }}</li>
+                <li>{{ 'modals.privacyPolicy.section4cItem2' | translate }}</li>
+            </ol>
+            <p class="mb-2">{{ 'modals.privacyPolicy.section4dTitle' | translate }}</p>
+            <ol class="list-decimal pl-6 mb-2">
+                <li>{{ 'modals.privacyPolicy.section4dItem1' | translate }}</li>
+            </ol>
+            <p class="mb-4">
+                <strong>{{ 'modals.privacyPolicy.section5Title' | translate }}</strong><br>
+                {{ 'modals.privacyPolicy.section5Text' | translate }}
+            </p>
+            <p class="mb-4">
+                <strong>{{ 'modals.privacyPolicy.section6Title' | translate }}</strong><br>
+                {{ 'modals.privacyPolicy.section6Text' | translate }}
+            </p>
+            <p class="mb-4">
+                <strong>{{ 'modals.privacyPolicy.section7Title' | translate }}</strong><br>
+                {{ 'modals.privacyPolicy.section7Text' | translate }}
+            </p>
+            <p class="mb-4">
+                <strong>{{ 'modals.privacyPolicy.section8Title' | translate }}</strong><br>
+                {{ 'modals.privacyPolicy.section8Text' | translate }}
+            </p>
+            <p class="mb-4">
+                <strong>{{ 'modals.privacyPolicy.section9Title' | translate }}</strong><br>
+                {{ 'modals.privacyPolicy.section9Text' | translate }}
+            </p>
+                
+            <div class="text-right mt-2">
+                <button (click)="close()" class="btn btn-sm btn-outline text-white py-2 px-4 rounded mt-3 btn-action" >{{ 'modals.privacyPolicy.close' | translate }}</button>
+            </div>
+            
+        </div>
+
+    </div>
+    <form method="dialog" class="modal-backdrop">
+        <button>close</button>
+    </form>
+</dialog>

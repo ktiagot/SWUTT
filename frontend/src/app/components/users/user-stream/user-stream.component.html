@@ -1,0 +1,136 @@
+<div class="relative h-full glow overflow-hidden" [ngClass]="{'glow':  player.isTakingTurn}">
+    <div class="flex justify-center h-full overflow-hidden">
+        <video #videoElement autoplay  class="w-full h-full object-cover cursor-crosshair" [ngClass]="{'cursor-pointer' : !loadingCardIdentification, 'cursor-wait': loadingCardIdentification}" (click)="onVideoClick($event)" 
+            [muted]="localStream || muted"></video>
+        <div *ngIf="loadingCardIdentification" class="absolute top-2 left-1/2 -translate-x-1/2 z-20 px-3 py-1 rounded bg-base-200 border border-base-300 text-sm text-base-content pointer-events-none">
+            {{ 'game.stream.identifyingCard' | translate }}
+        </div>
+        <app-bounding-box
+            *ngIf="boundingBox"
+            [boundingBox]="boundingBox"
+            [videoElement]="videoElement"
+          ></app-bounding-box>
+    </div>
+    <div class="absolute top-1 w-full text-white  flex flex-col items-center">
+        <app-life-total
+          id="lifeTotal"
+          class="w-full"
+          [player]="player"
+          [modifyCallback]="modifyLifeTotal"
+          [editable]="localStream" >
+        </app-life-total>
+    </div>
+
+    <!-- Status bar -->
+    <div class="flex flex-col absolute mt-2.5 mr-1.5" id="statusBar">
+        <div class="flex flex-col items-end">
+            <div *ngIf="player.lifeTotal <= 0">
+                <p class="text-center text-4xl"  [appTooltip]="'tooltips.playerDead' | translate" [tooltipDirection]="'bottom'" [tooltipStartOpen]="false">
+                    <img src="assets/images/icons/death-icon.png" alt="Death" class="w-12">
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <div class="absolute top-0 w-full h-full pointer-events-none flex justify-center items-center">
+        <app-coin-flipper [playerId]="player.id"></app-coin-flipper>
+    </div>
+
+    <div class="absolute top-0 w-full h-full pointer-events-none flex justify-center items-center">
+        <app-reactions [player]="player"></app-reactions>
+    </div>
+
+    <div class="absolute right-3.5 top-2 ">
+        <div class="dropdown dropdown-end" [ngClass]="{'dropdown-bottom' : !isBottomRow, 'dropdown-top' : isBottomRow}">
+            <div tabindex="0" role="button" class="btn btn-xs bg-white"><ng-icon name="bootstrapGearFill" class="text-gray-800"></ng-icon></div>
+            <ul tabindex="0" class="dropdown-content menu popupColors rounded-box z-[1] w-60 p-2 shadow bg-white ">
+                <li (click)="toggleFlip()" class="text-base-200"><a>{{ 'game.stream.flipVideo' | translate }}</a></li>
+                <li *ngIf="!localStream && gameService.room.allowPlayerKicking" (click)="kickPlayer(player.id)" class="text-base-200"><a>{{ 'game.stream.kick' | translate }} ({{player.name}})</a></li>
+                <li *ngIf="!localStream && !player.admin" (click)="makeAdmin(player)" class="text-base-200">
+                    <a>{{ 'game.stream.makeAdmin' | translate }}</a>
+                </li>
+                <!-- Local Stream Controls -->
+                <ng-container *ngIf="localStream">
+                    <li (click)="toggleMuteSelf()" class="text-base-200">
+                        <a>{{ isMutedSelf ? ('game.stream.unmuteMic' | translate) : ('game.stream.muteMic' | translate) }}</a>
+                    </li>
+      
+                    <li (click)="toggleVideo()" class="text-base-200">
+                        <a>{{ isVideoOff ? ('game.stream.turnOnVideo' | translate) : ('game.stream.turnOffVideo' | translate) }}</a>
+                    </li>
+                    <li (click)="toggleImageSharing()" class="text-base-200 ">
+                        <a [appTooltip]="'tooltips.imageSharing' | translate" [tooltipDirection]="'left'" class="text-left">{{ player.isSharingImages ? ('game.stream.improvingDetection' | translate) : ('game.stream.notImprovingDetection' | translate) }}</a>
+                    </li>
+                    <li class="text-base-200">
+                        <div>
+                            <label class="block text-sm font-medium mb-1">{{ 'game.stream.videoDevice' | translate }}</label>
+                            <select (change)="onVideoDeviceChange($event)"
+                                class="select select-bordered w-full max-w-xs bg-white">
+                                <option *ngFor="let device of videoInputDevices" [value]="device.deviceId"
+                                    [selected]="device.deviceId === selectedVideoDeviceId">
+                                    {{ device.label || 'Camera ' + device.deviceId }}
+                                </option>
+                            </select>
+                        </div>
+                    </li>
+                    <li class="text-base-200">
+                        <div>
+                          <label class="block text-sm font-medium mb-1">{{ 'game.stream.videoQuality' | translate }}</label>
+                          <select (change)="onVideoQualityChange($event)"
+                              class="select select-bordered w-full max-w-xs bg-white">
+                            <option value="max" [selected]="videoQuality === 'max'">{{ 'game.stream.bestQuality' | translate }}</option>
+                            <!-- For 16:9 -->
+                            <option value="16/9-720" [selected]="videoQuality === '16/9-720'">16:9 - 720p</option>
+                            <option value="16/9-1080" [selected]="videoQuality === '16/9-1080'">16:9 - 1080p</option>
+                            <option value="16/9-2k" [selected]="videoQuality === '16/9-2k'">16:9 - 2K</option>
+                            <!-- For 4:3 -->
+                            <option value="4/3-720" [selected]="videoQuality === '4/3-720'">4:3 - 720p</option>
+                            <option value="4/3-960" [selected]="videoQuality === '4/3-960'">4:3 - Standard</option>
+                            <option value="4/3-2k" [selected]="videoQuality === '4/3-2k'">4:3 - 2K</option>
+                          </select>
+                        </div>
+                        <p *ngIf="currentResolution" class="text-xs mt-1 text-gray-600">{{ 'game.stream.currentResolution' | translate }}: {{ currentResolution }}</p>
+                        <p *ngIf="isFirefox()" class="text-xs text-center text-red-500">{{ 'game.stream.firefoxWarning' | translate }}</p>
+                    </li>
+                    <li class="text-base-200 text-red-600">
+                        <div>
+                            <label class="block text-sm font-medium mb-1">{{ 'game.stream.audioDevice' | translate }}</label>
+                            <select (change)="onAudioDeviceChange($event)"
+                                class="select select-bordered w-full max-w-xs bg-white">
+                                <option *ngFor="let device of audioInputDevices" [value]="device.deviceId"
+                                    [selected]="device.deviceId === selectedAudioDeviceId">
+                                    {{ device.label || 'Microphone ' + device.deviceId }}
+                                </option>
+                            </select>
+                        </div>
+                    </li>
+                    
+                </ng-container>
+
+                <!-- Remote Stream Controls -->
+                <ng-container *ngIf="!localStream">
+                    <li *ngIf="!muted" (click)="muteRemoteUser()" class="text-base-200">
+                        <a>{{ 'game.stream.mutePlayer' | translate }}</a>
+                    </li>
+                    <li *ngIf="muted" (click)="unmuteRemoteUser()" class="text-base-200">
+                        <a>{{ 'game.stream.unmutePlayer' | translate }}</a>
+                    </li>
+                    <li *ngIf="!player.reactionsMuted" (click)="player.reactionsMuted = true;" class="text-base-200">
+                        <a>{{ 'game.stream.muteReactions' | translate }}</a>
+                    </li>
+                    <li *ngIf="player.reactionsMuted" (click)="player.reactionsMuted = false;" class="text-base-200">
+                        <a>{{ 'game.stream.unmuteReactions' | translate }}</a>
+                    </li>
+                    <li class="text-base-200">
+                        <div class="flex items-center">
+                            <label class="block text-sm font-medium mb-1 mr-2">{{ 'game.stream.micVolume' | translate }}</label>
+                            <input type="range" min="0" max="1" step="0.01" [value]="volume"
+                                (input)="onVolumeChange($event)" class="range range-primary flex-grow" />
+                        </div>
+                    </li>
+                </ng-container>
+            </ul>
+        </div>
+    </div>
+
+</div>

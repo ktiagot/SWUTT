@@ -1,0 +1,454 @@
+{
+  "index": {
+    "hero": {
+      "welcome": "Welcome to Cantina SWU!",
+      "description": "An exclusive platform to connect, share your webcam, and play Star Wars Unlimited Premier with friends online.",
+      "tagline": "Play Star Wars Unlimited online with your real cards",
+      "ctaButton": "Enter the Cantina",
+      "explanation": "Cantina SWU connects players via webcam so you can play Star Wars Unlimited with your physical card collection. Create a room, share the link with your opponent, and start your match — no account required.",
+      "playButton": "Start Playing",
+      "learnMore": "Learn More"
+    },
+    "social": {
+      "reddit": "Join us on Reddit",
+      "discord": "Discussions on Discord"
+    },
+    "howItWorks": {
+      "title": "How It Works",
+      "description": "Cantina SWU lets you join or create Star Wars Unlimited Premier games. Stream your table using your webcam and microphone to play with your own card collection."
+    },
+    "features": {
+      "title": "Features",
+      "items": {
+        "twoPlayers": "2-player games",
+        "cardSearch": "Search and share cards during the game",
+        "audioVideo": "Real-time audio and video streaming",
+        "reactions": "Fun reactions and soundboards",
+        "spectators": "Spectator support",
+        "passwordProtected": "Password-protected games",
+        "hpTracking": "HP (hit points) tracking",
+        "baseDamage": "Base damage tracking",
+        "cardScanner": "Card scanner via camera",
+        "turnTimers": "Turn timers"
+      }
+    },
+    "planned": {
+      "title": "Planned Features",
+      "items": {
+        "cardScanner": "Enhanced card scanner via camera",
+        "publicServers": "Public server list",
+        "more": "Much more!"
+      }
+    },
+    "noAccount": {
+      "title": "No Account Needed",
+      "description": "Cantina SWU is completely free. No account creation or email registration required. Just jump in and start playing!"
+    },
+    "buttons": {
+      "createOrJoin": "Create or Join a Game",
+      "visitReddit": "Visit the Subreddit",
+      "joinDiscord": "Join Discord",
+      "buyCards": "Buy Cards",
+      "donate": "Donate"
+    }
+  },
+  "home": {
+    "createGame": {
+      "title": "Create Game",
+      "back": "Back",
+      "playerName": "Your Name:",
+      "roomName": "Room Name:",
+      "password": "Password (optional):",
+      "gameType": "Game Type:",
+      "maxPlayers": "Max Players:",
+      "public": "Public:",
+      "publicTooltip": "Game will appear in the public list",
+      "publicRequired": "Account required for public games",
+      "allowSpectators": "Allow Spectators:",
+      "spectatorsTooltip": "Spectators allowed only in private games",
+      "reactionsEnabled": "Reactions Enabled:",
+      "submit": "Create Game"
+    },
+    "joinGame": {
+      "title": "Join Game",
+      "back": "Back",
+      "playerName": "Your Name:",
+      "roomId": "Room ID:",
+      "spectator": "Join as Spectator:",
+      "submit": "Join Game"
+    },
+    "terms": {
+      "agreement": "By accessing and using Cantina SWU, you acknowledge that you have read, understood, and agree to these",
+      "termsLink": "Terms of Service and Privacy Policy.",
+      "feedback": "Issues and Feedback: Send any issues or feedback to admin@table-stream.com"
+    }
+  },
+  "game": {
+    "toolbar": {
+      "cardSearch": "Card Search",
+      "coinFlip": "Flip Coin",
+      "shareLink": "Share Link",
+      "cardHistory": "History"
+    },
+    "sidebar": {
+      "game": "Game",
+      "shareLink": "Share Link",
+      "gameLog": "Game Log",
+      "reportIssue": "Report Issue",
+      "layout": "Layout",
+      "layoutDefault": "Default",
+      "layoutFocused": "Focused",
+      "showHotkeys": "Show Hotkeys",
+      "hideHotkeys": "Hide Hotkeys",
+      "hideSidebar": "Hide sidebar",
+      "showChat": "Show Chat",
+      "hideChat": "Hide Chat",
+      "flipCoin": "Flip Coin",
+      "rollDice": "Roll Dice",
+      "reactions": "Reactions"
+    },
+    "hotkeys": {
+      "passTurn": "(Space Bar) - pass turn",
+      "addHealth": "(Arrow Up) - add health",
+      "removeHealth": "(Arrow Down) - remove health",
+      "searchCards": "(Ctrl + q) - search cards",
+      "searchCardsAlt": "(alt + q) - search cards",
+      "autoSearch": "Typing also searches cards automatically",
+      "voiceSearch": "(r) - voice to search cards"
+    },
+    "drawer": {
+      "startGame": "Start Game",
+      "resetGame": "Reset Game",
+      "modifyTurnOrder": "Modify Turn Order"
+    },
+    "splash": {
+      "rejoinGame": "Rejoin Game"
+    },
+    "loading": {
+      "text": "Loading"
+    },
+    "stream": {
+      "flipVideo": "Flip Video",
+      "kick": "Kick",
+      "makeAdmin": "Make admin",
+      "muteMic": "Mute Mic",
+      "unmuteMic": "Unmute Mic",
+      "turnOnVideo": "Turn On Video",
+      "turnOffVideo": "Turn Off Video",
+      "improvingDetection": "Improving Card Detection",
+      "notImprovingDetection": "Not Improving Card Detection",
+      "videoDevice": "Video Device:",
+      "videoQuality": "Video Quality:",
+      "audioDevice": "Audio Device:",
+      "mutePlayer": "Mute Player",
+      "unmutePlayer": "Unmute Player",
+      "muteReactions": "Mute Reactions",
+      "unmuteReactions": "Unmute Reactions",
+      "micVolume": "Mic Volume:",
+      "firefoxWarning": "Firefox may not support aspect ratio changing",
+      "bestQuality": "Best available",
+      "currentResolution": "Current resolution",
+      "identifyingCard": "Identifying card..."
+    }
+  },
+  "modals": {
+    "donation": {
+      "title": "Support Cantina SWU",
+      "close": "✕"
+    },
+    "password": {
+      "title": "Enter Password",
+      "label": "Password:",
+      "invalidPassword": "Invalid password!",
+      "joinGame": "Join Game",
+      "goBack": "Go back"
+    },
+    "gameLog": {
+      "title": "Game Log",
+      "empty": "No game history yet.",
+      "flippedCoins": "flipped {{count}} coin(s):",
+      "kicked": "was kicked from the game.",
+      "changedProperty": "changed",
+      "by": "by",
+      "randomizedOrder": "randomized the player order.",
+      "newOrder": "New order:",
+      "resetGame": "reset the game.",
+      "rolled": "rolled a",
+      "joined": "joined the game.",
+      "left": "left the game.",
+      "setLeader": "set their",
+      "leader": "leader",
+      "setBase": "set their",
+      "base": "base",
+      "to": "to",
+      "setPlayerOrder": "set the player order.",
+      "startedGame": "started the game.",
+      "toggled": "toggled",
+      "initiative": "initiative",
+      "unhandled": "Unhandled event type:"
+    },
+    "report": {
+      "knownBugsTitle": "Known Bugs and Issues",
+      "knownBug1": "If you are a spectator, do not have a camera, or have denied the camera permission, you may not see other players cameras on refresh. To fix, go back to the login page and rejoin.",
+      "knownBug2": "Clicking to search for a card on a stream is in alpha and has a low success rate. Try bringing the card closer to the camera for better results.",
+      "differentIssue": "I have a different issue",
+      "title": "Report Issue",
+      "emailAlternative": "Alternatively you can email admin@table-stream.com with any issues or feedback.",
+      "issueTitle": "Issue Title:",
+      "responseEmail": "Response Email (optional):",
+      "responseEmailHint": "If you wish to get a response about your issue",
+      "describeLabel": "Describe the problem:",
+      "describeHint": "Please be as detailed as possible and include any reproduction steps.",
+      "submit": "Submit Issue"
+    },
+    "soundEffect": {
+      "title": "Play Sounds",
+      "description": "Play sounds for all to hear! 15s cooldown.",
+      "volumeTitle": "Global Effect Volume"
+    },
+    "turnOrder": {
+      "title": "Modify Turn Order",
+      "randomize": "Randomize",
+      "save": "Save"
+    },
+    "privacyPolicy": {
+      "title": "Terms of Service & Privacy Policy",
+      "effectiveDate": "Effective Date: 2/12/2025",
+      "intro": "By accessing or using this website (\"Service\"), you agree to be bound by these Terms of Service and Privacy Policy (the \"Agreement\"). If you do not agree with any part of this Agreement, please do not use the Service.",
+      "section1Title": "1. Description of the Service",
+      "section1Text": "Our Service is a streaming platform where users can view and interact with live streams. During these streams, images capturing game boards and playing cards (\"Content\") may be visible. We utilize two machine learning models on these images:",
+      "section1Item1": "A model to slice board images to detect playing cards.",
+      "section1Item2": "A model to classify the detected playing cards.",
+      "section1Consent": "By using our Service, you acknowledge and agree that images from your stream may be captured and used as described below.",
+      "section2Title": "2. User-Provided Content, License Grant, and Opt-Out Option",
+      "section2Intro": "When you stream on or interact with our Service, you agree that:",
+      "section2Item1": "Data Collection: Images and visual data (hereafter \"Images\") of your game board and playing cards may be automatically collected.",
+      "section2Item2": "License to Use: You grant us a non-exclusive, worldwide, royalty-free, irrevocable license to store, process, analyze, and use these Images solely for the purpose of training, improving, and operating our machine learning models.",
+      "section2Item3": "No Personal Identification: We do not collect or associate any personally identifying information with these Images.",
+      "section2Item4": "Opt-Out Option: You may opt out of sharing your Images at any time during gameplay. If you choose to opt out, image sharing will be disabled for your stream, and any subsequent Images will not be collected or used for machine learning purposes. Please note that opting out will not affect the use of any Images that were collected prior to your opt-out action.",
+      "section2Disclaimer": "If you do not consent to the use of your Images as outlined, please refrain from using the Service.",
+      "section3Title": "3. Data Storage and Security",
+      "section3Text": "All collected Images and data are stored securely using industry-standard security practices. While we strive to protect your data, you acknowledge that no system is entirely immune to risk.",
+      "section4Title": "4. Privacy Policy",
+      "section4aTitle": "a. Information We Collect",
+      "section4aItem1": "Images from Streams: As detailed above, Images from your live streams are captured automatically.",
+      "section4aItem2": "Usage Data: We may collect technical data (e.g., browser type, operating system) and usage patterns to help improve the Service.",
+      "section4bTitle": "b. Use of Information",
+      "section4bItem1": "Machine Learning Training: The Images and data collected are used exclusively for training our machine learning models to detect and classify playing cards.",
+      "section4bItem2": "Service Improvement: Non-identifying usage data may be used to enhance overall functionality and user experience.",
+      "section4cTitle": "c. Data Sharing",
+      "section4cItem1": "Third Parties: We do not sell, trade, or share your Images or any data with third parties for their marketing purposes.",
+      "section4cItem2": "Legal Requests: We may disclose data if required by law or in response to a valid legal request, though the Images themselves are not tied to personal identifiers.",
+      "section4dTitle": "d. Opt-Out from Image Sharing",
+      "section4dItem1": "You have the option to opt out of sharing Images at any time during gameplay. Once you opt out, no further Images from your stream will be captured or used for machine learning purposes. This opt-out does not affect the Images collected prior to your decision to opt out.",
+      "section5Title": "5. Consent and Agreement",
+      "section5Text": "By using our Service, you explicitly consent to the collection, storage, and use of your Images and associated data as described in this Agreement. Your continued use of the Service constitutes acceptance of these terms. If you choose to opt out of image sharing during gameplay, your subsequent Images will not be collected, though previously collected Images may continue to be used as described.",
+      "section6Title": "6. Modifications",
+      "section6Text": "We reserve the right to update or modify this Agreement at any time. Any changes will be effective immediately upon posting on the Service. Your continued use of the Service after such modifications constitutes your acceptance of the new terms.",
+      "section7Title": "7. Governing Law",
+      "section7Text": "This Agreement is governed by and construed in accordance with the laws of the State of California, without regard to its conflict of law provisions.",
+      "section8Title": "8. Disclaimer and Limitation of Liability",
+      "section8Text": "Service Provided \"As Is\": The Service is provided without warranties of any kind, whether express or implied. Limitation of Liability: In no event shall we be liable for any indirect, incidental, special, or consequential damages arising out of or in connection with your use of the Service.",
+      "section9Title": "9. Contact Information",
+      "section9Text": "For any questions, concerns, or requests regarding this Agreement, please contact us at: Email: admin@table-stream.com",
+      "close": "Close"
+    },
+    "ipWarning": {
+      "title": "Important Notice",
+      "subtitle": "Your IP Address May Be Exposed",
+      "description": "Please be aware that when using this application for peer-to-peer (P2P) video streaming, your IP address may be visible to other users. This is a common aspect of P2P technology, as it allows direct connections between users for streaming.",
+      "protectPrivacy": "To protect your privacy:",
+      "tip1": "Consider using a Virtual Private Network (VPN) to help mask your IP address.",
+      "tip2": "Be cautious about sharing personal information while using this application.",
+      "acknowledgment": "By continuing to use this app, you acknowledge that you understand the potential privacy implications.",
+      "agree": "I agree",
+      "goBack": "Take me back"
+    },
+    "login": {
+      "signupLogin": "Signup / Login",
+      "tabs": {
+        "login": "Login",
+        "signup": "Sign Up"
+      },
+      "loginForm": {
+        "email": "Email",
+        "password": "Password",
+        "forgotPassword": "Forgot Password",
+        "submit": "Login"
+      },
+      "signupForm": {
+        "name": "Name",
+        "email": "Email",
+        "password": "Password",
+        "submit": "Create Account",
+        "verificationMessage": "Account created successfully. Please check your email to verify before logging in."
+      },
+      "loggedIn": {
+        "memberSince": "Member Since:",
+        "editProfile": "Edit Profile",
+        "logout": "Logout"
+      }
+    },
+    "reportUser": {
+      "title": "Kick Player",
+      "confirmation": "Are you sure you wish to kick this player?",
+      "reportCheckbox": "Report User?",
+      "reasonLabel": "Reason:",
+      "reasonPlaceholder": "Select a reason",
+      "reasons": {
+        "griefing": "Griefing",
+        "cameraAbuse": "Camera Abuse",
+        "audioAbuse": "Audio Abuse",
+        "harassment": "Harassment",
+        "chatAbuse": "Chat Abuse",
+        "other": "Other"
+      },
+      "notesLabel": "Notes (optional):",
+      "submit": "Kick Player"
+    }
+  },
+  "alerts": {
+    "roomFull": "Room is full",
+    "enteringBannedRoom": "You have been banned from this room",
+    "invalidAction": "Invalid action",
+    "lostConnection": "Connection to server lost. Reconnecting...",
+    "reconnected": "Reconnected to server. Rejoining room...",
+    "rejoinedRoom": "Room reconnected successfully",
+    "connectionError": "There may be a connection error with a player. Refreshing the page may resolve this issue",
+    "loggedOut": "You have been logged out",
+    "welcomeUser": "Welcome, {{name}}!",
+    "adminGiven": "Admin granted to {{name}}",
+    "cardDetectionFailed": "Card detection failed",
+    "cardNotRecognized": "Card not recognized. Click on the card.",
+    "urlCopied": "URL copied to clipboard!",
+    "accountCreated": "Account created successfully!",
+    "reportSubmitted": "Report submitted successfully.",
+    "issueSubmitted": "Issue reported successfully. Thank you."
+  },
+  "components": {
+    "sidebar": {
+      "roomName": "Room Name",
+      "gameType": "Game Type",
+      "gameTime": "Game Time",
+      "userOptions": "User Options"
+    },
+    "timer": {
+      "default": "0s"
+    },
+    "lifeTotal": {
+      "damage": "Damage",
+      "modifyLife": "Modify Life",
+      "takeInitiative": "Take Initiative",
+      "showPanel": "Show Panel",
+      "hidePanel": "Hide Panel",
+      "clickForOptions": "Click to see more options"
+    },
+    "propertyCounter": {
+      "setToZero": "Set to 0"
+    },
+    "coinFlip": {
+      "heads": "Heads",
+      "tails": "Tails",
+      "result": "Result"
+    },
+    "messenger": {
+      "enterMessage": "Type a message..."
+    },
+    "cardList": {
+      "searchCards": "Search Cards",
+      "cardSearch": "Card Search",
+      "selectToShare": "Select to share",
+      "tip": "Tip: Typing while in game will auto open the search window",
+      "share": "Share",
+      "save": "Save",
+      "noCardsFound": "No cards found",
+      "close": "close"
+    },
+    "card": {
+      "loadingImage": "Loading image...",
+      "flip": "Flip",
+      "buy": "Buy",
+      "match": "Match"
+    },
+    "cardHistory": {
+      "title": "History",
+      "empty": "No cards scanned",
+      "share": "Share",
+      "shared": "Shared",
+      "sharedBy": "from {{name}}",
+      "lowConfidence": "Low confidence",
+      "unitSide": "unit side"
+    },
+    "swuCard": {
+      "loadingImage": "Loading image...",
+      "cost": "Cost",
+      "power": "Power",
+      "hp": "HP",
+      "aspects": "Aspects",
+      "traits": "Traits",
+      "abilities": "Abilities",
+      "unique": "Unique",
+      "match": "Match"
+    },
+    "roomList": {
+      "passwordProtected": "Protected",
+      "name": "Name",
+      "gameType": "Game Type",
+      "reactionsEnabled": "Reactions Enabled?",
+      "players": "Players",
+      "refresh": "Refresh:",
+      "createGame": "Create Game",
+      "yes": "Yes",
+      "no": "No",
+      "noPublicRooms": "No Public Rooms.",
+      "createOneNow": "Create One Now!",
+      "loginRequired": "You must have an account to play public games,",
+      "loginNow": "Login now!",
+      "privateNoAccount": "Private games require no account."
+    }
+  },
+  "tooltips": {
+    "startGame": "Start game when ready",
+    "publicGame": "Game will appear in the public list",
+    "accountRequired": "Account required for public games",
+    "spectatorsPrivateOnly": "Spectators allowed only in private games",
+    "roomName": "Room Name",
+    "gameType": "Game Type",
+    "gameTime": "Game Time",
+    "userOptions": "User Options",
+    "clickOptions": "Click to see more options",
+    "takeInitiative": "Take The Initiative",
+    "playerDead": "This player is dead",
+    "imageSharing": "Share your card images to help train our ML anonymously. Toggle anytime.",
+    "searchCards": "Search cards (ctrl+q) or just start typing",
+    "swuResources": "Star Wars Unlimited Resources"
+  },
+  "aiTest": {
+    "title": "Card Identifier Test",
+    "upload": "Upload a photo",
+    "hint": "Click on a card in the image to identify it",
+    "identifying": "Identifying...",
+    "failed": "Could not identify a card at that position",
+    "card": "Card",
+    "method": "Method",
+    "ocrText": "OCR text",
+    "confidence": "Confidence",
+    "time": "Processing time",
+    "otherMatches": "Other matches",
+    "methods": {
+      "ocr_exact": "Title read by OCR (exact match)",
+      "ocr_tiebreak": "OCR candidates ranked by image similarity",
+      "embedding_fallback": "Recognized by artwork"
+    }
+  },
+  "errors": {
+    "required": "This field is required",
+    "invalidEmail": "Invalid email",
+    "minLength": "Minimum of {{min}} characters",
+    "maxLength": "Maximum of {{max}} characters",
+    "invalidRoomId": "Invalid room ID",
+    "connectionFailed": "Connection failed",
+    "serverError": "Server error",
+    "unknownError": "Unknown error"
+  }
+}

@@ -1,0 +1,109 @@
+/* Cantina SWU - Global Styles
+   Flat, matte surfaces. One accent (brass), one neutral (steel). No glows. */
+@import 'animate.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    background-color: #141311;
+    color: #e9e4d8;
+    font-family: 'Barlow', system-ui, sans-serif;
+  }
+
+  h1, h2, h3 {
+    font-family: 'Barlow Condensed', 'Barlow', sans-serif;
+    letter-spacing: 0.02em;
+  }
+}
+
+@layer components {
+  /* Primary action: solid brass */
+  .btn-brass,
+  .btn.btn-brass {
+    cursor: pointer;
+    background-color: #c49a45;
+    color: #17130a;
+    border: 1px solid #c49a45;
+    font-weight: 600;
+    transition: background-color 120ms ease, border-color 120ms ease;
+  }
+  .btn-brass:hover,
+  .btn.btn-brass:hover {
+    background-color: #d3aa57;
+    border-color: #d3aa57;
+  }
+  .btn-brass:disabled,
+  .btn.btn-brass:disabled {
+    background-color: #3a3326;
+    border-color: #3a3326;
+    color: #7d7461;
+    cursor: not-allowed;
+  }
+
+  /* Secondary action: hairline outline */
+  .btn-plain,
+  .btn.btn-plain {
+    cursor: pointer;
+    background-color: transparent;
+    color: #e9e4d8;
+    border: 1px solid #4a4436;
+    transition: background-color 120ms ease, border-color 120ms ease;
+  }
+  .btn-plain:hover,
+  .btn.btn-plain:hover {
+    background-color: #242119;
+    border-color: #6b6350;
+  }
+
+  /* Generic action button used across game UI */
+  .btn-action {
+    cursor: pointer;
+    transition: background-color 120ms ease, border-color 120ms ease;
+    background-color: #1b1916;
+    border: 1px solid #38332a;
+  }
+  .btn-action:hover {
+    background-color: #242119;
+    border-color: #6b6350;
+  }
+}
+
+/* Camera tiles */
+.camera-container {
+  border: 1px solid #2a261e;
+  transition: border-color 0.2s ease, background-color 2s ease-in-out;
+}
+.camera-container.camera-local {
+  border-color: #6b6350;
+}
+
+/* Legacy utility classes kept for existing component compatibility */
+.bgDay { background-color: #1b1916; }
+.bgDayLight { background-color: #242119; }
+.bgTransition { transition: background-color 2s ease-in-out; }
+
+.button {
+  background-color: #1b1916;
+  border: 1px solid #38332a;
+}
+.button:hover { background-color: #242119; border-color: #6b6350; }
+.button:active { background-color: #141311; }
+
+.buttonOutlineBorderMuted { border: 1px solid #38332a; }
+
+.btn-warning { border-color: #c49a45; color: #c49a45; }
+
+.popupColors {
+  background-color: #1b1916;
+  color: #e9e4d8;
+  border-color: #38332a;
+}
+
+.text-pop { color: #c49a45; }
+
+.text-shadow {
+  text-shadow: -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000, 1px 1px #000;
+}

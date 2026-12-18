@@ -1,0 +1,152 @@
+<div class="relative group inline-block">
+  <!-- Card content -->
+  <div class="cursor-pointer" (mouseenter)="onMouseEnter($event)">
+    <div class="relative">
+      <!-- Loading state -->
+      <div *ngIf="loadingCard" class="cardLoad">
+        <p class="text-center">{{ 'components.swuCard.loadingImage' | translate }}</p>
+      </div>
+
+      <!-- Delete button -->
+      <div *ngIf="hasDeleteHandler" class="absolute right-0 top-0 bg-base-100 hidden group-hover:block z-20">
+        <button type="button" class="text-white pl-1 pr-1" (click)="onDeleteClicked()">✕</button>
+      </div>
+
+      <!-- Card image -->
+      <img 
+        [src]="imageUrl()" 
+        alt="{{card?.name}}" 
+        class="w-full rounded-xl swu-card-border" 
+        (load)="onImageLoad()" 
+        [ngClass]="{'hidden': loadingCard}"
+      >
+
+      <!-- Card info overlay -->
+      <div *ngIf="card && !loadingCard" class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/90 to-transparent p-2 rounded-b-xl">
+        <!-- Card name and subtitle -->
+        <div class="text-white text-sm font-bold">
+          {{card.name}}
+          <span *ngIf="card.subtitle" class="text-xs font-normal italic"> - {{card.subtitle}}</span>
+        </div>
+
+        <!-- Card type and cost -->
+        <div class="flex items-center justify-between text-white text-xs mt-1">
+          <span class="flex items-center gap-1">
+            <span>{{getCardTypeIcon(card.type)}}</span>
+            <span>{{card.type}}</span>
+            <span *ngIf="card.arena" class="ml-1">({{card.arena}})</span>
+          </span>
+          <span class="font-bold">{{ 'components.swuCard.cost' | translate }}: {{card.cost}}</span>
+        </div>
+
+        <!-- Power and HP for units -->
+        <div *ngIf="card.power !== undefined || card.hp !== undefined" class="flex gap-2 text-white text-xs mt-1">
+          <span *ngIf="card.power !== undefined">⚔️ {{card.power}}</span>
+          <span *ngIf="card.hp !== undefined">❤️ {{card.hp}}</span>
+        </div>
+
+        <!-- Aspects -->
+        <div *ngIf="card.aspects && card.aspects.length > 0" class="flex gap-1 mt-1 flex-wrap">
+          <span 
+            *ngFor="let aspect of card.aspects" 
+            class="text-xs px-2 py-0.5 rounded-full text-white font-semibold"
+            [ngStyle]="{'background-color': getAspectColor(aspect)}"
+          >
+            {{aspect}}
+          </span>
+        </div>
+      </div>
+
+      <!-- Classification confidence -->
+      <div *ngIf="card && card.classificationConfidence && card.classificationConfidence > 0" 
+           class="absolute top-0 right-0 text-white bg-black bg-opacity-70 px-2 py-1 rounded-bl-lg text-xs">
+        {{ card.classificationConfidence * 100.0 | number : '1.2-2'}}% {{ 'components.swuCard.match' | translate }}
+      </div>
+    </div>
+  </div>
+
+  <!-- Hover popup -->
+  <div *ngIf="showPopup">
+    <div class="cardHover hidden group-hover:block z-50" [ngStyle]="popupStyle">
+      <div class="bg-base-200 rounded-lg p-4 max-w-md swu-popup-border">
+        <!-- Card image -->
+        <img 
+          [src]="imageUrl()" 
+          alt="{{card?.name}}" 
+          class="w-full rounded-lg mb-3"
+        >
+
+        <!-- Card details -->
+        <div *ngIf="card" class="text-white space-y-2">
+          <!-- Name and subtitle -->
+          <div>
+            <h3 class="text-xl font-bold">{{card.name}}</h3>
+            <p *ngIf="card.subtitle" class="text-sm italic text-gray-300">{{card.subtitle}}</p>
+          </div>
+
+          <!-- Type, cost, stats -->
+          <div class="flex items-center justify-between text-sm border-t border-gray-700 pt-2">
+            <span class="flex items-center gap-1">
+              <span>{{getCardTypeIcon(card.type)}}</span>
+              <span class="font-semibold">{{card.type}}</span>
+              <span *ngIf="card.arena" class="text-gray-400">({{card.arena}})</span>
+            </span>
+            <span class="font-bold text-yellow-400">{{ 'components.swuCard.cost' | translate }}: {{card.cost}}</span>
+          </div>
+
+          <!-- Power and HP -->
+          <div *ngIf="card.power !== undefined || card.hp !== undefined" 
+               class="flex gap-3 text-sm border-t border-gray-700 pt-2">
+            <span *ngIf="card.power !== undefined" class="flex items-center gap-1">
+              <span>⚔️</span>
+              <span class="font-semibold">{{ 'components.swuCard.power' | translate }}:</span>
+              <span>{{card.power}}</span>
+            </span>
+            <span *ngIf="card.hp !== undefined" class="flex items-center gap-1">
+              <span>❤️</span>
+              <span class="font-semibold">{{ 'components.swuCard.hp' | translate }}:</span>
+              <span>{{card.hp}}</span>
+            </span>
+          </div>
+
+          <!-- Aspects -->
+          <div *ngIf="card.aspects && card.aspects.length > 0" 
+               class="border-t border-gray-700 pt-2">
+            <p class="text-xs text-gray-400 mb-1">{{ 'components.swuCard.aspects' | translate }}:</p>
+            <div class="flex gap-1 flex-wrap">
+              <span 
+                *ngFor="let aspect of card.aspects" 
+                class="text-xs px-2 py-1 rounded-full text-white font-semibold"
+                [ngStyle]="{'background-color': getAspectColor(aspect)}"
+              >
+                {{aspect}}
+              </span>
+            </div>
+          </div>
+
+          <!-- Traits -->
+          <div *ngIf="card.traits && card.traits.length > 0" 
+               class="border-t border-gray-700 pt-2">
+            <p class="text-xs text-gray-400 mb-1">{{ 'components.swuCard.traits' | translate }}:</p>
+            <p class="text-sm">{{card.traits.join(', ')}}</p>
+          </div>
+
+          <!-- Abilities -->
+          <div *ngIf="card.abilities && card.abilities.length > 0" 
+               class="border-t border-gray-700 pt-2">
+            <p class="text-xs text-gray-400 mb-1">{{ 'components.swuCard.abilities' | translate }}:</p>
+            <div class="text-sm space-y-1">
+              <p *ngFor="let ability of card.abilities" class="italic">{{ability}}</p>
+            </div>
+          </div>
+
+          <!-- Set info -->
+          <div class="border-t border-gray-700 pt-2 text-xs text-gray-400">
+            <p>{{card.set_name}} ({{card.set}}) #{{card.collector_number}}</p>
+            <p>{{card.rarity}}<span *ngIf="card.unique"> • {{ 'components.swuCard.unique' | translate }}</span></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,82 @@
+import { Injectable } from '@angular/core';
+import { IKickPlayerResponse, IRoom, PasswordCheckResponse } from '../../interfaces/IRoom';
+import { IPlayer } from '../../interfaces/IPlayer';
+import { GameType, IGameEvent } from '../../interfaces/IGame';
+import { Game } from '../../classes/game/game';
+import { HttpClient } from '@angular/common/http';
+import { environment } from '../../../environments/environment';
+
+import { Observable } from 'rxjs';
+
+@Injectable({
+  providedIn: 'root'
+})
+export class GameService {
+  public room!: IRoom;
+
+  constructor(private http: HttpClient) {
+  }
+
+  public setRoom(room:IRoom){
+    if(room.game?.gameType){
+      let newGame = GameService.createGame(room.game?.gameType);
+      room.game = Object.assign(newGame,room.game);
+    }
+
+    this.room = room;
+  }
+
+  public getPlayerById = (playerId:string):IPlayer | undefined=>{
+    if(this.room && this.room.players){
+      return this.room.players.find(p=> p.id == playerId);
+    }
+
+    return undefined;
+  }
+
+  public removePlayer(playerId: string){
+    this.room.players = this.room.players.filter(p => p.id != playerId);
+    this.sortPlayers();
+  }
+
+  sortPlayers(): void {
+    if (this.room && this.room.players) {
+      this.room.players.sort((a, b) => a.turnOrder - b.turnOrder);
+    }
+  }
+
+  public getPlayerTakingTurnIndex = (): number => {
+    return this.room?.players?.findIndex(p => p.isTakingTurn) ?? 0;
+  };
+
+  public isStarWarsUnlimitedGame = ():boolean =>{
+    return this.room.game?.gameType == GameType.StarWarsUnlimited;
+  }
+
+  public isCommanderGame = ():boolean =>{
+    // Commander is not a supported game type in this SWU version
+    return false;
+  }
+
+  public isDomainGame = ():boolean =>{
+    // Domain is not a supported game type in this SWU version
+    return false;
+  }
+
+
+  static createGame(gameType: GameType) : Game {
+    switch (gameType) {
+      case GameType.StarWarsUnlimited:
+        const game = new Game();
+        game.classifierActive = true;
+        game.startingLifeTotal = 0; // SWU: damage starts at 0 and goes up
+        return game;
+      default:
+        return new Game();
+    }
+  }
+  
+  public checkPasswordProtection(roomId: string): Observable<PasswordCheckResponse>{
+    return this.http.post<PasswordCheckResponse>(environment.socketUrl + '/password-check', { roomId: roomId })
+  }
+}

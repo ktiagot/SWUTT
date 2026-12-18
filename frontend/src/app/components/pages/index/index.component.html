@@ -1,0 +1,57 @@
+<header class="border-b border-base-300">
+    <div class="max-w-5xl mx-auto px-6 py-24 md:py-32">
+        <p class="font-heading uppercase tracking-[0.25em] text-primary text-sm mb-6">Star Wars Unlimited</p>
+        <h1 class="font-heading font-bold uppercase leading-[0.9] text-6xl md:text-8xl lg:text-9xl text-base-content mb-8">
+            CANTINA <br>SWU
+        </h1>
+        <p class="font-heading text-2xl md:text-3xl text-base-content/80 max-w-xl mb-6">
+            {{ 'index.hero.tagline' | translate }}
+        </p>
+        <p class="text-base-content/70 max-w-xl leading-relaxed mb-10">{{ 'index.hero.explanation' | translate }}</p>
+        <a routerLink="/join" class="btn btn-brass btn-lg font-heading uppercase tracking-wider text-lg">
+            {{ 'index.hero.ctaButton' | translate }}
+        </a>
+    </div>
+</header>
+
+<main class="max-w-5xl mx-auto px-6" id="main-content">
+    <section class="py-14 border-b border-base-300 grid md:grid-cols-[12rem_1fr] gap-4 md:gap-10">
+        <h2 class="font-heading uppercase tracking-wider text-primary text-lg">{{ 'index.howItWorks.title' | translate }}</h2>
+        <p class="text-base-content/80 leading-relaxed max-w-2xl">{{ 'index.howItWorks.description' | translate }}</p>
+    </section>
+
+    <section class="py-14 border-b border-base-300 grid md:grid-cols-[12rem_1fr] gap-4 md:gap-10">
+        <h2 class="font-heading uppercase tracking-wider text-primary text-lg">{{ 'index.features.title' | translate }}</h2>
+        <ul class="divide-y divide-base-300 border-y border-base-300 max-w-2xl">
+            @for (key of featureKeys; track key) {
+                <li class="py-3 text-base-content/90">{{ 'index.features.items.' + key | translate }}</li>
+            }
+        </ul>
+    </section>
+
+    <section class="py-14 grid md:grid-cols-[12rem_1fr] gap-4 md:gap-10">
+        <h2 class="font-heading uppercase tracking-wider text-primary text-lg">{{ 'index.noAccount.title' | translate }}</h2>
+        <div class="max-w-2xl">
+            <p class="text-base-content/80 leading-relaxed mb-8">{{ 'index.noAccount.description' | translate }}</p>
+            <a routerLink="/join" class="btn btn-brass font-heading uppercase tracking-wider">
+                {{ 'index.hero.ctaButton' | translate }}
+            </a>
+        </div>
+    </section>
+</main>
+
+<footer class="border-t border-base-300 py-6">
+    <div class="max-w-5xl mx-auto px-6 flex flex-wrap items-center gap-6 text-sm">
+        <a href="https://discord.gg/JrjWCwZ3kb" target="_blank" rel="noopener" class="text-base-content/70 hover:text-primary">
+            {{ 'index.buttons.joinDiscord' | translate }}
+        </a>
+        <a [href]="tcgAffiliateLink" target="_blank" rel="noopener" class="text-base-content/70 hover:text-primary">
+            {{ 'index.buttons.buyCards' | translate }}
+        </a>
+        <button type="button" class="text-base-content/70 hover:text-primary" (click)="openDonationModel()">
+            {{ 'index.buttons.donate' | translate }}
+        </button>
+    </div>
+</footer>
+
+<app-donation-modal></app-donation-modal>

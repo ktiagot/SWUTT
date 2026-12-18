@@ -1,0 +1,23 @@
+<ng-container *ngIf="boundingBoxVisible">
+    <svg
+        *ngIf="polygonPoints; else rectBox"
+        class="card-outline"
+        [attr.width]="overlaySize.width"
+        [attr.height]="overlaySize.height"
+        [ngStyle]="{ opacity: boxOpacity }"
+    >
+        <polygon [attr.points]="polygonPoints"></polygon>
+    </svg>
+    <ng-template #rectBox>
+        <div
+            class="bounding-box"
+            [ngStyle]="{
+                top: box.top + 'px',
+                left: box.left + 'px',
+                width: box.width + 'px',
+                height: box.height + 'px',
+                opacity: boxOpacity
+            }"
+        ></div>
+    </ng-template>
+</ng-container>

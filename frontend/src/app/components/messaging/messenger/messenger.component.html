@@ -1,0 +1,12 @@
+<div *ngIf="showChatbox" class="bg-base-200 border border-steel/20 rounded-box">
+  <div #messageBox class="overflow-auto h-60 p-4">
+    <div *ngFor="let message of messages" class="">
+      <app-message [message]="message"></app-message>
+    </div>
+  </div>
+  <div class="form-control mt-4">
+    <label class="input-group">
+      <input type="text" [(ngModel)]="newMessage" [placeholder]="'components.messenger.enterMessage' | translate" class="p-2 rounded w-full bg-base-300 text-white border border-steel/20 focus:outline-none focus:ring-2 focus:ring-steel/50" (keydown.enter)="sendMessage()"/>
+    </label>
+  </div>
+</div>

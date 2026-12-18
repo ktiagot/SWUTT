@@ -1,0 +1,787 @@
+import { Injectable } from '@angular/core';
+import { BehaviorSubject, filter, Observable, Subject } from 'rxjs';
+import io, { Socket } from 'socket.io-client';
+import { environment } from '../../../environments/environment';
+import { GameErrorSeverity, GameErrorType, GameEvent, IGameError, IGameEvent, LocalGameEvent } from '../../interfaces/IGame';
+import { IMessage } from '../../interfaces/IMessage';
+import { IUser, UserType } from '../../interfaces/IPlayer';
+import { IRoom, IRoomHistoryEvent } from '../../interfaces/IRoom';
+import { AlertsService } from '../alerts/alerts.service';
+import { LoggerService } from '../logger/logger.service';
+import { IVideoQualify } from '../../interfaces/IVideoQualify';
+import { LocalStorageService } from '../local-storage/local-storage.service';
+import { Router } from '@angular/router';
+import { TwilioService } from '../twilio/twilio.service';
+import { UserService } from '../user/user.service';
+import { GameService } from '../game/game.service';
+
+@Injectable({
+  providedIn: 'root'
+})
+export class WebRTCService {
+  static readonly BEST_VIDEO_QUALITY = 'max';
+
+  socket: Socket | null = null;
+  localStream: MediaStream | null = null;
+  peerConnections: { [key: string]: RTCPeerConnection } = {};
+  remoteStreams: { [key: string]: MediaStream } = {};
+
+  private iceServerList:any = null;
+
+  private userJoinedSubject = new Subject<{ id: string, user: IUser }>();
+  public userJoined = this.userJoinedSubject.asObservable();
+
+  private localGameEventSubject = new Subject<IGameEvent>();
+  public localGameEvent = this.localGameEventSubject.asObservable();
+
+  onStreamAdded: ((id: string, stream: MediaStream, user: IUser) => void)[] = [];
+  onStreamRemoved: ((id: string) => void)[] = [];
+
+  private gameEventSubject = new Subject<IGameEvent>();
+  public gameEvent = this.gameEventSubject.asObservable();
+
+  public kickedPlayerEvent$ = this.gameEventSubject.pipe(
+    filter((event => event.event === GameEvent.KickPlayer))
+  )
+  
+  onMessage: ((message: IMessage) => void)[] = [];
+  amISpectator: boolean = false;
+
+  private _roomPasswordValid: BehaviorSubject<boolean|null> = new BehaviorSubject<boolean|null>(null);
+
+
+  get roomPasswordValid(): Observable<boolean|null>{
+    return this._roomPasswordValid.asObservable();
+  }
+
+  constructor(
+    private alertService: AlertsService, 
+    private logger: LoggerService, 
+    private localStorageService: LocalStorageService, 
+    private router: Router,
+    private userService: UserService,
+    private gameService: GameService
+  ) {
+    
+  }
+
+  //adding this just for testing
+  private logAspectRatio(stream: any): void {
+    if(!stream){return;}
+    const videoTrack = stream.getVideoTracks()[0];
+    if (videoTrack) {
+      const settings = videoTrack.getSettings();
+      if (settings.width && settings.height) {
+        const aspectRatio = settings.width / settings.height;
+        this.logger.log(`Camera aspect ratio: ${aspectRatio.toFixed(2)} (width: ${settings.width}, height: ${settings.height})`);
+      } else {
+        this.logger.log("Could not determine camera aspect ratio (width/height not available in settings).");
+      }
+    } else {
+      this.logger.log("No video track available to determine aspect ratio.");
+    }
+  }
+  
+  public async initLocalStream(videoDeviceId?: string, audioDeviceId?: string, aspectRatio: string = '16/9'): Promise<MediaStream|null> {
+    if (this.localStream) { 
+      this.logAspectRatio(this.localStream);
+      return this.localStream;
+    }
+  
+    const constraints = this.getMediaConstraints(videoDeviceId, audioDeviceId, aspectRatio);
+  
+    try {
+      this.localStream = await this.getUserMedia(constraints);
+      await this.applyBestResolution(this.localStream);
+      this.logAspectRatio(this.localStream);
+    } catch (err:any) {
+      if (err.name === 'NotAllowedError' || err.name === 'PermissionDeniedError') {
+        this.logger.log("Permission error: Trying again without audio")
+        await this.getUserMediaWithoutAudio(constraints)
+        await this.applyBestResolution(this.localStream);
+        this.logAspectRatio(this.localStream);
+      }
+       else {
+        this.logger.error("Error getting media stream:", {error: err, constraints }, "WEB RTC initLocalStream")
+        throw err;
+      }
+    }
+  
+    return this.localStream;
+  }
+  private async getUserMedia(constraints: MediaStreamConstraints): Promise<MediaStream|null> {
+    return navigator.mediaDevices.getUserMedia(constraints);
+  }
+
+  private getMediaConstraints(videoDeviceId?: string, audioDeviceId?: string, _videoQuality?: string): MediaStreamConstraints {
+    return {
+      video: this.buildVideoConstraints(videoDeviceId),
+      audio: audioDeviceId
+        ? { deviceId: { exact: audioDeviceId } }
+        : true,
+    };
+  }
+
+  /** Selected quality preset; 'max' (default) asks for the best the camera supports. */
+  private get selectedVideoQuality(): string {
+    return this.localStorageService.videoQuality || WebRTCService.BEST_VIDEO_QUALITY;
+  }
+
+  private buildVideoConstraints(videoDeviceId?: string): MediaTrackConstraints {
+    const constraints: MediaTrackConstraints = videoDeviceId ? { deviceId: { exact: videoDeviceId } } : {};
+
+    if (this.selectedVideoQuality === WebRTCService.BEST_VIDEO_QUALITY) {
+      // Ask for 4K; the browser falls back to the closest mode the camera has.
+      // applyBestResolution() then locks in the camera's real maximum.
+      return { ...constraints, width: { ideal: 3840 }, height: { ideal: 2160 }, frameRate: { ideal: 30 } };
+    }
+
+    const target: IVideoQualify = this.getCameraVideoQuality();
+    return {
+      ...constraints,
+      width: { ideal: target.idealWidth },
+      height: { ideal: target.idealHeight },
+      aspectRatio: { ideal: target.idealAspectRatio },
+    };
+  }
+
+  /**
+   * In 'max' mode, switch the video track to the highest native resolution the
+   * camera reports, keeping a usable frame rate. Card recognition works on the
+   * captured frame, so more pixels on the card means better OCR and matching.
+   */
+  private async applyBestResolution(stream: MediaStream | null): Promise<void> {
+    if (!stream || this.selectedVideoQuality !== WebRTCService.BEST_VIDEO_QUALITY) {
+      return;
+    }
+    const track = stream.getVideoTracks()[0];
+    const caps: any = track?.getCapabilities ? track.getCapabilities() : null;
+    if (!track || !caps?.width?.max || !caps?.height?.max) {
+      return;
+    }
+
+    const best: any = {
+      width: { ideal: caps.width.max },
+      height: { ideal: caps.height.max },
+      resizeMode: 'none', // native sensor mode, no browser downscaling
+    };
+    // Keep autofocus running so cards lying on the table stay sharp (some
+    // webcams lock focus at start-up, often on a hand or the background).
+    // Sent with the resolution: applyConstraints replaces the previous set.
+    const focusModes: string[] = caps.focusMode || [];
+    if (focusModes.includes('continuous')) {
+      best.advanced = [{ focusMode: 'continuous' }];
+    }
+
+    try {
+      // Prefer the max resolution at >= 20 fps so video stays fluid.
+      await track.applyConstraints({ ...best, frameRate: { min: 20, ideal: 30 } });
+    } catch {
+      try {
+        await track.applyConstraints(best);
+      } catch (err) {
+        this.logger.log('Could not raise camera resolution, keeping current mode', err);
+      }
+    }
+  }
+
+  /** Current local camera resolution, e.g. "1920x1080", or "" if unknown. */
+  get localVideoResolution(): string {
+    const settings = this.localStream?.getVideoTracks()[0]?.getSettings();
+    return settings?.width && settings?.height ? `${settings.width}x${settings.height}` : '';
+  }
+
+  /**
+   * Given a video quality stream return the ideal width, height, and aspect ratio.
+   * Ex videoQuality: '16/9-1080', '16/9-2k', '4/3-960', '4/3-25'
+   * @param videoQuality 
+   * @returns 
+   */
+  private getCameraVideoQuality():IVideoQualify{
+    const videoQuality = this.localStorageService.videoQuality || '16/9-1080'; // used only for explicit presets
+    const [ratio, quality] = videoQuality.split('-');
+    let idealWidth: number;
+    let idealHeight: number;
+    let idealAspectRatio: number;
+  
+    if (ratio === '4/3') {
+      idealAspectRatio = 4 / 3;
+      if (quality === '2k') {
+        idealWidth = 1600;
+        idealHeight = 1200;
+      }else if(quality === '720'){
+        idealWidth = 960;
+        idealHeight = 720;
+      } else {
+        // Default for 4:3
+        idealWidth = 1280;
+        idealHeight = 960;
+      }
+    } else {
+      idealAspectRatio = 16 / 9;
+      if (quality === '2k') {
+        idealWidth = 2560;
+        idealHeight = 1440;
+      }else if(quality === '720'){
+        idealWidth = 1280;
+        idealHeight = 720;
+      }else {
+        // Default 1080p for 16:9
+        idealWidth = 1920;
+        idealHeight = 1080;
+      }
+    }
+
+    return {
+      idealAspectRatio,
+      idealWidth,
+      idealHeight
+    }
+  }
+
+  /**
+   * Set higher video bitrate on peer connection for better image quality.
+   * Important for card recognition — higher bitrate preserves card text details.
+   */
+  private setHighBitrate(pc: RTCPeerConnection): void {
+    const senders = pc.getSenders();
+    const videoSender = senders.find(s => s.track?.kind === 'video');
+    if (videoSender) {
+      const params = videoSender.getParameters();
+      if (!params.encodings || params.encodings.length === 0) {
+        params.encodings = [{}];
+      }
+      // Set max bitrate to 4 Mbps for high quality video
+      params.encodings[0].maxBitrate = 4000000;
+      videoSender.setParameters(params).catch(err => {
+        // Silently fail — some browsers don't support this
+      });
+    }
+  }
+
+  private async getUserMediaWithoutAudio(constraints: MediaStreamConstraints) {
+    try {
+      constraints.audio = false;
+      this.localStream = await this.getUserMedia(constraints);
+    } catch (err) {
+      this.logger.error("Error getting media stream without audio:", err);
+      //unsure if this should be thrown or not
+      //throw err;
+    }
+  }
+
+  public async changeDevice(
+    videoDeviceId?: string,
+    audioDeviceId?: string,
+  ): Promise<void> {
+    if (!this.localStream) {
+      // No existing stream, initialize it
+      const constraints = this.getMediaConstraints(videoDeviceId, audioDeviceId);
+      this.localStream = await this.getUserMedia(constraints);
+      await this.applyBestResolution(this.localStream);
+      await this.updatePeerConnections();
+      return;
+    }
+  
+    // Get current tracks and device IDs
+    const currentVideoTrack = this.localStream.getVideoTracks()[0];
+    const currentAudioTrack = this.localStream.getAudioTracks()[0];
+  
+    const currentVideoDeviceId = currentVideoTrack?.getSettings().deviceId;
+    const currentAudioDeviceId = currentAudioTrack?.getSettings().deviceId;
+  
+    const videoDeviceChanged = videoDeviceId && videoDeviceId !== currentVideoDeviceId;
+    const audioDeviceChanged = audioDeviceId && audioDeviceId !== currentAudioDeviceId;
+
+    // Apply new constraints to existing video track if device hasn't changed
+    if (!videoDeviceChanged && currentVideoTrack) {
+      try {
+        await currentVideoTrack.applyConstraints(this.buildVideoConstraints());
+      } catch (err) {
+        console.error('Error applying constraints to video track:', err);
+      }
+    }
+  
+    // If we need new tracks, get them before stopping existing tracks
+    let newVideoTrack: MediaStreamTrack | null = null;
+    let newAudioTrack: MediaStreamTrack | null = null;
+  
+    if (videoDeviceChanged || audioDeviceChanged) {
+      const constraints: MediaStreamConstraints = {
+        video: videoDeviceChanged ? this.buildVideoConstraints(videoDeviceId) : false,
+        audio: audioDeviceChanged
+          ? {
+              deviceId: { exact: audioDeviceId },
+            }
+          : false,
+      };
+  
+      try {
+        const newStream = await this.getUserMedia(constraints);
+        if(newStream){
+          if (videoDeviceChanged) {
+            newVideoTrack = newStream.getVideoTracks()[0];
+          }
+          if (audioDeviceChanged) {
+            newAudioTrack = newStream.getAudioTracks()[0];
+          }
+        }
+      } catch (err) {
+        console.error('Error getting new media stream:', err);
+        // Handle error appropriately
+        return;
+      }
+    }
+  
+    // Now we can stop existing tracks and replace them
+    if (videoDeviceChanged && newVideoTrack) {
+      currentVideoTrack?.stop();
+      this.localStream.removeTrack(currentVideoTrack);
+      this.localStream.addTrack(newVideoTrack);
+      await this.replaceTrackInPeerConnections('video', newVideoTrack);
+    }
+  
+    if (audioDeviceChanged && newAudioTrack) {
+      currentAudioTrack?.stop();
+      this.localStream.removeTrack(currentAudioTrack);
+      this.localStream.addTrack(newAudioTrack);
+      await this.replaceTrackInPeerConnections('audio', newAudioTrack);
+    }
+  
+    await this.applyBestResolution(this.localStream);
+    this.logAspectRatio(this.localStream);
+  }
+
+  private async updatePeerConnections(): Promise<void> {
+    for (const socketId in this.peerConnections) {
+      const pc = this.peerConnections[socketId];
+  
+      // Replace tracks in peer connections
+      const senders = pc.getSenders();
+      this.localStream!.getTracks().forEach((track) => {
+        const sender = senders.find((s) => s.track?.kind === track.kind);
+        if (sender) {
+          sender.replaceTrack(track);
+        } else {
+          pc.addTrack(track, this.localStream!);
+        }
+      });
+  
+      // Renegotiate the connection if necessary
+      const offer = await pc.createOffer();
+      await pc.setLocalDescription(offer);
+      this.socket?.emit('signal', { to: socketId, signal: pc.localDescription });
+    }
+  }
+
+  private async replaceTrackInPeerConnections(kind: 'video' | 'audio', newTrack: MediaStreamTrack) {
+    for (const socketId in this.peerConnections) {
+      const pc = this.peerConnections[socketId];
+      const sender = pc.getSenders().find((s) => s.track?.kind === kind);
+      if (sender) {
+        await sender.replaceTrack(newTrack);
+      } else {
+        pc.addTrack(newTrack, this.localStream!);
+      }
+    }
+  }
+
+  public subscribeToStreamAdd(callback: (id: string, stream: MediaStream, user: IUser) => void) {
+    this.onStreamAdded.push(callback);
+  }
+
+  public subscribeToStreamRemove(callback: (id: string) => void) {
+    this.onStreamRemoved.push(callback);
+  }
+
+  public joinRoom = async(roomId: any, password: any, callback: any) => {
+    const playerId = this.localStorageService.playerId;
+    const userType = this.localStorageService.amISpectator ? UserType.Spectator : UserType.Player
+    const gameType = this.localStorageService.gameType;
+    const playerName = this.localStorageService.playerName;
+    const roomName = this.localStorageService.roomName;
+    const maxPlayers: number = parseInt(this.localStorageService.maxPlayers || "4");
+    const reactionsEnabled: boolean = this.localStorageService.reactionsEnabled && this.localStorageService.reactionsEnabled == 'false' ? false : true;
+    const isPublic:boolean = this.localStorageService.publicGame;
+    const jwt:string|null = this.userService.isLoggedIn ? this.userService.jwtToken : null;
+    const allowSpectators:boolean = this.localStorageService.allowSpectators;
+
+    //this.iceServerList = await this.twilioService.getIceServerList();
+
+    this.socket = io(environment.socketUrl);
+    this.socket.on('signal', this.handleSignal);
+    this.socket.on('newPeer', this.handleNewPeer);
+    this.socket.on('peerDisconnected', this.handlePeerDisconnected);
+    this.socket.on('message', this.handleMessage);
+    this.socket.on('gameEvent', this.handleGameEvent);
+    this.socket.on('errorResponse', this.handleErrorResponse);
+    this.socket.on('historyEvent', (historyEvent:IRoomHistoryEvent)=>{
+      console.log("HISTORY: ", historyEvent)
+      //handle history adding, probably should live somewhere else
+      if(this.gameService.room && this.gameService.room.history && historyEvent){
+        this.gameService.room.history.push(historyEvent);
+      }}
+    );
+
+    this.remoteStreams = {};
+    this.peerConnections = {};
+
+    this.amISpectator = userType == UserType.Spectator;
+  
+    if (this.socket) {
+      this.socket.emit('joinRoom', {
+        playerId: playerId,
+        roomId: roomId,
+        gameType: gameType,
+        roomName: roomName,
+        playerName: playerName,
+        password: password && password != "null" ? password : null,
+        userType: userType,
+        maxPlayers: maxPlayers || 4,
+        reactionsEnabled: reactionsEnabled,
+        isPublic: isPublic,
+        joinerJwtToken: jwt,
+        allowSpectators: allowSpectators,
+        isSharingImages: this.localStorageService.isSharingImages && this.localStorageService.isSharingImages == 'false' ? false : true
+      },
+        (newPlayer: IUser, room: IRoom, error: IGameError) => {
+          if (error) {
+            if(error.type === GameErrorType.InvalidPassword){
+              this._roomPasswordValid.next(false);
+            }else if(error.type === GameErrorType.RoomFull){
+              this.alertService.addAlert('error', 'alerts.roomFull',5);
+            } else if (error.type === GameErrorType.EnteringBannedRoom){
+              this.router.navigate(['/join']);
+              this.alertService.addAlert('error', 'alerts.enteringBannedRoom',5);
+            } else if(error.type === GameErrorType.InvalidAction){
+              this.router.navigate(['/join']);
+              this.alertService.addAlert('error', 'alerts.invalidAction');
+            }
+            return;
+          }
+
+          this.iceServerList = room.iceServerList;
+
+          // Set all our game state
+          if (room.messages) {
+            room.messages.forEach(m => this.handleMessage(m))
+          }
+          if (room.game && room.game.sharedCards) {
+            room.game.sharedCards.forEach(card => {
+              this.handleGameEvent({
+                event: GameEvent.ShareCard,
+                response: card
+              })
+            })
+          }
+
+          this.socket?.on('disconnect', (reason:string) => {
+            console.log("Reason, ", reason)
+            // this is when the user disconnects on purpose
+            if(reason && reason == 'io client disconnect'){return;}
+            
+            this.alertService.addAlert("error", "alerts.lostConnection", 5);
+            console.warn('Socket disconnected. Attempting to reconnect...');
+
+            this.socket?.once('connect', () => {
+              console.log('Reconnected to server. Rejoining room...');
+              this.alertService.addAlert("warning", "alerts.reconnected", 5);
+              this.socket?.emit('joinRoom', {
+                playerId: this.localStorageService.playerId,
+                roomId: room.id,
+                gameType: gameType,
+                roomName: roomName,
+                playerName: playerName,
+                password: password && password != "null" ? password : null,
+                userType: userType,
+                maxPlayers: maxPlayers || 4,
+                reactionsEnabled: reactionsEnabled,
+                joinerJwtToken: jwt,
+              },
+              (newPlayer: IUser, room: IRoom, error: IGameError) => {
+                this.alertService.addAlert("success", "alerts.rejoinedRoom", 5);
+              });
+            });
+          });
+
+          callback(newPlayer, roomName, room)
+        });
+    }
+  }
+
+  public disconnect() {
+    // Disconnect the socket
+    if (this.socket) {
+      this.socket.disconnect();
+      this.socket = null;
+    }
+
+    // Stop and remove all local media tracks
+    if (this.localStream) {
+      this.localStream.getTracks().forEach(track => {
+        track.stop();  // Stop the track
+        track.enabled = false;  // Disable it
+      });
+      this.localStream = null;
+    }
+
+    // Close and remove all peer connections
+    for (const pc of Object.values(this.peerConnections)) {
+      pc.getSenders().forEach(sender => {
+        if (sender.track) {
+          sender.track.stop();  // Stop all sending tracks
+        }
+      });
+      pc.close();  // Close the peer connection
+    }
+    this.peerConnections = {};
+
+    // Clear remote streams and stop all tracks in the remote streams
+    for (const stream of Object.values(this.remoteStreams)) {
+      stream.getTracks().forEach(track => track.stop());
+    }
+    this.remoteStreams = {};
+
+    // Optionally, remove any media devices listeners if added
+    navigator.mediaDevices.ondevicechange = null;
+  }
+
+  public getStream(socketId: string) {
+    if (this.remoteStreams[socketId]) {
+      return this.remoteStreams[socketId]
+    }
+    return null;
+  }
+
+  private handleSignal = async (data: { from: string; signal: any, user: IUser }) => {
+
+    this.logger.log("Handle signal: ", data.from, data.signal);
+
+    const { from, signal } = data;
+    if (!this.peerConnections[from]) {
+      this.createPeerConnection(from, data.user);
+    }
+    const peerConnection = this.peerConnections[from];
+
+    if (signal.type === 'offer') {
+      await peerConnection.setRemoteDescription(new RTCSessionDescription(signal));
+      const answer = await peerConnection.createAnswer();
+      await peerConnection.setLocalDescription(answer);
+      this.socket?.emit('signal', { to: from, signal: peerConnection.localDescription });
+    } else if (signal.type === 'answer') {
+      await peerConnection.setRemoteDescription(new RTCSessionDescription(signal));
+    } else if (signal.candidate) {
+      await peerConnection.addIceCandidate(new RTCIceCandidate(signal));
+    }
+  };
+
+
+
+  private handleNewPeer = (data: { socketId: string, user: IUser }) => {
+    const { socketId } = data;
+    //not sure the correct order of this, trying in front of createPeerConnection
+    this.userJoinedSubject.next({ id: socketId, user: data.user });
+    this.createPeerConnection(socketId, data.user, true);
+  };
+
+  private handlePeerDisconnected = (data: { socketId: string }) => {
+    const { socketId } = data;
+    if (this.peerConnections[socketId]) {
+      this.peerConnections[socketId].close();
+      delete this.peerConnections[socketId];
+    }
+    if (this.remoteStreams[socketId]) {
+      delete this.remoteStreams[socketId];
+    }
+
+    this.onStreamRemoved.forEach((callback) => {
+      callback(socketId)
+    });
+  };
+
+  private async createPeerConnection(socketId: string, user: IUser, newPeer: boolean = false) {
+    this.logger.log("Creating peer connection: ", socketId, user);
+
+    try{
+      // If we are a spectator and a spectator is coming in, we don't create a connection
+      if (this.amISpectator && user.type == UserType.Spectator) {
+        this.logger.log("Not adding connection as it's spectator")
+        return;
+      }
+
+      const configuration = {
+        iceServers: this.iceServerList
+      };
+      const peerConnection = new RTCPeerConnection(configuration);
+      this.peerConnections[socketId] = peerConnection;
+
+      peerConnection.onicecandidate = (event) => {
+        this.logger.log("on ice candidate", event);
+        if (event.candidate) {
+          this.socket?.emit('signal', { to: socketId, signal: event.candidate });
+        }
+      };
+
+      peerConnection.ontrack = (event) => {
+        this.logger.log("on track: ", event);
+
+        this.remoteStreams[socketId] = event.streams[0];
+        this.onStreamAdded.forEach(callback => {
+          callback(socketId, this.remoteStreams[socketId], user)
+        });
+      };
+
+      // Listen for negotiation needed event to handle offer/answer exchange
+      peerConnection.onnegotiationneeded = async () => {
+        this.logger.log("on negotiation: ", socketId, peerConnection.signalingState)
+
+        try {
+          if (peerConnection.signalingState === 'stable') {
+
+            const offer = await peerConnection.createOffer({
+              offerToReceiveVideo: true,
+              offerToReceiveAudio: true
+            });
+
+            await peerConnection.setLocalDescription(offer);
+
+            this.socket?.emit('signal', { to: socketId, signal: peerConnection.localDescription });
+          }
+        } catch (error) {
+          this.logger.error(`Error during negotiation: `, {error: error, socketId, peerConnection }, "WEB RTC onnegotiationneeded")
+        }
+      };
+
+      if (!this.amISpectator) {
+        //try to add our tracks to the connection
+        try{
+          let localS = await this.initLocalStream()
+          localS!.getTracks().forEach((track:MediaStreamTrack) => {
+            this.logger.log("adding tracks for: ", socketId);
+            this.logger.log("track: ", track)
+            if(track.kind == 'audio'){
+              const micMuted = this.localStorageService.isMicMuted;
+              const startMuted = micMuted && micMuted == 'true' ? true : false;
+              if(startMuted){
+                track.enabled = false;
+              }
+            }
+            
+            peerConnection.addTrack(track, this.localStream!);
+          });
+
+          // Set higher video bitrate for better quality (important for card recognition)
+          this.setHighBitrate(peerConnection);
+        }catch(error){
+          //if we cant, offer to receive (no permission, no camera, etc)
+          if (peerConnection.signalingState === 'stable' || peerConnection.signalingState === 'have-local-offer') {
+            // Create an offer to receive remote tracks
+            const offerOptions = {
+              offerToReceiveAudio: true,
+              offerToReceiveVideo: true
+            };
+
+            const offer = await peerConnection.createOffer(offerOptions);
+            await peerConnection.setLocalDescription(offer);
+            this.socket?.emit('signal', { to: socketId, signal: peerConnection.localDescription });
+          }
+        }
+      } else if (newPeer) {
+        this.logger.log("signal state: ", peerConnection.signalingState);
+
+        const offer = await peerConnection.createOffer({
+          offerToReceiveVideo: true,
+          offerToReceiveAudio: true
+        });
+
+        await peerConnection.setLocalDescription(offer);
+        this.socket?.emit('signal', { to: socketId, signal: peerConnection.localDescription });
+      }
+    }catch(error){
+      this.logger.error("createPeerConnection error", {error: error, socketId, user }, "WEB RTC createPeerConnection");
+      this.alertService.addAlert("error", "alerts.connectionError");
+    }
+  }
+
+  public sendMessage(message: string) {
+    if (this.socket) {
+      this.socket.emit('message', {
+        text: message
+      });
+    }
+  }
+
+  handleMessage = (message: IMessage) => {
+    this.onMessage.forEach(callback => {
+      if (callback != null) {
+        callback(message);
+      }
+    })
+  }
+
+  sendGameEvent = (event: IGameEvent) => {
+    if (this.socket) {
+      this.socket.emit('gameEvent', event);
+    }
+  }
+
+  //we dont listen for these events as they are private, we wait for the callback and resolve
+  sendPrivateGameEvent = (event: IGameEvent): Promise<any> => {
+    return new Promise((resolve, reject) => {
+        if (this.socket) {
+            this.socket.emit('privateGameEvent', event, (response: any) => {
+              //safe to now call our normal handleGameEvent as we are the only person receiving the updates
+              this.handleGameEvent(response);
+              resolve(true); 
+            });
+        } else {
+            reject(new Error("Socket is not connected"));
+        }
+    });
+  };
+
+  handleGameEvent = (event: IGameEvent) => {
+    this.gameEventSubject.next(event);
+  }
+
+  sendLocalGameEvent = (event: IGameEvent) => {
+    this.localGameEventSubject.next(event);
+  }
+
+  handleErrorResponse = (error: IGameError) => {
+    this.alertService.addAlert(error.severity == GameErrorSeverity.Error ? 'error' : 'warning', error.message);
+  }
+
+  public muteSelf(): void {
+    if (this.localStream) {
+      this.localStream.getAudioTracks().forEach(track => track.enabled = false);
+    }
+  }
+
+  public unmuteSelf(): void {
+    if (this.localStream) {
+      this.localStream.getAudioTracks().forEach(track => track.enabled = true);
+    }
+  }
+
+  public turnOffVideo(): void {
+    if (this.localStream) {
+      this.localStream.getVideoTracks().forEach(track => track.enabled = false);
+    }
+  }
+
+  public turnOnVideo(): void {
+    if (this.localStream) {
+      this.localStream.getVideoTracks().forEach(track => track.enabled = true);
+    }
+  }
+
+  public getRemoteStream(socketId: string): MediaStream | null {
+    return this.remoteStreams[socketId] || null;
+  }
+
+  public resetRoomPasswordInvalid(){
+    this._roomPasswordValid.next(null);
+  }
+
+}

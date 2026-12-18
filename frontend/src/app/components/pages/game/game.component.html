@@ -1,0 +1,85 @@
+<div class="w-full h-screen flex flex-col overflow-hidden">
+  <div class="flex flex-row flex-grow min-h-0">
+    <div id="userStreams" class="flex flex-wrap h-full w-full overflow-hidden">
+      <div *ngFor="let player of gameService.room.players; let i = index"
+        class="bg-base-100 bgTransition overflow-hidden camera-container"
+        [class.camera-local]="player.id === localPlayerId"
+        [style.order]="getOrder(i)"
+        [ngStyle]="computeFlexStyles(i)">
+          <app-user-stream
+            [player]="player"
+            [localStream]="player.id === localPlayerId"
+            (reportPlayerEvent)="openReportUserModal($event)"
+            (cardDetectedEvent)="cardHistory.unshift($event)">
+          </app-user-stream>
+      </div>
+    </div>
+  </div>
+</div>
+
+<app-card-history-panel [cards]="cardHistory" [visible]="showCardHistory" (share)="shareFromHistory($event)"></app-card-history-panel>
+
+<!-- Floating Toolbar (bottom-center) -->
+<div class="fixed bottom-4 left-1/2 -translate-x-1/2 z-40 flex items-center gap-2 px-3 py-2 bg-base-200 rounded border border-base-300">
+  <!-- Card Search -->
+  <button
+    class="btn btn-sm btn-plain"
+    (click)="openCardSearch()"
+    [appTooltip]="'game.toolbar.cardSearch' | translate"
+    [tooltipDirection]="'top'">
+    <span>{{ 'game.toolbar.cardSearch' | translate }}</span>
+  </button>
+
+  <!-- Coin Flip -->
+  <button
+    class="btn btn-sm btn-plain"
+    (click)="flipCoins(1)"
+    [appTooltip]="'game.toolbar.coinFlip' | translate"
+    [tooltipDirection]="'top'">
+    <span>{{ 'game.toolbar.coinFlip' | translate }}</span>
+  </button>
+
+  <!-- Share Link -->
+  <button
+    class="btn btn-sm btn-plain"
+    (click)="copyUrl()"
+    [appTooltip]="'game.toolbar.shareLink' | translate"
+    [tooltipDirection]="'top'">
+    <span>{{ 'game.toolbar.shareLink' | translate }}</span>
+  </button>
+
+  <!-- Card History -->
+  <button
+    class="btn btn-sm btn-plain"
+    (click)="toggleCardHistory()"
+    [appTooltip]="'game.toolbar.cardHistory' | translate"
+    [tooltipDirection]="'top'">
+    <span>{{ 'game.toolbar.cardHistory' | translate }}</span>
+  </button>
+
+  <!-- Language Toggle (inline) -->
+  <app-language-toggle></app-language-toggle>
+</div>
+
+<app-card-list (cardSelected)="cardHistory.unshift($event)"></app-card-list>
+
+<app-password-modal (joinGame)="loadIntoGame($event)" (goBackEvent)="goBack()"></app-password-modal>
+<app-report-user-modal></app-report-user-modal>
+
+
+
+<div *ngIf="!localStorageService.hasUserInteractedWithSite" id="splashScreen" class="w-full h-screen absolute top-0 z-[100] bg-base-100 flex items-center justify-center">
+  <div class="text-white text-center">
+    <button type="button" (click)="rejoinGame()" class="btn btn-outline text-white w-full rounded-none text-4xl py-4 h-full btn-action">
+      {{ 'game.splash.rejoinGame' | translate }}
+    </button>
+  </div>
+</div>
+
+<div *ngIf="initialLoad" id="loadingScreen" class="w-full h-screen absolute top-0 z-[100] bg-base-100 flex items-center justify-center">
+  <div class="text-white text-center">
+    <p class="text-white w-full rounded-none text-4xl py-4 h-full">
+        {{ 'game.loading.text' | translate }}
+    </p>
+  </div>
+</div>

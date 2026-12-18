@@ -1,0 +1,454 @@
+{
+  "index": {
+    "hero": {
+      "welcome": "Bem-vindo à Cantina SWU!",
+      "description": "Uma plataforma exclusiva para conectar, compartilhar sua webcam e jogar Star Wars Unlimited Premier com amigos online.",
+      "tagline": "Jogue Star Wars Unlimited online com suas cartas reais",
+      "ctaButton": "Entrar na Cantina",
+      "explanation": "A Cantina SWU conecta jogadores via webcam para que você possa jogar Star Wars Unlimited com sua coleção física de cartas. Crie uma sala, compartilhe o link com seu oponente e comece a partida — sem necessidade de conta.",
+      "playButton": "Começar a Jogar",
+      "learnMore": "Saiba Mais"
+    },
+    "social": {
+      "reddit": "Junte-se no Reddit",
+      "discord": "Discussões no Discord"
+    },
+    "howItWorks": {
+      "title": "Como Funciona",
+      "description": "A Cantina SWU permite que você entre ou crie jogos de Star Wars Unlimited no formato Premier. Transmita sua mesa usando sua webcam e microfone para jogar com sua própria coleção de cartas."
+    },
+    "features": {
+      "title": "Funcionalidades",
+      "items": {
+        "twoPlayers": "Jogos de 2 jogadores",
+        "cardSearch": "Busque e compartilhe cartas durante o jogo",
+        "audioVideo": "Streaming de áudio e vídeo em tempo real",
+        "reactions": "Reações divertidas e soundboards",
+        "spectators": "Suporte a espectadores",
+        "passwordProtected": "Jogos protegidos por senha",
+        "hpTracking": "Acompanhamento de HP (pontos de vida)",
+        "baseDamage": "Acompanhamento de dano na Base",
+        "cardScanner": "Scanner de cartas via câmera",
+        "turnTimers": "Timers de turno"
+      }
+    },
+    "planned": {
+      "title": "Funcionalidades Planejadas",
+      "items": {
+        "cardScanner": "Scanner de cartas via câmera aprimorado",
+        "publicServers": "Lista de servidores públicos",
+        "more": "Muito mais!"
+      }
+    },
+    "noAccount": {
+      "title": "Sem Necessidade de Conta",
+      "description": "A Cantina SWU é completamente gratuita. Não é necessário criar conta ou registrar email. Basta entrar e começar a jogar!"
+    },
+    "buttons": {
+      "createOrJoin": "Criar ou Entrar em um Jogo",
+      "visitReddit": "Visite o Subreddit",
+      "joinDiscord": "Entre no Discord",
+      "buyCards": "Comprar Cartas",
+      "donate": "Doar"
+    }
+  },
+  "home": {
+    "createGame": {
+      "title": "Criar Jogo",
+      "back": "Voltar",
+      "playerName": "Seu Nome:",
+      "roomName": "Nome da Sala:",
+      "password": "Senha (opcional):",
+      "gameType": "Tipo de Jogo:",
+      "maxPlayers": "Máx. Jogadores:",
+      "public": "Público:",
+      "publicTooltip": "Jogo aparecerá na lista pública",
+      "publicRequired": "Conta necessária para jogos públicos",
+      "allowSpectators": "Permitir Espectadores:",
+      "spectatorsTooltip": "Espectadores permitidos apenas em jogos privados",
+      "reactionsEnabled": "Reações Habilitadas:",
+      "submit": "Criar Jogo"
+    },
+    "joinGame": {
+      "title": "Entrar no Jogo",
+      "back": "Voltar",
+      "playerName": "Seu Nome:",
+      "roomId": "ID da Sala:",
+      "spectator": "Entrar como Espectador:",
+      "submit": "Entrar no Jogo"
+    },
+    "terms": {
+      "agreement": "Ao acessar e usar a Cantina SWU, você reconhece que leu, entendeu e concorda com estes",
+      "termsLink": "Termos de Serviço e Política de Privacidade.",
+      "feedback": "Problemas e Feedback: Envie qualquer problema ou feedback para admin@table-stream.com"
+    }
+  },
+  "game": {
+    "toolbar": {
+      "cardSearch": "Buscar Cartas",
+      "coinFlip": "Jogar Moeda",
+      "shareLink": "Compartilhar Link",
+      "cardHistory": "Histórico"
+    },
+    "sidebar": {
+      "game": "Jogo",
+      "shareLink": "Compartilhar Link",
+      "gameLog": "Histórico do Jogo",
+      "reportIssue": "Reportar Problema",
+      "layout": "Layout",
+      "layoutDefault": "Padrão",
+      "layoutFocused": "Focado",
+      "showHotkeys": "Mostrar Atalhos",
+      "hideHotkeys": "Ocultar Atalhos",
+      "hideSidebar": "Ocultar barra lateral",
+      "showChat": "Mostrar Chat",
+      "hideChat": "Ocultar Chat",
+      "flipCoin": "Jogar Moeda",
+      "rollDice": "Jogar Dados",
+      "reactions": "Reações"
+    },
+    "hotkeys": {
+      "passTurn": "(Barra de Espaço) - passar turno",
+      "addHealth": "(Seta para Cima) - adicionar vida",
+      "removeHealth": "(Seta para Baixo) - remover vida",
+      "searchCards": "(Ctrl + q) - buscar cartas",
+      "searchCardsAlt": "(alt + q) - buscar cartas",
+      "autoSearch": "Digitar também busca cartas automaticamente",
+      "voiceSearch": "(r) - voz para buscar cartas"
+    },
+    "drawer": {
+      "startGame": "Iniciar Jogo",
+      "resetGame": "Reiniciar Jogo",
+      "modifyTurnOrder": "Alterar Ordem de Turno"
+    },
+    "splash": {
+      "rejoinGame": "Reentrar no Jogo"
+    },
+    "loading": {
+      "text": "Carregando"
+    },
+    "stream": {
+      "flipVideo": "Inverter Vídeo",
+      "kick": "Expulsar",
+      "makeAdmin": "Tornar admin",
+      "muteMic": "Silenciar Microfone",
+      "unmuteMic": "Ativar Microfone",
+      "turnOnVideo": "Ligar Vídeo",
+      "turnOffVideo": "Desligar Vídeo",
+      "improvingDetection": "Melhorando Detecção de Cartas",
+      "notImprovingDetection": "Não Melhorando Detecção",
+      "videoDevice": "Dispositivo de Vídeo:",
+      "videoQuality": "Qualidade de Vídeo:",
+      "audioDevice": "Dispositivo de Áudio:",
+      "mutePlayer": "Silenciar Jogador",
+      "unmutePlayer": "Ativar Áudio do Jogador",
+      "muteReactions": "Silenciar Reações",
+      "unmuteReactions": "Ativar Reações",
+      "micVolume": "Volume do Microfone:",
+      "firefoxWarning": "Firefox pode não suportar mudança de proporção",
+      "bestQuality": "Máxima disponível",
+      "currentResolution": "Resolução atual",
+      "identifyingCard": "Identificando carta..."
+    }
+  },
+  "modals": {
+    "donation": {
+      "title": "Apoie a Cantina SWU",
+      "close": "✕"
+    },
+    "password": {
+      "title": "Digite a Senha",
+      "label": "Senha:",
+      "invalidPassword": "Senha inválida!",
+      "joinGame": "Entrar no Jogo",
+      "goBack": "Voltar"
+    },
+    "gameLog": {
+      "title": "Histórico do Jogo",
+      "empty": "Nenhum histórico de jogo ainda.",
+      "flippedCoins": "jogou {{count}} moeda(s):",
+      "kicked": "foi expulso do jogo.",
+      "changedProperty": "alterou",
+      "by": "por",
+      "randomizedOrder": "randomizou a ordem dos jogadores.",
+      "newOrder": "Nova ordem:",
+      "resetGame": "reiniciou o jogo.",
+      "rolled": "rolou um",
+      "joined": "entrou no jogo.",
+      "left": "saiu do jogo.",
+      "setLeader": "definiu seu",
+      "leader": "líder",
+      "setBase": "definiu sua",
+      "base": "base",
+      "to": "para",
+      "setPlayerOrder": "definiu a ordem dos jogadores.",
+      "startedGame": "iniciou o jogo.",
+      "toggled": "alternou",
+      "initiative": "iniciativa",
+      "unhandled": "Tipo de evento não tratado:"
+    },
+    "report": {
+      "knownBugsTitle": "Bugs e Problemas Conhecidos",
+      "knownBug1": "Se você é um espectador, não tem câmera ou negou a permissão da câmera, pode não ver as câmeras de outros jogadores ao atualizar. Para corrigir, volte à página de login e entre novamente.",
+      "knownBug2": "Clicar para buscar uma carta na transmissão está em fase alfa e tem uma taxa de sucesso baixa. Tente aproximar a carta da câmera para melhores resultados.",
+      "differentIssue": "Tenho um problema diferente",
+      "title": "Reportar Problema",
+      "emailAlternative": "Alternativamente, você pode enviar um email para admin@table-stream.com com qualquer problema ou feedback.",
+      "issueTitle": "Título do Problema:",
+      "responseEmail": "Email para Resposta (opcional):",
+      "responseEmailHint": "Se deseja receber uma resposta sobre seu problema",
+      "describeLabel": "Descreva o problema:",
+      "describeHint": "Por favor, seja o mais detalhado possível e inclua passos para reprodução.",
+      "submit": "Enviar Problema"
+    },
+    "soundEffect": {
+      "title": "Tocar Sons",
+      "description": "Toque sons para todos ouvirem! 15s de espera.",
+      "volumeTitle": "Volume Global de Efeitos"
+    },
+    "turnOrder": {
+      "title": "Alterar Ordem de Turno",
+      "randomize": "Randomizar",
+      "save": "Salvar"
+    },
+    "privacyPolicy": {
+      "title": "Termos de Serviço e Política de Privacidade",
+      "effectiveDate": "Data de Vigência: 12/02/2025",
+      "intro": "Ao acessar ou usar este site (\"Serviço\"), você concorda em se vincular a estes Termos de Serviço e Política de Privacidade (o \"Acordo\"). Se você não concordar com qualquer parte deste Acordo, por favor não use o Serviço.",
+      "section1Title": "1. Descrição do Serviço",
+      "section1Text": "Nosso Serviço é uma plataforma de streaming onde os usuários podem visualizar e interagir com transmissões ao vivo. Durante essas transmissões, imagens capturando tabuleiros de jogo e cartas (\"Conteúdo\") podem estar visíveis. Utilizamos dois modelos de aprendizado de máquina nessas imagens:",
+      "section1Item1": "Um modelo para recortar imagens do tabuleiro e detectar cartas.",
+      "section1Item2": "Um modelo para classificar as cartas detectadas.",
+      "section1Consent": "Ao usar nosso Serviço, você reconhece e concorda que imagens da sua transmissão podem ser capturadas e usadas conforme descrito abaixo.",
+      "section2Title": "2. Conteúdo Fornecido pelo Usuário, Concessão de Licença e Opção de Exclusão",
+      "section2Intro": "Ao transmitir ou interagir com nosso Serviço, você concorda que:",
+      "section2Item1": "Coleta de Dados: Imagens e dados visuais (doravante \"Imagens\") do seu tabuleiro de jogo e cartas podem ser coletados automaticamente.",
+      "section2Item2": "Licença de Uso: Você nos concede uma licença não exclusiva, mundial, livre de royalties e irrevogável para armazenar, processar, analisar e usar essas Imagens exclusivamente para fins de treinamento, melhoria e operação de nossos modelos de aprendizado de máquina.",
+      "section2Item3": "Sem Identificação Pessoal: Não coletamos nem associamos nenhuma informação pessoalmente identificável a essas Imagens.",
+      "section2Item4": "Opção de Exclusão: Você pode optar por não compartilhar suas Imagens a qualquer momento durante o jogo. Se você optar por não compartilhar, o compartilhamento de imagens será desativado para sua transmissão, e nenhuma Imagem subsequente será coletada ou usada para fins de aprendizado de máquina. Observe que a exclusão não afetará o uso de Imagens que foram coletadas antes da sua decisão.",
+      "section2Disclaimer": "Se você não consentir com o uso de suas Imagens conforme descrito, por favor não use o Serviço.",
+      "section3Title": "3. Armazenamento e Segurança de Dados",
+      "section3Text": "Todas as Imagens e dados coletados são armazenados de forma segura usando práticas de segurança padrão da indústria. Embora nos esforcemos para proteger seus dados, você reconhece que nenhum sistema é totalmente imune a riscos.",
+      "section4Title": "4. Política de Privacidade",
+      "section4aTitle": "a. Informações que Coletamos",
+      "section4aItem1": "Imagens de Transmissões: Conforme detalhado acima, Imagens de suas transmissões ao vivo são capturadas automaticamente.",
+      "section4aItem2": "Dados de Uso: Podemos coletar dados técnicos (ex: tipo de navegador, sistema operacional) e padrões de uso para ajudar a melhorar o Serviço.",
+      "section4bTitle": "b. Uso das Informações",
+      "section4bItem1": "Treinamento de Aprendizado de Máquina: As Imagens e dados coletados são usados exclusivamente para treinamento de nossos modelos de aprendizado de máquina para detectar e classificar cartas.",
+      "section4bItem2": "Melhoria do Serviço: Dados de uso não identificáveis podem ser usados para melhorar a funcionalidade geral e a experiência do usuário.",
+      "section4cTitle": "c. Compartilhamento de Dados",
+      "section4cItem1": "Terceiros: Não vendemos, negociamos ou compartilhamos suas Imagens ou quaisquer dados com terceiros para fins de marketing.",
+      "section4cItem2": "Solicitações Legais: Podemos divulgar dados se exigido por lei ou em resposta a uma solicitação legal válida, embora as Imagens não estejam vinculadas a identificadores pessoais.",
+      "section4dTitle": "d. Exclusão do Compartilhamento de Imagens",
+      "section4dItem1": "Você tem a opção de não compartilhar Imagens a qualquer momento durante o jogo. Após a exclusão, nenhuma outra Imagem da sua transmissão será capturada ou usada para fins de aprendizado de máquina. Esta exclusão não afeta as Imagens coletadas antes da sua decisão.",
+      "section5Title": "5. Consentimento e Acordo",
+      "section5Text": "Ao usar nosso Serviço, você consente explicitamente com a coleta, armazenamento e uso de suas Imagens e dados associados conforme descrito neste Acordo. O uso contínuo do Serviço constitui aceitação destes termos. Se você optar por não compartilhar imagens durante o jogo, suas Imagens subsequentes não serão coletadas, embora Imagens previamente coletadas possam continuar sendo usadas conforme descrito.",
+      "section6Title": "6. Modificações",
+      "section6Text": "Reservamo-nos o direito de atualizar ou modificar este Acordo a qualquer momento. Quaisquer alterações serão efetivas imediatamente após a publicação no Serviço. O uso contínuo do Serviço após tais modificações constitui sua aceitação dos novos termos.",
+      "section7Title": "7. Lei Aplicável",
+      "section7Text": "Este Acordo é regido e interpretado de acordo com as leis do Estado da Califórnia, sem considerar suas disposições sobre conflitos de leis.",
+      "section8Title": "8. Isenção de Responsabilidade e Limitação de Responsabilidade",
+      "section8Text": "Serviço Fornecido \"Como Está\": O Serviço é fornecido sem garantias de qualquer tipo, sejam expressas ou implícitas. Limitação de Responsabilidade: Em nenhum caso seremos responsáveis por quaisquer danos indiretos, incidentais, especiais ou consequenciais decorrentes de ou relacionados ao seu uso do Serviço.",
+      "section9Title": "9. Informações de Contato",
+      "section9Text": "Para quaisquer perguntas, preocupações ou solicitações referentes a este Acordo, entre em contato conosco em: Email: admin@table-stream.com",
+      "close": "Fechar"
+    },
+    "ipWarning": {
+      "title": "Aviso Importante",
+      "subtitle": "Seu Endereço IP Pode Ser Exposto",
+      "description": "Esteja ciente de que ao usar esta aplicação para streaming de vídeo peer-to-peer (P2P), seu endereço IP pode ser visível para outros usuários. Este é um aspecto comum da tecnologia P2P, pois permite conexões diretas entre usuários para streaming.",
+      "protectPrivacy": "Para proteger sua privacidade:",
+      "tip1": "Considere usar uma Rede Virtual Privada (VPN) para ajudar a mascarar seu endereço IP.",
+      "tip2": "Seja cauteloso ao compartilhar informações pessoais enquanto usa esta aplicação.",
+      "acknowledgment": "Ao continuar usando este aplicativo, você reconhece que entende as potenciais implicações de privacidade.",
+      "agree": "Eu concordo",
+      "goBack": "Me leve de volta"
+    },
+    "login": {
+      "signupLogin": "Cadastro / Login",
+      "tabs": {
+        "login": "Entrar",
+        "signup": "Cadastrar"
+      },
+      "loginForm": {
+        "email": "Email",
+        "password": "Senha",
+        "forgotPassword": "Esqueci a Senha",
+        "submit": "Entrar"
+      },
+      "signupForm": {
+        "name": "Nome",
+        "email": "Email",
+        "password": "Senha",
+        "submit": "Criar Conta",
+        "verificationMessage": "Conta criada com sucesso. Verifique seu email para confirmar antes de fazer login."
+      },
+      "loggedIn": {
+        "memberSince": "Membro Desde:",
+        "editProfile": "Editar Perfil",
+        "logout": "Sair"
+      }
+    },
+    "reportUser": {
+      "title": "Expulsar Jogador",
+      "confirmation": "Tem certeza de que deseja expulsar este jogador?",
+      "reportCheckbox": "Reportar Usuário?",
+      "reasonLabel": "Motivo:",
+      "reasonPlaceholder": "Selecione um motivo",
+      "reasons": {
+        "griefing": "Griefing",
+        "cameraAbuse": "Abuso de Câmera",
+        "audioAbuse": "Abuso de Áudio",
+        "harassment": "Assédio",
+        "chatAbuse": "Abuso de Chat",
+        "other": "Outro"
+      },
+      "notesLabel": "Observações (opcional):",
+      "submit": "Expulsar Jogador"
+    }
+  },
+  "alerts": {
+    "roomFull": "Sala cheia",
+    "enteringBannedRoom": "Você foi banido desta sala",
+    "invalidAction": "Ação inválida",
+    "lostConnection": "Conexão com o servidor perdida. Reconectando...",
+    "reconnected": "Reconectado ao servidor. Entrando na sala novamente...",
+    "rejoinedRoom": "Sala reconectada com sucesso",
+    "connectionError": "Pode haver um erro de conexão com um jogador. Atualizar a página pode resolver este problema",
+    "loggedOut": "Você foi desconectado",
+    "welcomeUser": "Bem-vindo, {{name}}!",
+    "adminGiven": "Admin concedido a {{name}}",
+    "cardDetectionFailed": "Detecção de carta falhou",
+    "cardNotRecognized": "Carta não reconhecida. Clique em cima da carta.",
+    "urlCopied": "URL copiada para a área de transferência!",
+    "accountCreated": "Conta criada com sucesso!",
+    "reportSubmitted": "Denúncia enviada com sucesso.",
+    "issueSubmitted": "Problema reportado com sucesso. Obrigado."
+  },
+  "components": {
+    "sidebar": {
+      "roomName": "Nome da Sala",
+      "gameType": "Tipo de Jogo",
+      "gameTime": "Tempo de Jogo",
+      "userOptions": "Opções do Usuário"
+    },
+    "timer": {
+      "default": "0s"
+    },
+    "lifeTotal": {
+      "damage": "Dano",
+      "modifyLife": "Modificar Vida",
+      "takeInitiative": "Tomar Iniciativa",
+      "showPanel": "Mostrar Painel",
+      "hidePanel": "Ocultar Painel",
+      "clickForOptions": "Clique para ver mais opções"
+    },
+    "propertyCounter": {
+      "setToZero": "Zerar"
+    },
+    "coinFlip": {
+      "heads": "Cara",
+      "tails": "Coroa",
+      "result": "Resultado"
+    },
+    "messenger": {
+      "enterMessage": "Digite uma mensagem..."
+    },
+    "cardList": {
+      "searchCards": "Buscar Cartas",
+      "cardSearch": "Busca de Cartas",
+      "selectToShare": "Selecione para compartilhar",
+      "tip": "Dica: Digitar enquanto no jogo abrirá automaticamente a janela de busca",
+      "share": "Compartilhar",
+      "save": "Salvar",
+      "noCardsFound": "Nenhuma carta encontrada",
+      "close": "fechar"
+    },
+    "card": {
+      "loadingImage": "Carregando imagem...",
+      "flip": "Virar",
+      "buy": "Comprar",
+      "match": "Correspondência"
+    },
+    "cardHistory": {
+      "title": "Histórico",
+      "empty": "Nenhuma carta escaneada",
+      "share": "Compartilhar",
+      "shared": "Compartilhada",
+      "sharedBy": "de {{name}}",
+      "lowConfidence": "Baixa confiança",
+      "unitSide": "lado unidade"
+    },
+    "swuCard": {
+      "loadingImage": "Carregando imagem...",
+      "cost": "Custo",
+      "power": "Poder",
+      "hp": "HP",
+      "aspects": "Aspectos",
+      "traits": "Traços",
+      "abilities": "Habilidades",
+      "unique": "Único",
+      "match": "Correspondência"
+    },
+    "roomList": {
+      "passwordProtected": "Protegido",
+      "name": "Nome",
+      "gameType": "Tipo de Jogo",
+      "reactionsEnabled": "Reações Habilitadas?",
+      "players": "Jogadores",
+      "refresh": "Atualizar:",
+      "createGame": "Criar Jogo",
+      "yes": "Sim",
+      "no": "Não",
+      "noPublicRooms": "Nenhuma Sala Pública.",
+      "createOneNow": "Crie Uma Agora!",
+      "loginRequired": "Você precisa de uma conta para jogar jogos públicos,",
+      "loginNow": "Faça login agora!",
+      "privateNoAccount": "Jogos privados não precisam de conta."
+    }
+  },
+  "tooltips": {
+    "startGame": "Iniciar jogo quando estiver pronto",
+    "publicGame": "Jogo aparecerá na lista pública",
+    "accountRequired": "Conta necessária para jogos públicos",
+    "spectatorsPrivateOnly": "Espectadores permitidos apenas em jogos privados",
+    "roomName": "Nome da Sala",
+    "gameType": "Tipo de Jogo",
+    "gameTime": "Tempo de Jogo",
+    "userOptions": "Opções do Usuário",
+    "clickOptions": "Clique para ver mais opções",
+    "takeInitiative": "Tomar a Iniciativa",
+    "playerDead": "Este jogador está morto",
+    "imageSharing": "Compartilhe suas imagens de cartas para ajudar a treinar nosso ML anonimamente. Alterne a qualquer momento.",
+    "searchCards": "Buscar cartas (ctrl+q) ou comece a digitar",
+    "swuResources": "Recursos Star Wars Unlimited"
+  },
+  "aiTest": {
+    "title": "Teste do Identificador de Cartas",
+    "upload": "Enviar uma foto",
+    "hint": "Clique em uma carta na imagem para identific?-la",
+    "identifying": "Identificando...",
+    "failed": "N?o foi poss?vel identificar uma carta nessa posi??o",
+    "card": "Carta",
+    "method": "M?todo",
+    "ocrText": "Texto do OCR",
+    "confidence": "Confian?a",
+    "time": "Tempo de processamento",
+    "otherMatches": "Outras possibilidades",
+    "methods": {
+      "ocr_exact": "T?tulo lido por OCR (correspond?ncia exata)",
+      "ocr_tiebreak": "Candidatos do OCR ordenados por similaridade de imagem",
+      "embedding_fallback": "Reconhecida pela arte"
+    }
+  },
+  "errors": {
+    "required": "Este campo é obrigatório",
+    "invalidEmail": "Email inválido",
+    "minLength": "Mínimo de {{min}} caracteres",
+    "maxLength": "Máximo de {{max}} caracteres",
+    "invalidRoomId": "ID da sala inválido",
+    "connectionFailed": "Falha na conexão",
+    "serverError": "Erro no servidor",
+    "unknownError": "Erro desconhecido"
+  }
+}

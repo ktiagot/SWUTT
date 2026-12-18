@@ -1,0 +1,139 @@
+import { Component, EventEmitter, Input, Output, SimpleChanges } from '@angular/core';
+import { IPlayingCard } from '../../interfaces/IPlayingCard';
+import { DecimalPipe, NgClass, NgIf, NgStyle } from '@angular/common';
+import { environment } from '../../../environments/environment';
+import { TranslatePipe } from '@ngx-translate/core';
+
+@Component({
+  selector: 'app-card',
+  standalone: true,
+  imports: [NgIf, NgClass, DecimalPipe, NgStyle, TranslatePipe],
+  templateUrl: './card.component.html',
+  styleUrl: './card.component.css'
+})
+export class CardComponent {
+  @Input() card!:IPlayingCard | null;
+  @Input() showPopup:boolean = true;
+  @Input() showPurchaseInfo:boolean = true;
+  @Input() maximumRightMargin:number = 0;
+  @Input() hoverMinDistance:number = 50;
+
+  @Output() deleteClicked = new EventEmitter<void>();
+
+  popupStyle: any = {};
+
+  flipped:boolean = false;
+  canFlip:boolean = false;
+  loadingCard:boolean = true;
+
+  ngOnChanges(changes: SimpleChanges): void {
+    if (changes['card']) {
+      this.canFlip = (this.card && this.card.card_faces && this.card.card_faces.length > 1) == true;
+    }
+  }
+
+  imageUrl = ()=>{
+    if(!this.card){return "";}
+    const card: any = this.card;
+
+    // SWU format: frontImageUrl or images array
+    if(card.frontImageUrl){
+      return this.flipped && card.backImageUrl ? card.backImageUrl : card.frontImageUrl;
+    }
+
+    if(card.images && card.images.length > 0){
+      const face = this.flipped ? 'back' : 'front';
+      const img = card.images.find((i: any) => i.face === face) || card.images[0];
+      if(img?.url) return img.url;
+    }
+
+    // Fallback: image_uris format
+    if(card.image_uris?.normal){
+      return card.image_uris?.normal;
+    }
+
+    if(card.card_faces){
+      if(card.card_faces.length > 1){
+        return card.card_faces[this.flipped ? 1 : 0].image_uris?.normal;
+      }else{
+        return card.card_faces[0].image_uris?.normal;
+      }
+    }
+
+    return ""
+  }
+
+  onMouseEnter(event: MouseEvent) {
+    const mouseX = event.clientX;
+    const mouseY = event.clientY;
+    const viewportWidth = window.innerWidth;
+    const viewportHeight = window.innerHeight;
+
+    // Calculate position with constraints
+    const popupWidth = 427; 
+    const popupHeight = 600;
+    const xOffset = this.hoverMinDistance; 
+
+    let left = mouseX + xOffset;
+    if (left + popupWidth > viewportWidth) {
+      left = mouseX - popupWidth - xOffset;
+    }
+
+    // Ensure left is not within maximumRightMargin px of the right side if the number is set
+    if (this.maximumRightMargin > 0 && (left + popupWidth) > (viewportWidth - this.maximumRightMargin)) {
+      left = viewportWidth - popupWidth - this.maximumRightMargin;
+    }
+
+    let top = (mouseY - (popupHeight/2));//pretend the click is a bit lower than it is so the card is right in the middle
+    //cursor is at bottom of screen
+    if ((top + popupHeight) >= viewportHeight) {
+      top = viewportHeight - popupHeight;
+    }
+    if (top < 0) {
+      top = 10;
+    }
+
+    this.popupStyle = {
+      left: `${left}px`,
+      top: `${top}px`,
+    };
+  }
+
+  flipImage = ()=>{
+    this.flipped = !this.flipped;
+  }
+
+  onImageLoad(): void {
+    this.loadingCard = false;
+  }
+
+  onDeleteClicked() {
+    this.deleteClicked.emit();
+  }
+
+  get hasDeleteHandler(): boolean {
+    return this.deleteClicked.observed;
+  }
+
+  get showPurchaseButtons():boolean{
+    return this.showPurchaseInfo && this.card && !this.loadingCard && this.card.purchase_uris && this.card.purchase_uris.tcgplayer ? true : false;
+  }
+
+  get tcgAffiliateLink(): string {
+    const tcgplayerLink = this.card?.purchase_uris?.tcgplayer;
+    if (!tcgplayerLink) return '';
+  
+    try {
+      const url = new URL(tcgplayerLink);
+      const rawProductUrl = url.searchParams.get('u');
+      const decodedUrl = rawProductUrl ? decodeURIComponent(rawProductUrl) : '';
+  
+      return decodedUrl
+        ? `${environment.tcgPlayerAffiliateLink}?u=${encodeURIComponent(decodedUrl)}`
+        : '';
+    } catch (e) {
+      return '';
+    }
+  }
+  
+}
