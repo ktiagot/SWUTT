@@ -34,7 +34,7 @@ def build(card_ids, images_dir: Path, model, preprocess, device="cpu", batch_siz
     rows, start = [], time.time()
     for b in range(0, len(card_ids), batch_size):
         tensors = []
-        for cid in card_ids[b:b + batch_size]:
+        for cid in card_ids[b : b + batch_size]:
             img = cv2.imread(str(images_dir / f"{cid}.jpg"), cv2.IMREAD_COLOR)
             if img is None:
                 img = np.zeros((1000, 716, 3), np.uint8)  # keep rows aligned; scores ~0
@@ -62,7 +62,9 @@ def main(argv=None) -> int:
 
     with open(CARD_INDEX_PATH, encoding="utf-8") as f:
         card_ids = json.load(f)
-    model, _, preprocess = open_clip.create_model_and_transforms(CLIP_MODEL_NAME, pretrained=CLIP_PRETRAINED, device=args.device)
+    model, _, preprocess = open_clip.create_model_and_transforms(
+        CLIP_MODEL_NAME, pretrained=CLIP_PRETRAINED, device=args.device
+    )
     model.eval()
     matrix = build(card_ids, Path(IMAGES_DIR), model, preprocess, args.device, args.batch_size)
     np.save(ART_EMBEDDINGS_PATH, matrix)

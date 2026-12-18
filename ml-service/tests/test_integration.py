@@ -419,9 +419,7 @@ class TestCLIScriptIntegration:
         success_response.raise_for_status = MagicMock()
 
         fail_response = MagicMock()
-        fail_response.raise_for_status.side_effect = real_requests.RequestException(
-            "Connection timeout"
-        )
+        fail_response.raise_for_status.side_effect = real_requests.RequestException("Connection timeout")
 
         def side_effect(url, **kwargs):
             if "bad" in url:

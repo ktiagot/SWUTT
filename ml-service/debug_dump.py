@@ -20,7 +20,9 @@ import numpy as np
 logger = logging.getLogger(__name__)
 
 
-def dump_click(out_dir: str, image: np.ndarray, x: int, y: int, trace: list, best, processing_time_ms: float) -> Path | None:
+def dump_click(
+    out_dir: str, image: np.ndarray, x: int, y: int, trace: list, best, processing_time_ms: float
+) -> Path | None:
     """Write the dump; returns its folder (None on failure, never raises)."""
     try:
         out = Path(out_dir) / datetime.now().strftime("%Y%m%d-%H%M%S-%f")
@@ -40,23 +42,25 @@ def dump_click(out_dir: str, image: np.ndarray, x: int, y: int, trace: list, bes
                 x1, y1, x2, y2 = [int(v) for v in det["bbox"]]
                 cv2.rectangle(vis, (x1, y1), (x2, y2), colour, thickness)
             cv2.imwrite(str(out / f"crop_{i:02d}_{det.get('class_name', 'crop')}.jpg"), crop)
-            summary.append({
-                "index": i,
-                "chosen": chosen,
-                "class_name": det.get("class_name"),
-                "bbox": [round(float(v), 1) for v in det["bbox"]],
-                "has_quad": bool(det.get("quad")),
-                "top": [
-                    {
-                        "name": (m.get("card_data") or {}).get("name"),
-                        "card_id": m.get("card_id"),
-                        "side": m.get("side", "front"),
-                        "verified": bool(m.get("verified")),
-                        "confidence": round(float(m.get("confidence", 0)), 4),
-                    }
-                    for m in matches[:3]
-                ],
-            })
+            summary.append(
+                {
+                    "index": i,
+                    "chosen": chosen,
+                    "class_name": det.get("class_name"),
+                    "bbox": [round(float(v), 1) for v in det["bbox"]],
+                    "has_quad": bool(det.get("quad")),
+                    "top": [
+                        {
+                            "name": (m.get("card_data") or {}).get("name"),
+                            "card_id": m.get("card_id"),
+                            "side": m.get("side", "front"),
+                            "verified": bool(m.get("verified")),
+                            "confidence": round(float(m.get("confidence", 0)), 4),
+                        }
+                        for m in matches[:3]
+                    ],
+                }
+            )
         cv2.imwrite(str(out / "frame_annotated.jpg"), vis, [cv2.IMWRITE_JPEG_QUALITY, 90])
 
         info = {

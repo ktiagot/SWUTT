@@ -17,9 +17,18 @@ import pytest
 
 # Mock heavy ML dependencies before any imports that depend on them
 _modules_to_mock = [
-    "torch", "torch.nn", "torch.hub", "torch.utils", "torch.utils.checkpoint",
-    "torch.nn.functional", "torch.jit", "torch.amp", "torch.cuda",
-    "torchvision", "torchvision.models", "torchvision.transforms",
+    "torch",
+    "torch.nn",
+    "torch.hub",
+    "torch.utils",
+    "torch.utils.checkpoint",
+    "torch.nn.functional",
+    "torch.jit",
+    "torch.amp",
+    "torch.cuda",
+    "torchvision",
+    "torchvision.models",
+    "torchvision.transforms",
     "open_clip",
 ]
 
@@ -37,6 +46,7 @@ import api_swu
 def _create_test_image_bytes():
     """Create a small valid PNG image as bytes for testing."""
     import cv2
+
     image = np.zeros((100, 100, 3), dtype=np.uint8)
     _, buffer = cv2.imencode(".png", image)
     return buffer.tobytes()
@@ -99,8 +109,20 @@ class TestClassifyResponseSchemaBackwardCompat:
             {"bbox": [10.0, 20.0, 80.0, 90.0], "confidence": 0.92, "class_name": "card"},
         ]
         mock_classifier.classify.return_value = [
-            {"card_id": "SOR_001", "confidence": 0.88, "rank": 1, "meets_threshold": True, "card_data": {"name": "Vader"}},
-            {"card_id": "SOR_002", "confidence": 0.65, "rank": 2, "meets_threshold": False, "card_data": {"name": "Luke"}},
+            {
+                "card_id": "SOR_001",
+                "confidence": 0.88,
+                "rank": 1,
+                "meets_threshold": True,
+                "card_data": {"name": "Vader"},
+            },
+            {
+                "card_id": "SOR_002",
+                "confidence": 0.65,
+                "rank": 2,
+                "meets_threshold": False,
+                "card_data": {"name": "Luke"},
+            },
         ]
 
         image_bytes = _create_test_image_bytes()
@@ -187,7 +209,13 @@ class TestClassifyResponseTypes:
             {"bbox": [10.0, 20.0, 80.0, 90.0], "confidence": 0.9, "class_name": "card"},
         ]
         mock_classifier.classify.return_value = [
-            {"card_id": "SOR_001", "confidence": 0.88, "rank": 1, "meets_threshold": True, "card_data": {"name": "Card"}},
+            {
+                "card_id": "SOR_001",
+                "confidence": 0.88,
+                "rank": 1,
+                "meets_threshold": True,
+                "card_data": {"name": "Card"},
+            },
         ]
 
         image_bytes = _create_test_image_bytes()
@@ -302,6 +330,7 @@ class TestCosineSimilarityBounds:
         data = response.json()
         assert data["classification_confidence"] == 0.0
 
+
 class TestProcessingTimeMs:
     """Verify processing_time_ms accounts for full endpoint logic including classification.
 
@@ -353,8 +382,7 @@ class TestProcessingTimeMs:
         data = response.json()
         # Should be at least 50ms since classifier took that long
         assert data["processing_time_ms"] >= 45.0, (
-            f"processing_time_ms ({data['processing_time_ms']}) should include "
-            "classification time (at least ~50ms)"
+            f"processing_time_ms ({data['processing_time_ms']}) should include classification time (at least ~50ms)"
         )
 
     def test_processing_time_includes_detection(self, client):
@@ -380,8 +408,7 @@ class TestProcessingTimeMs:
         data = response.json()
         # Should be at least 30ms since detection took that long
         assert data["processing_time_ms"] >= 25.0, (
-            f"processing_time_ms ({data['processing_time_ms']}) should include "
-            "detection time (at least ~30ms)"
+            f"processing_time_ms ({data['processing_time_ms']}) should include detection time (at least ~30ms)"
         )
 
     def test_processing_time_is_rounded(self, client):

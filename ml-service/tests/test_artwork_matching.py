@@ -33,10 +33,14 @@ def _classifier(card_ids, embeddings, catalog=None):
 class TestCardCatalog:
     def test_loads_and_resolves_canonical_ids(self, tmp_path):
         path = tmp_path / "catalog.json"
-        path.write_text(json.dumps({
-            "base": {"name": "Admiral Ackbar", "canonical_id": "base"},
-            "prestige": {"name": "Admiral Ackbar", "canonical_id": "base"},
-        }))
+        path.write_text(
+            json.dumps(
+                {
+                    "base": {"name": "Admiral Ackbar", "canonical_id": "base"},
+                    "prestige": {"name": "Admiral Ackbar", "canonical_id": "base"},
+                }
+            )
+        )
         cat = CardCatalog(str(path))
         assert cat.canonical_id("prestige") == "base"
         assert cat.get("prestige")["name"] == "Admiral Ackbar"
@@ -78,11 +82,20 @@ class TestClassifyRotations:
 class TestClassifyGroupsPrintings:
     def test_top_n_are_distinct_cards_with_best_printing(self, tmp_path):
         path = tmp_path / "catalog.json"
-        path.write_text(json.dumps({
-            "ack-std": {"name": "Admiral Ackbar", "set": "ASH", "number": "110", "canonical_id": "ack-std"},
-            "ack-prestige": {"name": "Admiral Ackbar", "set": "ASH", "number": "822", "canonical_id": "ack-std"},
-            "luke": {"name": "Luke Skywalker", "canonical_id": "luke"},
-        }))
+        path.write_text(
+            json.dumps(
+                {
+                    "ack-std": {"name": "Admiral Ackbar", "set": "ASH", "number": "110", "canonical_id": "ack-std"},
+                    "ack-prestige": {
+                        "name": "Admiral Ackbar",
+                        "set": "ASH",
+                        "number": "822",
+                        "canonical_id": "ack-std",
+                    },
+                    "luke": {"name": "Luke Skywalker", "canonical_id": "luke"},
+                }
+            )
+        )
         clf = _classifier(
             ["ack-std", "ack-prestige", "luke"],
             [[0.9, 0.1, 0], [1, 0, 0], [0.5, 0.5, 0]],
@@ -106,11 +119,13 @@ class TestComputeEmbeddingColorOrder:
         def preprocess(pil_image):
             seen["pixel"] = pil_image.getpixel((0, 0))
             import torch
+
             return torch.zeros(3, 2, 2)
 
         clf.preprocess = preprocess
         clf.model = MagicMock()
         import torch
+
         clf.model.encode_image.return_value = torch.ones(1, 2)
         clf.store.validate_query_dim = lambda q: True
 
@@ -135,12 +150,21 @@ def art_client():
 
 def _png(h=400, w=600):
     import cv2
+
     return cv2.imencode(".png", np.zeros((h, w, 3), dtype=np.uint8))[1].tobytes()
 
 
 def _match(card_id, confidence):
-    return [{"card_id": card_id, "canonical_id": card_id, "confidence": confidence, "rank": 1,
-             "meets_threshold": confidence >= 0.75, "card_data": {"name": card_id}}]
+    return [
+        {
+            "card_id": card_id,
+            "canonical_id": card_id,
+            "confidence": confidence,
+            "rank": 1,
+            "meets_threshold": confidence >= 0.75,
+            "card_data": {"name": card_id},
+        }
+    ]
 
 
 class TestClassifyEndpointArtwork:
@@ -148,8 +172,12 @@ class TestClassifyEndpointArtwork:
         client, detector, classifier = art_client
         # Whole-frame contour detections (detector.detect) include the clicked card.
         detector.detect.return_value = [
-            {"bbox": [250, 150, 330, 262], "confidence": 0.05, "class_name": "card_contour",
-             "quad": [[250, 150], [330, 150], [330, 262], [250, 262]]},
+            {
+                "bbox": [250, 150, 330, 262],
+                "confidence": 0.05,
+                "class_name": "card_contour",
+                "quad": [[250, 150], [330, 150], [330, 262], [250, 262]],
+            },
         ]
         # First candidate (the card outline) matches strongly, windows weakly.
         classifier.classify.side_effect = lambda crop, top_n: (

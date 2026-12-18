@@ -25,10 +25,10 @@ def _rect(cx, cy, w, h, angle=0.0):
     return np.array(pts, np.float32)
 
 
-CARD = _rect(900, 500, 180, 251)          # portrait card, 0.716
-ART = _rect(900, 450, 160, 112)           # artwork box inside the card
-MAT = _rect(900, 500, 900, 700)           # big playmat region (too large)
-LEADER = _rect(1400, 500, 251, 180, 12)   # landscape, rotated
+CARD = _rect(900, 500, 180, 251)  # portrait card, 0.716
+ART = _rect(900, 450, 160, 112)  # artwork box inside the card
+MAT = _rect(900, 500, 900, 700)  # big playmat region (too large)
+LEADER = _rect(1400, 500, 251, 180, 12)  # landscape, rotated
 
 
 class TestCardCandidates:
@@ -189,8 +189,16 @@ class TestClassifyUsesSegmenter:
 
         def classify(crop, top_n):
             calls.append(crop.shape[:2])
-            return [{"card_id": "leia", "canonical_id": "leia", "confidence": 0.8, "rank": 1,
-                     "meets_threshold": True, "card_data": {"name": "Leia Organa"}}]
+            return [
+                {
+                    "card_id": "leia",
+                    "canonical_id": "leia",
+                    "confidence": 0.8,
+                    "rank": 1,
+                    "meets_threshold": True,
+                    "card_data": {"name": "Leia Organa"},
+                }
+            ]
 
         classifier.classify.side_effect = classify
         png = cv2.imencode(".png", np.zeros((FRAME_H, FRAME_W, 3), np.uint8))[1].tobytes()
@@ -198,8 +206,11 @@ class TestClassifyUsesSegmenter:
             monkeypatch.setattr(api_swu, "detector", detector)
             monkeypatch.setattr(api_swu, "classifier", classifier)
             monkeypatch.setattr(api_swu, "segmenter", segmenter)
-            r = client.post("/classify", files={"file": ("f.png", png, "image/png")},
-                            data={"x": str(880 / FRAME_W), "y": str(400 / FRAME_H)})
+            r = client.post(
+                "/classify",
+                files={"file": ("f.png", png, "image/png")},
+                data={"x": str(880 / FRAME_W), "y": str(400 / FRAME_H)},
+            )
 
         data = r.json()
         assert data["detected_card_id"] == "leia"
@@ -224,8 +235,11 @@ class TestClassifyUsesSegmenter:
             monkeypatch.setattr(api_swu, "detector", detector)
             monkeypatch.setattr(api_swu, "classifier", classifier)
             monkeypatch.setattr(api_swu, "segmenter", segmenter)
-            r = client.post("/classify", files={"file": ("f.png", png, "image/png")},
-                            data={"x": str(510 / FRAME_W), "y": str(310 / FRAME_H)})
+            r = client.post(
+                "/classify",
+                files={"file": ("f.png", png, "image/png")},
+                data={"x": str(510 / FRAME_W), "y": str(310 / FRAME_H)},
+            )
 
         assert r.json()["detected_card_id"] is None
         classifier.classify.assert_not_called()

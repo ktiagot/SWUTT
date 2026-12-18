@@ -16,13 +16,18 @@ from hypothesis import strategies as st
 
 # --- Mock heavy dependencies before importing classify_swu ---
 
+
 def _ensure_mocks():
     """Mock torch, open_clip, and PIL if not available."""
     for mod_name in [
-        "torch", "torch.nn",
-        "torchvision", "torchvision.transforms", "torchvision.models",
+        "torch",
+        "torch.nn",
+        "torchvision",
+        "torchvision.transforms",
+        "torchvision.models",
         "open_clip",
-        "PIL", "PIL.Image",
+        "PIL",
+        "PIL.Image",
     ]:
         if mod_name not in sys.modules:
             sys.modules[mod_name] = MagicMock()
@@ -81,15 +86,10 @@ class TestPropertyEmbeddingStoreValidation:
 
         # Assert: store loaded successfully
         assert store.is_available is True, (
-            f"Expected is_available=True for valid matrix ({num_rows}, {dim}) "
-            f"with {num_rows} card_index entries"
+            f"Expected is_available=True for valid matrix ({num_rows}, {dim}) with {num_rows} card_index entries"
         )
-        assert store.num_cards == num_rows, (
-            f"Expected num_cards={num_rows} but got {store.num_cards}"
-        )
-        assert store.embedding_dim == dim, (
-            f"Expected embedding_dim={dim} but got {store.embedding_dim}"
-        )
+        assert store.num_cards == num_rows, f"Expected num_cards={num_rows} but got {store.num_cards}"
+        assert store.embedding_dim == dim, f"Expected embedding_dim={dim} but got {store.embedding_dim}"
 
     @settings(max_examples=100, deadline=None)
     @given(
@@ -111,12 +111,8 @@ class TestPropertyEmbeddingStoreValidation:
         store = EmbeddingStore(embeddings_path, card_index_path)
 
         # Assert: store is unavailable
-        assert store.is_available is False, (
-            f"Expected is_available=False for unsupported dim={dim}"
-        )
-        assert store.num_cards == 0, (
-            f"Expected num_cards=0 for unsupported dim={dim} but got {store.num_cards}"
-        )
+        assert store.is_available is False, f"Expected is_available=False for unsupported dim={dim}"
+        assert store.num_cards == 0, f"Expected num_cards=0 for unsupported dim={dim} but got {store.num_cards}"
 
     @settings(max_examples=100, deadline=None)
     @given(
@@ -142,9 +138,7 @@ class TestPropertyEmbeddingStoreValidation:
             f"Expected is_available=False for mismatched rows: "
             f"matrix has {num_rows} rows but card_index has {mismatched_count} entries"
         )
-        assert store.num_cards == 0, (
-            f"Expected num_cards=0 for mismatched rows but got {store.num_cards}"
-        )
+        assert store.num_cards == 0, f"Expected num_cards=0 for mismatched rows but got {store.num_cards}"
 
     @settings(max_examples=100, deadline=None)
     @given(
@@ -169,9 +163,5 @@ class TestPropertyEmbeddingStoreValidation:
         store = EmbeddingStore(embeddings_path, card_index_path)
 
         # Assert: store is unavailable due to non-2D matrix
-        assert store.is_available is False, (
-            f"Expected is_available=False for {ndim}D matrix"
-        )
-        assert store.num_cards == 0, (
-            f"Expected num_cards=0 for {ndim}D matrix but got {store.num_cards}"
-        )
+        assert store.is_available is False, f"Expected is_available=False for {ndim}D matrix"
+        assert store.num_cards == 0, f"Expected num_cards=0 for {ndim}D matrix but got {store.num_cards}"

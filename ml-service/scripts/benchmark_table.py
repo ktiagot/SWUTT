@@ -125,8 +125,16 @@ def build_scene(rng, card_paths, hard: bool = False):
         other = _load(rng.choice(card_paths))
         if other is None:
             continue
-        _place(frame, other, tx + dx * height * 0.95, ty + dy * height * 1.15, height,
-               rng.choice([0, 0, 1, 2, 3]), rng.uniform(-8, 8), rng)
+        _place(
+            frame,
+            other,
+            tx + dx * height * 0.95,
+            ty + dy * height * 1.15,
+            height,
+            rng.choice([0, 0, 1, 2, 3]),
+            rng.uniform(-8, 8),
+            rng,
+        )
 
     turns = rng.choice([0, 0, 0, 1, 2, 3])
     corners = _place(frame, target, tx, ty, height, turns, rng.uniform(-10, 10), rng)
@@ -164,7 +172,7 @@ def _legacy_identify(classifier, image, abs_x, abs_y):
         ch = int(h * scale)
         cw = int(ch * 0.72)
         x1, y1 = max(0, abs_x - cw // 2), max(0, abs_y - ch // 2)
-        crop = image[y1:min(h, y1 + ch), x1:min(w, x1 + cw)]
+        crop = image[y1 : min(h, y1 + ch), x1 : min(w, x1 + cw)]
         if crop.size == 0:
             continue
         q = classifier.compute_embedding(crop, bgr=False)[None, :]
@@ -182,8 +190,9 @@ def main(argv=None):
     ap.add_argument("--seed", type=int, default=7)
     ap.add_argument("--compare", action="store_true")
     ap.add_argument("--save-examples", type=int, default=0)
-    ap.add_argument("--hard", action="store_true",
-                    help="Busy sharp playmat, click anywhere on the card, tilted camera.")
+    ap.add_argument(
+        "--hard", action="store_true", help="Busy sharp playmat, click anywhere on the card, tilted camera."
+    )
     ap.add_argument("--no-segmenter", action="store_true", help="Disable FastSAM (classic outline search only).")
     args = ap.parse_args(argv)
 
@@ -198,11 +207,17 @@ def main(argv=None):
     if not args.no_segmenter:
         try:
             from card_segmenter import CardSegmenter
+
             segmenter = CardSegmenter()
         except Exception as e:  # pragma: no cover
             print(f"segmenter unavailable: {e}")
-    recognizer = CardRecognizer(classifier=classifier, detector=SWUCardDetector(), segmenter=segmenter,
-                                top_n=TOP_N_MATCHES, multi_scale_ratios=MULTI_SCALE_RATIOS)
+    recognizer = CardRecognizer(
+        classifier=classifier,
+        detector=SWUCardDetector(),
+        segmenter=segmenter,
+        top_n=TOP_N_MATCHES,
+        multi_scale_ratios=MULTI_SCALE_RATIOS,
+    )
     print(f"segmenter: {'FastSAM' if segmenter is not None else 'off'}, hard={args.hard}")
 
     def same_card(a, b):
@@ -213,8 +228,10 @@ def main(argv=None):
 
     rng = random.Random(args.seed)
     out_dir = Path(IMAGES_DIR).parent / "benchmark"
-    stats = {"new": {"top1": 0, "top5": 0, "time": 0.0, "iou": 0.0, "tight": 0},
-             "old": {"top1": 0, "top5": 0, "time": 0.0}}
+    stats = {
+        "new": {"top1": 0, "top5": 0, "time": 0.0, "iou": 0.0, "tight": 0},
+        "old": {"top1": 0, "top5": 0, "time": 0.0},
+    }
     by_turn = {}
     failures = []
 
@@ -236,11 +253,13 @@ def main(argv=None):
         by_turn[turns * 90][0] += hit1
         by_turn[turns * 90][1] += 1
         if not hit1:
-            failures.append({
-                "truth": catalog.get(truth).get("name", truth),
-                "got": catalog.get(ids[0]).get("name", ids[0]) if ids else None,
-                "rotation": turns * 90,
-            })
+            failures.append(
+                {
+                    "truth": catalog.get(truth).get("name", truth),
+                    "got": catalog.get(ids[0]).get("name", ids[0]) if ids else None,
+                    "rotation": turns * 90,
+                }
+            )
 
         if args.compare:
             t0 = time.time()
@@ -266,16 +285,22 @@ def main(argv=None):
     n = args.scenes
     report = {
         "scenes": n,
-        "new": {"top1": stats["new"]["top1"] / n, "top5": stats["new"]["top5"] / n,
-                "avg_seconds": stats["new"]["time"] / n,
-                "card_box_iou": stats["new"]["iou"] / n,
-                "box_fits_card(iou>=0.8)": stats["new"]["tight"] / n},
+        "new": {
+            "top1": stats["new"]["top1"] / n,
+            "top5": stats["new"]["top5"] / n,
+            "avg_seconds": stats["new"]["time"] / n,
+            "card_box_iou": stats["new"]["iou"] / n,
+            "box_fits_card(iou>=0.8)": stats["new"]["tight"] / n,
+        },
         "by_rotation_top1": {k: v[0] / v[1] for k, v in sorted(by_turn.items())},
         "failures": failures[:15],
     }
     if args.compare:
-        report["old"] = {"top1": stats["old"]["top1"] / n, "top5": stats["old"]["top5"] / n,
-                         "avg_seconds": stats["old"]["time"] / n}
+        report["old"] = {
+            "top1": stats["old"]["top1"] / n,
+            "top5": stats["old"]["top5"] / n,
+            "avg_seconds": stats["old"]["time"] / n,
+        }
     print(json.dumps(report, indent=2, ensure_ascii=False, default=float))
     return 0
 

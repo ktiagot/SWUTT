@@ -70,7 +70,7 @@ def main(argv=None) -> int:
     rows = []
     start = time.time()
     for b in range(0, len(card_ids), args.batch_size):
-        batch_ids = card_ids[b:b + args.batch_size]
+        batch_ids = card_ids[b : b + args.batch_size]
         tensors = []
         for cid in batch_ids:
             img = cv2.imread(str(images_dir / f"{cid}.jpg"), cv2.IMREAD_COLOR)

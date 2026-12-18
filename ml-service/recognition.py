@@ -111,7 +111,8 @@ class CardRecognizer:
         outlines, segmented = self._outlines_at(image, x, y)
 
         containing = [
-            d for d in outlines + _as_detections(list(detections or []))
+            d
+            for d in outlines + _as_detections(list(detections or []))
             if click_inside(d["bbox"], x, y) and click_inside_quad(d.get("quad"), x, y)
         ]
         candidates: list[Crop] = []
@@ -120,7 +121,7 @@ class CardRecognizer:
                 crop = warp_detected_quad(image, det["quad"])
             else:
                 x1, y1, x2, y2 = [int(c) for c in det["bbox"]]
-                crop = normalize_card_crop(image[max(0, y1):y2, max(0, x1):x2])
+                crop = normalize_card_crop(image[max(0, y1) : y2, max(0, x1) : x2])
             if crop is not None and crop.size:
                 candidates.append((crop, det))
 
@@ -131,12 +132,14 @@ class CardRecognizer:
         if detections and not containing:
             closest = min(
                 _as_detections(list(detections)),
-                key=lambda d: ((d["bbox"][0] + d["bbox"][2]) / 2 - x) ** 2 + ((d["bbox"][1] + d["bbox"][3]) / 2 - y) ** 2,
+                key=lambda d: (
+                    ((d["bbox"][0] + d["bbox"][2]) / 2 - x) ** 2 + ((d["bbox"][1] + d["bbox"][3]) / 2 - y) ** 2
+                ),
                 default=None,
             )
             if closest is not None:
                 x1, y1, x2, y2 = [int(c) for c in closest["bbox"]]
-                crop = image[max(0, y1):y2, max(0, x1):x2]
+                crop = image[max(0, y1) : y2, max(0, x1) : x2]
                 if crop.size:
                     candidates.append((normalize_card_crop(crop), closest))
 
@@ -149,7 +152,11 @@ class CardRecognizer:
                 crop = image[cy1:cy2, cx1:cx2]
                 if crop.size == 0 or min(crop.shape[:2]) < 16:
                     continue
-                det = {"bbox": [float(cx1), float(cy1), float(cx2), float(cy2)], "confidence": 0.0, "class_name": "card_window"}
+                det = {
+                    "bbox": [float(cx1), float(cy1), float(cx2), float(cy2)],
+                    "confidence": 0.0,
+                    "class_name": "card_window",
+                }
                 candidates.append((crop, det))
         return candidates
 
@@ -198,27 +205,29 @@ def build_classify_response(matches: list[Match], detection: Detection, processi
         return response
 
     top = matches[0]
-    response.update({
-        "detected_card_id": top["card_id"],
-        "classification_confidence": top["confidence"],
-        "top_matches": [
-            {
-                "card_id": m["card_id"],
-                "confidence": m["confidence"],
-                "rank": m["rank"],
-                "meets_threshold": m["meets_threshold"],
-                "card_data": m.get("card_data", {}),
-                "canonical_id": m.get("canonical_id", m["card_id"]),
-                "side": m.get("side", "front"),
-            }
-            for m in matches
-        ],
-        # Side that was scanned: "back" = leader unit side.
-        "detected_side": top.get("side", "front"),
-        "quad": detection.get("quad"),
-        # "artwork_verified": confirmed by SIFT feature matching.
-        "method": "artwork_verified" if top.get("verified") else "artwork",
-    })
+    response.update(
+        {
+            "detected_card_id": top["card_id"],
+            "classification_confidence": top["confidence"],
+            "top_matches": [
+                {
+                    "card_id": m["card_id"],
+                    "confidence": m["confidence"],
+                    "rank": m["rank"],
+                    "meets_threshold": m["meets_threshold"],
+                    "card_data": m.get("card_data", {}),
+                    "canonical_id": m.get("canonical_id", m["card_id"]),
+                    "side": m.get("side", "front"),
+                }
+                for m in matches
+            ],
+            # Side that was scanned: "back" = leader unit side.
+            "detected_side": top.get("side", "front"),
+            "quad": detection.get("quad"),
+            # "artwork_verified": confirmed by SIFT feature matching.
+            "method": "artwork_verified" if top.get("verified") else "artwork",
+        }
+    )
     return response
 
 

@@ -35,9 +35,13 @@ def _import_download_module():
         import torch  # noqa: F401
     except ImportError:
         for mod_name in [
-            "torch", "torch.nn", "torchvision",
-            "torchvision.transforms", "torchvision.models",
-            "PIL", "PIL.Image",
+            "torch",
+            "torch.nn",
+            "torchvision",
+            "torchvision.transforms",
+            "torchvision.models",
+            "PIL",
+            "PIL.Image",
         ]:
             if mod_name not in sys.modules:
                 sys.modules[mod_name] = MagicMock()
@@ -48,6 +52,7 @@ def _import_download_module():
         sys.modules["numpy"] = MagicMock()
 
     from scripts.download_swu_cards import DownloadSummary, download_card_images
+
     return download_card_images, DownloadSummary
 
 
@@ -65,12 +70,7 @@ cards_batch_strategy = st.lists(
     min_size=2,
     max_size=20,
     unique=True,
-).map(
-    lambda ids: [
-        {"id": cid, "frontImageUrl": f"https://example.com/{cid}.jpg"}
-        for cid in ids
-    ]
-)
+).map(lambda ids: [{"id": cid, "frontImageUrl": f"https://example.com/{cid}.jpg"} for cid in ids])
 
 
 def fail_indices_strategy(batch_size):
@@ -155,15 +155,9 @@ class TestDownloadIdempotency:
             )
 
             # Verify: no HTTP request was made for pre-existing card images
-            pre_existing_urls = {
-                card["frontImageUrl"]
-                for card in cards
-                if card["id"] in pre_existing_ids
-            }
+            pre_existing_urls = {card["frontImageUrl"] for card in cards if card["id"] in pre_existing_ids}
             for url in downloaded_urls:
-                assert url not in pre_existing_urls, (
-                    f"Pre-existing card was re-downloaded (URL: {url})"
-                )
+                assert url not in pre_existing_urls, f"Pre-existing card was re-downloaded (URL: {url})"
         finally:
             shutil.rmtree(tmp_dir, ignore_errors=True)
 
@@ -215,18 +209,14 @@ class TestDownloadIdempotency:
                 second_summary = download_card_images(cards, output_dir, skip_existing=True)
 
             # Verify idempotency: second run downloads nothing
-            assert second_summary.downloaded == 0, (
-                f"Second run should download 0, got {second_summary.downloaded}"
-            )
+            assert second_summary.downloaded == 0, f"Second run should download 0, got {second_summary.downloaded}"
             assert second_summary.skipped == len(cards), (
                 f"Second run should skip all {len(cards)}, got {second_summary.skipped}"
             )
             assert second_summary.failed == 0
 
             # Verify no HTTP requests were made in second run
-            assert len(second_run_urls) == 0, (
-                f"No HTTP requests expected in second run, got {len(second_run_urls)}"
-            )
+            assert len(second_run_urls) == 0, f"No HTTP requests expected in second run, got {len(second_run_urls)}"
         finally:
             shutil.rmtree(tmp_dir, ignore_errors=True)
 
@@ -244,9 +234,7 @@ class TestDownloadIdempotency:
         num_cards = len(cards)
 
         # Ensure at least one exists and one doesn't
-        pre_existing_count = data.draw(
-            st.integers(min_value=1, max_value=num_cards - 1)
-        )
+        pre_existing_count = data.draw(st.integers(min_value=1, max_value=num_cards - 1))
         pre_existing_indices = data.draw(
             st.lists(
                 st.integers(min_value=0, max_value=num_cards - 1),
@@ -335,9 +323,7 @@ class TestErrorResilience:
         def mock_get(url, timeout=30):
             """Mock requests.get that fails for specified URLs."""
             if url in fail_card_urls:
-                raise req_module.RequestException(
-                    f"Simulated network error for {url}"
-                )
+                raise req_module.RequestException(f"Simulated network error for {url}")
             mock_response = MagicMock()
             mock_response.status_code = 200
             mock_response.content = fake_image_bytes
@@ -353,9 +339,7 @@ class TestErrorResilience:
 
             # Verify: only successful cards have files on disk
             files_on_disk = set(f.stem for f in output_dir.iterdir() if f.is_file())
-            expected_success_ids = {
-                cards[i]["id"] for i in range(batch_size) if i not in fail_indices
-            }
+            expected_success_ids = {cards[i]["id"] for i in range(batch_size) if i not in fail_indices}
             expected_fail_ids = {cards[i]["id"] for i in fail_indices}
 
             # All successful card images exist on disk
@@ -366,8 +350,7 @@ class TestErrorResilience:
 
             # No failed card has a file on disk
             assert files_on_disk.isdisjoint(expected_fail_ids), (
-                f"Failed cards should NOT have files on disk. "
-                f"Found: {files_on_disk & expected_fail_ids}"
+                f"Failed cards should NOT have files on disk. Found: {files_on_disk & expected_fail_ids}"
             )
         finally:
             shutil.rmtree(tmp_dir, ignore_errors=True)
@@ -396,9 +379,7 @@ class TestErrorResilience:
 
         def mock_get(url, timeout=30):
             if url in fail_card_urls:
-                raise req_module.RequestException(
-                    f"Simulated network error for {url}"
-                )
+                raise req_module.RequestException(f"Simulated network error for {url}")
             mock_response = MagicMock()
             mock_response.status_code = 200
             mock_response.content = fake_image_bytes
@@ -453,9 +434,7 @@ class TestErrorResilience:
 
         def mock_get(url, timeout=30):
             if url in fail_card_urls:
-                raise req_module.RequestException(
-                    f"Simulated network error for {url}"
-                )
+                raise req_module.RequestException(f"Simulated network error for {url}")
             mock_response = MagicMock()
             mock_response.status_code = 200
             mock_response.content = fake_image_bytes
@@ -471,8 +450,7 @@ class TestErrorResilience:
 
             # Failed count matches expected
             assert summary.failed == expected_fail_count, (
-                f"summary.failed({summary.failed}) should equal "
-                f"expected_fail_count({expected_fail_count})"
+                f"summary.failed({summary.failed}) should equal expected_fail_count({expected_fail_count})"
             )
 
             # Downloaded count matches expected
@@ -482,12 +460,9 @@ class TestErrorResilience:
             )
 
             # Skipped should be 0 since skip_existing=False and no pre-existing files
-            assert summary.skipped == 0, (
-                f"summary.skipped should be 0, got {summary.skipped}"
-            )
+            assert summary.skipped == 0, f"summary.skipped should be 0, got {summary.skipped}"
         finally:
             shutil.rmtree(tmp_dir, ignore_errors=True)
-
 
 
 class TestSummaryCountAccuracy:
@@ -511,9 +486,7 @@ class TestSummaryCountAccuracy:
         import requests as req_module
 
         # Strategy for card outcome
-        card_outcome = st.sampled_from(
-            ["success", "no_url", "no_id", "http_error", "existing"]
-        )
+        card_outcome = st.sampled_from(["success", "no_url", "no_id", "http_error", "existing"])
         outcomes = data.draw(st.lists(card_outcome, min_size=0, max_size=50))
 
         # Build card list from outcomes
@@ -590,9 +563,7 @@ class TestSummaryCountAccuracy:
         """
         import requests as req_module
 
-        card_outcome = st.sampled_from(
-            ["success", "no_url", "no_id", "http_error", "existing"]
-        )
+        card_outcome = st.sampled_from(["success", "no_url", "no_id", "http_error", "existing"])
         outcomes = data.draw(st.lists(card_outcome, min_size=0, max_size=50))
 
         cards = []
@@ -662,10 +633,7 @@ class TestSummaryCountAccuracy:
 
         **Validates: Requirements 1.5**
         """
-        cards = [
-            {"id": f"P13C_{i:04d}", "frontImageUrl": f"https://example.com/card_{i}.jpg"}
-            for i in range(n_cards)
-        ]
+        cards = [{"id": f"P13C_{i:04d}", "frontImageUrl": f"https://example.com/card_{i}.jpg"} for i in range(n_cards)]
 
         def mock_get(url, timeout=30):
             mock_response = MagicMock()

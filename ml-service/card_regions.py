@@ -17,4 +17,4 @@ def art_region(image: np.ndarray) -> np.ndarray:
     """The artwork window of an upright card image (portrait or landscape)."""
     h, w = image.shape[:2]
     x1, y1, x2, y2 = ART_LANDSCAPE if w > h else ART_PORTRAIT
-    return np.ascontiguousarray(image[int(y1 * h):int(y2 * h), int(x1 * w):int(x2 * w)])
+    return np.ascontiguousarray(image[int(y1 * h) : int(y2 * h), int(x1 * w) : int(x2 * w)])

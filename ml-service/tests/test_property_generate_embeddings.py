@@ -75,8 +75,7 @@ class TestPropertyFileExtensionFiltering:
             collected_extensions = {p.suffix.lower() for p in collected_paths}
             for ext in collected_extensions:
                 assert ext in {".jpg", ".jpeg", ".png"}, (
-                    f"Unexpected extension '{ext}' was collected. "
-                    f"Only .jpg, .jpeg, .png should be collected."
+                    f"Unexpected extension '{ext}' was collected. Only .jpg, .jpeg, .png should be collected."
                 )
 
     @settings(max_examples=100, deadline=None)
@@ -91,9 +90,7 @@ class TestPropertyFileExtensionFiltering:
                 (tmp_path / f"{stem}{ext}").write_text("fake image content")
 
             # Compute expected valid stems
-            expected_valid_stems = {
-                stem for stem, ext in file_list if ext.lower() in {".jpg", ".jpeg", ".png"}
-            }
+            expected_valid_stems = {stem for stem, ext in file_list if ext.lower() in {".jpg", ".jpeg", ".png"}}
 
             # Act
             collected_paths = _collect_image_paths(tmp_path)
@@ -118,9 +115,7 @@ class TestPropertyFileExtensionFiltering:
                 (tmp_path / f"{stem}{ext}").write_text("fake image content")
 
             # Count expected valid files
-            expected_count = sum(
-                1 for _, ext in file_list if ext.lower() in {".jpg", ".jpeg", ".png"}
-            )
+            expected_count = sum(1 for _, ext in file_list if ext.lower() in {".jpg", ".jpeg", ".png"})
 
             # Act
             collected_paths = _collect_image_paths(tmp_path)
@@ -142,12 +137,9 @@ class TestPropertyFileExtensionFiltering:
                 (tmp_path / f"{stem}{ext}").write_text("fake image content")
 
             # Compute expected invalid stems (stems that appear ONLY with invalid extensions)
-            valid_stems = {
-                stem for stem, ext in file_list if ext.lower() in {".jpg", ".jpeg", ".png"}
-            }
+            valid_stems = {stem for stem, ext in file_list if ext.lower() in {".jpg", ".jpeg", ".png"}}
             invalid_only_stems = {
-                stem for stem, ext in file_list
-                if ext.lower() not in {".jpg", ".jpeg", ".png"}
+                stem for stem, ext in file_list if ext.lower() not in {".jpg", ".jpeg", ".png"}
             } - valid_stems
 
             # Act
@@ -156,10 +148,7 @@ class TestPropertyFileExtensionFiltering:
 
             # Assert: no invalid-only stems appear in collected results
             intersection = collected_stems & invalid_only_stems
-            assert not intersection, (
-                f"Invalid-only stems were incorrectly collected: {intersection}"
-            )
-
+            assert not intersection, f"Invalid-only stems were incorrectly collected: {intersection}"
 
 
 # --- Property 5: Batch Processing Resilience ---
@@ -188,11 +177,15 @@ def batch_with_corrupt_files(draw):
 
 def _create_valid_image(path: Path, width: int = 50, height: int = 50) -> None:
     """Create a valid JPEG image file at the given path."""
-    img = PILImage.new("RGB", (width, height), color=(
-        int(np.random.randint(0, 255)),
-        int(np.random.randint(0, 255)),
-        int(np.random.randint(0, 255)),
-    ))
+    img = PILImage.new(
+        "RGB",
+        (width, height),
+        color=(
+            int(np.random.randint(0, 255)),
+            int(np.random.randint(0, 255)),
+            int(np.random.randint(0, 255)),
+        ),
+    )
     img.save(path, format="JPEG")
 
 
@@ -250,9 +243,7 @@ class TestPropertyBatchProcessingResilience:
             with patch("scripts.generate_embeddings.open_clip") as mock_oc:
                 mock_model = MagicMock()
                 mock_model.eval.return_value = mock_model
-                mock_preprocess = MagicMock(
-                    side_effect=lambda img: real_torch.randn(3, 224, 224)
-                )
+                mock_preprocess = MagicMock(side_effect=lambda img: real_torch.randn(3, 224, 224))
                 mock_oc.create_model_and_transforms.return_value = (
                     mock_model,
                     None,
@@ -294,18 +285,13 @@ class TestPropertyBatchProcessingResilience:
 
             # Property: card_index length matches matrix rows
             assert len(card_index) == embeddings.shape[0], (
-                f"card_index length ({len(card_index)}) must match "
-                f"embedding matrix rows ({embeddings.shape[0]})"
+                f"card_index length ({len(card_index)}) must match embedding matrix rows ({embeddings.shape[0]})"
             )
 
             # Property: corrupt files were NOT included in card_index
             for corrupt_name in corrupt_names:
-                assert corrupt_name not in card_index, (
-                    f"Corrupt file '{corrupt_name}' should not appear in card_index"
-                )
+                assert corrupt_name not in card_index, f"Corrupt file '{corrupt_name}' should not appear in card_index"
 
             # Property: all valid file stems ARE in card_index
             for valid_name in valid_names:
-                assert valid_name in card_index, (
-                    f"Valid file '{valid_name}' should appear in card_index"
-                )
+                assert valid_name in card_index, f"Valid file '{valid_name}' should appear in card_index"

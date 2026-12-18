@@ -6,7 +6,6 @@ card aspect ratio in either orientation (portrait units, landscape leaders and
 bases, exhausted units turned sideways).
 """
 
-
 import cv2
 import numpy as np
 
@@ -62,13 +61,15 @@ class SWUCardDetector:
             bbox = [float(x), float(y), float(x + bw), float(y + bh)]
             if not self.is_card_shaped(bbox):
                 continue
-            detections.append({
-                "bbox": bbox,
-                # Area-normalised pseudo-confidence so larger cards rank higher.
-                "confidence": round(min(area / frame_area, 1.0), 4),
-                "class_name": "card_contour",
-                "quad": approx.reshape(4, 2).astype(float).tolist(),
-            })
+            detections.append(
+                {
+                    "bbox": bbox,
+                    # Area-normalised pseudo-confidence so larger cards rank higher.
+                    "confidence": round(min(area / frame_area, 1.0), 4),
+                    "class_name": "card_contour",
+                    "quad": approx.reshape(4, 2).astype(float).tolist(),
+                }
+            )
 
         detections.sort(key=lambda d: d["confidence"], reverse=True)
         return detections

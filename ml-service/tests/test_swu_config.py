@@ -21,6 +21,7 @@ def reload_swu_config():
     if "swu_config" in sys.modules:
         del sys.modules["swu_config"]
     import swu_config
+
     return swu_config
 
 

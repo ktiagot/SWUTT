@@ -85,8 +85,7 @@ class TestUnitNormalizationInvariant:
         normalized = l2_normalize(vector)
         norm = np.linalg.norm(normalized)
         assert abs(norm - 1.0) < 1e-4, (
-            f"Expected L2 norm == 1.0 (±1e-4), got {norm}. "
-            f"Original norm was {np.linalg.norm(vector)}"
+            f"Expected L2 norm == 1.0 (±1e-4), got {norm}. Original norm was {np.linalg.norm(vector)}"
         )
 
     @given(matrix=embedding_matrix_strategy)
@@ -103,9 +102,7 @@ class TestUnitNormalizationInvariant:
         normalized_matrix = matrix / row_norms[:, np.newaxis]
         result_norms = np.linalg.norm(normalized_matrix, axis=1)
         for i, norm in enumerate(result_norms):
-            assert abs(norm - 1.0) < 1e-4, (
-                f"Row {i}: expected L2 norm == 1.0 (±1e-4), got {norm}"
-            )
+            assert abs(norm - 1.0) < 1e-4, f"Row {i}: expected L2 norm == 1.0 (±1e-4), got {norm}"
 
     @given(matrix=embedding_matrix_strategy)
     @settings(max_examples=50)
@@ -139,9 +136,7 @@ class TestUnitNormalizationInvariant:
 
             loaded_norms = np.linalg.norm(store.embeddings, axis=1)
             for i, norm in enumerate(loaded_norms):
-                assert abs(norm - 1.0) < 1e-4, (
-                    f"Loaded row {i}: expected L2 norm == 1.0 (±1e-4), got {norm}"
-                )
+                assert abs(norm - 1.0) < 1e-4, f"Loaded row {i}: expected L2 norm == 1.0 (±1e-4), got {norm}"
 
     @given(vector=embedding_vector_strategy)
     @settings(max_examples=100)
@@ -161,9 +156,7 @@ class TestUnitNormalizationInvariant:
 
         assert abs(norm_once - 1.0) < 1e-6
         assert abs(norm_twice - 1.0) < 1e-6
-        assert np.allclose(normalized_once, normalized_twice, atol=1e-6), (
-            "Normalization should be idempotent"
-        )
+        assert np.allclose(normalized_once, normalized_twice, atol=1e-6), "Normalization should be idempotent"
 
 
 # --- Property 1: Embedding Dimension Invariant (updated for CLIP) ---
@@ -188,7 +181,7 @@ def _create_classifier_with_mock(dim: int = CLIP_DIM):
     preserving the embedding dimension and normalization logic.
     """
     # Create a mock embedding store
-    with patch.object(EmbeddingStore, '_load'):
+    with patch.object(EmbeddingStore, "_load"):
         store = EmbeddingStore.__new__(EmbeddingStore)
         store.embeddings = np.random.randn(10, dim).astype(np.float32)
         norms = np.linalg.norm(store.embeddings, axis=1, keepdims=True)
@@ -201,10 +194,8 @@ def _create_classifier_with_mock(dim: int = CLIP_DIM):
 
     def mock_encode_image(tensor):
         """Simulate CLIP encode_image: returns (batch, dim) tensor."""
-        batch_size = tensor.shape[0] if hasattr(tensor, 'shape') else 1
-        return torch.from_numpy(
-            np.random.randn(batch_size, dim).astype(np.float32)
-        )
+        batch_size = tensor.shape[0] if hasattr(tensor, "shape") else 1
+        return torch.from_numpy(np.random.randn(batch_size, dim).astype(np.float32))
 
     mock_model.encode_image = MagicMock(side_effect=mock_encode_image)
 
@@ -212,8 +203,10 @@ def _create_classifier_with_mock(dim: int = CLIP_DIM):
     def mock_preprocess(pil_image):
         return torch.randn(3, 224, 224)
 
-    with patch.object(SWUCardClassifier, '_load_clip_model',
-                      return_value=(mock_model, mock_preprocess)), patch('classify_swu.EMBEDDING_DIM', dim):
+    with (
+        patch.object(SWUCardClassifier, "_load_clip_model", return_value=(mock_model, mock_preprocess)),
+        patch("classify_swu.EMBEDDING_DIM", dim),
+    ):
         classifier = SWUCardClassifier(embedding_store=store, device="cpu")
 
     return classifier
@@ -266,15 +259,9 @@ class TestEmbeddingDimensionInvariant:
         classifier = _create_classifier_with_mock()
         embedding = classifier.compute_embedding(image)
 
-        assert isinstance(embedding, np.ndarray), (
-            f"Expected numpy ndarray, got {type(embedding)}"
-        )
-        assert embedding.ndim == 1, (
-            f"Embedding should be 1-D, got {embedding.ndim} dimensions"
-        )
-        assert len(embedding) == CLIP_DIM, (
-            f"Embedding length {len(embedding)} != {CLIP_DIM}"
-        )
+        assert isinstance(embedding, np.ndarray), f"Expected numpy ndarray, got {type(embedding)}"
+        assert embedding.ndim == 1, f"Embedding should be 1-D, got {embedding.ndim} dimensions"
+        assert len(embedding) == CLIP_DIM, f"Embedding length {len(embedding)} != {CLIP_DIM}"
 
     @given(
         height=image_height_strategy,
@@ -314,7 +301,7 @@ def _make_unit_normalized_matrix(n_cards: int, dim: int = CLIP_DIM) -> np.ndarra
     matrix = rng.standard_normal((n_cards, dim)).astype(np.float32)
     norms = np.linalg.norm(matrix, axis=1, keepdims=True)
     while np.any(norms == 0):
-        zero_mask = (norms.flatten() == 0)
+        zero_mask = norms.flatten() == 0
         matrix[zero_mask] = rng.standard_normal((zero_mask.sum(), dim)).astype(np.float32)
         norms = np.linalg.norm(matrix, axis=1, keepdims=True)
     return matrix / norms
@@ -337,7 +324,7 @@ def _create_classifier_for_top_n(n_cards: int, dim: int = CLIP_DIM):
     n_cards unit-normalized embeddings, and a mocked compute_embedding
     that returns a random unit-normalized query vector.
     """
-    with patch.object(EmbeddingStore, '_load'):
+    with patch.object(EmbeddingStore, "_load"):
         store = EmbeddingStore.__new__(EmbeddingStore)
         store.embeddings = _make_unit_normalized_matrix(n_cards, dim)
         store.card_ids = [f"CARD_{i:04d}" for i in range(n_cards)]
@@ -348,8 +335,10 @@ def _create_classifier_for_top_n(n_cards: int, dim: int = CLIP_DIM):
     def mock_preprocess(pil_image):
         return torch.randn(3, 224, 224)
 
-    with patch.object(SWUCardClassifier, '_load_clip_model',
-                      return_value=(mock_model, mock_preprocess)), patch('classify_swu.EMBEDDING_DIM', dim):
+    with (
+        patch.object(SWUCardClassifier, "_load_clip_model", return_value=(mock_model, mock_preprocess)),
+        patch("classify_swu.EMBEDDING_DIM", dim),
+    ):
         classifier = SWUCardClassifier(embedding_store=store, device="cpu")
 
     # Mock compute_embedding to return a random unit-normalized vector
@@ -390,7 +379,7 @@ class TestTopNSortedDescending:
         for i in range(len(confidences) - 1):
             assert confidences[i] >= confidences[i + 1], (
                 f"Results not sorted descending: confidence[{i}]={confidences[i]} "
-                f"< confidence[{i+1}]={confidences[i+1]}. "
+                f"< confidence[{i + 1}]={confidences[i + 1]}. "
                 f"Full confidence list: {confidences}"
             )
 
@@ -469,34 +458,36 @@ def _cosine_similarity_reference(a: np.ndarray, b: np.ndarray) -> float:
 
 
 # Strategy for generating unit-normalized vectors
-unit_vector_strategy = arrays(
-    dtype=np.float64,
-    shape=(EMBEDDING_DIM,),
-    elements=st.floats(
-        min_value=-10.0,
-        max_value=10.0,
-        allow_nan=False,
-        allow_infinity=False,
-    ),
-).filter(lambda v: np.linalg.norm(v) > 1e-10).map(
-    lambda v: v / np.linalg.norm(v)
-)
-
-# Strategy for generating unit-normalized matrices (N x EMBEDDING_DIM)
-unit_matrix_strategy = st.integers(min_value=1, max_value=30).flatmap(
-    lambda n: arrays(
+unit_vector_strategy = (
+    arrays(
         dtype=np.float64,
-        shape=(n, EMBEDDING_DIM),
+        shape=(EMBEDDING_DIM,),
         elements=st.floats(
             min_value=-10.0,
             max_value=10.0,
             allow_nan=False,
             allow_infinity=False,
         ),
-    ).filter(
-        lambda m: np.all(np.linalg.norm(m, axis=1) > 1e-10)
-    ).map(
-        lambda m: m / np.linalg.norm(m, axis=1, keepdims=True)
+    )
+    .filter(lambda v: np.linalg.norm(v) > 1e-10)
+    .map(lambda v: v / np.linalg.norm(v))
+)
+
+# Strategy for generating unit-normalized matrices (N x EMBEDDING_DIM)
+unit_matrix_strategy = st.integers(min_value=1, max_value=30).flatmap(
+    lambda n: (
+        arrays(
+            dtype=np.float64,
+            shape=(n, EMBEDDING_DIM),
+            elements=st.floats(
+                min_value=-10.0,
+                max_value=10.0,
+                allow_nan=False,
+                allow_infinity=False,
+            ),
+        )
+        .filter(lambda m: np.all(np.linalg.norm(m, axis=1) > 1e-10))
+        .map(lambda m: m / np.linalg.norm(m, axis=1, keepdims=True))
     )
 )
 
@@ -522,18 +513,13 @@ class TestCosineSimilarityViaDotProduct:
         **Validates: Requirements 5.2**
         """
         dot_product_scores = matrix @ query
-        cosine_scores = np.array([
-            _cosine_similarity_reference(row, query) for row in matrix
-        ])
+        cosine_scores = np.array([_cosine_similarity_reference(row, query) for row in matrix])
 
         np.testing.assert_allclose(
             dot_product_scores,
             cosine_scores,
             atol=1e-10,
-            err_msg=(
-                "Dot product scores do not match cosine similarity scores "
-                "for unit-normalized vectors."
-            ),
+            err_msg=("Dot product scores do not match cosine similarity scores for unit-normalized vectors."),
         )
 
     @given(query=unit_vector_strategy, matrix=unit_matrix_strategy)
@@ -558,9 +544,7 @@ class TestCosineSimilarityViaDotProduct:
         **Validates: Requirements 5.2**
         """
         self_similarity = np.dot(query, query)
-        assert abs(self_similarity - 1.0) < 1e-10, (
-            f"Self-similarity should be 1.0, got {self_similarity}"
-        )
+        assert abs(self_similarity - 1.0) < 1e-10, f"Self-similarity should be 1.0, got {self_similarity}"
 
     @given(query=unit_vector_strategy, matrix=unit_matrix_strategy)
     @settings(max_examples=100)
@@ -572,9 +556,7 @@ class TestCosineSimilarityViaDotProduct:
         **Validates: Requirements 5.2**
         """
         dot_product_scores = matrix @ query
-        cosine_scores = np.array([
-            _cosine_similarity_reference(row, query) for row in matrix
-        ])
+        cosine_scores = np.array([_cosine_similarity_reference(row, query) for row in matrix])
 
         dot_sorted = np.sort(dot_product_scores)[::-1]
         cosine_sorted = np.sort(cosine_scores)[::-1]
@@ -599,7 +581,7 @@ def _create_deterministic_classifier(dim: int = CLIP_DIM):
     The mock model produces the same output for the same input,
     simulating the real stateless/deterministic preprocessing pipeline.
     """
-    with patch.object(EmbeddingStore, '_load'):
+    with patch.object(EmbeddingStore, "_load"):
         store = EmbeddingStore.__new__(EmbeddingStore)
         store.embeddings = np.random.randn(10, dim).astype(np.float32)
         norms = np.linalg.norm(store.embeddings, axis=1, keepdims=True)
@@ -611,7 +593,7 @@ def _create_deterministic_classifier(dim: int = CLIP_DIM):
 
     def deterministic_encode_image(tensor):
         """Simulate CLIP encode_image deterministically using input hash as seed."""
-        data = tensor.numpy() if hasattr(tensor, 'numpy') else np.zeros((1, 3, 224, 224), dtype=np.float32)
+        data = tensor.numpy() if hasattr(tensor, "numpy") else np.zeros((1, 3, 224, 224), dtype=np.float32)
         data_bytes = data.tobytes()
         seed = int(hashlib.md5(data_bytes).hexdigest()[:8], 16)
         rng = np.random.RandomState(seed)
@@ -628,8 +610,10 @@ def _create_deterministic_classifier(dim: int = CLIP_DIM):
         rng = np.random.RandomState(seed)
         return torch.from_numpy(rng.randn(3, 224, 224).astype(np.float32))
 
-    with patch.object(SWUCardClassifier, '_load_clip_model',
-                      return_value=(mock_model, deterministic_preprocess)), patch('classify_swu.EMBEDDING_DIM', dim):
+    with (
+        patch.object(SWUCardClassifier, "_load_clip_model", return_value=(mock_model, deterministic_preprocess)),
+        patch("classify_swu.EMBEDDING_DIM", dim),
+    ):
         classifier = SWUCardClassifier(embedding_store=store, device="cpu")
 
     return classifier
@@ -693,12 +677,8 @@ class TestPreprocessingDeterminism:
             embedding = classifier.compute_embedding(image)
             shapes.add(embedding.shape)
 
-        assert len(shapes) == 1, (
-            f"Expected consistent shape across calls, got different shapes: {shapes}"
-        )
-        assert (CLIP_DIM,) in shapes, (
-            f"Expected shape ({CLIP_DIM},), got {shapes}"
-        )
+        assert len(shapes) == 1, f"Expected consistent shape across calls, got different shapes: {shapes}"
+        assert (CLIP_DIM,) in shapes, f"Expected shape ({CLIP_DIM},), got {shapes}"
 
 
 # --- Property 8: Threshold Flagging Correctness ---
@@ -721,9 +701,7 @@ class TestThresholdFlaggingCorrectness:
         image_width=st.integers(min_value=16, max_value=256),
     )
     @settings(max_examples=100)
-    def test_meets_threshold_matches_confidence_comparison(
-        self, n_cards, top_n, image_height, image_width
-    ):
+    def test_meets_threshold_matches_confidence_comparison(self, n_cards, top_n, image_height, image_width):
         """
         For any EmbeddingStore with random unit-normalized embeddings and any
         random query embedding, every match in classify() results has
@@ -740,7 +718,7 @@ class TestThresholdFlaggingCorrectness:
 
         card_ids = [f"CARD_{i:04d}" for i in range(n_cards)]
 
-        with patch.object(EmbeddingStore, '_load'):
+        with patch.object(EmbeddingStore, "_load"):
             store = EmbeddingStore.__new__(EmbeddingStore)
             store.embeddings = unit_matrix
             store.card_ids = card_ids
@@ -756,11 +734,13 @@ class TestThresholdFlaggingCorrectness:
         def mock_preprocess(pil_image):
             return torch.randn(3, 224, 224)
 
-        with patch.object(SWUCardClassifier, '_load_clip_model',
-                          return_value=(mock_model, mock_preprocess)), patch('classify_swu.EMBEDDING_DIM', CLIP_DIM):
+        with (
+            patch.object(SWUCardClassifier, "_load_clip_model", return_value=(mock_model, mock_preprocess)),
+            patch("classify_swu.EMBEDDING_DIM", CLIP_DIM),
+        ):
             classifier = SWUCardClassifier(embedding_store=store, device="cpu")
 
-        with patch.object(classifier, 'compute_embedding', return_value=query_unit):
+        with patch.object(classifier, "compute_embedding", return_value=query_unit):
             image = np.random.randint(0, 256, size=(image_height, image_width, 3), dtype=np.uint8)
             results = classifier.classify(image, top_n=top_n)
 
@@ -794,7 +774,7 @@ class TestThresholdFlaggingCorrectness:
 
         card_ids = [f"CARD_{i:04d}" for i in range(n_cards)]
 
-        with patch.object(EmbeddingStore, '_load'):
+        with patch.object(EmbeddingStore, "_load"):
             store = EmbeddingStore.__new__(EmbeddingStore)
             store.embeddings = unit_matrix
             store.card_ids = card_ids
@@ -810,11 +790,13 @@ class TestThresholdFlaggingCorrectness:
         def mock_preprocess(pil_image):
             return torch.randn(3, 224, 224)
 
-        with patch.object(SWUCardClassifier, '_load_clip_model',
-                          return_value=(mock_model, mock_preprocess)), patch('classify_swu.EMBEDDING_DIM', CLIP_DIM):
+        with (
+            patch.object(SWUCardClassifier, "_load_clip_model", return_value=(mock_model, mock_preprocess)),
+            patch("classify_swu.EMBEDDING_DIM", CLIP_DIM),
+        ):
             classifier = SWUCardClassifier(embedding_store=store, device="cpu")
 
-        with patch.object(classifier, 'compute_embedding', return_value=query_unit):
+        with patch.object(classifier, "compute_embedding", return_value=query_unit):
             image = np.random.randint(0, 256, size=(64, 64, 3), dtype=np.uint8)
             results = classifier.classify(image, top_n=top_n)
 
@@ -823,13 +805,11 @@ class TestThresholdFlaggingCorrectness:
             meets = result["meets_threshold"]
             if confidence >= CONFIDENCE_THRESHOLD:
                 assert meets is True, (
-                    f"confidence={confidence} >= threshold={CONFIDENCE_THRESHOLD} "
-                    f"but meets_threshold is False"
+                    f"confidence={confidence} >= threshold={CONFIDENCE_THRESHOLD} but meets_threshold is False"
                 )
             else:
                 assert meets is False, (
-                    f"confidence={confidence} < threshold={CONFIDENCE_THRESHOLD} "
-                    f"but meets_threshold is True"
+                    f"confidence={confidence} < threshold={CONFIDENCE_THRESHOLD} but meets_threshold is True"
                 )
 
 
@@ -866,9 +846,7 @@ class TestClassificationResultStructure:
         results = classifier.classify(image, top_n=top_n)
 
         assert len(results) > 0, "Should return at least one result when store is available"
-        assert len(results) <= min(top_n, 10), (
-            f"Results length {len(results)} exceeds min(top_n={top_n}, n_cards=10)"
-        )
+        assert len(results) <= min(top_n, 10), f"Results length {len(results)} exceeds min(top_n={top_n}, n_cards=10)"
 
         for i, match in enumerate(results):
             assert "card_id" in match, f"Result {i} missing 'card_id' field"
@@ -922,6 +900,4 @@ class TestClassificationResultStructure:
 
         expected_ranks = list(range(1, len(results) + 1))
         actual_ranks = [match["rank"] for match in results]
-        assert actual_ranks == expected_ranks, (
-            f"Ranks should be sequential from 1, got {actual_ranks}"
-        )
+        assert actual_ranks == expected_ranks, f"Ranks should be sequential from 1, got {actual_ranks}"

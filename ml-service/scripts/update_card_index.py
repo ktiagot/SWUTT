@@ -58,14 +58,9 @@ def load_existing_index(embeddings_path: str, card_index_path: str, expected_dim
     except (FileNotFoundError, ValueError, OSError):
         return None, []
 
-    if (
-        embeddings.ndim != 2
-        or embeddings.shape[1] != expected_dim
-        or embeddings.shape[0] != len(card_ids)
-    ):
+    if embeddings.ndim != 2 or embeddings.shape[1] != expected_dim or embeddings.shape[0] != len(card_ids):
         logger.warning(
-            "Existing index is incompatible (shape %s, %d ids, expected dim %d); "
-            "it will be rebuilt from scratch.",
+            "Existing index is incompatible (shape %s, %d ids, expected dim %d); it will be rebuilt from scratch.",
             getattr(embeddings, "shape", None),
             len(card_ids),
             expected_dim,
@@ -79,9 +74,7 @@ def list_image_paths(images_dir: Path) -> list[Path]:
     """Sorted image files in the directory (stem == card id)."""
     if not images_dir.exists():
         return []
-    return sorted(
-        p for p in images_dir.iterdir() if p.is_file() and p.suffix.lower() in VALID_EXTENSIONS
-    )
+    return sorted(p for p in images_dir.iterdir() if p.is_file() and p.suffix.lower() in VALID_EXTENSIONS)
 
 
 def find_new_images(image_paths: Sequence[Path], indexed_ids: Sequence[str]) -> list[Path]:
@@ -113,7 +106,7 @@ def embed_images(
     ids: list[str] = []
 
     for start in range(0, len(paths), batch_size):
-        batch_paths = paths[start:start + batch_size]
+        batch_paths = paths[start : start + batch_size]
         tensors, names = [], []
         for path in batch_paths:
             try:
@@ -250,6 +243,7 @@ def webcam_view(image):
     """PIL RGB -> PIL RGB degraded like a card seen by a webcam above the table."""
     import cv2
     from PIL import Image
+
     try:
         from build_lowres_index import degrade
     except ImportError:  # imported as scripts.update_card_index
@@ -330,7 +324,9 @@ def main(argv=None) -> int:
     parser.add_argument("--dry-run", action="store_true", help="Only report what would change.")
     parser.add_argument("--skip-download", action="store_true", help="Do not contact swuapi.com; use images on disk.")
     parser.add_argument("--rebuild", action="store_true", help="Re-embed every image instead of only new ones.")
-    parser.add_argument("--catalog-only", action="store_true", help="Only refresh data/card_catalog.json (card names/sets).")
+    parser.add_argument(
+        "--catalog-only", action="store_true", help="Only refresh data/card_catalog.json (card names/sets)."
+    )
     parser.add_argument("--device", default=DEVICE, help="cpu or cuda (default from DEVICE env).")
     parser.add_argument("--batch-size", type=int, default=32)
     args = parser.parse_args(argv)
@@ -359,23 +355,29 @@ def main(argv=None) -> int:
 
         known_on_disk = {p.stem for p in list_image_paths(images_dir)}
         api_ids = {c.get("id") or c.get("cardId") or c.get("card_id") or c.get("uuid") for c in cards}
-        missing = [c for c in cards if (c.get("id") or c.get("cardId") or c.get("card_id") or c.get("uuid")) not in known_on_disk]
+        missing = [
+            c
+            for c in cards
+            if (c.get("id") or c.get("cardId") or c.get("card_id") or c.get("uuid")) not in known_on_disk
+        ]
         logger.info("API has %d cards; %d not downloaded yet.", len(api_ids), len(missing))
 
         if args.dry_run:
             existing, existing_ids = load_existing_index(EMBEDDINGS_PATH, CARD_INDEX_PATH, EMBEDDING_DIM)
             new_ids = [i for i in api_ids if i and i not in set(existing_ids)]
-            logger.info("Dry run: %d cards in the index, %d cards from the API are missing from it.", len(existing_ids), len(new_ids))
+            logger.info(
+                "Dry run: %d cards in the index, %d cards from the API are missing from it.",
+                len(existing_ids),
+                len(new_ids),
+            )
             return 0
 
         summary = download_card_images(cards, images_dir, skip_existing=True)
-        logger.info(
-            "Downloaded %d, skipped %d, failed %d.", summary.downloaded, summary.skipped, summary.failed
-        )
+        logger.info("Downloaded %d, skipped %d, failed %d.", summary.downloaded, summary.skipped, summary.failed)
 
     # 2) Work out what needs embedding
-    existing, existing_ids = (None, []) if args.rebuild else load_existing_index(
-        EMBEDDINGS_PATH, CARD_INDEX_PATH, EMBEDDING_DIM
+    existing, existing_ids = (
+        (None, []) if args.rebuild else load_existing_index(EMBEDDINGS_PATH, CARD_INDEX_PATH, EMBEDDING_DIM)
     )
     image_paths = list_image_paths(images_dir)
     todo = image_paths if existing is None else find_new_images(image_paths, existing_ids)

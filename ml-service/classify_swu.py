@@ -74,9 +74,7 @@ class EmbeddingStore:
             self.card_ids = []
             return
         except Exception as e:
-            logger.error(
-                "Failed to load embeddings from %s: %s", embeddings_path, e
-            )
+            logger.error("Failed to load embeddings from %s: %s", embeddings_path, e)
             self.embeddings = None
             self.card_ids = []
             return
@@ -93,9 +91,7 @@ class EmbeddingStore:
             self.card_ids = []
             return
         except Exception as e:
-            logger.error(
-                "Failed to load card index from %s: %s", card_index_path, e
-            )
+            logger.error("Failed to load card index from %s: %s", card_index_path, e)
             self.embeddings = None
             self.card_ids = []
             return
@@ -114,8 +110,7 @@ class EmbeddingStore:
         dim = self.embeddings.shape[1]
         if dim not in self.SUPPORTED_DIMS:
             logger.error(
-                "Unsupported embedding dimension %d. Supported dimensions: %s. "
-                "Classifier will be unavailable.",
+                "Unsupported embedding dimension %d. Supported dimensions: %s. Classifier will be unavailable.",
                 dim,
                 sorted(self.SUPPORTED_DIMS),
             )
@@ -152,7 +147,9 @@ class EmbeddingStore:
             logger.warning(
                 "Companion embeddings %s ignored: shape %s does not match index %s "
                 "(regenerate with scripts/build_lowres_index.py).",
-                path, companion.shape, self.embeddings.shape,
+                path,
+                companion.shape,
+                self.embeddings.shape,
             )
             return None
         logger.info("Loaded companion embeddings %s %s", path, companion.shape)
@@ -300,8 +297,7 @@ class SWUCardClassifier:
             return model, preprocess
         except Exception as e:
             logger.error(
-                "Failed to load CLIP model '%s' (pretrained=%s): %s. "
-                "Classifier will be unavailable.",
+                "Failed to load CLIP model '%s' (pretrained=%s): %s. Classifier will be unavailable.",
                 CLIP_MODEL_NAME,
                 CLIP_PRETRAINED,
                 e,
@@ -490,7 +486,9 @@ class SWUCardClassifier:
             return []
 
         use_rotations = CLASSIFY_ROTATIONS if rotations is None else rotations
-        views = self._rotations(image) if use_rotations and isinstance(image, np.ndarray) and image.ndim >= 2 else [image]
+        views = (
+            self._rotations(image) if use_rotations and isinstance(image, np.ndarray) and image.ndim >= 2 else [image]
+        )
         queries = self._embed_views(views)  # (R, D)
 
         # Cosine similarity per orientation, best orientation per card
@@ -526,21 +524,23 @@ class SWUCardClassifier:
             if idx in verified and len(results) == 0:
                 # Geometrically confirmed: the CLIP score understates it.
                 confidence = max(confidence, VERIFIED_CONFIDENCE)
-            results.append({
-                # Back-side images ("<id>_back", leader unit side) report the real card.
-                "card_id": self.catalog.get(card_id).get("front_id") or card_id,
-                "canonical_id": canonical,
-                "confidence": confidence,
-                "rank": len(results) + 1,
-                "meets_threshold": confidence >= CONFIDENCE_THRESHOLD,
-                # Confirmed by SIFT feature matching (card_verifier)
-                "verified": idx in verified,
-                # Side that was on the table ("back" = leader unit side); card_data
-                # is that side's entry, so its front_image_url is the scanned image.
-                "side": self.catalog.get(card_id).get("side")
-                or ("back" if self.catalog.get(card_id).get("front_id") else "front"),
-                "card_data": dict(self.catalog.get(card_id)),
-            })
+            results.append(
+                {
+                    # Back-side images ("<id>_back", leader unit side) report the real card.
+                    "card_id": self.catalog.get(card_id).get("front_id") or card_id,
+                    "canonical_id": canonical,
+                    "confidence": confidence,
+                    "rank": len(results) + 1,
+                    "meets_threshold": confidence >= CONFIDENCE_THRESHOLD,
+                    # Confirmed by SIFT feature matching (card_verifier)
+                    "verified": idx in verified,
+                    # Side that was on the table ("back" = leader unit side); card_data
+                    # is that side's entry, so its front_image_url is the scanned image.
+                    "side": self.catalog.get(card_id).get("side")
+                    or ("back" if self.catalog.get(card_id).get("front_id") else "front"),
+                    "card_data": dict(self.catalog.get(card_id)),
+                }
+            )
             if len(results) >= top_n:
                 break
 

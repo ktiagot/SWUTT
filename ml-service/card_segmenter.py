@@ -55,8 +55,7 @@ def mask_to_quad(polygon: np.ndarray) -> np.ndarray:
     return cv2.boxPoints(cv2.minAreaRect(hull)).astype(np.float32)
 
 
-def card_candidates(polygons, x: float, y: float, frame_w: int, frame_h: int,
-                    close: bool = False) -> list[dict]:
+def card_candidates(polygons, x: float, y: float, frame_w: int, frame_h: int, close: bool = False) -> list[dict]:
     """Filter segmentation polygons (frame coordinates) down to card outlines at (x, y).
 
     ``close`` allows cards up to the whole frame (camera close to the table).
@@ -167,12 +166,20 @@ class CardSegmenter:
         # 2560px frame only cost time. Segment a smaller copy, scale back.
         scale = min(1.0, SEGMENT_MAX_SIDE / max(roi.shape[:2]))
         if scale < 1.0:
-            roi = cv2.resize(roi, (max(1, int(roi.shape[1] * scale)), max(1, int(roi.shape[0] * scale))),
-                             interpolation=cv2.INTER_AREA)
+            roi = cv2.resize(
+                roi,
+                (max(1, int(roi.shape[1] * scale)), max(1, int(roi.shape[0] * scale))),
+                interpolation=cv2.INTER_AREA,
+            )
         try:
             result = self.model(
-                roi, imgsz=self.imgsz, conf=0.25, iou=0.7, retina_masks=True,
-                verbose=False, device=self.device,
+                roi,
+                imgsz=self.imgsz,
+                conf=0.25,
+                iou=0.7,
+                retina_masks=True,
+                verbose=False,
+                device=self.device,
             )[0]
         except Exception as e:
             logger.warning("FastSAM segmentation failed: %s", e)

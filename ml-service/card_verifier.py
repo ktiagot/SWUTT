@@ -23,9 +23,9 @@ import numpy as np
 
 logger = logging.getLogger(__name__)
 
-LONG_SIDE = 400        # images are resized to this long side before SIFT
+LONG_SIDE = 400  # images are resized to this long side before SIFT
 N_FEATURES = 800
-RATIO = 0.8            # Lowe ratio test
+RATIO = 0.8  # Lowe ratio test
 RANSAC_PX = 6.0
 # Inliers above which a candidate is accepted and the scan stops early.
 ACCEPT_INLIERS = 60
@@ -58,8 +58,9 @@ class CardVerifier:
         g = cv2.cvtColor(bgr, cv2.COLOR_BGR2GRAY) if bgr.ndim == 3 else bgr
         h, w = g.shape[:2]
         s = LONG_SIDE / max(h, w)
-        g = cv2.resize(g, (max(1, int(w * s)), max(1, int(h * s))),
-                       interpolation=cv2.INTER_AREA if s < 1 else cv2.INTER_CUBIC)
+        g = cv2.resize(
+            g, (max(1, int(w * s)), max(1, int(h * s))), interpolation=cv2.INTER_AREA if s < 1 else cv2.INTER_CUBIC
+        )
         # CLAHE evens out exposure/glare differences between webcam and scan.
         t = self._tools()
         return t.sift.detectAndCompute(t.clahe.apply(g), None)
@@ -82,8 +83,11 @@ class CardVerifier:
         kr, dr = self._reference(card_id)
         if dq is None or dr is None or len(kq) < 8 or len(kr) < 8:
             return 0
-        good = [p[0] for p in self._tools().matcher.knnMatch(dq, dr, k=2)
-                if len(p) == 2 and p[0].distance < RATIO * p[1].distance]
+        good = [
+            p[0]
+            for p in self._tools().matcher.knnMatch(dq, dr, k=2)
+            if len(p) == 2 and p[0].distance < RATIO * p[1].distance
+        ]
         if len(good) < 8:
             return 0
         src = np.float32([kq[m.queryIdx].pt for m in good])
@@ -102,7 +106,7 @@ class CardVerifier:
         query = self._features(crop)
         out = []
         for start in range(0, len(card_ids), BATCH):
-            batch = card_ids[start:start + BATCH]
+            batch = card_ids[start : start + BATCH]
             if self._pool is None or len(batch) == 1:
                 scores = [self.inliers(query, cid) for cid in batch]
             else:

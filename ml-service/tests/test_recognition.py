@@ -12,8 +12,17 @@ OUTLINE = {"bbox": [860, 380, 940, 492], "confidence": 0.9, "class_name": "card_
 
 
 def _match(card_id, confidence, **extra):
-    return [{"card_id": card_id, "canonical_id": card_id, "confidence": confidence, "rank": 1,
-             "meets_threshold": confidence >= 0.75, "card_data": {"name": card_id}, **extra}]
+    return [
+        {
+            "card_id": card_id,
+            "canonical_id": card_id,
+            "confidence": confidence,
+            "rank": 1,
+            "meets_threshold": confidence >= 0.75,
+            "card_data": {"name": card_id},
+            **extra,
+        }
+    ]
 
 
 def _classifier(fn):

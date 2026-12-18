@@ -40,11 +40,7 @@ def _collect_image_paths(images_dir: Path) -> list[Path]:
 
     Returns a sorted list of paths with .jpg, .jpeg, or .png extensions.
     """
-    paths = sorted(
-        p
-        for p in images_dir.iterdir()
-        if p.is_file() and p.suffix.lower() in VALID_EXTENSIONS
-    )
+    paths = sorted(p for p in images_dir.iterdir() if p.is_file() and p.suffix.lower() in VALID_EXTENSIONS)
     return paths
 
 
@@ -71,23 +67,17 @@ def generate_embeddings(
     """
     # --- Validate images directory ---
     if not images_dir.exists():
-        logger.error(
-            "Images directory does not exist: %s", images_dir
-        )
+        logger.error("Images directory does not exist: %s", images_dir)
         sys.exit(1)
 
     if not images_dir.is_dir():
-        logger.error(
-            "Images path is not a directory: %s", images_dir
-        )
+        logger.error("Images path is not a directory: %s", images_dir)
         sys.exit(1)
 
     # --- Collect image paths ---
     image_paths = _collect_image_paths(images_dir)
     if not image_paths:
-        logger.error(
-            "No valid image files (.jpg, .jpeg, .png) found in: %s", images_dir
-        )
+        logger.error("No valid image files (.jpg, .jpeg, .png) found in: %s", images_dir)
         sys.exit(1)
 
     total_images = len(image_paths)
@@ -110,9 +100,7 @@ def generate_embeddings(
         pretrained,
         device,
     )
-    model, _, preprocess = open_clip.create_model_and_transforms(
-        model_name, pretrained=pretrained, device=device
-    )
+    model, _, preprocess = open_clip.create_model_and_transforms(model_name, pretrained=pretrained, device=device)
     model.eval()
 
     # --- Process images in batches ---
@@ -217,9 +205,7 @@ def _report_progress(processed: int, total: int, start_time: float) -> None:
 if __name__ == "__main__":
     import argparse
 
-    parser = argparse.ArgumentParser(
-        description="Generate CLIP embeddings for card images."
-    )
+    parser = argparse.ArgumentParser(description="Generate CLIP embeddings for card images.")
     parser.add_argument(
         "--images-dir",
         type=Path,

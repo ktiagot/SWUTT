@@ -45,9 +45,7 @@ class TestEmbeddingStoreLoading:
 
     def test_successful_load(self, valid_embedding_store):
         """Test that valid files load correctly."""
-        embeddings_path, card_index_path, expected_embeddings, expected_ids = (
-            valid_embedding_store
-        )
+        embeddings_path, card_index_path, expected_embeddings, expected_ids = valid_embedding_store
 
         store = EmbeddingStore(embeddings_path, card_index_path)
 
@@ -63,9 +61,7 @@ class TestEmbeddingStoreLoading:
             json.dump(["card1", "card2"], f)
 
         with caplog.at_level(logging.ERROR):
-            store = EmbeddingStore(
-                str(tmp_path / "nonexistent.npy"), card_index_path
-            )
+            store = EmbeddingStore(str(tmp_path / "nonexistent.npy"), card_index_path)
 
         assert not store.is_available
         assert store.num_cards == 0
@@ -79,9 +75,7 @@ class TestEmbeddingStoreLoading:
         np.save(embeddings_path, np.random.randn(5, 1280).astype(np.float32))
 
         with caplog.at_level(logging.ERROR):
-            store = EmbeddingStore(
-                embeddings_path, str(tmp_path / "nonexistent.json")
-            )
+            store = EmbeddingStore(embeddings_path, str(tmp_path / "nonexistent.json"))
 
         assert not store.is_available
         assert store.num_cards == 0
@@ -157,9 +151,7 @@ class TestEmbeddingStoreProperties:
 
     def test_num_cards_with_unavailable_store(self, tmp_path):
         """Test num_cards returns 0 when store is unavailable."""
-        store = EmbeddingStore(
-            str(tmp_path / "nope.npy"), str(tmp_path / "nope.json")
-        )
+        store = EmbeddingStore(str(tmp_path / "nope.npy"), str(tmp_path / "nope.json"))
         assert store.num_cards == 0
 
     def test_is_available_true(self, valid_embedding_store):
@@ -170,9 +162,7 @@ class TestEmbeddingStoreProperties:
 
     def test_is_available_false_when_missing(self, tmp_path):
         """Test is_available is False when files are missing."""
-        store = EmbeddingStore(
-            str(tmp_path / "nope.npy"), str(tmp_path / "nope.json")
-        )
+        store = EmbeddingStore(str(tmp_path / "nope.npy"), str(tmp_path / "nope.json"))
         assert store.is_available is False
 
     def test_empty_store(self, tmp_path):

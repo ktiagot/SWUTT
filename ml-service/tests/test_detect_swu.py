@@ -50,8 +50,6 @@ _positive_coord = st.floats(min_value=0.0, max_value=2000.0, allow_nan=False, al
 _positive_dim = st.floats(min_value=0.01, max_value=2000.0, allow_nan=False, allow_infinity=False)
 
 
-
-
 class TestAspectRatioFilterCorrectness:
     """
     Property 4: Aspect Ratio Filter Correctness
@@ -71,9 +69,7 @@ class TestAspectRatioFilterCorrectness:
         max_ratio=st.floats(min_value=0.1, max_value=0.9, allow_nan=False, allow_infinity=False),
     )
     @settings(max_examples=200)
-    def test_aspect_ratio_filter_returns_true_iff_ratio_in_range(
-        self, x1, y1, width, height, min_ratio, max_ratio
-    ):
+    def test_aspect_ratio_filter_returns_true_iff_ratio_in_range(self, x1, y1, width, height, min_ratio, max_ratio):
         """
         For any bounding box with positive dimensions and any valid ratio range,
         the filter returns True iff width/height is within [min_ratio, max_ratio].
@@ -117,8 +113,7 @@ class TestAspectRatioFilterCorrectness:
         expected = 0.55 <= ratio <= 0.80
 
         assert result == expected, (
-            f"bbox={bbox}, width={width}, height={height}, ratio={ratio}, "
-            f"result={result}, expected={expected}"
+            f"bbox={bbox}, width={width}, height={height}, ratio={ratio}, result={result}, expected={expected}"
         )
 
     @given(

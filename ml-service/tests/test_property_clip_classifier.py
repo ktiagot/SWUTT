@@ -5,7 +5,6 @@ Uses Hypothesis to verify correctness properties from the design document.
 # Feature: clip-embeddings-migration, Property 9: classify_among Ordering
 """
 
-
 import numpy as np
 import open_clip
 import pytest
@@ -14,6 +13,7 @@ from hypothesis import strategies as st
 from PIL import Image
 
 # --- Fixtures: Get CLIP preprocess transforms (lightweight, no model loading) ---
+
 
 @pytest.fixture(scope="module")
 def vit_b32_preprocess():
@@ -29,12 +29,14 @@ def vit_l14_preprocess():
 
 # --- Helper ---
 
+
 def _random_image(height: int, width: int) -> np.ndarray:
     """Generate a random RGB image as numpy array (H, W, 3) with uint8 values."""
     return np.random.randint(0, 256, size=(height, width, 3), dtype=np.uint8)
 
 
 # --- Property Tests ---
+
 
 class TestPropertyCLIPPreprocessingShape:
     """Property 1: CLIP Preprocessing Produces Correct Tensor Shape.

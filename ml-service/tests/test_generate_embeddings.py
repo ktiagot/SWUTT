@@ -124,9 +124,7 @@ class TestGenerateEmbeddingsIntegration:
         # Mock CLIP model
         mock_model = MagicMock()
         mock_model.eval.return_value = mock_model
-        mock_preprocess = MagicMock(
-            side_effect=lambda img: real_torch.randn(3, 224, 224)
-        )
+        mock_preprocess = MagicMock(side_effect=lambda img: real_torch.randn(3, 224, 224))
         mock_open_clip.create_model_and_transforms.return_value = (
             mock_model,
             None,
@@ -184,9 +182,7 @@ class TestGenerateEmbeddingsIntegration:
         embedding_dim = 512
         mock_model = MagicMock()
         mock_model.eval.return_value = mock_model
-        mock_preprocess = MagicMock(
-            side_effect=lambda img: real_torch.randn(3, 224, 224)
-        )
+        mock_preprocess = MagicMock(side_effect=lambda img: real_torch.randn(3, 224, 224))
         mock_open_clip.create_model_and_transforms.return_value = (
             mock_model,
             None,
@@ -230,9 +226,7 @@ class TestGenerateEmbeddingsIntegration:
 
         mock_model = MagicMock()
         mock_model.eval.return_value = mock_model
-        mock_preprocess = MagicMock(
-            side_effect=lambda img: real_torch.randn(3, 224, 224)
-        )
+        mock_preprocess = MagicMock(side_effect=lambda img: real_torch.randn(3, 224, 224))
         mock_open_clip.create_model_and_transforms.return_value = (
             mock_model,
             None,
@@ -271,9 +265,7 @@ class TestGenerateEmbeddingsIntegration:
 
         mock_model = MagicMock()
         mock_model.eval.return_value = mock_model
-        mock_preprocess = MagicMock(
-            side_effect=lambda img: real_torch.randn(3, 224, 224)
-        )
+        mock_preprocess = MagicMock(side_effect=lambda img: real_torch.randn(3, 224, 224))
         mock_open_clip.create_model_and_transforms.return_value = (
             mock_model,
             None,

@@ -197,7 +197,7 @@ async def detect_and_classify_all(file: UploadFile = File(...)):
     results = []
     for det in detector.detect(image, max_det=MAX_CARDS_PER_FRAME):
         x1, y1, x2, y2 = [int(c) for c in det["bbox"]]
-        crop = image[max(0, y1):y2, max(0, x1):x2]
+        crop = image[max(0, y1) : y2, max(0, x1) : x2]
         if crop.size == 0:
             continue
         crop = warp_detected_quad(image, det["quad"]) if det.get("quad") else normalize_card_crop(crop)

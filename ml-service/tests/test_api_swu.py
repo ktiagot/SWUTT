@@ -18,9 +18,15 @@ import pytest
 
 # Mock heavy ML dependencies before any imports that depend on them
 _modules_to_mock = [
-    "torch", "torch.nn", "torch.nn.functional", "torch.hub",
-    "torch.utils", "torch.utils.checkpoint",
-    "torchvision", "torchvision.models", "torchvision.transforms",
+    "torch",
+    "torch.nn",
+    "torch.nn.functional",
+    "torch.hub",
+    "torch.utils",
+    "torch.utils.checkpoint",
+    "torchvision",
+    "torchvision.models",
+    "torchvision.transforms",
     "open_clip",
 ]
 
@@ -39,6 +45,7 @@ import api_swu
 def _create_test_image_bytes():
     """Create a small valid PNG image as bytes for testing."""
     import cv2
+
     image = np.zeros((100, 100, 3), dtype=np.uint8)
     _, buffer = cv2.imencode(".png", image)
     return buffer.tobytes()
@@ -200,6 +207,7 @@ class TestDetectAndClassifyAll:
         )
 
         from swu_config import MAX_CARDS_PER_FRAME
+
         mock_detector.detect.assert_called_once()
         call_kwargs = mock_detector.detect.call_args
         assert call_kwargs[1]["max_det"] == MAX_CARDS_PER_FRAME
@@ -220,6 +228,7 @@ class TestDetectAndClassifyAll:
         )
 
         from swu_config import TOP_N_MATCHES
+
         mock_classifier.classify.assert_called_once()
         call_kwargs = mock_classifier.classify.call_args
         assert call_kwargs[1]["top_n"] == TOP_N_MATCHES
@@ -326,7 +335,13 @@ class TestClassifyEndpoint:
             {"bbox": [10.0, 20.0, 80.0, 90.0], "confidence": 0.9, "class_name": "card"},
         ]
         mock_classifier.classify.return_value = [
-            {"card_id": "SOR_001", "confidence": 0.95, "rank": 1, "meets_threshold": True, "card_data": {"name": "Vader"}},
+            {
+                "card_id": "SOR_001",
+                "confidence": 0.95,
+                "rank": 1,
+                "meets_threshold": True,
+                "card_data": {"name": "Vader"},
+            },
         ]
 
         image_bytes = _create_test_image_bytes()
@@ -352,8 +367,20 @@ class TestClassifyEndpoint:
             {"bbox": [10.0, 20.0, 80.0, 90.0], "confidence": 0.9, "class_name": "card"},
         ]
         mock_classifier.classify.return_value = [
-            {"card_id": "SOR_042", "confidence": 0.91, "rank": 1, "meets_threshold": True, "card_data": {"name": "Luke"}},
-            {"card_id": "SOR_007", "confidence": 0.72, "rank": 2, "meets_threshold": False, "card_data": {"name": "Leia"}},
+            {
+                "card_id": "SOR_042",
+                "confidence": 0.91,
+                "rank": 1,
+                "meets_threshold": True,
+                "card_data": {"name": "Luke"},
+            },
+            {
+                "card_id": "SOR_007",
+                "confidence": 0.72,
+                "rank": 2,
+                "meets_threshold": False,
+                "card_data": {"name": "Leia"},
+            },
         ]
 
         image_bytes = _create_test_image_bytes()

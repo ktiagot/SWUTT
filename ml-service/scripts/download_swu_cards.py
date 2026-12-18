@@ -141,10 +141,7 @@ def download_card_images(
 
         # Extract front image URL
         front_image_url = (
-            card.get("frontImageUrl")
-            or card.get("front_image_url")
-            or card.get("frontArt")
-            or card.get("image")
+            card.get("frontImageUrl") or card.get("front_image_url") or card.get("frontArt") or card.get("image")
         )
         if not front_image_url:
             logger.warning(f"Card {card_id} has no front image URL, skipping")
