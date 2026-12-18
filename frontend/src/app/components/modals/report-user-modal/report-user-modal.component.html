@@ -28,7 +28,7 @@
           <select
             id="reason"
             formControlName="reason"
-            class="mt-1 p-2 w-full border rounded-md shadow-sm bg-white text-black mb-2"
+            class="mt-1 p-2 w-full border rounded-md shadow-sm bg-base-100 text-base-content border-steel mb-2"
           >
             <option value="">{{ 'modals.reportUser.reasonPlaceholder' | translate }}</option>
             <option value="GRIEFING">{{ 'modals.reportUser.reasons.griefing' | translate }}</option>
@@ -44,7 +44,11 @@
           <label for="notes" class="block text-sm font-medium text-white text-left">{{
             'modals.reportUser.notesLabel' | translate
           }}</label>
-          <textarea id="notes" formControlName="notes" class="text-black w-full p-2"></textarea>
+          <textarea
+            id="notes"
+            formControlName="notes"
+            class="textarea textarea-bordered bg-base-100 w-full p-2"
+          ></textarea>
         </div>
       </div>
 

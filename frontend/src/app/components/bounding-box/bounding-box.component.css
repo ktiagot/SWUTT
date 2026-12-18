@@ -1,6 +1,6 @@
 .bounding-box {
   position: absolute;
-  border: 2px solid #c49a45;
+  border: 2px solid var(--holo);
   pointer-events: none; /* Ensure it doesn't interfere with clicks */
   transition: opacity 0.5s ease-out;
 }
@@ -15,8 +15,8 @@
 }
 
 .card-outline polygon {
-  fill: rgba(196, 154, 69, 0.12);
-  stroke: #c49a45;
+  fill: rgba(91, 149, 220, 0.12);
+  stroke: var(--holo);
   stroke-width: 2;
   stroke-linejoin: round;
 }

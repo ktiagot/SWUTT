@@ -29,7 +29,7 @@
         *ngIf="!card.sharedBy"
         type="button"
         class="share-btn btn btn-xs w-full mt-1 rounded-sm"
-        [class.btn-brass]="canShare(card)"
+        [class.btn-holo]="canShare(card)"
         [class.btn-plain]="!canShare(card)"
         [disabled]="!canShare(card)"
         (click)="onShare(card)"

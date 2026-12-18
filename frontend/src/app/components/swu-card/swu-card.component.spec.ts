@@ -108,31 +108,31 @@ describe('SwuCardComponent', () => {
 
   describe('aspect colors', () => {
     it('should return correct color for Heroism', () => {
-      expect(component.getAspectColor(SWUAspect.Heroism)).toBe('#2ECC71');
+      expect(component.getAspectColor(SWUAspect.Heroism)).toBe('#E8E4D8');
     });
 
     it('should return correct color for Villainy', () => {
-      expect(component.getAspectColor(SWUAspect.Villainy)).toBe('#8E44AD');
+      expect(component.getAspectColor(SWUAspect.Villainy)).toBe('#2A2B31');
     });
 
     it('should return correct color for Aggression', () => {
-      expect(component.getAspectColor(SWUAspect.Aggression)).toBe('#E74C3C');
+      expect(component.getAspectColor(SWUAspect.Aggression)).toBe('#D9364F');
     });
 
     it('should return correct color for Vigilance', () => {
-      expect(component.getAspectColor(SWUAspect.Vigilance)).toBe('#4A90E2');
+      expect(component.getAspectColor(SWUAspect.Vigilance)).toBe('#2F7FE0');
     });
 
     it('should return correct color for Command', () => {
-      expect(component.getAspectColor(SWUAspect.Command)).toBe('#7B68EE');
+      expect(component.getAspectColor(SWUAspect.Command)).toBe('#2EAA5C');
     });
 
     it('should return correct color for Cunning', () => {
-      expect(component.getAspectColor(SWUAspect.Cunning)).toBe('#F39C12');
+      expect(component.getAspectColor(SWUAspect.Cunning)).toBe('#E0B23A');
     });
 
     it('should return default color for unknown aspect', () => {
-      expect(component.getAspectColor('Unknown' as SWUAspect)).toBe('#666');
+      expect(component.getAspectColor('Unknown' as SWUAspect)).toBe('#8A94A3');
     });
   });
 

@@ -59,15 +59,11 @@
             >
               <div tabindex="0" role="button" class="flex flex-col h-full justify-center">
                 <p class="text-center">{{ player.name | titlecase }}</p>
-                <p class="text-center text-brass font-semibold">
+                <p class="text-center text-primary font-semibold">
                   {{ 'components.lifeTotal.damage' | translate }}: {{ player.lifeTotal }}
                 </p>
               </div>
-              <ul
-                *ngIf="editable"
-                tabindex="0"
-                class="dropdown-content menu popupColors rounded-box z-[1] w-52 shadow text-base-200"
-              >
+              <ul *ngIf="editable" tabindex="0" class="dropdown-content menu popupColors rounded-box z-[1] w-52 shadow">
                 <li class="relative group" *ngIf="editable">
                   <a
                     ><ng-icon class="mr-1 text-lg text-red-600" name="gameHearts"></ng-icon>

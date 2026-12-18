@@ -39,7 +39,7 @@ export class BarGraphComponent implements AfterViewInit {
       dataLabels: {
         enabled: false,
       },
-      colors: ['#020617'],
+      colors: ['#5b95dc'],
       plotOptions: {
         bar: {
           columnWidth: '40%',
@@ -55,7 +55,7 @@ export class BarGraphComponent implements AfterViewInit {
         },
         labels: {
           style: {
-            colors: '#616161',
+            colors: '#8a94a3',
             fontSize: '12px',
             fontFamily: 'inherit',
             fontWeight: 400,
@@ -66,7 +66,7 @@ export class BarGraphComponent implements AfterViewInit {
       yaxis: {
         labels: {
           style: {
-            colors: '#616161',
+            colors: '#8a94a3',
             fontSize: '12px',
             fontFamily: 'inherit',
             fontWeight: 400,
@@ -75,7 +75,7 @@ export class BarGraphComponent implements AfterViewInit {
       },
       grid: {
         show: true,
-        borderColor: '#dddddd',
+        borderColor: '#2a2e36',
         strokeDashArray: 5,
         xaxis: {
           lines: {

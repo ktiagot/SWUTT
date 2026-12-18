@@ -1,36 +1,36 @@
 /** @type {import('tailwindcss').Config} */
+// Visual identity "Holonet": cold near-black space, hairline borders and one
+// muted hologram-blue accent, after the official starwarsunlimited.com look
+// (#05060a background, #1a1c21 surfaces, translucent white lines), toned down.
 module.exports = {
-  content: ["./src/**/*.{html,ts}"],
-  safelist: [
-    'tooltip-top',
-    'tooltip-bottom',
-    'tooltip-left',
-    'tooltip-right',
-  ],
+  content: ['./src/**/*.{html,ts}'],
+  safelist: ['tooltip-top', 'tooltip-bottom', 'tooltip-left', 'tooltip-right'],
   theme: {
     extend: {
       fontFamily: {
         heading: ['"Barlow Condensed"', 'Barlow', 'sans-serif'],
-        body: ['Barlow', 'system-ui', 'sans-serif'],
+        body: ['Inter', 'system-ui', 'sans-serif'],
+        mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
       },
       borderRadius: {
-        DEFAULT: '3px',
-        md: '3px',
-        lg: '4px',
-        xl: '6px',
+        DEFAULT: '2px',
+        md: '2px',
+        lg: '3px',
+        xl: '4px',
       },
       colors: {
-        // SWU aspects
-        vigilance: '#3b82f6',
-        command: '#22c55e',
-        aggression: '#ef4444',
-        cunning: '#eab308',
-        heroism: '#f0f0f0',
-        villainy: '#1a1a2e',
-        // Cantina palette
-        brass: '#c49a45',
-        steel: '#6d8a96',
-        'cantina-dark': '#141311',
+        // SWU aspects (card colours, slightly muted)
+        vigilance: '#2f7fe0',
+        command: '#2eaa5c',
+        aggression: '#d9364f',
+        cunning: '#e0b23a',
+        heroism: '#e8e4d8',
+        villainy: '#2a2b31',
+        // Holonet palette
+        holo: '#5b95dc', // accent: hologram blue
+        steel: '#8a94a3', // secondary text, lines, icons
+        space: '#07080c', // page background
+        hairline: 'rgb(255 255 255 / 0.12)',
       },
       animation: {
         flipToHeads: 'flipToHeads 1.5s forwards',
@@ -48,34 +48,35 @@ module.exports = {
       },
     },
   },
-  plugins: [
-    require('daisyui')
-  ],
+  plugins: [require('daisyui')],
   daisyui: {
     themes: [
       {
         cantina: {
-          "primary": "#c49a45",
-          "primary-content": "#17130a",
-          "secondary": "#6d8a96",
-          "secondary-content": "#0f1416",
-          "accent": "#c49a45",
-          "neutral": "#242119",
-          "base-100": "#141311",
-          "base-200": "#1b1916",
-          "base-300": "#242119",
-          "base-content": "#e9e4d8",
-          "info": "#6d8a96",
-          "success": "#6f9a5a",
-          "warning": "#c49a45",
-          "error": "#b5503f",
-          "--rounded-box": "4px",
-          "--rounded-btn": "3px",
-          "--rounded-badge": "3px",
-          "--animation-btn": "0",
-          "--btn-focus-scale": "1",
+          primary: '#5b95dc',
+          'primary-content': '#04080f',
+          secondary: '#8a94a3',
+          'secondary-content': '#07080c',
+          accent: '#5b95dc',
+          'accent-content': '#04080f',
+          neutral: '#22252c',
+          'neutral-content': '#e4e7ec',
+          'base-100': '#07080c',
+          'base-200': '#101217',
+          'base-300': '#1a1c21',
+          'base-content': '#e4e7ec',
+          info: '#5b95dc',
+          success: '#3fae6b',
+          warning: '#d9a441',
+          error: '#d9485f',
+          '--rounded-box': '3px',
+          '--rounded-btn': '2px',
+          '--rounded-badge': '2px',
+          '--animation-btn': '0',
+          '--btn-focus-scale': '1',
+          '--border-btn': '1px',
         },
       },
     ],
   },
-}
+};

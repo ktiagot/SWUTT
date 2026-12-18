@@ -8,12 +8,13 @@
 }
 
 .tab-active {
-  background-color: white;
-  color: rgb(30, 41, 59);
+  background-color: rgba(91, 149, 220, 0.16);
+  color: var(--text);
+  box-shadow: inset 0 -2px 0 var(--holo);
 }
 
 .background {
-  background-color: #141311;
+  background-color: transparent;
   position: fixed;
   top: 0;
   left: 0;

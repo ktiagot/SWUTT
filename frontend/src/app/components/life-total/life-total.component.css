@@ -8,12 +8,12 @@
 }
 
 .dropZoneBorder {
-  border: 2px dashed #ccc;
+  border: 1px dashed var(--line-strong);
   border-radius: 8px;
 }
 
 .dropZone.cdk-drop-list-dragging {
-  background-color: #f0f8ff;
+  background-color: rgba(91, 149, 220, 0.12);
 }
 
 .subMenuLeft {

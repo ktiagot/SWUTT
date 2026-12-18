@@ -53,17 +53,16 @@
 
   <div class="absolute right-3.5 top-2">
     <div class="dropdown dropdown-end" [ngClass]="{ 'dropdown-bottom': !isBottomRow, 'dropdown-top': isBottomRow }">
-      <div tabindex="0" role="button" class="btn btn-xs bg-white">
+      <div tabindex="0" role="button" class="btn btn-xs btn-ghost border border-steel">
         <ng-icon name="bootstrapGearFill" class="text-gray-800"></ng-icon>
       </div>
-      <ul tabindex="0" class="dropdown-content menu popupColors rounded-box z-[1] w-60 p-2 shadow bg-white">
+      <ul tabindex="0" class="dropdown-content menu popupColors rounded-box z-[1] w-60 p-2 shadow">
         <li
           role="button"
           tabindex="0"
           (keydown.enter)="toggleFlip()"
           (keydown.space)="$event.preventDefault(); toggleFlip()"
           (click)="toggleFlip()"
-          class="text-base-200"
         >
           <a>{{ 'game.stream.flipVideo' | translate }}</a>
         </li>
@@ -74,7 +73,6 @@
           (keydown.enter)="kickPlayer(player.id)"
           (keydown.space)="$event.preventDefault(); kickPlayer(player.id)"
           (click)="kickPlayer(player.id)"
-          class="text-base-200"
         >
           <a>{{ 'game.stream.kick' | translate }} ({{ player.name }})</a>
         </li>
@@ -85,7 +83,6 @@
           (keydown.enter)="makeAdmin(player)"
           (keydown.space)="$event.preventDefault(); makeAdmin(player)"
           (click)="makeAdmin(player)"
-          class="text-base-200"
         >
           <a>{{ 'game.stream.makeAdmin' | translate }}</a>
         </li>
@@ -97,7 +94,6 @@
             (keydown.enter)="toggleMuteSelf()"
             (keydown.space)="$event.preventDefault(); toggleMuteSelf()"
             (click)="toggleMuteSelf()"
-            class="text-base-200"
           >
             <a>{{ isMutedSelf ? ('game.stream.unmuteMic' | translate) : ('game.stream.muteMic' | translate) }}</a>
           </li>
@@ -108,7 +104,6 @@
             (keydown.enter)="toggleVideo()"
             (keydown.space)="$event.preventDefault(); toggleVideo()"
             (click)="toggleVideo()"
-            class="text-base-200"
           >
             <a>{{ isVideoOff ? ('game.stream.turnOnVideo' | translate) : ('game.stream.turnOffVideo' | translate) }}</a>
           </li>
@@ -118,7 +113,6 @@
             (keydown.enter)="toggleImageSharing()"
             (keydown.space)="$event.preventDefault(); toggleImageSharing()"
             (click)="toggleImageSharing()"
-            class="text-base-200"
           >
             <a [appTooltip]="'tooltips.imageSharing' | translate" [tooltipDirection]="'left'" class="text-left">{{
               player.isSharingImages
@@ -126,7 +120,7 @@
                 : ('game.stream.notImprovingDetection' | translate)
             }}</a>
           </li>
-          <li class="text-base-200">
+          <li>
             <div>
               <label [attr.for]="'user-stream-field-66-' + player.id" class="block text-sm font-medium mb-1">{{
                 'game.stream.videoDevice' | translate
@@ -134,7 +128,7 @@
               <select
                 [id]="'user-stream-field-66-' + player.id"
                 (change)="onVideoDeviceChange($event)"
-                class="select select-bordered w-full max-w-xs bg-white"
+                class="select select-bordered w-full max-w-xs bg-base-100"
               >
                 <option
                   *ngFor="let device of videoInputDevices"
@@ -146,7 +140,7 @@
               </select>
             </div>
           </li>
-          <li class="text-base-200">
+          <li>
             <div>
               <label [attr.for]="'user-stream-field-78-' + player.id" class="block text-sm font-medium mb-1">{{
                 'game.stream.videoQuality' | translate
@@ -154,7 +148,7 @@
               <select
                 [id]="'user-stream-field-78-' + player.id"
                 (change)="onVideoQualityChange($event)"
-                class="select select-bordered w-full max-w-xs bg-white"
+                class="select select-bordered w-full max-w-xs bg-base-100"
               >
                 <option value="max" [selected]="videoQuality === 'max'">
                   {{ 'game.stream.bestQuality' | translate }}
@@ -176,7 +170,7 @@
               {{ 'game.stream.firefoxWarning' | translate }}
             </p>
           </li>
-          <li class="text-base-200 text-red-600">
+          <li class="text-error">
             <div>
               <label [attr.for]="'user-stream-field-97-' + player.id" class="block text-sm font-medium mb-1">{{
                 'game.stream.audioDevice' | translate
@@ -184,7 +178,7 @@
               <select
                 [id]="'user-stream-field-97-' + player.id"
                 (change)="onAudioDeviceChange($event)"
-                class="select select-bordered w-full max-w-xs bg-white"
+                class="select select-bordered w-full max-w-xs bg-base-100"
               >
                 <option
                   *ngFor="let device of audioInputDevices"
@@ -207,7 +201,6 @@
             (keydown.enter)="muteRemoteUser()"
             (keydown.space)="$event.preventDefault(); muteRemoteUser()"
             (click)="muteRemoteUser()"
-            class="text-base-200"
           >
             <a>{{ 'game.stream.mutePlayer' | translate }}</a>
           </li>
@@ -218,7 +211,6 @@
             (keydown.enter)="unmuteRemoteUser()"
             (keydown.space)="$event.preventDefault(); unmuteRemoteUser()"
             (click)="unmuteRemoteUser()"
-            class="text-base-200"
           >
             <a>{{ 'game.stream.unmutePlayer' | translate }}</a>
           </li>
@@ -229,7 +221,6 @@
             (keydown.enter)="player.reactionsMuted = true"
             (keydown.space)="$event.preventDefault(); player.reactionsMuted = true"
             (click)="player.reactionsMuted = true"
-            class="text-base-200"
           >
             <a>{{ 'game.stream.muteReactions' | translate }}</a>
           </li>
@@ -240,11 +231,10 @@
             (keydown.enter)="player.reactionsMuted = false"
             (keydown.space)="$event.preventDefault(); player.reactionsMuted = false"
             (click)="player.reactionsMuted = false"
-            class="text-base-200"
           >
             <a>{{ 'game.stream.unmuteReactions' | translate }}</a>
           </li>
-          <li class="text-base-200">
+          <li>
             <div class="flex items-center">
               <label [attr.for]="'user-stream-field-126-' + player.id" class="block text-sm font-medium mb-1 mr-2">{{
                 'game.stream.micVolume' | translate

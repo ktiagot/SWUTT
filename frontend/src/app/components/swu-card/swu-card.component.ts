@@ -75,14 +75,14 @@ export class SwuCardComponent {
 
   getAspectColor(aspect: SWUAspect): string {
     const aspectColors: Record<SWUAspect, string> = {
-      [SWUAspect.Vigilance]: '#4A90E2',
-      [SWUAspect.Command]: '#7B68EE',
-      [SWUAspect.Aggression]: '#E74C3C',
-      [SWUAspect.Cunning]: '#F39C12',
-      [SWUAspect.Heroism]: '#2ECC71',
-      [SWUAspect.Villainy]: '#8E44AD',
+      [SWUAspect.Vigilance]: '#2F7FE0',
+      [SWUAspect.Command]: '#2EAA5C',
+      [SWUAspect.Aggression]: '#D9364F',
+      [SWUAspect.Cunning]: '#E0B23A',
+      [SWUAspect.Heroism]: '#E8E4D8',
+      [SWUAspect.Villainy]: '#2A2B31',
     };
-    return aspectColors[aspect] || '#666';
+    return aspectColors[aspect] || '#8A94A3';
   }
 
   getCardTypeIcon(type: SWUCardType): string {

@@ -1,5 +1,7 @@
-/* Cantina SWU - Global Styles
-   Flat, matte surfaces. One accent (brass), one neutral (steel). No glows. */
+/* Cantina SWU — global styles ("Holonet")
+   Cold near-black space, faint starfield, hairline borders, one muted
+   hologram-blue accent. Cut corners on primary actions and framed panels,
+   small monospaced uppercase labels — after the official SWU site, quieter. */
 @import 'animate.css';
 
 @tailwind base;
@@ -7,10 +9,46 @@
 @tailwind utilities;
 
 @layer base {
+  :root {
+    --space: #07080c;
+    --surface: #101217;
+    --surface-2: #1a1c21;
+    --line: rgb(255 255 255 / 0.12);
+    --line-strong: rgb(255 255 255 / 0.22);
+    --text: #e4e7ec;
+    --text-muted: #8a94a3;
+    --holo: #5b95dc;
+    --holo-hover: #74a7e6;
+    --chamfer: 10px;
+  }
+
   body {
-    background-color: #141311;
-    color: #e9e4d8;
-    font-family: 'Barlow', system-ui, sans-serif;
+    background-color: var(--space);
+    /* Faint starfield + soft nebula glow at the top, fixed behind the content */
+    background-image:
+      radial-gradient(1px 1px at 12% 18%, rgb(255 255 255 / 0.35), transparent 60%),
+      radial-gradient(1px 1px at 72% 12%, rgb(255 255 255 / 0.25), transparent 60%),
+      radial-gradient(1px 1px at 38% 62%, rgb(255 255 255 / 0.2), transparent 60%),
+      radial-gradient(1px 1px at 86% 54%, rgb(255 255 255 / 0.3), transparent 60%),
+      radial-gradient(1px 1px at 22% 84%, rgb(255 255 255 / 0.2), transparent 60%),
+      radial-gradient(1px 1px at 58% 88%, rgb(255 255 255 / 0.25), transparent 60%),
+      radial-gradient(1.5px 1.5px at 92% 82%, rgb(170 200 255 / 0.3), transparent 60%),
+      radial-gradient(1.5px 1.5px at 6% 46%, rgb(170 200 255 / 0.25), transparent 60%),
+      radial-gradient(ellipse 80% 50% at 50% -10%, rgb(91 149 220 / 0.08), transparent 70%);
+    background-attachment: fixed;
+    background-size:
+      420px 420px,
+      520px 520px,
+      380px 380px,
+      610px 610px,
+      470px 470px,
+      560px 560px,
+      700px 700px,
+      650px 650px,
+      100% 100%;
+    color: var(--text);
+    font-family: 'Inter', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
   }
 
   h1,
@@ -19,31 +57,81 @@
     font-family: 'Barlow Condensed', 'Barlow', sans-serif;
     letter-spacing: 0.02em;
   }
+
+  ::selection {
+    background: rgb(91 149 220 / 0.35);
+    color: #fff;
+  }
+
+  /* Quiet scrollbars */
+  * {
+    scrollbar-color: #2a2e36 transparent;
+    scrollbar-width: thin;
+  }
 }
 
 @layer components {
-  /* Primary action: solid brass */
-  .btn-brass,
-  .btn.btn-brass {
+  /* Small monospaced uppercase label (eyebrows, table heads, tags) */
+  .label-mono {
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+
+  /* Cut-corner frame, like the SWU logo plate */
+  .chamfer {
+    clip-path: polygon(
+      var(--chamfer) 0,
+      calc(100% - var(--chamfer)) 0,
+      100% var(--chamfer),
+      100% calc(100% - var(--chamfer)),
+      calc(100% - var(--chamfer)) 100%,
+      var(--chamfer) 100%,
+      0 calc(100% - var(--chamfer)),
+      0 var(--chamfer)
+    );
+  }
+
+  /* Framed panel: surface + hairline border */
+  .panel {
+    background-color: rgb(16 18 23 / 0.85);
+    border: 1px solid var(--line);
+    backdrop-filter: blur(2px);
+  }
+
+  /* Primary action: solid hologram blue, cut corners */
+  .btn-holo,
+  .btn.btn-holo {
+    --chamfer: 7px;
     cursor: pointer;
-    background-color: #c49a45;
-    color: #17130a;
-    border: 1px solid #c49a45;
+    background-color: var(--holo);
+    color: #04080f;
+    border: 1px solid var(--holo);
     font-weight: 600;
+    clip-path: polygon(
+      var(--chamfer) 0,
+      100% 0,
+      100% calc(100% - var(--chamfer)),
+      calc(100% - var(--chamfer)) 100%,
+      0 100%,
+      0 var(--chamfer)
+    );
     transition:
       background-color 120ms ease,
       border-color 120ms ease;
   }
-  .btn-brass:hover,
-  .btn.btn-brass:hover {
-    background-color: #d3aa57;
-    border-color: #d3aa57;
+  .btn-holo:hover,
+  .btn.btn-holo:hover {
+    background-color: var(--holo-hover);
+    border-color: var(--holo-hover);
   }
-  .btn-brass:disabled,
-  .btn.btn-brass:disabled {
-    background-color: #3a3326;
-    border-color: #3a3326;
-    color: #7d7461;
+  .btn-holo:disabled,
+  .btn.btn-holo:disabled {
+    background-color: #1d2430;
+    border-color: #1d2430;
+    color: #5c6675;
     cursor: not-allowed;
   }
 
@@ -52,16 +140,16 @@
   .btn.btn-plain {
     cursor: pointer;
     background-color: transparent;
-    color: #e9e4d8;
-    border: 1px solid #4a4436;
+    color: var(--text);
+    border: 1px solid var(--line-strong);
     transition:
       background-color 120ms ease,
       border-color 120ms ease;
   }
   .btn-plain:hover,
   .btn.btn-plain:hover {
-    background-color: #242119;
-    border-color: #6b6350;
+    background-color: rgb(255 255 255 / 0.04);
+    border-color: rgb(91 149 220 / 0.6);
   }
 
   /* Generic action button used across game UI */
@@ -70,66 +158,67 @@
     transition:
       background-color 120ms ease,
       border-color 120ms ease;
-    background-color: #1b1916;
-    border: 1px solid #38332a;
+    background-color: var(--surface);
+    border: 1px solid var(--line);
   }
   .btn-action:hover {
-    background-color: #242119;
-    border-color: #6b6350;
+    background-color: var(--surface-2);
+    border-color: rgb(91 149 220 / 0.5);
   }
 }
 
 /* Camera tiles */
 .camera-container {
-  border: 1px solid #2a261e;
+  border: 1px solid var(--line);
   transition:
     border-color 0.2s ease,
     background-color 2s ease-in-out;
 }
 .camera-container.camera-local {
-  border-color: #6b6350;
+  border-color: rgb(91 149 220 / 0.45);
 }
 
 /* Legacy utility classes kept for existing component compatibility */
 .bgDay {
-  background-color: #1b1916;
+  background-color: var(--surface);
 }
 .bgDayLight {
-  background-color: #242119;
+  background-color: var(--surface-2);
 }
 .bgTransition {
   transition: background-color 2s ease-in-out;
 }
 
 .button {
-  background-color: #1b1916;
-  border: 1px solid #38332a;
+  background-color: var(--surface);
+  border: 1px solid var(--line);
 }
 .button:hover {
-  background-color: #242119;
-  border-color: #6b6350;
+  background-color: var(--surface-2);
+  border-color: rgb(91 149 220 / 0.5);
 }
 .button:active {
-  background-color: #141311;
+  background-color: var(--space);
 }
 
 .buttonOutlineBorderMuted {
-  border: 1px solid #38332a;
+  border: 1px solid var(--line);
 }
 
 .btn-warning {
-  border-color: #c49a45;
-  color: #c49a45;
+  border-color: #d9a441;
+  color: #d9a441;
 }
 
+/* Dropdowns and popovers */
 .popupColors {
-  background-color: #1b1916;
-  color: #e9e4d8;
-  border-color: #38332a;
+  background-color: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--line);
 }
 
 .text-pop {
-  color: #c49a45;
+  color: var(--holo);
 }
 
 .text-shadow {
