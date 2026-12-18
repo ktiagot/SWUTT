@@ -67,6 +67,15 @@
           <a>{{ 'game.stream.flipVideo' | translate }}</a>
         </li>
         <li
+          role="button"
+          tabindex="0"
+          (keydown.enter)="toggleRotate()"
+          (keydown.space)="$event.preventDefault(); toggleRotate()"
+          (click)="toggleRotate()"
+        >
+          <a [class.active]="cameraRotated">{{ 'game.stream.rotateVideo' | translate }}</a>
+        </li>
+        <li
           *ngIf="!localStream && gameService.room.allowPlayerKicking"
           role="button"
           tabindex="0"

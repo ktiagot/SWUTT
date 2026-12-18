@@ -74,7 +74,8 @@
       "text": "Loading"
     },
     "stream": {
-      "flipVideo": "Flip Video",
+      "flipVideo": "Mirror video",
+      "rotateVideo": "Rotate video 180° (cards upright)",
       "kick": "Kick",
       "makeAdmin": "Make admin",
       "muteMic": "Mute Mic",

@@ -84,6 +84,8 @@ export class UserStreamComponent implements OnDestroy, AfterViewInit {
   isVideoOff: boolean = false;
   loadingCardIdentification: boolean = false;
   boundingBox: any;
+  /** Video shown upside down (180°); saved for the local camera. */
+  cameraRotated: boolean = false;
 
   constructor(
     private webRTC: WebRTCService,
@@ -153,6 +155,8 @@ export class UserStreamComponent implements OnDestroy, AfterViewInit {
         // Initialize local stream with selected devices
         this.initLocalStream();
       });
+
+      this.cameraRotated = this.localStorageService.cameraRotated;
     }
 
     this.setFlip();
@@ -323,12 +327,32 @@ export class UserStreamComponent implements OnDestroy, AfterViewInit {
     });
   };
 
+  /**
+   * Display orientation of this stream (local to this viewer). Mirror and 180°
+   * rotation combine into one scale(sx, sy); captureScale() applies the same to
+   * the frame sent for recognition so clicks and outlines stay aligned.
+   */
+  private orientationScale(): { sx: number; sy: number } {
+    const rotate = this.cameraRotated ? -1 : 1;
+    return { sx: (this.player.cameraFlipped ? -1 : 1) * rotate, sy: rotate };
+  }
+
   setFlip() {
-    this.video.nativeElement.style.transform = this.player.cameraFlipped ? 'scaleX(-1)' : 'scaleX(1)';
+    const { sx, sy } = this.orientationScale();
+    this.video.nativeElement.style.transform = `scale(${sx}, ${sy})`;
   }
 
   toggleFlip(): void {
     this.player.cameraFlipped = !this.player.cameraFlipped;
+    this.setFlip();
+  }
+
+  /** Turn the video upside down (webcam pointed at the table from the opponent's side). */
+  toggleRotate(): void {
+    this.cameraRotated = !this.cameraRotated;
+    if (this.localStream) {
+      this.localStorageService.setCameraRotated(this.cameraRotated);
+    }
     this.setFlip();
   }
 
@@ -432,12 +456,10 @@ export class UserStreamComponent implements OnDestroy, AfterViewInit {
     const context = canvas.getContext('2d');
 
     if (context) {
-      // Check if the camera is flipped and apply the necessary transformation
-      if (this.player.cameraFlipped) {
-        // Flip the canvas horizontally based on the flipped state
-        context.scale(-1, 1); // Flip only X axis
-        context.translate(-canvas.width, 0); // Move the context back to the origin after flipping
-      }
+      // Capture the frame as displayed (mirror / 180° rotation)
+      const { sx, sy } = this.orientationScale();
+      context.translate(sx < 0 ? canvas.width : 0, sy < 0 ? canvas.height : 0);
+      context.scale(sx, sy);
 
       // Draw the current frame of the video onto the canvas
       context.drawImage(videoElement, 0, 0, canvas.width, canvas.height);

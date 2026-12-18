@@ -23,11 +23,21 @@ export class LocalStorageService {
   private readonly USER_EMAIL = 'userEmail';
   private readonly PUBLIC_GAME = 'publicGame';
   private readonly ALLOW_SPECTATORS = 'allowSpectators';
+  private readonly CAMERA_ROTATED = 'cameraRotated';
 
   private userInteractedWithSite: boolean = false;
 
   get playerName() {
     return this.getItem(this.PLAYER_NAME);
+  }
+
+  /** Local camera shown rotated 180° (cards upright for the player). */
+  get cameraRotated(): boolean {
+    return this.getItem(this.CAMERA_ROTATED) === 'true';
+  }
+
+  setCameraRotated(rotated: boolean) {
+    this.setItem(this.CAMERA_ROTATED, String(rotated));
   }
 
   get seenImages() {

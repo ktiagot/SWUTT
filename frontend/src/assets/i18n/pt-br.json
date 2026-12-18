@@ -74,7 +74,8 @@
       "text": "Carregando"
     },
     "stream": {
-      "flipVideo": "Inverter Vídeo",
+      "flipVideo": "Espelhar vídeo",
+      "rotateVideo": "Girar vídeo 180° (cartas de pé)",
       "kick": "Expulsar",
       "makeAdmin": "Tornar admin",
       "muteMic": "Silenciar Microfone",
