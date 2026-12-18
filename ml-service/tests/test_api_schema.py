@@ -50,8 +50,6 @@ REQUIRED_TOP_LEVEL_FIELDS = {
     "bbox",
     "processing_time_ms",
     "method",
-    "ocr_text",
-    "ocr_candidates",
 }
 
 REQUIRED_MATCH_FIELDS = {
@@ -79,37 +77,11 @@ def client():
             api_swu.detector = mock_detector
             api_swu.classifier = mock_classifier
             api_swu.embedding_store = mock_store
-            api_swu.ocr_pipeline = None
             yield test_client, mock_detector, mock_classifier
 
     api_swu.detector = None
     api_swu.classifier = None
     api_swu.embedding_store = None
-    api_swu.ocr_pipeline = None
-
-
-@pytest.fixture
-def ocr_client():
-    """Create a TestClient with mocked detector, classifier, and OCR pipeline."""
-    mock_detector = MagicMock()
-    mock_classifier = MagicMock()
-    mock_store = MagicMock()
-    mock_store.is_available = True
-    mock_store.num_cards = 100
-    mock_ocr_pipeline = MagicMock()
-
-    with patch.object(api_swu, "startup_event", return_value=None):
-        with TestClient(api_swu.app, raise_server_exceptions=False) as test_client:
-            api_swu.detector = mock_detector
-            api_swu.classifier = mock_classifier
-            api_swu.embedding_store = mock_store
-            api_swu.ocr_pipeline = mock_ocr_pipeline
-            yield test_client, mock_detector, mock_classifier, mock_ocr_pipeline
-
-    api_swu.detector = None
-    api_swu.classifier = None
-    api_swu.embedding_store = None
-    api_swu.ocr_pipeline = None
 
 
 class TestClassifyResponseSchemaBackwardCompat:
@@ -149,49 +121,6 @@ class TestClassifyResponseSchemaBackwardCompat:
         assert not bbox_missing, f"Missing bbox fields: {bbox_missing}"
 
         # Each match has all required sub-fields
-        for i, match in enumerate(data["top_matches"]):
-            match_missing = REQUIRED_MATCH_FIELDS - set(match.keys())
-            assert not match_missing, f"Match[{i}] missing fields: {match_missing}"
-
-    def test_ocr_path_has_all_required_fields(self, ocr_client):
-        """OCR pipeline response must include every field from Req 4.1."""
-        test_client, mock_detector, _, mock_ocr_pipeline = ocr_client
-
-        mock_detector.detect.return_value = [
-            {"bbox": [5.0, 10.0, 75.0, 85.0], "confidence": 0.91, "class_name": "card"},
-        ]
-
-        mock_result = MagicMock()
-        mock_result.card_id = "uuid-abc"
-        mock_result.card_data = {"id": "uuid-abc", "name": "Darth Vader"}
-        mock_result.confidence = 0.95
-        mock_result.method = "ocr_tiebreak"
-        mock_result.ocr_text = "Darth Vader"
-        mock_result.candidates = [
-            {"card": {"id": "uuid-abc", "name": "Darth Vader", "subtitle": "Dark Lord"}, "similarity": 0.95},
-            {"card": {"id": "uuid-def", "name": "Darth Vader", "subtitle": "Sith Lord"}, "similarity": 0.82},
-        ]
-        mock_ocr_pipeline.recognize.return_value = mock_result
-
-        image_bytes = _create_test_image_bytes()
-        response = test_client.post(
-            "/classify",
-            files={"file": ("card.png", image_bytes, "image/png")},
-            data={"x": "0.5", "y": "0.5"},
-        )
-
-        assert response.status_code == 200
-        data = response.json()
-
-        # All top-level fields present
-        missing = REQUIRED_TOP_LEVEL_FIELDS - set(data.keys())
-        assert not missing, f"Missing top-level fields: {missing}"
-
-        # bbox has x1, y1, x2, y2
-        bbox_missing = REQUIRED_BBOX_FIELDS - set(data["bbox"].keys())
-        assert not bbox_missing, f"Missing bbox fields: {bbox_missing}"
-
-        # top_matches has required sub-fields
         for i, match in enumerate(data["top_matches"]):
             match_missing = REQUIRED_MATCH_FIELDS - set(match.keys())
             assert not match_missing, f"Match[{i}] missing fields: {match_missing}"
@@ -277,8 +206,6 @@ class TestClassifyResponseTypes:
         assert isinstance(data["bbox"], dict)
         assert isinstance(data["processing_time_ms"], (int, float))
         assert isinstance(data["method"], str)
-        assert isinstance(data["ocr_text"], (str, type(None)))
-        assert isinstance(data["ocr_candidates"], (list, type(None)))
 
         # bbox sub-field types
         for key in ("x1", "y1", "x2", "y2"):
@@ -314,8 +241,6 @@ class TestClassifyResponseTypes:
         assert isinstance(data["bbox"], dict)
         assert isinstance(data["processing_time_ms"], (int, float))
         assert isinstance(data["method"], str)
-        assert data["ocr_text"] is None
-        assert data["ocr_candidates"] is None
 
 
 class TestCosineSimilarityBounds:
@@ -375,42 +300,6 @@ class TestCosineSimilarityBounds:
 
         data = response.json()
         assert data["classification_confidence"] == 0.0
-
-    def test_ocr_path_confidence_in_range(self, ocr_client):
-        """OCR pipeline path also produces confidence in [0.0, 1.0]."""
-        test_client, mock_detector, _, mock_ocr_pipeline = ocr_client
-
-        mock_detector.detect.return_value = [
-            {"bbox": [10.0, 20.0, 80.0, 90.0], "confidence": 0.9, "class_name": "card"},
-        ]
-
-        mock_result = MagicMock()
-        mock_result.card_id = "uuid-123"
-        mock_result.card_data = {"id": "uuid-123", "name": "Test Card"}
-        mock_result.confidence = 0.87
-        mock_result.method = "ocr_tiebreak"
-        mock_result.ocr_text = "Test Card"
-        mock_result.candidates = [
-            {"card": {"id": "uuid-123", "name": "Test Card", "subtitle": "A"}, "similarity": 0.87},
-            {"card": {"id": "uuid-456", "name": "Test Card", "subtitle": "B"}, "similarity": 0.63},
-        ]
-        mock_ocr_pipeline.recognize.return_value = mock_result
-
-        image_bytes = _create_test_image_bytes()
-        response = test_client.post(
-            "/classify",
-            files={"file": ("card.png", image_bytes, "image/png")},
-            data={"x": "0.5", "y": "0.5"},
-        )
-
-        data = response.json()
-
-        assert 0.0 <= data["classification_confidence"] <= 1.0
-        for i, match in enumerate(data["top_matches"]):
-            assert 0.0 <= match["confidence"] <= 1.0, (
-                f"top_matches[{i}].confidence {match['confidence']} not in [0.0, 1.0]"
-            )
-
 
 class TestProcessingTimeMs:
     """Verify processing_time_ms accounts for full endpoint logic including classification.

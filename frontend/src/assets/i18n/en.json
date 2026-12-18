@@ -426,14 +426,12 @@
     "failed": "Could not identify a card at that position",
     "card": "Card",
     "method": "Method",
-    "ocrText": "OCR text",
     "confidence": "Confidence",
     "time": "Processing time",
     "otherMatches": "Other matches",
     "methods": {
-      "ocr_exact": "Title read by OCR (exact match)",
-      "ocr_tiebreak": "OCR candidates ranked by image similarity",
-      "embedding_fallback": "Recognized by artwork"
+      "artwork": "Recognized by artwork",
+      "artwork_verified": "Recognized by artwork, confirmed by feature matching"
     }
   },
   "errors": {

@@ -16,6 +16,12 @@ import PIL.Image  # noqa: F401
 
 
 import pytest
+from hypothesis import settings
+
+# Property tests run CLIP/OpenCV on CPU; per-example timing varies with machine
+# load, so Hypothesis' 200 ms deadline only produces flaky failures.
+settings.register_profile("default", deadline=None)
+settings.load_profile("default")
 
 
 @pytest.fixture(autouse=True)
@@ -25,7 +31,7 @@ def _isolate_api_globals(monkeypatch):
     api_swu registers its real model-loading startup handler on the FastAPI app
     at import time, so patching startup_event has no effect. Drop the
     registered handlers and reset the model globals so TestClient never loads
-    real CLIP/YOLO/EasyOCR models (slow, and it leaks a real OCR pipeline).
+    real CLIP/FastSAM models (slow).
     """
     try:
         import api_swu
@@ -34,6 +40,5 @@ def _isolate_api_globals(monkeypatch):
         return
 
     monkeypatch.setattr(api_swu.app.router, "on_startup", [])
-    monkeypatch.setattr(api_swu, "ocr_pipeline", None)
     monkeypatch.setattr(api_swu, "segmenter", None)
     yield

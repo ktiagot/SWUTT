@@ -26,12 +26,8 @@
         <dd class="font-semibold">{{ topMatchName }}@if (topMatchSubtitle) { — {{ topMatchSubtitle }}}</dd>
 
         <dt class="text-base-content/60">{{ 'aiTest.method' | translate }}</dt>
-        <dd>{{ 'aiTest.methods.' + (result.method || 'embedding_fallback') | translate }}</dd>
+        <dd>{{ 'aiTest.methods.' + (result.method || 'artwork') | translate }}</dd>
 
-        @if (result.ocr_text) {
-          <dt class="text-base-content/60">{{ 'aiTest.ocrText' | translate }}</dt>
-          <dd>{{ result.ocr_text }}</dd>
-        }
 
         <dt class="text-base-content/60">{{ 'aiTest.confidence' | translate }}</dt>
         <dd>{{ result.classification_confidence * 100 | number: '1.0-1' }}%</dd>

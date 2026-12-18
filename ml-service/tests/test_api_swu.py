@@ -332,7 +332,7 @@ class TestClassifyEndpoint:
         response = test_client.post(
             "/classify",
             files={"file": ("test.png", image_bytes, "image/png")},
-            data={"x": "50.0", "y": "50.0"},
+            data={"x": "0.5", "y": "0.5"},
         )
 
         assert response.status_code == 200
@@ -359,7 +359,7 @@ class TestClassifyEndpoint:
         response = test_client.post(
             "/classify",
             files={"file": ("test.png", image_bytes, "image/png")},
-            data={"x": "45.0", "y": "55.0"},
+            data={"x": "0.45", "y": "0.55"},
         )
 
         data = response.json()
@@ -378,15 +378,16 @@ class TestClassifyEndpoint:
             assert isinstance(match["card_data"], dict)
 
     def test_classify_no_detections_returns_none_detection(self, client):
-        """When no cards detected, detected_card_id should be None and top_matches empty."""
-        test_client, mock_detector, _ = client
+        """When no card is recognised, detected_card_id should be None and top_matches empty."""
+        test_client, mock_detector, mock_classifier = client
         mock_detector.detect.return_value = []
+        mock_classifier.classify.return_value = []
 
         image_bytes = _create_test_image_bytes()
         response = test_client.post(
             "/classify",
             files={"file": ("test.png", image_bytes, "image/png")},
-            data={"x": "50.0", "y": "50.0"},
+            data={"x": "0.5", "y": "0.5"},
         )
 
         assert response.status_code == 200
@@ -403,7 +404,7 @@ class TestClassifyEndpoint:
         response = test_client.post(
             "/classify",
             files={"file": ("test.png", image_bytes, "image/png")},
-            data={"x": "50.0", "y": "50.0"},
+            data={"x": "0.5", "y": "0.5"},
         )
 
         assert response.status_code == 503
@@ -419,7 +420,7 @@ class TestClassifyEndpoint:
         response = test_client.post(
             "/classify",
             files={"file": ("test.png", image_bytes, "image/png")},
-            data={"x": "50.0", "y": "50.0"},
+            data={"x": "0.5", "y": "0.5"},
         )
 
         assert response.status_code == 503
@@ -444,14 +445,12 @@ class TestClassifyEndpoint:
         response = test_client.post(
             "/classify",
             files={"file": ("test.png", image_bytes, "image/png")},
-            data={"x": "50.0", "y": "50.0"},
+            data={"x": "0.5", "y": "0.5"},
         )
 
         assert response.status_code == 200
         data = response.json()
-        assert data["method"] == "embedding_fallback"
-        assert data["ocr_text"] is None
-        assert data["ocr_candidates"] is None
+        assert data["method"] in ("artwork", "artwork_verified")
 
     def test_classify_embedding_fallback_preserves_legacy_fields(self, client):
         """Embedding-only path must preserve all legacy response fields.
@@ -471,7 +470,7 @@ class TestClassifyEndpoint:
         response = test_client.post(
             "/classify",
             files={"file": ("test.png", image_bytes, "image/png")},
-            data={"x": "50.0", "y": "50.0"},
+            data={"x": "0.5", "y": "0.5"},
         )
 
         assert response.status_code == 200
@@ -485,8 +484,6 @@ class TestClassifyEndpoint:
         assert "processing_time_ms" in data
         # New fields must also be present
         assert "method" in data
-        assert "ocr_text" in data
-        assert "ocr_candidates" in data
 
     def test_classify_no_detections_includes_new_fields(self, client):
         """When no detections and no OCR pipeline, response still has method/ocr fields.
@@ -508,174 +505,7 @@ class TestClassifyEndpoint:
 
         assert response.status_code == 200
         data = response.json()
-        assert data["method"] == "embedding_fallback"
-        assert data["ocr_text"] is None
-        assert data["ocr_candidates"] is None
-
-
-class TestClassifyOCRResponse:
-    """Tests for POST /classify response when OCR pipeline is used.
-
-    **Validates: Requirements 7.1, 7.2, 7.3, 7.4**
-    """
-
-    @pytest.fixture
-    def ocr_client(self):
-        """Create a TestClient with mocked detector, classifier, and OCR pipeline."""
-        mock_detector = MagicMock()
-        mock_classifier = MagicMock()
-        mock_classifier.is_available = True
-        mock_store = MagicMock()
-        mock_store.is_available = True
-        mock_store.num_cards = 100
-        mock_ocr_pipeline = MagicMock()
-
-        with patch.object(api_swu, "startup_event", return_value=None):
-            with TestClient(api_swu.app, raise_server_exceptions=False) as test_client:
-                api_swu.detector = mock_detector
-                api_swu.classifier = mock_classifier
-                api_swu.embedding_store = mock_store
-                api_swu.ocr_pipeline = mock_ocr_pipeline
-                yield test_client, mock_detector, mock_classifier, mock_ocr_pipeline
-
-        api_swu.detector = None
-        api_swu.classifier = None
-        api_swu.embedding_store = None
-        api_swu.ocr_pipeline = None
-
-    def test_ocr_exact_match_sets_method_and_ocr_text(self, ocr_client):
-        """OCR exact match should set method='ocr_exact' and include ocr_text.
-
-        **Validates: Requirements 7.1, 7.2**
-        """
-        test_client, mock_detector, _, mock_ocr_pipeline = ocr_client
-
-        mock_detector.detect.return_value = [
-            {"bbox": [10.0, 20.0, 80.0, 90.0], "confidence": 0.9, "class_name": "card"},
-        ]
-
-        # Create a mock RecognitionResult for ocr_exact
-        mock_result = MagicMock()
-        mock_result.card_id = "uuid-123"
-        mock_result.card_data = {"id": "uuid-123", "name": "Darth Vader", "subtitle": "Dark Lord of the Sith"}
-        mock_result.confidence = 1.0
-        mock_result.method = "ocr_exact"
-        mock_result.ocr_text = "Darth Vader"
-        mock_result.candidates = None
-        mock_ocr_pipeline.recognize.return_value = mock_result
-
-        image_bytes = _create_test_image_bytes()
-        response = test_client.post(
-            "/classify",
-            files={"file": ("test.png", image_bytes, "image/png")},
-            data={"x": "50.0", "y": "50.0"},
-        )
-
-        assert response.status_code == 200
-        data = response.json()
-        assert data["method"] == "ocr_exact"
-        assert data["ocr_text"] == "Darth Vader"
-        assert data["ocr_candidates"] is None
-        # Legacy fields preserved
-        assert data["detected_card_id"] == "uuid-123"
-        assert data["detection_confidence"] == 0.9
-        assert data["classification_confidence"] == 1.0
-        assert "top_matches" in data
-        assert "bbox" in data
-        assert "processing_time_ms" in data
-
-    def test_ocr_tiebreak_includes_candidates(self, ocr_client):
-        """OCR tiebreak should set method='ocr_tiebreak' with non-empty ocr_candidates.
-
-        **Validates: Requirements 7.1, 7.2, 7.3**
-        """
-        test_client, mock_detector, _, mock_ocr_pipeline = ocr_client
-
-        mock_detector.detect.return_value = [
-            {"bbox": [10.0, 20.0, 80.0, 90.0], "confidence": 0.9, "class_name": "card"},
-        ]
-
-        # Create a mock RecognitionResult for ocr_tiebreak
-        mock_result = MagicMock()
-        mock_result.card_id = "uuid-123"
-        mock_result.card_data = {"id": "uuid-123", "name": "Luke Skywalker", "subtitle": "Faithful Friend"}
-        mock_result.confidence = 0.92
-        mock_result.method = "ocr_tiebreak"
-        mock_result.ocr_text = "Luke Skywalker"
-        mock_result.candidates = [
-            {"card": {"id": "uuid-123", "name": "Luke Skywalker", "subtitle": "Faithful Friend"}, "similarity": 0.92},
-            {"card": {"id": "uuid-456", "name": "Luke Skywalker", "subtitle": "Jedi Knight"}, "similarity": 0.78},
-        ]
-        mock_ocr_pipeline.recognize.return_value = mock_result
-
-        image_bytes = _create_test_image_bytes()
-        response = test_client.post(
-            "/classify",
-            files={"file": ("test.png", image_bytes, "image/png")},
-            data={"x": "50.0", "y": "50.0"},
-        )
-
-        assert response.status_code == 200
-        data = response.json()
-        assert data["method"] == "ocr_tiebreak"
-        assert data["ocr_text"] == "Luke Skywalker"
-        # ocr_candidates must be non-empty list with correct fields
-        assert data["ocr_candidates"] is not None
-        assert len(data["ocr_candidates"]) == 2
-        for candidate in data["ocr_candidates"]:
-            assert "card_id" in candidate
-            assert "name" in candidate
-            assert "subtitle" in candidate
-            assert "similarity" in candidate
-        assert data["ocr_candidates"][0]["card_id"] == "uuid-123"
-        assert data["ocr_candidates"][0]["similarity"] == 0.92
-        assert data["ocr_candidates"][1]["card_id"] == "uuid-456"
-        assert data["ocr_candidates"][1]["similarity"] == 0.78
-        # Legacy fields preserved
-        assert data["detected_card_id"] == "uuid-123"
-        assert "top_matches" in data
-        assert "bbox" in data
-        assert "processing_time_ms" in data
-
-    def test_ocr_embedding_fallback_sets_null_ocr_fields(self, ocr_client):
-        """OCR pipeline's embedding fallback should have ocr_text from result but null candidates.
-
-        **Validates: Requirements 7.1, 7.2**
-        """
-        test_client, mock_detector, _, mock_ocr_pipeline = ocr_client
-
-        mock_detector.detect.return_value = [
-            {"bbox": [10.0, 20.0, 80.0, 90.0], "confidence": 0.9, "class_name": "card"},
-        ]
-
-        mock_result = MagicMock()
-        mock_result.card_id = "SOR_001"
-        mock_result.card_data = {"id": "SOR_001", "name": "Some Card"}
-        mock_result.confidence = 0.60
-        mock_result.method = "embedding_fallback"
-        mock_result.ocr_text = None
-        mock_result.candidates = None
-        mock_ocr_pipeline.recognize.return_value = mock_result
-
-        image_bytes = _create_test_image_bytes()
-        response = test_client.post(
-            "/classify",
-            files={"file": ("test.png", image_bytes, "image/png")},
-            data={"x": "50.0", "y": "50.0"},
-        )
-
-        assert response.status_code == 200
-        data = response.json()
-        assert data["method"] == "embedding_fallback"
-        assert data["ocr_text"] is None
-        assert data["ocr_candidates"] is None
-        # Legacy fields still present
-        assert "detected_card_id" in data
-        assert "detection_confidence" in data
-        assert "classification_confidence" in data
-        assert "top_matches" in data
-        assert "bbox" in data
-        assert "processing_time_ms" in data
+        assert data["method"] in ("artwork", "artwork_verified")
 
 
 class TestHealthEndpoint:
@@ -835,7 +665,7 @@ class TestClassifyDimensionMismatch:
                 response = test_client.post(
                     "/classify",
                     files={"file": ("test.png", image_bytes, "image/png")},
-                    data={"x": "50.0", "y": "50.0"},
+                    data={"x": "0.5", "y": "0.5"},
                 )
 
                 assert response.status_code == 503

@@ -43,10 +43,8 @@ export interface ClassificationResponse {
   quad?: number[][] | null;
   processing_time_ms: number;
   warning?: string;
-  /** How the card was identified: ocr_exact | ocr_tiebreak | embedding_fallback */
-  method?: string;
-  ocr_text?: string | null;
-  ocr_candidates?: Array<{ card_id: string; name: string; subtitle: string; similarity: number }> | null;
+  /** "artwork_verified" when SIFT feature matching confirmed the card, else "artwork". */
+  method?: 'artwork' | 'artwork_verified';
   /** Side of the card that was scanned: "back" = leader unit side. */
   detected_side?: 'front' | 'back';
 }

@@ -28,10 +28,17 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-import api_swu  # noqa: E402
 from classify_swu import EmbeddingStore, SWUCardClassifier  # noqa: E402
 from detect_swu import SWUCardDetector  # noqa: E402
-from swu_config import CARD_INDEX_PATH, DEVICE, EMBEDDINGS_PATH, IMAGES_DIR, TOP_N_MATCHES  # noqa: E402
+from recognition import CardRecognizer  # noqa: E402
+from swu_config import (  # noqa: E402
+    CARD_INDEX_PATH,
+    DEVICE,
+    EMBEDDINGS_PATH,
+    IMAGES_DIR,
+    MULTI_SCALE_RATIOS,
+    TOP_N_MATCHES,
+)
 
 FRAME_W, FRAME_H = 1920, 1080
 
@@ -187,16 +194,16 @@ def main(argv=None):
     card_paths = [p for p in sorted(Path(IMAGES_DIR).glob("*.jpg")) if p.stem in indexed]
     print(f"index: {store.num_cards} cards, catalog: {len(catalog.cards)}, images: {len(card_paths)}")
 
-    api_swu.detector = SWUCardDetector()
-    api_swu.classifier = classifier
-    api_swu.segmenter = None
+    segmenter = None
     if not args.no_segmenter:
         try:
             from card_segmenter import CardSegmenter
-            api_swu.segmenter = CardSegmenter()
+            segmenter = CardSegmenter()
         except Exception as e:  # pragma: no cover
             print(f"segmenter unavailable: {e}")
-    print(f"segmenter: {'FastSAM' if api_swu.segmenter is not None else 'off'}, hard={args.hard}")
+    recognizer = CardRecognizer(classifier=classifier, detector=SWUCardDetector(), segmenter=segmenter,
+                                top_n=TOP_N_MATCHES, multi_scale_ratios=MULTI_SCALE_RATIOS)
+    print(f"segmenter: {'FastSAM' if segmenter is not None else 'off'}, hard={args.hard}")
 
     def same_card(a, b):
         if catalog.canonical_id(a) == catalog.canonical_id(b):
@@ -215,7 +222,7 @@ def main(argv=None):
         frame, truth, (cx, cy), turns, corners = build_scene(rng, card_paths, hard=args.hard)
 
         t0 = time.time()
-        best = api_swu._identify_by_artwork(frame, [], cx, cy)
+        best = recognizer.identify(frame, cx, cy)
         stats["new"]["time"] += time.time() - t0
         ids = [m["card_id"] for m in best[0]] if best else []
         hit1 = bool(ids) and same_card(ids[0], truth)

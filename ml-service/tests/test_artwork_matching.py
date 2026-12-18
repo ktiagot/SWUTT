@@ -128,7 +128,6 @@ def art_client():
     with TestClient(api_swu.app, raise_server_exceptions=False) as client:
         api_swu.detector = detector
         api_swu.classifier = classifier
-        api_swu.ocr_pipeline = None
         yield client, detector, classifier
     api_swu.detector = None
     api_swu.classifier = None
@@ -147,8 +146,8 @@ def _match(card_id, confidence):
 class TestClassifyEndpointArtwork:
     def test_picks_candidate_with_strongest_match(self, art_client):
         client, detector, classifier = art_client
-        detector.detect.return_value = []
-        detector.detect_by_contour.return_value = [
+        # Whole-frame contour detections (detector.detect) include the clicked card.
+        detector.detect.return_value = [
             {"bbox": [250, 150, 330, 262], "confidence": 0.05, "class_name": "card_contour",
              "quad": [[250, 150], [330, 150], [330, 262], [250, 262]]},
         ]

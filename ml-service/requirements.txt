@@ -19,8 +19,5 @@ numpy>=1.23.5
 opencv-python>=4.4.0
 pillow>=10.3.0
 
-# OCR (optional title reading, OCR_ENABLED=true)
-easyocr==1.7.2
-
 # Card data download (scripts/)
 requests>=2.32.2

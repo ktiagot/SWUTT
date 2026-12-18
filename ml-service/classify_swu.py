@@ -370,54 +370,6 @@ class SWUCardClassifier:
 
         return embedding
 
-    def classify_among(self, image: np.ndarray, candidates: list[dict]) -> list[dict]:
-        """Classify a card image against a restricted set of candidates.
-
-        Computes embedding similarity only against the provided candidates
-        rather than the full embedding store. Used for tiebreaking among
-        OCR-matched candidates.
-
-        Args:
-            image: Input card image as a NumPy array (H, W, C).
-            candidates: List of candidate card dicts from the SWU API.
-                Each must have at least an 'id' and 'name' field.
-
-        Returns:
-            List of dicts sorted by descending similarity:
-                [{"card": dict, "similarity": float}, ...]
-            Each dict contains the original candidate card data and its
-            similarity score against the query image.
-            Returns empty list if the embedding store is unavailable.
-        """
-        if not self.is_available:
-            logger.warning("Classifier is not available. Cannot classify among candidates.")
-            return []
-
-        if not candidates:
-            return []
-
-        # Compute the query embedding for the card crop (pipeline crops are BGR)
-        query_emb = self.compute_embedding(image, bgr=True)
-
-        scored = []
-        for candidate in candidates:
-            card_id = candidate.get("id", "")
-
-            # Try to find this card's embedding in our store
-            similarity = 0.0
-            if self.store.is_available and card_id in self.store.card_ids:
-                idx = self.store.card_ids.index(card_id)
-                similarity = float(np.dot(query_emb, self.store.embeddings[idx]))
-
-            scored.append({
-                "card": candidate,
-                "similarity": similarity,
-            })
-
-        # Sort by similarity descending
-        scored.sort(key=lambda x: x["similarity"], reverse=True)
-        return scored
-
     def embed_batch(self, images: List[np.ndarray], bgr: bool = True) -> np.ndarray:
         """Embed several crops in a single CLIP forward pass.
 
@@ -582,6 +534,8 @@ class SWUCardClassifier:
                 "confidence": confidence,
                 "rank": len(results) + 1,
                 "meets_threshold": confidence >= CONFIDENCE_THRESHOLD,
+                # Confirmed by SIFT feature matching (card_verifier)
+                "verified": idx in verified,
                 # Side that was on the table ("back" = leader unit side); card_data
                 # is that side's entry, so its front_image_url is the scanned image.
                 "side": self.catalog.get(card_id).get("side")

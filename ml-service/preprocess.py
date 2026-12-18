@@ -1,7 +1,7 @@
 """Card crop pre-processing for the SWU recognition pipeline.
 
 Improves recognition quality by normalizing a raw bounding-box crop into a
-canonical, deskewed card image before it is fed to CLIP embeddings or OCR.
+canonical, deskewed card image before it is fed to CLIP and SIFT.
 
 The main entry point is `normalize_card_crop`, which attempts to locate the
 card's rectangular contour inside the crop and apply a perspective warp so the
@@ -22,8 +22,8 @@ logger = logging.getLogger(__name__)
 SWU_CARD_ASPECT_RATIO = 0.716
 
 # Canonical output height (px) for the normalized card. Width derives from the
-# aspect ratio. 224 matches the CLIP ViT-B-32 input; a larger canvas keeps the
-# title region legible for OCR while CLIP downsamples on its own.
+# aspect ratio. CLIP downsamples to 224 on its own; the larger canvas keeps
+# detail for SIFT feature matching.
 CANONICAL_HEIGHT = 448
 CANONICAL_WIDTH = int(round(CANONICAL_HEIGHT * SWU_CARD_ASPECT_RATIO))
 
@@ -140,7 +140,7 @@ def normalize_card_crop(crop: np.ndarray) -> np.ndarray:
         crop: BGR image array of the detected card region.
 
     Returns:
-        A normalized BGR image suitable for CLIP embedding and OCR. Never
+        A normalized BGR image suitable for CLIP embedding and SIFT. Never
         raises on bad input; returns the input unchanged if it cannot help.
     """
     if crop is None or not isinstance(crop, np.ndarray) or crop.size == 0:

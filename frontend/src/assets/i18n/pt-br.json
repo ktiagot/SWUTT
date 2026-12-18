@@ -426,14 +426,12 @@
     "failed": "N?o foi poss?vel identificar uma carta nessa posi??o",
     "card": "Carta",
     "method": "M?todo",
-    "ocrText": "Texto do OCR",
     "confidence": "Confian?a",
     "time": "Tempo de processamento",
     "otherMatches": "Outras possibilidades",
     "methods": {
-      "ocr_exact": "T?tulo lido por OCR (correspond?ncia exata)",
-      "ocr_tiebreak": "Candidatos do OCR ordenados por similaridade de imagem",
-      "embedding_fallback": "Reconhecida pela arte"
+      "artwork": "Reconhecida pela arte",
+      "artwork_verified": "Reconhecida pela arte, confirmada por pontos de detalhe"
     }
   },
   "errors": {
