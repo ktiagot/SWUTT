@@ -1,3 +1,4 @@
+import { TranslatePipe } from '@ngx-translate/core';
 import { Component, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ActivatedRoute, RouterLink } from '@angular/router';
@@ -8,7 +9,7 @@ import { InputErrorComponent } from '../../forms/input-error/input-error.compone
 @Component({
   selector: 'app-reset-password',
   standalone: true,
-  imports: [NgIf, InputErrorComponent, FormsModule, ReactiveFormsModule, RouterLink],
+  imports: [TranslatePipe, NgIf, InputErrorComponent, FormsModule, ReactiveFormsModule, RouterLink],
   templateUrl: './reset-password.component.html',
   styleUrl: './reset-password.component.css',
 })

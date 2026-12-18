@@ -1,3 +1,4 @@
+import { TranslatePipe } from '@ngx-translate/core';
 import { Component, OnInit, OnDestroy } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { AnalyticsService } from '../../../services/analytics/analytics.service';
@@ -8,7 +9,7 @@ import { LocalStorageService } from '../../../services/local-storage/local-stora
 @Component({
   selector: 'app-check-password',
   standalone: true,
-  imports: [FormsModule],
+  imports: [TranslatePipe, FormsModule],
   templateUrl: './check-password.component.html',
   styleUrl: './check-password.component.css',
 })

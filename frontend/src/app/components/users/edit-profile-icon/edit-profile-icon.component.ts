@@ -1,3 +1,4 @@
+import { TranslatePipe } from '@ngx-translate/core';
 import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { IProfileIcon } from '../../../interfaces/IUser';
 import { NgIcon, provideIcons } from '@ng-icons/core';
@@ -8,7 +9,7 @@ import { ProfileIconComponent } from '../profile-icon/profile-icon.component';
 @Component({
   selector: 'app-edit-profile-icon',
   standalone: true,
-  imports: [NgIcon, NgIf, NgClass, FormsModule, NgFor, ProfileIconComponent],
+  imports: [TranslatePipe, NgIcon, NgIf, NgClass, FormsModule, NgFor, ProfileIconComponent],
   templateUrl: './edit-profile-icon.component.html',
   styleUrl: './edit-profile-icon.component.css',
   viewProviders: [provideIcons({})],

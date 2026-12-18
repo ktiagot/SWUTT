@@ -27,6 +27,11 @@
       "agreement": "By accessing and using Cantina SWU, you acknowledge that you have read, understood, and agree to these",
       "termsLink": "Terms of Service and Privacy Policy.",
       "feedback": "Issues and Feedback: Send any issues or feedback to {{email}}"
+    },
+    "gameTypes": {
+      "premier": "Premier (2 players)",
+      "eternal": "Eternal (2 players)",
+      "twinSuns": "Twin Suns (4 players)"
     }
   },
   "game": {
@@ -55,8 +60,8 @@
     },
     "hotkeys": {
       "passTurn": "(Space Bar) - pass turn",
-      "addHealth": "(Arrow Up) - add health",
-      "removeHealth": "(Arrow Down) - remove health",
+      "addHealth": "(Up Arrow) - add 1 damage to the base",
+      "removeHealth": "(Down Arrow) - remove 1 damage from the base",
       "searchCards": "(Ctrl + q) - search cards",
       "searchCardsAlt": "(alt + q) - search cards",
       "autoSearch": "Typing also searches cards automatically",
@@ -96,7 +101,8 @@
       "bestQuality": "Best available",
       "currentResolution": "Current resolution",
       "identifyingCard": "Identifying card..."
-    }
+    },
+    "joinError": "Error joining game: {{error}}"
   },
   "modals": {
     "password": {
@@ -128,7 +134,14 @@
       "startedGame": "started the game.",
       "toggled": "toggled",
       "initiative": "initiative",
-      "unhandled": "Unhandled event type:"
+      "unhandled": "Unhandled event type:",
+      "properties": {
+        "lifeTotal": "base damage",
+        "sharingImages": "image sharing",
+        "initiative": "initiative",
+        "isAdmin": "admin",
+        "resources": "resources"
+      }
     },
     "report": {
       "knownBugsTitle": "Known Bugs and Issues",
@@ -142,12 +155,39 @@
       "responseEmailHint": "If you wish to get a response about your issue",
       "describeLabel": "Describe the problem:",
       "describeHint": "Please be as detailed as possible and include any reproduction steps.",
-      "submit": "Submit Issue"
+      "submit": "Submit Issue",
+      "submitFailed": "Failed to submit issue."
     },
     "soundEffect": {
       "title": "Play Sounds",
       "description": "Play sounds for all to hear! 15s cooldown.",
-      "volumeTitle": "Global Effect Volume"
+      "volumeTitle": "Global Effect Volume",
+      "groups": {
+        "Aww": "Aww",
+        "Boo": "Boo",
+        "Clapping": "Clapping",
+        "Laugh": "Laugh",
+        "Misc": "Misc"
+      },
+      "sounds": {
+        "aww1": "Cute Aww",
+        "ahow": "Awohl",
+        "awwYeah": "Aww Yeah",
+        "boo": "Crowd Boo",
+        "boo1": "Big Crowd Boo",
+        "boo2": "Boooooo",
+        "clapping2": "Crowd Clapping",
+        "clapping1": "Woo Hoo",
+        "maleLaugh": "Male Laugh",
+        "femaleLaugh": "Female Laugh",
+        "dorkLaugh": "Evil Laugh",
+        "tickTock": "Tick Tock",
+        "charge1": "Charge!",
+        "toast": "Cheers",
+        "oops1": "Oops",
+        "thatsRightBaby": "Right Baby",
+        "yeahThatsRight": "Thats Right"
+      }
     },
     "turnOrder": {
       "title": "Modify Turn Order",
@@ -280,11 +320,12 @@
     },
     "lifeTotal": {
       "damage": "Damage",
-      "modifyLife": "Modify Life",
+      "modifyLife": "Change base damage",
       "takeInitiative": "Take Initiative",
       "showPanel": "Show Panel",
       "hidePanel": "Hide Panel",
-      "clickForOptions": "Click to see more options"
+      "clickForOptions": "Click to see more options",
+      "initiative": "Initiative"
     },
     "propertyCounter": {
       "setToZero": "Set to 0"
@@ -305,13 +346,15 @@
       "share": "Share",
       "save": "Save",
       "noCardsFound": "No cards found",
-      "close": "close"
+      "close": "close",
+      "searchPlaceholder": "Type the card name..."
     },
     "card": {
       "loadingImage": "Loading image...",
       "flip": "Flip",
       "buy": "Buy",
-      "match": "Match"
+      "match": "Match",
+      "imageAlt": "Card image"
     },
     "cardHistory": {
       "title": "History",
@@ -391,5 +434,86 @@
     "connectionFailed": "Connection failed",
     "serverError": "Server error",
     "unknownError": "Unknown error"
+  },
+  "common": {
+    "back": "Back"
+  },
+  "forms": {
+    "required": "{{field}} is required.",
+    "invalidEmail": "Invalid email format.",
+    "minLength": "{{field}} must be at least {{n}} characters.",
+    "maxLength": "{{field}} must be no more than {{n}} characters.",
+    "fields": {
+      "email": "Email",
+      "password": "Password",
+      "confirm": "Confirmation",
+      "name": "Name",
+      "notes": "Notes"
+    }
+  },
+  "pages": {
+    "checkPassword": {
+      "placeholder": "enter password",
+      "submit": "Submit"
+    },
+    "verifyEmail": {
+      "pending": "Verifying your email…",
+      "success": "Your email has been verified!",
+      "error": "Invalid or expired token. Please request a new verification email."
+    },
+    "resetPassword": {
+      "title": "Reset Password",
+      "send": "Reset Password",
+      "sent": "A reset email has been sent.",
+      "newPassword": "New Password",
+      "confirmPassword": "Confirm Password",
+      "setNew": "Set New Password",
+      "done": "Your password has been reset.",
+      "invalidToken": "Invalid or missing reset token."
+    },
+    "userEdit": {
+      "title": "Edit Profile",
+      "save": "Save Changes",
+      "saved": "Profile updated successfully.",
+      "icon": "Profile Icon"
+    }
+  },
+  "news": {
+    "maintenanceOngoing": "Server maintenance is ongoing and is expected to end at {{time}}. Games might be unresponsive during this time.",
+    "maintenanceScheduled": "Server maintenance scheduled at {{time}} for 30 minutes. Games might become unresponsive during this time."
+  },
+  "gameMessages": {
+    "setLeader": "set their leader to {{name}}",
+    "setBase": "set their base to {{name}}",
+    "gainedInitiative": "gained initiative",
+    "lostInitiative": "lost initiative",
+    "gainedResource": "gained {{count}} resource",
+    "gainedResources": "gained {{count}} resources",
+    "spentResource": "spent {{count}} resource",
+    "spentResources": "spent {{count}} resources",
+    "gaveAdmin": "gave admin privileges to {{name}}",
+    "kicked": "kicked {{name}}",
+    "flippedCoin": "flipped 1 coin: {{coins}}",
+    "flippedCoins": "flipped {{count}} coins: {{coins}}",
+    "rolledDice": "rolled a D{{sides}}: {{results}}",
+    "coin": {
+      "heads": "heads",
+      "tails": "tails"
+    }
+  },
+  "serverErrors": {
+    "gameNotStarted": "The game has not started yet. Please start the game.",
+    "onlyAdminsTurnOrder": "Only admins can change player order!",
+    "cardSharedRecently": "Card shared recently",
+    "reactionsDisabled": "Reactions are not enabled for this game",
+    "reactionCooldown": "You must wait {{seconds}} seconds before another reaction",
+    "banned": "You have been banned from this room.",
+    "invalidPassword": "Invalid Password",
+    "noSpectators": "No spectators allowed",
+    "notAllowed": "You can't do that",
+    "playerNotFound": "Player not found",
+    "notAdmin": "Only the admin can do that",
+    "roomNameRequired": "Room name required",
+    "inappropriateRoomName": "Inappropriate Room Name"
   }
 }

@@ -3,7 +3,7 @@
     <div *ngIf="player.hasInitiative" [appTooltip]="'tooltips.takeInitiative' | translate" [tooltipDirection]="'right'">
       <img
         src="initiative.png"
-        alt="Initiative"
+        [alt]="'components.lifeTotal.initiative' | translate"
         class="w-16 animate__animated animate__bounceIn cursor-pointer"
         role="button"
         tabindex="0"
@@ -66,7 +66,7 @@
               <ul *ngIf="editable" tabindex="0" class="dropdown-content menu popupColors rounded-box z-[1] w-52 shadow">
                 <li class="relative group" *ngIf="editable">
                   <a
-                    ><ng-icon class="mr-1 text-lg text-red-600" name="gameHearts"></ng-icon>
+                    ><ng-icon class="mr-1 text-lg text-error" name="gameCrackedShield"></ng-icon>
                     {{ 'components.lifeTotal.modifyLife' | translate }}</a
                   >
                   <ul

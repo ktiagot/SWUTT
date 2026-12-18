@@ -2,14 +2,16 @@
   *ngIf="inputForm.get(inputKey)?.invalid && (inputForm.get(inputKey)?.dirty || inputForm.get(inputKey)?.touched)"
   class="text-sm text-red-500 mt-1"
 >
-  <span *ngIf="inputForm.get(inputKey)?.errors?.['required']"> {{ inputKey }} is required. </span>
-  <span *ngIf="inputForm.get(inputKey)?.errors?.['email']"> Invalid email format. </span>
+  <span *ngIf="inputForm.get(inputKey)?.errors?.['required']">
+    {{ 'forms.required' | translate: { field: ('forms.fields.' + inputKey | translate) } }}
+  </span>
+  <span *ngIf="inputForm.get(inputKey)?.errors?.['email']"> {{ 'forms.invalidEmail' | translate }} </span>
   <span *ngIf="inputForm.get(inputKey)?.getError('minlength') as error">
-    {{ inputKey }} must be at least {{ error.requiredLength }} characters.
+    {{ 'forms.minLength' | translate: { field: ('forms.fields.' + inputKey | translate), n: error.requiredLength } }}
   </span>
 
   <span *ngIf="inputForm.get(inputKey)?.getError('maxlength') as error">
-    {{ inputKey }} must be no more than {{ error.requiredLength }} characters.
+    {{ 'forms.maxLength' | translate: { field: ('forms.fields.' + inputKey | translate), n: error.requiredLength } }}
   </span>
 
   <span *ngIf="inputForm.get(inputKey)?.getError('serverError') as error">

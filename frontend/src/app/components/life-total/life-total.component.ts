@@ -11,7 +11,7 @@ import { TooltipDirective } from '../../directives/tooltip.directive';
 import { GameService } from '../../services/game/game.service';
 import { IPlayer } from '../../interfaces/IPlayer';
 import { GameEvent } from '../../interfaces/IGame';
-import { gameHearts, gameEyeTarget } from '@ng-icons/game-icons';
+import { gameCrackedShield, gameEyeTarget } from '@ng-icons/game-icons';
 import { FormsModule } from '@angular/forms';
 
 @Component({
@@ -24,7 +24,7 @@ import { FormsModule } from '@angular/forms';
     provideIcons({
       bootstrapChevronDoubleUp,
       bootstrapChevronDoubleDown,
-      gameHearts,
+      gameCrackedShield,
       gameEyeTarget,
     }),
   ],

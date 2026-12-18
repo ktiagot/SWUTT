@@ -1,3 +1,4 @@
+import { TranslatePipe } from '@ngx-translate/core';
 import { Component, OnInit, OnDestroy } from '@angular/core';
 import { FormBuilder, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
 import { UserService } from '../../../services/user/user.service';
@@ -11,7 +12,15 @@ import { RouterLink } from '@angular/router';
 @Component({
   selector: 'app-user-edit',
   standalone: true,
-  imports: [NgIf, FormsModule, InputErrorComponent, ReactiveFormsModule, EditProfileIconComponent, RouterLink],
+  imports: [
+    TranslatePipe,
+    NgIf,
+    FormsModule,
+    InputErrorComponent,
+    ReactiveFormsModule,
+    EditProfileIconComponent,
+    RouterLink,
+  ],
   templateUrl: './user-edit.component.html',
   styleUrl: './user-edit.component.css',
 })

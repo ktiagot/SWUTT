@@ -4,6 +4,7 @@ import io, { Socket } from 'socket.io-client';
 import { environment } from '../../../environments/environment';
 import { GameErrorSeverity, GameErrorType, GameEvent, IGameError, IGameEvent } from '../../interfaces/IGame';
 import { IMessage } from '../../interfaces/IMessage';
+import { serverErrorKey } from '../../utils/server-error-key';
 import { IUser, UserType } from '../../interfaces/IPlayer';
 import { IRoom, IRoomHistoryEvent } from '../../interfaces/IRoom';
 import { AlertsService } from '../alerts/alerts.service';
@@ -761,7 +762,8 @@ export class WebRTCService {
   };
 
   handleErrorResponse = (error: IGameError) => {
-    this.alertService.addAlert(error.severity == GameErrorSeverity.Error ? 'error' : 'warning', error.message);
+    const { key, params } = serverErrorKey(error.message);
+    this.alertService.addAlert(error.severity == GameErrorSeverity.Error ? 'error' : 'warning', key, 3, params);
   };
 
   public muteSelf(): void {

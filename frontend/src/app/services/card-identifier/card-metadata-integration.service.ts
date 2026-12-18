@@ -243,7 +243,7 @@ export class CardMetadataIntegrationService implements OnDestroy {
         console.error('Error during card detection:', error);
         return of({
           success: false,
-          error: 'Card detection failed: ' + (error.message || 'Unknown error'),
+          error: 'alerts.cardDetectionFailed',
         });
       }),
     );
@@ -279,7 +279,7 @@ export class CardMetadataIntegrationService implements OnDestroy {
     } else {
       return {
         success: false,
-        error: 'Failed to fetch card metadata and no fallback available',
+        error: 'alerts.cardDetectionFailed',
       };
     }
   }

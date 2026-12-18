@@ -1,6 +1,6 @@
 import { CommonModule } from '@angular/common';
 import { Component, ElementRef, ViewChild } from '@angular/core';
-import { TranslatePipe } from '@ngx-translate/core';
+import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { GameService } from '../../../services/game/game.service';
 
 @Component({
@@ -13,7 +13,15 @@ import { GameService } from '../../../services/game/game.service';
 export class GameLogModalComponent {
   @ViewChild('historyContainer') private historyContainer!: ElementRef;
 
-  constructor(public gameService: GameService) {}
+  constructor(
+    public gameService: GameService,
+    private translate: TranslateService,
+  ) {}
+
+  /** Coin results ("heads"/"tails") in the current language. */
+  formatCoins(results: string[]): string {
+    return (results ?? []).map((r) => this.translate.instant(`gameMessages.coin.${r}`)).join(', ');
+  }
 
   open() {
     const dialogCheckbox = document.getElementById('gameLogToggle');
@@ -35,7 +43,12 @@ export class GameLogModalComponent {
     if (!propertyName) {
       return '';
     }
-    // Add a space before capital letters and convert to lowercase
+    const key = `modals.gameLog.properties.${propertyName}`;
+    const translated = this.translate.instant(key);
+    if (translated !== key) {
+      return translated;
+    }
+    // Unknown property: add a space before capital letters and convert to lowercase
     return propertyName
       .replace(/([A-Z])/g, ' $1')
       .toLowerCase()

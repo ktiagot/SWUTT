@@ -1,9 +1,11 @@
 <div class="max-w-lg h-screen mx-auto text-white">
-  <h2 class="text-2xl font-bold mb-6 text-center pt-4">Edit Profile</h2>
+  <h2 class="text-2xl font-bold mb-6 text-center pt-4">{{ 'pages.userEdit.title' | translate }}</h2>
 
   <form [formGroup]="updateForm" (ngSubmit)="onSubmit()" class="space-y-4">
     <div>
-      <label for="user-edit-name-6" class="block text-sm font-medium text-white text-left">Name</label>
+      <label for="user-edit-name-6" class="block text-sm font-medium text-white text-left">{{
+        'forms.fields.name' | translate
+      }}</label>
       <input
         id="user-edit-name-6"
         type="text"
@@ -14,7 +16,9 @@
     </div>
 
     <div>
-      <label for="user-edit-email-16" class="block text-sm font-medium text-white text-left">Email</label>
+      <label for="user-edit-email-16" class="block text-sm font-medium text-white text-left">{{
+        'forms.fields.email' | translate
+      }}</label>
       <input
         id="user-edit-email-16"
         type="text"
@@ -38,11 +42,13 @@
       [disabled]="updateForm.invalid"
       class="w-full btn btn-outline text-white py-2 px-4 mt-4 rounded disabled:text-gray-500 disabled:border-base-300 disabled:cursor-not-allowed btn-action"
     >
-      Save Changes
+      {{ 'pages.userEdit.save' | translate }}
     </button>
 
-    <a routerLink="/" class="btn btn-outline text-white py-2 px-4 rounded mr-2 w-full">Back</a>
+    <a routerLink="/" class="btn btn-outline text-white py-2 px-4 rounded mr-2 w-full">{{
+      'common.back' | translate
+    }}</a>
   </form>
 
-  <div *ngIf="success" class="text-green-400 text-sm mt-4 text-center">✅ Profile updated successfully.</div>
+  <div *ngIf="success" class="text-green-400 text-sm mt-4 text-center">✅ {{ 'pages.userEdit.saved' | translate }}</div>
 </div>

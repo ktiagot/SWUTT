@@ -1,3 +1,4 @@
+import { TranslatePipe } from '@ngx-translate/core';
 import { NgSwitch, NgSwitchCase } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
@@ -6,7 +7,7 @@ import { UserService } from '../../../services/user/user.service';
 @Component({
   selector: 'app-verify-email',
   standalone: true,
-  imports: [NgSwitch, NgSwitchCase, RouterLink],
+  imports: [TranslatePipe, NgSwitch, NgSwitchCase, RouterLink],
   templateUrl: './verify-email.component.html',
   styleUrl: './verify-email.component.css',
 })

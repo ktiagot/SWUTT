@@ -2,5 +2,7 @@
   <div class="chat-header text-white">
     {{ message.player.name }}
   </div>
-  <div class="chat-bubble text-white">{{ message.text }}</div>
+  <div class="chat-bubble text-white">
+    {{ message.key ? (message.key | translate: params) : message.text }}
+  </div>
 </div>

@@ -164,7 +164,7 @@ export class Game {
       case PlayerProperties.isAdmin: {
         const newAdmin = room.setNewAdmin(modifyEvent.value, callingPlayer);
         updatedPlayers.push(newAdmin);
-        this.sendMessage(' gave admin privileges to ' + newAdmin.name, gameEvent);
+        this.sendMessage(' gave admin privileges to ' + newAdmin.name, gameEvent, 'gaveAdmin', { name: newAdmin.name });
         break;
       }
     }
@@ -189,7 +189,9 @@ export class Game {
       this.startPlayerTurn(room.players[0], room);
     }
 
-    this.sendMessage(`${gameEvent.callingPlayer.name} has kicked ${kickedPlayer.name}. Adios!`, gameEvent);
+    this.sendMessage(`${gameEvent.callingPlayer.name} has kicked ${kickedPlayer.name}. Adios!`, gameEvent, 'kicked', {
+      name: kickedPlayer.name,
+    });
 
     return { kickedPlayer, players: room.players };
   }
@@ -270,7 +272,10 @@ export class Game {
     }
 
     const message = `flipped ${coinFlips.length} coin${coinFlips.length == 1 ? '' : 's'}: ${coinFlips.join(', ')}`;
-    this.sendMessage(message, gameEvent);
+    this.sendMessage(message, gameEvent, coinFlips.length == 1 ? 'flippedCoin' : 'flippedCoins', {
+      count: coinFlips.length,
+      coins: coinFlips,
+    });
 
     return {
       results: coinFlips,
@@ -285,7 +290,10 @@ export class Game {
     }
 
     const message = `rolled a D${gameEvent.payload.sidedDice}: ${diceRolls.join(', ')}`;
-    this.sendMessage(message, gameEvent);
+    this.sendMessage(message, gameEvent, 'rolledDice', {
+      sides: gameEvent.payload.sidedDice,
+      results: diceRolls.join(', '),
+    });
 
     return {
       results: diceRolls,
@@ -324,11 +332,18 @@ export class Game {
     return gameEvent.payload;
   };
 
-  private sendMessage(message: string, gameEvent: IGameEvent) {
+  private sendMessage(
+    message: string,
+    gameEvent: IGameEvent,
+    key?: string,
+    params?: Record<string, string | number | string[]>,
+  ) {
     gameEvent.messages.push({
       text: message,
       date: new Date(),
       player: gameEvent.callingPlayer,
+      key: key ? `gameMessages.${key}` : undefined,
+      params,
     });
   }
 }

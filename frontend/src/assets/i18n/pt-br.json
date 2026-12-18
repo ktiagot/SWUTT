@@ -27,6 +27,11 @@
       "agreement": "Ao acessar e usar a Cantina SWU, você reconhece que leu, entendeu e concorda com estes",
       "termsLink": "Termos de Serviço e Política de Privacidade.",
       "feedback": "Problemas e Feedback: Envie qualquer problema ou feedback para {{email}}"
+    },
+    "gameTypes": {
+      "premier": "Premier (2 jogadores)",
+      "eternal": "Eternal (2 jogadores)",
+      "twinSuns": "Twin Suns (4 jogadores)"
     }
   },
   "game": {
@@ -41,7 +46,7 @@
       "shareLink": "Compartilhar Link",
       "gameLog": "Histórico do Jogo",
       "reportIssue": "Reportar Problema",
-      "layout": "Layout",
+      "layout": "Disposição",
       "layoutDefault": "Padrão",
       "layoutFocused": "Focado",
       "showHotkeys": "Mostrar Atalhos",
@@ -55,8 +60,8 @@
     },
     "hotkeys": {
       "passTurn": "(Barra de Espaço) - passar turno",
-      "addHealth": "(Seta para Cima) - adicionar vida",
-      "removeHealth": "(Seta para Baixo) - remover vida",
+      "addHealth": "(Seta para Cima) - adicionar 1 de dano à base",
+      "removeHealth": "(Seta para Baixo) - remover 1 de dano da base",
       "searchCards": "(Ctrl + q) - buscar cartas",
       "searchCardsAlt": "(alt + q) - buscar cartas",
       "autoSearch": "Digitar também busca cartas automaticamente",
@@ -96,7 +101,8 @@
       "bestQuality": "Máxima disponível",
       "currentResolution": "Resolução atual",
       "identifyingCard": "Identificando carta..."
-    }
+    },
+    "joinError": "Erro ao entrar na partida: {{error}}"
   },
   "modals": {
     "password": {
@@ -128,7 +134,14 @@
       "startedGame": "iniciou o jogo.",
       "toggled": "alternou",
       "initiative": "iniciativa",
-      "unhandled": "Tipo de evento não tratado:"
+      "unhandled": "Tipo de evento não tratado:",
+      "properties": {
+        "lifeTotal": "o dano da base",
+        "sharingImages": "o compartilhamento de imagens",
+        "initiative": "a iniciativa",
+        "isAdmin": "o admin",
+        "resources": "os recursos"
+      }
     },
     "report": {
       "knownBugsTitle": "Bugs e Problemas Conhecidos",
@@ -142,12 +155,39 @@
       "responseEmailHint": "Se deseja receber uma resposta sobre seu problema",
       "describeLabel": "Descreva o problema:",
       "describeHint": "Por favor, seja o mais detalhado possível e inclua passos para reprodução.",
-      "submit": "Enviar Problema"
+      "submit": "Enviar Problema",
+      "submitFailed": "Não foi possível enviar o relato."
     },
     "soundEffect": {
       "title": "Tocar Sons",
       "description": "Toque sons para todos ouvirem! 15s de espera.",
-      "volumeTitle": "Volume Global de Efeitos"
+      "volumeTitle": "Volume Global de Efeitos",
+      "groups": {
+        "Aww": "Ownn",
+        "Boo": "Vaias",
+        "Clapping": "Aplausos",
+        "Laugh": "Risadas",
+        "Misc": "Outros"
+      },
+      "sounds": {
+        "aww1": "Ownn fofo",
+        "ahow": "Aaah",
+        "awwYeah": "Aí sim",
+        "boo": "Vaia",
+        "boo1": "Vaia da torcida",
+        "boo2": "Buuuuu",
+        "clapping2": "Aplausos",
+        "clapping1": "Uhuu",
+        "maleLaugh": "Risada (homem)",
+        "femaleLaugh": "Risada (mulher)",
+        "dorkLaugh": "Risada maligna",
+        "tickTock": "Tique-taque",
+        "charge1": "Ao ataque!",
+        "toast": "Saúde!",
+        "oops1": "Ops",
+        "thatsRightBaby": "É isso aí, bebê",
+        "yeahThatsRight": "Isso mesmo"
+      }
     },
     "turnOrder": {
       "title": "Alterar Ordem de Turno",
@@ -214,14 +254,14 @@
         "signup": "Cadastrar"
       },
       "loginForm": {
-        "email": "Email",
+        "email": "E-mail",
         "password": "Senha",
         "forgotPassword": "Esqueci a Senha",
         "submit": "Entrar"
       },
       "signupForm": {
         "name": "Nome",
-        "email": "Email",
+        "email": "E-mail",
         "password": "Senha",
         "submit": "Criar Conta",
         "verificationMessage": "Conta criada com sucesso. Verifique seu email para confirmar antes de fazer login."
@@ -239,7 +279,7 @@
       "reasonLabel": "Motivo:",
       "reasonPlaceholder": "Selecione um motivo",
       "reasons": {
-        "griefing": "Griefing",
+        "griefing": "Atrapalhar a partida",
         "cameraAbuse": "Abuso de Câmera",
         "audioAbuse": "Abuso de Áudio",
         "harassment": "Assédio",
@@ -280,11 +320,12 @@
     },
     "lifeTotal": {
       "damage": "Dano",
-      "modifyLife": "Modificar Vida",
+      "modifyLife": "Alterar dano da base",
       "takeInitiative": "Tomar Iniciativa",
       "showPanel": "Mostrar Painel",
       "hidePanel": "Ocultar Painel",
-      "clickForOptions": "Clique para ver mais opções"
+      "clickForOptions": "Clique para ver mais opções",
+      "initiative": "Iniciativa"
     },
     "propertyCounter": {
       "setToZero": "Zerar"
@@ -305,13 +346,15 @@
       "share": "Compartilhar",
       "save": "Salvar",
       "noCardsFound": "Nenhuma carta encontrada",
-      "close": "fechar"
+      "close": "fechar",
+      "searchPlaceholder": "Digite o nome da carta..."
     },
     "card": {
       "loadingImage": "Carregando imagem...",
       "flip": "Virar",
       "buy": "Comprar",
-      "match": "Correspondência"
+      "match": "Correspondência",
+      "imageAlt": "Imagem da carta"
     },
     "cardHistory": {
       "title": "Histórico",
@@ -391,5 +434,86 @@
     "connectionFailed": "Falha na conexão",
     "serverError": "Erro no servidor",
     "unknownError": "Erro desconhecido"
+  },
+  "common": {
+    "back": "Voltar"
+  },
+  "forms": {
+    "required": "{{field}} é obrigatório.",
+    "invalidEmail": "E-mail inválido.",
+    "minLength": "{{field}} precisa ter pelo menos {{n}} caracteres.",
+    "maxLength": "{{field}} pode ter no máximo {{n}} caracteres.",
+    "fields": {
+      "email": "E-mail",
+      "password": "Senha",
+      "confirm": "Confirmação",
+      "name": "Nome",
+      "notes": "Observações"
+    }
+  },
+  "pages": {
+    "checkPassword": {
+      "placeholder": "digite a senha",
+      "submit": "Enviar"
+    },
+    "verifyEmail": {
+      "pending": "Verificando seu e-mail…",
+      "success": "Seu e-mail foi verificado!",
+      "error": "Link inválido ou expirado. Peça um novo e-mail de verificação."
+    },
+    "resetPassword": {
+      "title": "Redefinir senha",
+      "send": "Enviar e-mail de redefinição",
+      "sent": "Enviamos um e-mail para redefinir a senha.",
+      "newPassword": "Nova senha",
+      "confirmPassword": "Confirmar senha",
+      "setNew": "Salvar nova senha",
+      "done": "Sua senha foi redefinida.",
+      "invalidToken": "Link de redefinição inválido ou ausente."
+    },
+    "userEdit": {
+      "title": "Editar perfil",
+      "save": "Salvar alterações",
+      "saved": "Perfil atualizado.",
+      "icon": "Ícone do perfil"
+    }
+  },
+  "news": {
+    "maintenanceOngoing": "Manutenção do servidor em andamento, prevista para terminar em {{time}}. As partidas podem travar nesse período.",
+    "maintenanceScheduled": "Manutenção do servidor marcada para {{time}}, com duração de 30 minutos. As partidas podem travar nesse período."
+  },
+  "gameMessages": {
+    "setLeader": "definiu o líder: {{name}}",
+    "setBase": "definiu a base: {{name}}",
+    "gainedInitiative": "pegou a iniciativa",
+    "lostInitiative": "perdeu a iniciativa",
+    "gainedResource": "ganhou {{count}} recurso",
+    "gainedResources": "ganhou {{count}} recursos",
+    "spentResource": "gastou {{count}} recurso",
+    "spentResources": "gastou {{count}} recursos",
+    "gaveAdmin": "passou o admin para {{name}}",
+    "kicked": "expulsou {{name}}",
+    "flippedCoin": "jogou 1 moeda: {{coins}}",
+    "flippedCoins": "jogou {{count}} moedas: {{coins}}",
+    "rolledDice": "rolou um D{{sides}}: {{results}}",
+    "coin": {
+      "heads": "cara",
+      "tails": "coroa"
+    }
+  },
+  "serverErrors": {
+    "gameNotStarted": "A partida ainda não começou. Inicie a partida.",
+    "onlyAdminsTurnOrder": "Só o admin pode mudar a ordem dos jogadores.",
+    "cardSharedRecently": "Essa carta foi compartilhada há pouco.",
+    "reactionsDisabled": "As reações estão desativadas nesta partida.",
+    "reactionCooldown": "Espere {{seconds}} segundos para outra reação.",
+    "banned": "Você foi banido desta sala.",
+    "invalidPassword": "Senha incorreta.",
+    "noSpectators": "Esta sala não aceita espectadores.",
+    "notAllowed": "Você não pode fazer isso.",
+    "playerNotFound": "Jogador não encontrado.",
+    "notAdmin": "Só o admin pode fazer isso.",
+    "roomNameRequired": "Informe o nome da sala.",
+    "inappropriateRoomName": "Nome de sala impróprio."
   }
 }

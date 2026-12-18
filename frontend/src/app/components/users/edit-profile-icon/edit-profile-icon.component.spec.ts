@@ -1,5 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
+import { provideTranslateService } from '@ngx-translate/core';
 import { EditProfileIconComponent } from './edit-profile-icon.component';
 
 describe('EditProfileIconComponent', () => {
@@ -9,6 +10,7 @@ describe('EditProfileIconComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [EditProfileIconComponent],
+      providers: [provideTranslateService()],
     }).compileComponents();
 
     fixture = TestBed.createComponent(EditProfileIconComponent);

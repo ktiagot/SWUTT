@@ -139,7 +139,7 @@ export class GameComponent implements OnInit, OnDestroy {
         error: (error: any) => {
           this.logger.error('Error joining game: ', error);
           const errorMsg = error?.message || error?.statusText || JSON.stringify(error);
-          alert('Error joining game: ' + errorMsg);
+          this.alertService.addAlert('error', 'game.joinError', 8, { error: errorMsg });
         },
       }),
     );

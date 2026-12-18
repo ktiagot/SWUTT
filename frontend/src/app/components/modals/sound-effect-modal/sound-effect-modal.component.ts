@@ -137,6 +137,14 @@ export class SoundEffectModalComponent implements OnDestroy {
 
   soundListKeys: string[];
 
+  /** Translation key of a sound: its file name ("/assets/sounds/boo1.mp3" -> "boo1"). */
+  soundKey(sound: ISound): string {
+    return sound.url
+      .split('/')
+      .pop()!
+      .replace(/\.[^.]+$/, '');
+  }
+
   constructor(
     private webRTC: WebRTCService,
     private gameService: GameService,

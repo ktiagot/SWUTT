@@ -101,7 +101,7 @@ export class SWUGame extends Game {
 
     this.leaders.set(playerId, leader);
 
-    this.addGameMessage(`set their leader to ${leader.name}`, gameEvent);
+    this.addGameMessage(`set their leader to ${leader.name}`, gameEvent, 'setLeader', { name: leader.name });
 
     return leader;
   }
@@ -115,7 +115,7 @@ export class SWUGame extends Game {
 
     this.bases.set(playerId, base);
 
-    this.addGameMessage(`set their base to ${base.name}`, gameEvent);
+    this.addGameMessage(`set their base to ${base.name}`, gameEvent, 'setBase', { name: base.name });
 
     return base;
   }
@@ -131,7 +131,7 @@ export class SWUGame extends Game {
     this.initiatives.set(playerId, newInitiative);
 
     const message = newInitiative ? 'gained initiative' : 'lost initiative';
-    this.addGameMessage(message, gameEvent);
+    this.addGameMessage(message, gameEvent, newInitiative ? 'gainedInitiative' : 'lostInitiative');
 
     return newInitiative;
   }
@@ -156,7 +156,13 @@ export class SWUGame extends Game {
     }
 
     const action = amount > 0 ? 'gained' : 'spent';
-    this.addGameMessage(`${action} ${Math.abs(amount)} resource${Math.abs(amount) !== 1 ? 's' : ''}`, gameEvent);
+    const count = Math.abs(amount);
+    this.addGameMessage(
+      `${action} ${count} resource${count !== 1 ? 's' : ''}`,
+      gameEvent,
+      `${action}Resource${count !== 1 ? 's' : ''}`,
+      { count },
+    );
 
     return player.resources;
   }
@@ -184,11 +190,18 @@ export class SWUGame extends Game {
   /**
    * Helper method to send messages
    */
-  private addGameMessage(message: string, gameEvent: IGameEvent): void {
+  private addGameMessage(
+    message: string,
+    gameEvent: IGameEvent,
+    key?: string,
+    params?: Record<string, string | number>,
+  ): void {
     gameEvent.messages.push({
       text: message,
       date: new Date(),
       player: gameEvent.callingPlayer,
+      key: key ? `gameMessages.${key}` : undefined,
+      params,
     });
   }
 }

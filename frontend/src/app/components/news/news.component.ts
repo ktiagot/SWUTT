@@ -1,3 +1,4 @@
+import { TranslatePipe } from '@ngx-translate/core';
 import { Component, OnInit, OnDestroy } from '@angular/core';
 import { NewsService } from '../../services/news/news.service';
 import { IMaintenanceAlert, INews } from '../../interfaces/IApp';
@@ -9,13 +10,14 @@ import { NgIcon, provideIcons } from '@ng-icons/core';
 @Component({
   selector: 'app-news',
   standalone: true,
-  imports: [NgIf, NgIcon],
+  imports: [TranslatePipe, NgIf, NgIcon],
   templateUrl: './news.component.html',
   styleUrl: './news.component.css',
   viewProviders: [provideIcons({ bootstrapXLg })],
 })
 export class NewsComponent implements OnInit, OnDestroy {
   activeMaintenanceAlert!: IMaintenanceAlert | null;
+  maintenanceParams: Record<string, string> = {};
   seenAlerts: any = {};
   refreshTimer: any;
 
@@ -66,14 +68,16 @@ export class NewsComponent implements OnInit, OnDestroy {
     } else if (now >= startTime && now < endTime) {
       // console.log("Maintenance is currently ongoing");
       if (!this.seenAlerts[incomingServerMaintenance.id]) {
-        incomingServerMaintenance.message = `Server maintenance is currently ongoing and is expected to end at ${endTime}. Games might be unresponsive during this time.`;
+        incomingServerMaintenance.message = 'news.maintenanceOngoing';
+        this.maintenanceParams = { time: endTime.toLocaleString() };
         this.activeMaintenanceAlert = incomingServerMaintenance;
         this.activeMaintenanceAlert.severity = 'alert-error';
       }
     } else if (startTime.getTime() - now.getTime() <= this.hoursBeforeWarningShows * 60 * 60 * 1000) {
       // console.log("Close to start time");
       if (!this.seenAlerts[incomingServerMaintenance.id]) {
-        incomingServerMaintenance.message = `Server maintenance scheduled at ${startTime} for 30 minutes. Games might become unresponsive during this time.`;
+        incomingServerMaintenance.message = 'news.maintenanceScheduled';
+        this.maintenanceParams = { time: startTime.toLocaleString() };
         this.activeMaintenanceAlert = incomingServerMaintenance;
         this.activeMaintenanceAlert.severity = 'alert-warning';
       }

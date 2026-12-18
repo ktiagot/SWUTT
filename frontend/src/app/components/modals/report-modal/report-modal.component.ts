@@ -54,7 +54,7 @@ export class ReportModalComponent {
       },
       (error) => {
         this.logger.error('Error submitting issue:', error);
-        alert('Failed to submit issue.');
+        this.alertService.addAlert('error', 'modals.report.submitFailed', 5);
         this.loading = false;
       },
     );

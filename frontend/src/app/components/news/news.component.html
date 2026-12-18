@@ -10,7 +10,7 @@
     (click)="removeAlert()"
   >
     <span class="text-lg text-base-200 font-bold" *ngIf="activeMaintenanceAlert">{{
-      activeMaintenanceAlert.message
+      activeMaintenanceAlert.message | translate: maintenanceParams
     }}</span><span class="text-black"><ng-icon name="bootstrapXLg"></ng-icon></span>
   </div>
 </div>

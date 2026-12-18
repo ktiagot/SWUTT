@@ -27,7 +27,7 @@
                 <p>
                   <span class="font-bold text-blue-400">{{ item.player.name }}</span>
                   {{ 'modals.gameLog.flippedCoins' | translate: { count: item.value.length } }}
-                  <span class="font-semibold text-yellow-400">{{ item.value.join(', ') }}</span>.
+                  <span class="font-semibold text-yellow-400">{{ formatCoins(item.value) }}</span>.
                 </p>
               }
               @case ('KickPlayer') {

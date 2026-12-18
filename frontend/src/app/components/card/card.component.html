@@ -19,7 +19,7 @@
       </div>
       <img
         [src]="imageUrl()"
-        alt="Card Image"
+        [alt]="'components.card.imageAlt' | translate"
         class="w-full rounded-xl"
         (load)="onImageLoad()"
         [ngClass]="{ hidden: loadingCard }"
@@ -44,7 +44,7 @@
       >
         {{ card.classificationConfidence * 100.0 | number: '1.2-2' }}% {{ 'components.card.match' | translate }}
       </div>
-      <!-- <img [src]="imageUrl()" alt="Card Image" class="w-full rounded-xl"> -->
+      <!-- <img [src]="imageUrl()" [alt]="'components.card.imageAlt' | translate" class="w-full rounded-xl"> -->
     </div>
   </div>
 
@@ -52,7 +52,7 @@
     <!-- Popup content -->
     <div class="cardHover hidden group-hover:block z-10" [ngStyle]="popupStyle">
       <div class="">
-        <img [src]="imageUrl()" alt="Card Image" class="cardHoverImg w-full rounded-xl" />
+        <img [src]="imageUrl()" [alt]="'components.card.imageAlt' | translate" class="cardHoverImg w-full rounded-xl" />
       </div>
     </div>
   </div>
