@@ -1,8 +1,13 @@
-﻿services:
-  # Redis - Required for session management and caching
+﻿# Cantina SWU
+#   docker compose up -d redis                          # local dev: only Redis
+#   docker compose --profile full-stack up -d --build   # everything in containers
+#   add --profile with-mongodb for accounts/reports/history
+# Configuration comes from .env (see .env.example).
+
+services:
   redis:
     image: redis:7-alpine
-    container_name: tablestream-redis
+    container_name: cantina-redis
     ports:
       - "6379:6379"
     volumes:
@@ -14,18 +19,17 @@
       timeout: 3s
       retries: 3
     networks:
-      - tablestream-network
+      - cantina
 
-  # MongoDB - Optional, for game persistence
   mongodb:
     image: mongo:6
-    container_name: tablestream-mongodb
+    container_name: cantina-mongodb
     ports:
       - "27017:27017"
     environment:
       MONGO_INITDB_ROOT_USERNAME: ${MONGODB_USERNAME:-admin}
       MONGO_INITDB_ROOT_PASSWORD: ${MONGODB_PASSWORD:-password}
-      MONGO_INITDB_DATABASE: tablestream-swu
+      MONGO_INITDB_DATABASE: cantina-swu
     volumes:
       - mongodb-data:/data/db
     healthcheck:
@@ -34,106 +38,80 @@
       timeout: 5s
       retries: 3
     networks:
-      - tablestream-network
+      - cantina
     profiles:
       - with-mongodb
 
-  # Backend - Node.js service
-  signaller:
-    build:
-      context: ./backend
-      dockerfile: Dockerfile
-    container_name: tablestream-signaller
+  backend:
+    build: ./backend
+    container_name: cantina-backend
     ports:
       - "3001:3001"
     environment:
-      - NODE_ENV=development
       - PORT=3001
-      - JWT_SECRET=${JWT_SECRET}
+      - APP_URL=${APP_URL:-http://localhost}
+      - JWT_SECRET=${JWT_SECRET:-}
       - REDIS_HOST=redis
       - REDIS_PORT=6379
       - REDIS_PASSWORD=${REDIS_PASSWORD:-}
-      - MONGODB_URI=${MONGODB_URI:-mongodb://admin:password@mongodb:27017/tablestream-swu?authSource=admin}
-      - MONGODB_ENABLED=${MONGODB_ENABLED:-false}
-      - APP_URL=${APP_URL:-http://localhost:4200}
-      - SWU_API_URL=${SWU_API_URL:-https://api.swudb.com/v1}
-      - SWU_API_KEY=${SWU_API_KEY:-}
-      - SWU_CACHE_ENABLED=${SWU_CACHE_ENABLED:-true}
-      - SWU_CACHE_TTL=${SWU_CACHE_TTL:-3600}
-      - CARD_IDENTIFIER_URL=${CARD_IDENTIFIER_URL:-http://card-identifier:5000}
-      - CORS_ORIGIN=${CORS_ORIGIN:-http://localhost:4200}
+      - MONGODB_URI=${MONGODB_URI:-}
+      - SAVE_LOGS=${SAVE_LOGS:-false}
+      - METERED_DOMAIN=${METERED_DOMAIN:-}
+      - METERED_API_KEY=${METERED_API_KEY:-}
+      - REPORT_GITHUB_REPO=${REPORT_GITHUB_REPO:-}
+      - REPORT_GITHUB_CODE=${REPORT_GITHUB_CODE:-}
     depends_on:
       redis:
         condition: service_healthy
-    healthcheck:
-      test: ["CMD", "wget", "--no-verbose", "--tries=1", "--spider", "http://localhost:3001/"]
-      interval: 10s
-      timeout: 3s
-      start_period: 15s
-      retries: 3
-    volumes:
-      - ./backend:/app
-      - /app/node_modules
     networks:
-      - tablestream-network
+      - cantina
     profiles:
       - full-stack
 
-  # Frontend - Angular SPA served by Nginx
   frontend:
     build:
       context: ./frontend
-      dockerfile: Dockerfile
       args:
-        NG_CONFIGURATION: ${NG_CONFIGURATION:-development}
-    container_name: tablestream-frontend
+        NG_CONFIGURATION: production
+    container_name: cantina-frontend
     ports:
       - "80:80"
+    environment:
+      # Browser-facing URLs (written to assets/env.js when the container starts)
+      - SOCKET_URL=${FRONTEND_SOCKET_URL:-http://localhost:3001}
+      - CARD_IDENTIFIER_URL=${FRONTEND_CARD_IDENTIFIER_URL:-http://localhost:5050}
+      - CONTACT_EMAIL=${FRONTEND_CONTACT_EMAIL:-}
+      - DISCORD_URL=${FRONTEND_DISCORD_URL:-}
     depends_on:
-      signaller:
+      backend:
         condition: service_healthy
     networks:
-      - tablestream-network
+      - cantina
     profiles:
       - full-stack
 
-  # ML Service - Python ML service
-  card-identifier:
-    build:
-      context: ./ml-service
-      dockerfile: Dockerfile
-    container_name: tablestream-card-identifier
+  ml-service:
+    build: ./ml-service
+    container_name: cantina-ml-service
     ports:
-      - "5000:5000"
+      - "5050:5050"
     environment:
-      - DETECTION_MODEL_PATH=${DETECTION_MODEL_PATH:-./models/swu_yolov5.pt}
-      - CLASSIFICATION_MODEL_PATH=${CLASSIFICATION_MODEL_PATH:-./models/swu_efficientnet.pt}
-      - CARD_DATABASE_PATH=${CARD_DATABASE_PATH:-./data/swu_cards.json}
-      - CONFIDENCE_THRESHOLD=${CONFIDENCE_THRESHOLD:-0.75}
-      - MAX_CARDS_PER_FRAME=${MAX_CARDS_PER_FRAME:-10}
-      - API_PORT=5000
-      - API_HOST=0.0.0.0
+      - API_PORT=5050
       - DEVICE=${DEVICE:-cpu}
-      - CORS_ORIGINS=${CORS_ORIGINS:-http://localhost:4200}
+      - SEGMENTER_ENABLED=${SEGMENTER_ENABLED:-true}
+      - VERIFY_ENABLED=${VERIFY_ENABLED:-true}
     volumes:
-      - ./ml-service:/app
-      - ml-service-models:/app/models
-      - ml-service-data:/app/data
+      # Card index and model weights built on the host (see ml-service/README.md)
+      - ./ml-service/data:/app/data
+      - ./ml-service/models:/app/models
     networks:
-      - tablestream-network
+      - cantina
     profiles:
       - full-stack
 
 volumes:
   redis-data:
-    driver: local
   mongodb-data:
-    driver: local
-  ml-service-models:
-    driver: local
-  ml-service-data:
-    driver: local
 
 networks:
-  tablestream-network:
-    driver: bridge
+  cantina:

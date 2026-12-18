@@ -90,7 +90,7 @@ SWUAPI_TIMEOUT = float(os.environ.get("SWUAPI_TIMEOUT", "5.0"))
 
 # --- API ---
 API_HOST = os.environ.get("API_HOST", "0.0.0.0")
-# Local dev default is 5050 (5000 is often taken on dev machines); Docker sets API_PORT=5000.
+# 5050 everywhere (5000 is often taken on dev machines, e.g. macOS AirPlay).
 API_PORT = int(os.environ.get("API_PORT", "5050"))
 LOG_LEVEL = os.environ.get("LOG_LEVEL", "INFO")
 DEBUG_MODE = os.environ.get("DEBUG_MODE", "false").lower() == "true"

@@ -1,55 +1,30 @@
-# =============================================================================
-# backend Dockerfile
-# =============================================================================
-# Multi-stage build for Node.js backend service
-# =============================================================================
+# Backend (rooms, signalling, card data proxy)
 
-# Stage 1: Build
+# ---- Build: all dependencies, compile TypeScript, drop dev dependencies ----
 FROM node:20-alpine AS builder
-
 WORKDIR /app
-
-# Copy package files
 COPY package*.json ./
-
-# Install dependencies
-RUN npm ci --only=production
-
-# Copy source code
+RUN npm ci
 COPY . .
+RUN npm run build && npm prune --omit=dev
 
-# Build TypeScript
-RUN npm run build
-
-# Stage 2: Production
+# ---- Runtime ----
 FROM node:20-alpine
-
 WORKDIR /app
+RUN apk add --no-cache dumb-init \
+    && addgroup -g 1001 -S nodejs \
+    && adduser -S nodejs -u 1001
 
-# Install dumb-init for proper signal handling
-RUN apk add --no-cache dumb-init
-
-# Create non-root user
-RUN addgroup -g 1001 -S nodejs && \
-    adduser -S nodejs -u 1001
-
-# Copy built application from builder
 COPY --from=builder --chown=nodejs:nodejs /app/dist ./dist
 COPY --from=builder --chown=nodejs:nodejs /app/node_modules ./node_modules
 COPY --from=builder --chown=nodejs:nodejs /app/package*.json ./
 
-# Switch to non-root user
 USER nodejs
-
-# Expose port
+ENV NODE_ENV=production PORT=3001
 EXPOSE 3001
 
-# Health check
-HEALTHCHECK --interval=30s --timeout=3s --start-period=40s --retries=3 \
-    CMD node -e "require('http').get('http://localhost:3001/health', (r) => {process.exit(r.statusCode === 200 ? 0 : 1)})"
+HEALTHCHECK --interval=30s --timeout=3s --start-period=20s --retries=3 \
+    CMD node -e "require('http').get('http://localhost:3001/', (r) => process.exit(r.statusCode === 200 ? 0 : 1)).on('error', () => process.exit(1))"
 
-# Use dumb-init to handle signals properly
 ENTRYPOINT ["dumb-init", "--"]
-
-# Start application
 CMD ["node", "dist/app.js"]
