@@ -19,7 +19,12 @@ export interface VideoLayout {
   fit: ObjectFit;
 }
 
-interface Transform { scaleX: number; scaleY: number; offsetX: number; offsetY: number; }
+interface Transform {
+  scaleX: number;
+  scaleY: number;
+  offsetX: number;
+  offsetY: number;
+}
 
 function transform(l: VideoLayout): Transform {
   if (l.fit === 'fill') {

@@ -1,115 +1,185 @@
 <div class="absolute top-4 left-2" *ngIf="!isGamePage">
-    <button
-      (click)="open()"
-      type="button"
-      class="btn btn-outline h-10 rounded-full flex items-center justify-center text-white btn-action"
-      [title]="userService.isLoggedIn ? userService.user?.name : ('modals.login.signupLogin' | translate)"
-    >
-      <ng-container *ngIf="userService.isLoggedIn; else loggedOut">
-        {{ userService.user?.name }}
-      </ng-container>
-      <ng-template #loggedOut>
-        {{ 'modals.login.signupLogin' | translate }}
-      </ng-template>
-    </button>
-  </div>
+  <button
+    (click)="open()"
+    type="button"
+    class="btn btn-outline h-10 rounded-full flex items-center justify-center text-white btn-action"
+    [title]="userService.isLoggedIn ? userService.user?.name : ('modals.login.signupLogin' | translate)"
+  >
+    <ng-container *ngIf="userService.isLoggedIn; else loggedOut">
+      {{ userService.user?.name }}
+    </ng-container>
+    <ng-template #loggedOut>
+      {{ 'modals.login.signupLogin' | translate }}
+    </ng-template>
+  </button>
+</div>
 <button class="hidden" onclick="userLoginModal.showModal()" id="userLoginToggleModal">toggle</button>
 <dialog id="userLoginModal" class="modal">
-
-    <div class="absolute w-96  width shadow-md bg-base-200 ">
-        <form method="dialog" class="">
-            <button class="btn btn-sm btn-circle btn-ghost absolute right-2 top-2 text-white btn-action"
-                id="closeUserLoginModal">✕</button>
-        </form>
-
-        <!-- Not logged in -->
-        <div *ngIf="!userService.isLoggedIn" class="w-full p-6 text-white tabs tabs-lifted mt-4">
-            <!-- Tabs -->
-            <ul class="tabs mb-4">
-                <li class="tab tab-bordered text-white rounded flex-1 text-center"
-                    [ngClass]="{ 'tab-active': authMode === 'login' }" role="button" tabindex="0" (keydown.enter)="setMode('login')" (keydown.space)="$event.preventDefault(); setMode('login')" (click)="setMode('login')">
-                    {{ 'modals.login.tabs.login' | translate }}
-                </li>
-                <li class="tab tab-bordered text-white rounded flex-1 text-center"
-                    [ngClass]="{ 'tab-active': authMode === 'signup' }" role="button" tabindex="0" (keydown.enter)="setMode('signup')" (keydown.space)="$event.preventDefault(); setMode('signup')" (click)="setMode('signup')">
-                    {{ 'modals.login.tabs.signup' | translate }}
-                </li>
-            </ul>
-
-            <!-- Login Form -->
-            <form *ngIf="authMode === 'login'" (ngSubmit)="onLogin()" class="space-y-4" [formGroup]="loginForm">
-                <div>
-                    <label for="user-login-modal-email-42" class="block text-sm font-medium text-white text-left">{{ 'modals.login.loginForm.email' | translate }}</label>
-                    <input id="user-login-modal-email-42" type="email" formControlName="email"
-                        class="mt-1 p-2 w-full border rounded-md shadow-sm popupColors" />
-                    <app-input-error [inputForm]="loginForm" [inputKey]="'email'"></app-input-error>
-                </div>
-                <div>
-                    <label for="user-login-modal-password-48" class="block text-sm font-medium text-white text-left">{{ 'modals.login.loginForm.password' | translate }}</label>
-                    <input id="user-login-modal-password-48" type="password" formControlName="password"
-                        class="mt-1 p-2 w-full border rounded-md shadow-sm popupColors" />
-                    <app-input-error [inputForm]="loginForm" [inputKey]="'password'"></app-input-error>
-                </div>
-                <button type="button" class="text-white mt-1 text-sm btn-action" (click)="onForgotPassword()">
-                    {{ 'modals.login.loginForm.forgotPassword' | translate }}
-                </button>
-                <button type="submit"
-                    class="w-full btn btn-outline text-white py-2 px-4 rounded disabled:text-gray-500 disabled:border-base-300 disabled:cursor-not-allowed btn-action"
-                    [disabled]="loginForm.invalid">
-                    {{ 'modals.login.loginForm.submit' | translate }}
-                </button>
-            </form>
-
-            <!-- Signup Form -->
-            <form *ngIf="authMode === 'signup'" (ngSubmit)="onSignup()" class="space-y-4" [formGroup]="signupForm">
-                <div>
-                    <label for="user-login-modal-name-66" class="block text-sm font-medium text-white text-left">{{ 'modals.login.signupForm.name' | translate }}</label>
-                    <input id="user-login-modal-name-66" type="text" formControlName="name"
-                        class="mt-1 p-2 w-full border rounded-md shadow-sm popupColors" />
-                    <app-input-error [inputForm]="signupForm" [inputKey]="'name'"></app-input-error>
-                </div>
-                <div>
-                    <label for="user-login-modal-email-72" class="block text-sm font-medium text-white text-left">{{ 'modals.login.signupForm.email' | translate }}</label>
-                    <input id="user-login-modal-email-72" type="email" formControlName="email"
-                        class="mt-1 p-2 w-full border rounded-md shadow-sm popupColors" />
-                    <app-input-error [inputForm]="signupForm" [inputKey]="'email'"></app-input-error>
-                </div>
-                <div>
-                    <label for="user-login-modal-password-78" class="block text-sm font-medium text-white text-left">{{ 'modals.login.signupForm.password' | translate }}</label>
-                    <input id="user-login-modal-password-78" type="password" formControlName="password"
-                        class="mt-1 p-2 w-full border rounded-md shadow-sm popupColors" />
-                    <app-input-error [inputForm]="signupForm" [inputKey]="'password'"></app-input-error>
-                </div>
-                <button type="submit"
-                    *ngIf="!showEmailVerificationMessage"
-                    class="w-full btn btn-outline text-white py-2 px-4 rounded disabled:text-gray-500 disabled:border-base-300 disabled:cursor-not-allowed btn-action"
-                    [disabled]="signupForm.invalid">
-                    {{ 'modals.login.signupForm.submit' | translate }}
-                </button>
-                <div *ngIf="showEmailVerificationMessage"><p class="text-pop">{{ 'modals.login.signupForm.verificationMessage' | translate }}</p></div>
-            </form>
-        </div>
-
-        <!-- Logged In -->
-        <div *ngIf="userService.isLoggedIn" class="mt-8 text-white">
-            <div class="flex flex-row items-center ml-4 mb-8">
-                <app-profile-icon [classes]="'text-6xl mt-2'" [color]="userService.user?.profileSettings?.icon?.color" [iconId]="userService.user?.profileSettings?.icon?.id"></app-profile-icon>
-                <div class="flex flex-col ml-4">
-                    <h3 class="font-bold">{{userService.user?.name}}</h3>
-                    <p><span class="font-bold">{{ 'modals.login.loggedIn.memberSince' | translate }} </span>{{userService.user?.createdAt | date:'yyyy'}}</p>
-                </div>
-            </div>
-            <div class="flex flex-row">
-                <a [href]="'/user'" target="_blank" rel="noopener" class="btn btn-sm btn-outline text-white drawer-button grow rounded-none">{{ 'modals.login.loggedIn.editProfile' | translate }}</a>
-                <button type="button" (click)="userService.logout()" class="btn btn-sm btn-outline btn-warning drawer-button grow rounded-none">{{ 'modals.login.loggedIn.logout' | translate }}</button>
-            </div>
-        </div>
-
-
-    </div>
-
-    <form method="dialog" class="modal-backdrop">
-        <button>close</button>
+  <div class="absolute w-96 width shadow-md bg-base-200">
+    <form method="dialog" class="">
+      <button
+        class="btn btn-sm btn-circle btn-ghost absolute right-2 top-2 text-white btn-action"
+        id="closeUserLoginModal"
+      >
+        ✕
+      </button>
     </form>
 
+    <!-- Not logged in -->
+    <div *ngIf="!userService.isLoggedIn" class="w-full p-6 text-white tabs tabs-lifted mt-4">
+      <!-- Tabs -->
+      <ul class="tabs mb-4">
+        <li
+          class="tab tab-bordered text-white rounded flex-1 text-center"
+          [ngClass]="{ 'tab-active': authMode === 'login' }"
+          role="button"
+          tabindex="0"
+          (keydown.enter)="setMode('login')"
+          (keydown.space)="$event.preventDefault(); setMode('login')"
+          (click)="setMode('login')"
+        >
+          {{ 'modals.login.tabs.login' | translate }}
+        </li>
+        <li
+          class="tab tab-bordered text-white rounded flex-1 text-center"
+          [ngClass]="{ 'tab-active': authMode === 'signup' }"
+          role="button"
+          tabindex="0"
+          (keydown.enter)="setMode('signup')"
+          (keydown.space)="$event.preventDefault(); setMode('signup')"
+          (click)="setMode('signup')"
+        >
+          {{ 'modals.login.tabs.signup' | translate }}
+        </li>
+      </ul>
+
+      <!-- Login Form -->
+      <form *ngIf="authMode === 'login'" (ngSubmit)="onLogin()" class="space-y-4" [formGroup]="loginForm">
+        <div>
+          <label for="user-login-modal-email-42" class="block text-sm font-medium text-white text-left">{{
+            'modals.login.loginForm.email' | translate
+          }}</label>
+          <input
+            id="user-login-modal-email-42"
+            type="email"
+            formControlName="email"
+            class="mt-1 p-2 w-full border rounded-md shadow-sm popupColors"
+          />
+          <app-input-error [inputForm]="loginForm" [inputKey]="'email'"></app-input-error>
+        </div>
+        <div>
+          <label for="user-login-modal-password-48" class="block text-sm font-medium text-white text-left">{{
+            'modals.login.loginForm.password' | translate
+          }}</label>
+          <input
+            id="user-login-modal-password-48"
+            type="password"
+            formControlName="password"
+            class="mt-1 p-2 w-full border rounded-md shadow-sm popupColors"
+          />
+          <app-input-error [inputForm]="loginForm" [inputKey]="'password'"></app-input-error>
+        </div>
+        <button type="button" class="text-white mt-1 text-sm btn-action" (click)="onForgotPassword()">
+          {{ 'modals.login.loginForm.forgotPassword' | translate }}
+        </button>
+        <button
+          type="submit"
+          class="w-full btn btn-outline text-white py-2 px-4 rounded disabled:text-gray-500 disabled:border-base-300 disabled:cursor-not-allowed btn-action"
+          [disabled]="loginForm.invalid"
+        >
+          {{ 'modals.login.loginForm.submit' | translate }}
+        </button>
+      </form>
+
+      <!-- Signup Form -->
+      <form *ngIf="authMode === 'signup'" (ngSubmit)="onSignup()" class="space-y-4" [formGroup]="signupForm">
+        <div>
+          <label for="user-login-modal-name-66" class="block text-sm font-medium text-white text-left">{{
+            'modals.login.signupForm.name' | translate
+          }}</label>
+          <input
+            id="user-login-modal-name-66"
+            type="text"
+            formControlName="name"
+            class="mt-1 p-2 w-full border rounded-md shadow-sm popupColors"
+          />
+          <app-input-error [inputForm]="signupForm" [inputKey]="'name'"></app-input-error>
+        </div>
+        <div>
+          <label for="user-login-modal-email-72" class="block text-sm font-medium text-white text-left">{{
+            'modals.login.signupForm.email' | translate
+          }}</label>
+          <input
+            id="user-login-modal-email-72"
+            type="email"
+            formControlName="email"
+            class="mt-1 p-2 w-full border rounded-md shadow-sm popupColors"
+          />
+          <app-input-error [inputForm]="signupForm" [inputKey]="'email'"></app-input-error>
+        </div>
+        <div>
+          <label for="user-login-modal-password-78" class="block text-sm font-medium text-white text-left">{{
+            'modals.login.signupForm.password' | translate
+          }}</label>
+          <input
+            id="user-login-modal-password-78"
+            type="password"
+            formControlName="password"
+            class="mt-1 p-2 w-full border rounded-md shadow-sm popupColors"
+          />
+          <app-input-error [inputForm]="signupForm" [inputKey]="'password'"></app-input-error>
+        </div>
+        <button
+          type="submit"
+          *ngIf="!showEmailVerificationMessage"
+          class="w-full btn btn-outline text-white py-2 px-4 rounded disabled:text-gray-500 disabled:border-base-300 disabled:cursor-not-allowed btn-action"
+          [disabled]="signupForm.invalid"
+        >
+          {{ 'modals.login.signupForm.submit' | translate }}
+        </button>
+        <div *ngIf="showEmailVerificationMessage">
+          <p class="text-pop">{{ 'modals.login.signupForm.verificationMessage' | translate }}</p>
+        </div>
+      </form>
+    </div>
+
+    <!-- Logged In -->
+    <div *ngIf="userService.isLoggedIn" class="mt-8 text-white">
+      <div class="flex flex-row items-center ml-4 mb-8">
+        <app-profile-icon
+          [classes]="'text-6xl mt-2'"
+          [color]="userService.user?.profileSettings?.icon?.color"
+          [iconId]="userService.user?.profileSettings?.icon?.id"
+        ></app-profile-icon>
+        <div class="flex flex-col ml-4">
+          <h3 class="font-bold">{{ userService.user?.name }}</h3>
+          <p>
+            <span class="font-bold">{{ 'modals.login.loggedIn.memberSince' | translate }} </span>{{
+              userService.user?.createdAt | date: 'yyyy'
+            }}
+          </p>
+        </div>
+      </div>
+      <div class="flex flex-row">
+        <a
+          [href]="'/user'"
+          target="_blank"
+          rel="noopener"
+          class="btn btn-sm btn-outline text-white drawer-button grow rounded-none"
+          >{{ 'modals.login.loggedIn.editProfile' | translate }}</a
+        >
+        <button
+          type="button"
+          (click)="userService.logout()"
+          class="btn btn-sm btn-outline btn-warning drawer-button grow rounded-none"
+        >
+          {{ 'modals.login.loggedIn.logout' | translate }}
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <form method="dialog" class="modal-backdrop">
+    <button>close</button>
+  </form>
 </dialog>

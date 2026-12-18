@@ -50,7 +50,7 @@ describe('Property 2: Nested key naming convention', () => {
     expect(violations.length)
       .withContext(
         `Nested key naming convention violation — keys with fewer than 2 segments:\n` +
-        violations.map(v => `  - ${v}`).join('\n')
+          violations.map((v) => `  - ${v}`).join('\n'),
       )
       .toBe(0);
   });
@@ -78,17 +78,14 @@ describe('Property 2: Nested key naming convention', () => {
 
     for (const key of allKeys) {
       const segments = key.split('.');
-      const hasEmpty = segments.some(s => s.trim() === '');
+      const hasEmpty = segments.some((s) => s.trim() === '');
       if (hasEmpty) {
         violations.push(key);
       }
     }
 
     expect(violations.length)
-      .withContext(
-        `Keys with empty segments found:\n` +
-        violations.map(v => `  - "${v}"`).join('\n')
-      )
+      .withContext(`Keys with empty segments found:\n` + violations.map((v) => `  - "${v}"`).join('\n'))
       .toBe(0);
   });
 });

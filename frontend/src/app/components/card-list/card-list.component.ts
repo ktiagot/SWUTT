@@ -20,7 +20,6 @@ import { TranslatePipe } from '@ngx-translate/core';
   styleUrl: './card-list.component.css',
 })
 export class CardListComponent implements OnInit, OnDestroy {
-
   @ViewChild('cardInput', { static: false }) cardInput!: ElementRef<HTMLInputElement>;
   @Output() cardSelected = new EventEmitter<any>();
 
@@ -36,8 +35,8 @@ export class CardListComponent implements OnInit, OnDestroy {
     private inputService: InputService,
     private webRtc: WebRTCService,
     public gameService: GameService,
-    private logger: LoggerService) {
-  }
+    private logger: LoggerService,
+  ) {}
 
   @HostListener('document:keydown.escape', ['$event'])
   onEscape(_event: KeyboardEvent) {
@@ -58,7 +57,7 @@ export class CardListComponent implements OnInit, OnDestroy {
         if (action === UserInputAction.StartTyping) {
           this.openSearchModal(payload);
         }
-      })
+      }),
     );
 
     this.subscriptions.add(
@@ -68,7 +67,7 @@ export class CardListComponent implements OnInit, OnDestroy {
             this.shareCardToRoom(localGameEvent.payload.card);
           }
         }
-      })
+      }),
     );
 
     this.subscribeToSearch();
@@ -76,29 +75,29 @@ export class CardListComponent implements OnInit, OnDestroy {
 
   subscribeToSearch() {
     this.subscriptions.add(
-      this.searchSubject.pipe(
-        filter((s: string | null) => !!s && s.length >= 2),
-        debounceTime(400),
-        switchMap(() => {
-          this.searching = true;
-          return this.cardSearchService.searchCards(
-            this.searchString, true, this.gameService.room.game!, {}
-          ).pipe(
-            catchError((error: any) => {
-              this.logger.error('Error fetching cards: ', error);
-              this.searchResults = [];
-              this.hasSearched = true;
-              this.searching = false;
-              return EMPTY;
-            })
-          );
-        }),
-        tap((response: any) => {
-          this.searchResults = response.data || [];
-          this.hasSearched = true;
-          this.searching = false;
-        })
-      ).subscribe()
+      this.searchSubject
+        .pipe(
+          filter((s: string | null) => !!s && s.length >= 2),
+          debounceTime(400),
+          switchMap(() => {
+            this.searching = true;
+            return this.cardSearchService.searchCards(this.searchString, true, this.gameService.room.game!, {}).pipe(
+              catchError((error: any) => {
+                this.logger.error('Error fetching cards: ', error);
+                this.searchResults = [];
+                this.hasSearched = true;
+                this.searching = false;
+                return EMPTY;
+              }),
+            );
+          }),
+          tap((response: any) => {
+            this.searchResults = response.data || [];
+            this.hasSearched = true;
+            this.searching = false;
+          }),
+        )
+        .subscribe(),
     );
   }
 
@@ -115,7 +114,7 @@ export class CardListComponent implements OnInit, OnDestroy {
     if (this.searchString.length >= 2) {
       this.searchSubject.next(this.searchString);
     }
-  }
+  };
 
   selectCard(card: any) {
     this.cardSelected.emit(card);
@@ -146,7 +145,7 @@ export class CardListComponent implements OnInit, OnDestroy {
         }
       }
     }, 50);
-  }
+  };
 
   private closeModal() {
     const modal = document.getElementById('searchModal') as HTMLDialogElement;

@@ -8,12 +8,10 @@ import { ProfileIconComponent } from '../profile-icon/profile-icon.component';
 @Component({
   selector: 'app-edit-profile-icon',
   standalone: true,
-  imports: [NgIcon,NgIf, NgClass,FormsModule,NgFor,ProfileIconComponent],
+  imports: [NgIcon, NgIf, NgClass, FormsModule, NgFor, ProfileIconComponent],
   templateUrl: './edit-profile-icon.component.html',
   styleUrl: './edit-profile-icon.component.css',
-  viewProviders: [provideIcons({ 
-    
-  })]
+  viewProviders: [provideIcons({})],
 })
 export class EditProfileIconComponent {
   @Input() iconId = 'bootstrapPersonCircle';
@@ -23,10 +21,10 @@ export class EditProfileIconComponent {
   @Output() iconChange = new EventEmitter<string>();
   @Output() colorChange = new EventEmitter<string>();
 
-  dropdownOpen:boolean = false;
+  dropdownOpen: boolean = false;
 
   iconOptions: IProfileIcon[] = [
-    { id: 'bootstrapPersonCircle', label: 'Default'},
+    { id: 'bootstrapPersonCircle', label: 'Default' },
     { id: 'gameEvilBat', label: 'Bat' },
     { id: 'gameBoba', label: 'Boba' },
     { id: 'gameDrippingSword', label: 'Dripping Sword' },
@@ -45,7 +43,9 @@ export class EditProfileIconComponent {
   ];
 
   selectIcon(id: string | undefined) {
-    if(!id){return;}
+    if (!id) {
+      return;
+    }
     this.iconId = id;
     this.iconChange.emit(this.iconId);
   }
@@ -56,7 +56,7 @@ export class EditProfileIconComponent {
   }
 
   get currentLabel(): string {
-    const found = this.iconOptions.find(o => o.id === this.iconId);
-    return found ? found.label + "" : this.iconId;
+    const found = this.iconOptions.find((o) => o.id === this.iconId);
+    return found ? found.label + '' : this.iconId;
   }
 }

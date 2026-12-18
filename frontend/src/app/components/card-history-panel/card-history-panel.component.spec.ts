@@ -10,7 +10,7 @@ describe('CardHistoryPanelComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       providers: [...COMMON_TEST_PROVIDERS],
-      imports: [CardHistoryPanelComponent]
+      imports: [CardHistoryPanelComponent],
     }).compileComponents();
 
     fixture = TestBed.createComponent(CardHistoryPanelComponent);
@@ -33,7 +33,7 @@ describe('CardHistoryPanelComponent', () => {
     expect(el.querySelector('.shared-by')).toBeTruthy();
 
     const emitted: any[] = [];
-    component.share.subscribe(c => emitted.push(c));
+    component.share.subscribe((c) => emitted.push(c));
     buttons[0].click();
     expect(emitted).toEqual([mine]);
   });
@@ -42,7 +42,7 @@ describe('CardHistoryPanelComponent', () => {
     const el = render([{ id: 'a', name: 'Leia', shared: true }]);
     expect(el.querySelector<HTMLButtonElement>('.share-btn')!.disabled).toBeTrue();
     const emitted: any[] = [];
-    component.share.subscribe(c => emitted.push(c));
+    component.share.subscribe((c) => emitted.push(c));
     component.onShare(component.cards[0]);
     expect(emitted.length).toBe(0);
   });

@@ -6,9 +6,9 @@ import { Component, Input } from '@angular/core';
   standalone: true,
   imports: [NgClass],
   templateUrl: './main-logo.component.html',
-  styleUrl: './main-logo.component.css'
+  styleUrl: './main-logo.component.css',
 })
 export class MainLogoComponent {
-  @Input() size:string = "large";
-  @Input() animationClass!:string;
+  @Input() size: string = 'large';
+  @Input() animationClass!: string;
 }

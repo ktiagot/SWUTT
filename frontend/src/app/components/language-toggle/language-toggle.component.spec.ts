@@ -16,9 +16,9 @@ describe('LanguageToggleComponent', () => {
       providers: [
         provideTranslateService({
           lang: 'pt-br',
-          fallbackLang: 'pt-br'
-        })
-      ]
+          fallbackLang: 'pt-br',
+        }),
+      ],
     }).compileComponents();
 
     translateService = TestBed.inject(TranslateService);

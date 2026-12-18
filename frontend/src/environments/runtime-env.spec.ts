@@ -4,8 +4,12 @@ describe('runtimeValue', () => {
   const g = globalThis as { __env?: Record<string, unknown> };
   let saved: Record<string, unknown> | undefined;
 
-  beforeEach(() => { saved = g.__env; });
-  afterEach(() => { g.__env = saved; });
+  beforeEach(() => {
+    saved = g.__env;
+  });
+  afterEach(() => {
+    g.__env = saved;
+  });
 
   it('uses the runtime value when set', () => {
     g.__env = { socketUrl: ' https://api.example.org ' };

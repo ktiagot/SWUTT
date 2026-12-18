@@ -24,14 +24,14 @@ export class LocalStorageService {
   private readonly PUBLIC_GAME = 'publicGame';
   private readonly ALLOW_SPECTATORS = 'allowSpectators';
 
-  private userInteractedWithSite:boolean = false;
+  private userInteractedWithSite: boolean = false;
 
   get playerName() {
     return this.getItem(this.PLAYER_NAME);
   }
 
-  get seenImages(){
-    return this.getItem(this.SEEN_IMAGES)
+  get seenImages() {
+    return this.getItem(this.SEEN_IMAGES);
   }
 
   get playerId() {
@@ -54,7 +54,7 @@ export class LocalStorageService {
     return this.getItem(this.PASSWORD);
   }
 
-  get devPassword(){
+  get devPassword() {
     return this.getItem(this.DEV_PASSWORD);
   }
 
@@ -81,7 +81,7 @@ export class LocalStorageService {
   get gameType() {
     return this.getItem(this.GAME_TYPE);
   }
-  
+
   get roomName() {
     return this.getItem(this.ROOM_NAME);
   }
@@ -98,23 +98,23 @@ export class LocalStorageService {
     return this.getItem(this.MIC_MUTED);
   }
 
-  get hasUserInteractedWithSite(){
+  get hasUserInteractedWithSite() {
     return this.userInteractedWithSite;
   }
 
-  get userEmail(){
+  get userEmail() {
     return this.getItem(this.USER_EMAIL);
   }
 
-  get publicGame(){
+  get publicGame() {
     return this.getItem(this.PUBLIC_GAME) == 'true' ? true : false;
   }
 
-  get allowSpectators(){
+  get allowSpectators() {
     return this.getItem(this.ALLOW_SPECTATORS) == 'true' ? true : false;
   }
 
-  setUserEmail(userEmail:string){
+  setUserEmail(userEmail: string) {
     this.setItem(this.USER_EMAIL, userEmail);
   }
 
@@ -186,17 +186,17 @@ export class LocalStorageService {
     this.setItem(this.REACTIONS_ENABLED, reactionsEnabled);
   }
 
-  setUserInteractedWithSite = (userInteractedWithSite:boolean)=>{
-    this.userInteractedWithSite = userInteractedWithSite
-  }
-  
-  setPublicGame = (isPublic:boolean)=>{
-    this.setItem(this.PUBLIC_GAME, isPublic + "")
-  }
+  setUserInteractedWithSite = (userInteractedWithSite: boolean) => {
+    this.userInteractedWithSite = userInteractedWithSite;
+  };
 
-  setAllowSpectators = (allowSpectators:boolean)=>{
-    this.setItem(this.ALLOW_SPECTATORS, allowSpectators + "");
-  }
+  setPublicGame = (isPublic: boolean) => {
+    this.setItem(this.PUBLIC_GAME, isPublic + '');
+  };
+
+  setAllowSpectators = (allowSpectators: boolean) => {
+    this.setItem(this.ALLOW_SPECTATORS, allowSpectators + '');
+  };
 
   setLocalStorageForCreateGame(player: any) {
     this.setPlayerName(player.name);
@@ -208,8 +208,7 @@ export class LocalStorageService {
     this.setPublicGame(player.public);
     this.setAllowSpectators(player.allowSpectators);
 
-    if (player.password)
-      this.setPassword(player.password);
+    if (player.password) this.setPassword(player.password);
   }
 
   removeStorageOnHomeLoad() {
@@ -220,8 +219,8 @@ export class LocalStorageService {
     this.removeItem(this.PASSWORD);
     this.removeItem(this.ROOM_ID);
     this.removeItem(this.REACTIONS_ENABLED);
-    this.removeItem(this.PUBLIC_GAME)
-    this.removeItem(this.ALLOW_SPECTATORS)
+    this.removeItem(this.PUBLIC_GAME);
+    this.removeItem(this.ALLOW_SPECTATORS);
   }
 
   private setItem(item: string, text: string) {

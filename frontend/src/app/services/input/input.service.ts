@@ -4,18 +4,17 @@ import { UserInputAction } from '../../interfaces/inputs';
 import { FormGroup } from '@angular/forms';
 
 @Injectable({
-  providedIn: 'root'
+  providedIn: 'root',
 })
 export class InputService {
-
-  private inputEventSubject = new Subject<{ action: UserInputAction, payload?: any }>();
+  private inputEventSubject = new Subject<{ action: UserInputAction; payload?: any }>();
 
   constructor() {
     fromEvent<KeyboardEvent>(window, 'keydown')
       .pipe(
-        filter(event => !this.isInputFocused() && !event.repeat) // Ignore if input is focused
+        filter((event) => !this.isInputFocused() && !event.repeat), // Ignore if input is focused
       )
-      .subscribe(event => this.handleKeyboardEvent(event));
+      .subscribe((event) => this.handleKeyboardEvent(event));
   }
 
   private handleKeyboardEvent(event: KeyboardEvent) {
@@ -24,7 +23,7 @@ export class InputService {
       // Send StartTyping with the pressed key
       this.inputEventSubject.next({
         action: UserInputAction.StartTyping,
-        payload: event.key
+        payload: event.key,
       });
       return; // Don't process as hotkey
     }
@@ -33,27 +32,27 @@ export class InputService {
     switch (event.key) {
       case ' ':
         event.preventDefault();
-        this.inputEventSubject.next({action: UserInputAction.PassTurn})
+        this.inputEventSubject.next({ action: UserInputAction.PassTurn });
         break;
       case 'ArrowUp':
-        this.inputEventSubject.next({action: UserInputAction.ModifyHealth1})
+        this.inputEventSubject.next({ action: UserInputAction.ModifyHealth1 });
         break;
       case 'ArrowDown':
-        this.inputEventSubject.next({action: UserInputAction.ModifyHealthMinus1})
+        this.inputEventSubject.next({ action: UserInputAction.ModifyHealthMinus1 });
         break;
       case 'r':
-        this.inputEventSubject.next({action: UserInputAction.Transcribe})
+        this.inputEventSubject.next({ action: UserInputAction.Transcribe });
         break;
       case 'q':
         if (event.ctrlKey || event.altKey) {
-          this.inputEventSubject.next({action: UserInputAction.JumpToSearch})
+          this.inputEventSubject.next({ action: UserInputAction.JumpToSearch });
         }
         break;
     }
   }
 
-  public triggerEvent(action:UserInputAction, payload?:any){
-    this.inputEventSubject.next({action: action, payload: payload})
+  public triggerEvent(action: UserInputAction, payload?: any) {
+    this.inputEventSubject.next({ action: action, payload: payload });
   }
 
   private isInputFocused(): boolean {
@@ -69,25 +68,27 @@ export class InputService {
 
     return activeElement &&
       (activeElement.tagName === 'INPUT' || activeElement.tagName === 'TEXTAREA') &&
-      !activeElement.classList.contains('drawer-toggle') ? true : false;
+      !activeElement.classList.contains('drawer-toggle')
+      ? true
+      : false;
   }
 
-  public subscribe(callback: (value: { action: UserInputAction, payload?: any }) => void): Subscription {
+  public subscribe(callback: (value: { action: UserInputAction; payload?: any }) => void): Subscription {
     return this.inputEventSubject.subscribe(callback);
   }
 
   clearServerErrors = (form: FormGroup) => {
-    Object.values(form.controls).forEach(control => {
+    Object.values(form.controls).forEach((control) => {
       if (control.hasError('serverError')) {
         const errs = { ...control.errors };
         delete errs['serverError'];
         control.setErrors(Object.keys(errs).length ? errs : null);
       }
     });
-  }
+  };
 
   applyServerValidationErrors = (form: FormGroup, errors: Array<{ path: string; msg: string }>) => {
-    Object.values(form.controls).forEach(control => {
+    Object.values(form.controls).forEach((control) => {
       // remove any existing serverError first
       if (control.hasError('serverError')) {
         const errs = { ...control.errors };
@@ -96,7 +97,7 @@ export class InputService {
       }
     });
 
-    errors.forEach(err => {
+    errors.forEach((err) => {
       const control = form.get(err.path);
       if (control) {
         // preserve other errors, just add serverError
@@ -104,5 +105,5 @@ export class InputService {
         control.setErrors({ ...existing, serverError: err.msg });
       }
     });
-  }
+  };
 }

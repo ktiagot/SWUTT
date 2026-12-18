@@ -9,14 +9,19 @@ describe('BoundingBoxComponent', () => {
   let fixture: ComponentFixture<BoundingBoxComponent>;
 
   // 1920x1080 frame shown object-cover in a 960x960 element: scale 0.889, 293px cropped each side.
-  const cover: VideoLayout = { elementWidth: 960, elementHeight: 960, videoWidth: 1920, videoHeight: 1080, fit: 'cover' };
+  const cover: VideoLayout = {
+    elementWidth: 960,
+    elementHeight: 960,
+    videoWidth: 1920,
+    videoHeight: 1080,
+    fit: 'cover',
+  };
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       providers: [...COMMON_TEST_PROVIDERS],
-      imports: [BoundingBoxComponent]
-    })
-    .compileComponents();
+      imports: [BoundingBoxComponent],
+    }).compileComponents();
 
     fixture = TestBed.createComponent(BoundingBoxComponent);
     component = fixture.componentInstance;
@@ -41,8 +46,16 @@ describe('BoundingBoxComponent', () => {
 
   it('builds an SVG polygon from the card outline', () => {
     component.boundingBox = {
-      x1: 0, y1: 0, x2: 100, y2: 100,
-      quad: [[10, 10], [110, 20], [100, 160], [0, 150]],
+      x1: 0,
+      y1: 0,
+      x2: 100,
+      y2: 100,
+      quad: [
+        [10, 10],
+        [110, 20],
+        [100, 160],
+        [0, 150],
+      ],
     };
     component.project({ ...cover, fit: 'fill', videoWidth: 960, videoHeight: 960 });
     expect(component.polygonPoints).toBe('10.0,10.0 110.0,20.0 100.0,160.0 0.0,150.0');

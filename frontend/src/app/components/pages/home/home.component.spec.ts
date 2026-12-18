@@ -15,14 +15,14 @@ describe('HomeComponent', () => {
   let fixture: ComponentFixture<HomeComponent>;
 
   const mockWebRTCService = {
-    disconnect: jasmine.createSpy('disconnect')
+    disconnect: jasmine.createSpy('disconnect'),
   };
 
   const mockLocalStorageService = {
     removeStorageOnHomeLoad: jasmine.createSpy('removeStorageOnHomeLoad'),
     setUserInteractedWithSite: jasmine.createSpy('setUserInteractedWithSite'),
     playerName: null as string | null,
-    agreedToDisclaimer: 'true'
+    agreedToDisclaimer: 'true',
   };
 
   const userSubject = new BehaviorSubject<any>(null);
@@ -32,7 +32,7 @@ describe('HomeComponent', () => {
     isLoggedIn: false,
     user: null,
     getAuthHeaders: jasmine.createSpy('getAuthHeaders').and.returnValue({ Authorization: 'Bearer test' }),
-    jwtToken: null
+    jwtToken: null,
   };
 
   beforeEach(async () => {
@@ -48,13 +48,13 @@ describe('HomeComponent', () => {
         provideHttpClientTesting(),
         provideTranslateService({
           lang: 'pt-br',
-          fallbackLang: 'pt-br'
+          fallbackLang: 'pt-br',
         }),
         provideRouter([]),
         { provide: WebRTCService, useValue: mockWebRTCService },
         { provide: LocalStorageService, useValue: mockLocalStorageService },
-        { provide: UserService, useValue: mockUserService }
-      ]
+        { provide: UserService, useValue: mockUserService },
+      ],
     }).compileComponents();
 
     fixture = TestBed.createComponent(HomeComponent);
@@ -73,14 +73,14 @@ describe('HomeComponent', () => {
       fixture.detectChanges();
 
       const allLabels = fixture.nativeElement.querySelectorAll('label');
-      const reactionsLabel = Array.from(allLabels).find(
-        (label: any) => label.textContent.toLowerCase().includes('reaction')
+      const reactionsLabel = Array.from(allLabels).find((label: any) =>
+        label.textContent.toLowerCase().includes('reaction'),
       );
       expect(reactionsLabel).toBeFalsy();
 
       const allCheckboxes = fixture.nativeElement.querySelectorAll('input[type="checkbox"]');
       const reactionsCheckbox = Array.from(allCheckboxes).find(
-        (input: any) => input.name === 'reactionsEnabled' || input.id === 'reactionsEnabled'
+        (input: any) => input.name === 'reactionsEnabled' || input.id === 'reactionsEnabled',
       );
       expect(reactionsCheckbox).toBeFalsy();
     });

@@ -10,9 +10,8 @@ describe('ResetPasswordComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       providers: [...COMMON_TEST_PROVIDERS],
-      imports: [ResetPasswordComponent]
-    })
-    .compileComponents();
+      imports: [ResetPasswordComponent],
+    }).compileComponents();
 
     fixture = TestBed.createComponent(ResetPasswordComponent);
     component = fixture.componentInstance;

@@ -2,7 +2,7 @@ import { Injectable } from '@angular/core';
 import { IAlert } from '../../interfaces/IGame';
 
 @Injectable({
-  providedIn: 'root'
+  providedIn: 'root',
 })
 export class AlertsService {
   alerts: IAlert[] = [];
@@ -12,7 +12,12 @@ export class AlertsService {
     return this.alerts;
   }
 
-  addAlert(type: 'success' | 'error' | 'info' | 'warning', message: string, timeoutInSeconds:number = 3, params?: Record<string, string>) {
+  addAlert(
+    type: 'success' | 'error' | 'info' | 'warning',
+    message: string,
+    timeoutInSeconds: number = 3,
+    params?: Record<string, string>,
+  ) {
     const alert: IAlert = { type, message, id: this.nextId++, params };
     this.alerts.push(alert);
 
@@ -23,7 +28,6 @@ export class AlertsService {
   }
 
   removeAlert(id: number) {
-    this.alerts = this.alerts.filter(alert => alert.id !== id);
+    this.alerts = this.alerts.filter((alert) => alert.id !== id);
   }
-
 }

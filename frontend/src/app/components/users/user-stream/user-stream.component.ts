@@ -1,4 +1,14 @@
-import { Component, ElementRef, EventEmitter, Input, NgZone, Output, ViewChild, OnDestroy, AfterViewInit } from '@angular/core';
+import {
+  Component,
+  ElementRef,
+  EventEmitter,
+  Input,
+  NgZone,
+  Output,
+  ViewChild,
+  OnDestroy,
+  AfterViewInit,
+} from '@angular/core';
 import { WebRTCService } from '../../../services/webRTC/web-rtc.service';
 import { NgIconComponent, provideIcons } from '@ng-icons/core';
 import { bootstrapGearFill } from '@ng-icons/bootstrap-icons';
@@ -42,14 +52,16 @@ import { elementToFrame, readVideoLayout } from '../../../utils/video-coords';
     TimerComponent,
     BoundingBoxComponent,
     PropertyCounterComponent,
-    TranslatePipe
-],
+    TranslatePipe,
+  ],
   templateUrl: './user-stream.component.html',
   styleUrl: './user-stream.component.css',
-  viewProviders: [provideIcons({ 
-    bootstrapGearFill,
-    gamePowerLightning
-  })],
+  viewProviders: [
+    provideIcons({
+      bootstrapGearFill,
+      gamePowerLightning,
+    }),
+  ],
 })
 export class UserStreamComponent implements OnDestroy, AfterViewInit {
   @Input() player!: IPlayer;
@@ -73,8 +85,6 @@ export class UserStreamComponent implements OnDestroy, AfterViewInit {
   loadingCardIdentification: boolean = false;
   boundingBox: any;
 
-
-
   constructor(
     private webRTC: WebRTCService,
     public gameService: GameService,
@@ -85,13 +95,13 @@ export class UserStreamComponent implements OnDestroy, AfterViewInit {
     private alertService: AlertsService,
     private ngZone: NgZone,
     private localStorageService: LocalStorageService,
-    private router: Router
+    private router: Router,
   ) {
-    this.videoQuality = localStorageService.videoQuality || WebRTCService.BEST_VIDEO_QUALITY
+    this.videoQuality = localStorageService.videoQuality || WebRTCService.BEST_VIDEO_QUALITY;
     this.subscribeToEvents();
   }
 
-  ngOnDestroy(){
+  ngOnDestroy() {
     this.subscriptions.unsubscribe();
   }
 
@@ -101,23 +111,23 @@ export class UserStreamComponent implements OnDestroy, AfterViewInit {
         if (this.imKicked(event.response)) {
           this.router.navigate(['/join']);
         }
-      })
+      }),
     );
 
     //local events
     this.subscriptions.add(
-      this.webRTC.localGameEvent.subscribe((localGameEvent:IGameEvent)=>{
+      this.webRTC.localGameEvent.subscribe((localGameEvent: IGameEvent) => {
         if (localGameEvent.event === LocalGameEvent.RejoinGame && !this.localStream) {
           this.video.nativeElement.play().catch((err) => {
-            console.error('Error auto-playing:', err)
+            console.error('Error auto-playing:', err);
           });
         }
-      })
+      }),
     );
   }
 
-  imKicked(kickedEvent: IKickPlayerResponse){
-    return this.player.id == kickedEvent.kickedPlayer?.id && this.localStream
+  imKicked(kickedEvent: IKickPlayerResponse) {
+    return this.player.id == kickedEvent.kickedPlayer?.id && this.localStream;
   }
 
   ngAfterViewInit() {
@@ -129,12 +139,8 @@ export class UserStreamComponent implements OnDestroy, AfterViewInit {
       // Local stream
       // Initialize device lists
       navigator.mediaDevices.enumerateDevices().then((devices) => {
-        this.audioInputDevices = devices.filter(
-          (device) => device.kind === 'audioinput'
-        );
-        this.videoInputDevices = devices.filter(
-          (device) => device.kind === 'videoinput'
-        );
+        this.audioInputDevices = devices.filter((device) => device.kind === 'audioinput');
+        this.videoInputDevices = devices.filter((device) => device.kind === 'videoinput');
 
         // Set default selected devices
         if (this.videoInputDevices.length > 0) {
@@ -150,27 +156,24 @@ export class UserStreamComponent implements OnDestroy, AfterViewInit {
     }
 
     this.setFlip();
-    
   }
 
   initLocalStream() {
-    this.webRTC
-      .initLocalStream(this.selectedVideoDeviceId, this.selectedAudioDeviceId)
-      .then((stream) => {
-        if (this.video.nativeElement) {
-          this.video.nativeElement.srcObject = stream;
-          this.video.nativeElement.muted = true; // Mute local video to prevent echo
-        }
+    this.webRTC.initLocalStream(this.selectedVideoDeviceId, this.selectedAudioDeviceId).then((stream) => {
+      if (this.video.nativeElement) {
+        this.video.nativeElement.srcObject = stream;
+        this.video.nativeElement.muted = true; // Mute local video to prevent echo
+      }
 
-        navigator.mediaDevices.enumerateDevices().then((devices) => {
-          this.audioInputDevices = devices.filter((device) => device.kind === 'audioinput');
-          this.videoInputDevices = devices.filter((device) => device.kind === 'videoinput');
-        });
+      navigator.mediaDevices.enumerateDevices().then((devices) => {
+        this.audioInputDevices = devices.filter((device) => device.kind === 'audioinput');
+        this.videoInputDevices = devices.filter((device) => device.kind === 'videoinput');
+      });
 
       //check if we have saved a mic muted preference
-      const isMicMuted = this.localStorageService.isMicMuted
-      this.isMutedSelf = isMicMuted && isMicMuted == 'true' ? true: false;
-    })
+      const isMicMuted = this.localStorageService.isMicMuted;
+      this.isMutedSelf = isMicMuted && isMicMuted == 'true' ? true : false;
+    });
   }
 
   streamAdded = (id: string, stream: MediaStream, user: IUser) => {
@@ -224,7 +227,7 @@ export class UserStreamComponent implements OnDestroy, AfterViewInit {
 
   toggleMuteSelf() {
     this.isMutedSelf = !this.isMutedSelf;
-    this.localStorageService.setMicMuted(this.isMutedSelf + "");
+    this.localStorageService.setMicMuted(this.isMutedSelf + '');
     if (this.isMutedSelf) {
       this.webRTC.muteSelf();
     } else {
@@ -268,14 +271,14 @@ export class UserStreamComponent implements OnDestroy, AfterViewInit {
   makeAdmin = (player: IPlayer) => {
     const payload: IModifyPlayerProperty = {
       property: PlayerProperties.isAdmin,
-      value: player.id
-    }
+      value: player.id,
+    };
     this.webRTC.sendGameEvent({
       event: GameEvent.ModifyPlayerProperty,
       payload: payload,
     });
-    this.alertService.addAlert("success","alerts.adminGiven", 3, { name: player.name });
-  }
+    this.alertService.addAlert('success', 'alerts.adminGiven', 3, { name: player.name });
+  };
 
   modifyLifeTotal = (amount: number) => {
     const payload: IModifyPlayerProperty = {
@@ -339,14 +342,17 @@ export class UserStreamComponent implements OnDestroy, AfterViewInit {
     this.reportPlayerEvent.emit(this.player.id);
   }
 
-  toggleImageSharing = async()=>{
-    this.localStorageService.setIsSharingImages(!this.player.isSharingImages + "");
-    const payload:IModifyPlayerProperty = {value: !this.player.isSharingImages, property: PlayerProperties.sharingImages}
+  toggleImageSharing = async () => {
+    this.localStorageService.setIsSharingImages(!this.player.isSharingImages + '');
+    const payload: IModifyPlayerProperty = {
+      value: !this.player.isSharingImages,
+      property: PlayerProperties.sharingImages,
+    };
     await this.webRTC.sendPrivateGameEvent({
       event: GameEvent.ModifyPlayerProperty,
-      payload:payload
-    })
-  }
+      payload: payload,
+    });
+  };
 
   getKeys(object: any): string[] {
     return Object.keys(object);
@@ -361,9 +367,11 @@ export class UserStreamComponent implements OnDestroy, AfterViewInit {
   }
 
   // only used to change the direction the settings menu renders
-  get isBottomRow():boolean{
-    if(!this.focusedLayout){ return false;}
-    if(!this.gameService.room?.game?.active){
+  get isBottomRow(): boolean {
+    if (!this.focusedLayout) {
+      return false;
+    }
+    if (!this.gameService.room?.game?.active) {
       return this.player.turnOrder != 0;
     }
 
@@ -389,7 +397,9 @@ export class UserStreamComponent implements OnDestroy, AfterViewInit {
       return;
     }
 
-    if(!environment.cardIdentifierActive || !this.gameService.room.game?.classifierActive){return;}
+    if (!environment.cardIdentifierActive || !this.gameService.room.game?.classifierActive) {
+      return;
+    }
 
     this.loadingCardIdentification = true;
     clearTimeout(this.identificationTimeout);
@@ -407,7 +417,11 @@ export class UserStreamComponent implements OnDestroy, AfterViewInit {
 
     // Map the click to frame pixels (object-cover crops part of the frame),
     // then normalise to 0..1 of the captured frame.
-    const framePoint = elementToFrame(event.clientX - rect.left, event.clientY - rect.top, readVideoLayout(videoElement));
+    const framePoint = elementToFrame(
+      event.clientX - rect.left,
+      event.clientY - rect.top,
+      readVideoLayout(videoElement),
+    );
     const normalizedX = Math.min(1, Math.max(0, framePoint.x / videoElement.videoWidth));
     const normalizedY = Math.min(1, Math.max(0, framePoint.y / videoElement.videoHeight));
 
@@ -455,7 +469,10 @@ export class UserStreamComponent implements OnDestroy, AfterViewInit {
                     }
                   } else {
                     const notRecognized = result.error === 'alerts.cardNotRecognized';
-                    this.alertService.addAlert(notRecognized ? "warning" : "error", result.error || "alerts.cardDetectionFailed");
+                    this.alertService.addAlert(
+                      notRecognized ? 'warning' : 'error',
+                      result.error || 'alerts.cardDetectionFailed',
+                    );
                   }
                   this.finishCardIdentification();
                 });
@@ -463,10 +480,10 @@ export class UserStreamComponent implements OnDestroy, AfterViewInit {
               (error) => {
                 this.logger.error('Error during card detection:', error);
                 this.ngZone.run(() => {
-                  this.alertService.addAlert("error", "alerts.cardDetectionFailed");
+                  this.alertService.addAlert('error', 'alerts.cardDetectionFailed');
                   this.finishCardIdentification();
                 });
-              }
+              },
             );
           } else {
             this.ngZone.run(this.finishCardIdentification);
@@ -475,11 +492,10 @@ export class UserStreamComponent implements OnDestroy, AfterViewInit {
           canvas.remove();
         },
         'image/jpeg',
-        0.95
+        0.95,
       );
     } else {
       this.finishCardIdentification();
     }
   }
-
 }

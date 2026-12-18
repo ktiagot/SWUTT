@@ -11,9 +11,8 @@ describe('InputErrorComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       providers: [...COMMON_TEST_PROVIDERS],
-      imports: [InputErrorComponent]
-    })
-    .compileComponents();
+      imports: [InputErrorComponent],
+    }).compileComponents();
 
     fixture = TestBed.createComponent(InputErrorComponent);
     component = fixture.componentInstance;

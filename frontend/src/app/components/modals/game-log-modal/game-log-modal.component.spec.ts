@@ -10,10 +10,12 @@ describe('GameLogModalComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      providers: [...COMMON_TEST_PROVIDERS, { provide: GameService, useValue: { room: { history: [], name: 'Test Room' } } }],
-      imports: [GameLogModalComponent]
-    })
-    .compileComponents();
+      providers: [
+        ...COMMON_TEST_PROVIDERS,
+        { provide: GameService, useValue: { room: { history: [], name: 'Test Room' } } },
+      ],
+      imports: [GameLogModalComponent],
+    }).compileComponents();
 
     fixture = TestBed.createComponent(GameLogModalComponent);
     component = fixture.componentInstance;

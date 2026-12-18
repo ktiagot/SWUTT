@@ -15,7 +15,7 @@ import {
   standalone: true,
   imports: [DecimalPipe, TranslatePipe],
   templateUrl: './ai-test.component.html',
-  styleUrl: './ai-test.component.css'
+  styleUrl: './ai-test.component.css',
 })
 export class AiTestComponent {
   photoFile: File | null = null;

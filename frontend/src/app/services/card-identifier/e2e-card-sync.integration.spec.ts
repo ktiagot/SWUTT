@@ -9,7 +9,7 @@ import { ISWUCard, SWUCardType, SWUAspect, SWURarity } from '../../interfaces/sw
 
 /**
  * End-to-End Integration Test for Task 15.4: Complete Card Sync Flow
- * 
+ *
  * This test validates Requirements 6.2 and 6.3:
  * - Creating a SWU room
  * - Connecting two clients
@@ -24,7 +24,7 @@ describe('E2E: Complete Card Detection and Sync Flow (Task 15.4)', () => {
   let swuCardService: jasmine.SpyObj<SWUCardService>;
   let webRTCService1: jasmine.SpyObj<WebRTCService>;
   let webRTCService2: jasmine.SpyObj<WebRTCService>;
-  
+
   // Simulate game event subjects for both clients
   let gameEventSubject1: Subject<IGameEvent>;
   let gameEventSubject2: Subject<IGameEvent>;
@@ -47,11 +47,11 @@ describe('E2E: Complete Card Detection and Sync Flow (Task 15.4)', () => {
     image_uris: {
       small: 'https://api.swudb.com/cards/SOR_001/small.jpg',
       normal: 'https://api.swudb.com/cards/SOR_001/normal.jpg',
-      large: 'https://api.swudb.com/cards/SOR_001/large.jpg'
+      large: 'https://api.swudb.com/cards/SOR_001/large.jpg',
     },
     arena: undefined,
     unique: true,
-    classificationConfidence: 0.95
+    classificationConfidence: 0.95,
   };
 
   const mockDetectionResponse = {
@@ -64,9 +64,9 @@ describe('E2E: Complete Card Detection and Sync Flow (Task 15.4)', () => {
         card_id: 'SOR_001',
         card_name: 'Luke Skywalker',
         confidence: 0.95,
-        card_data: mockCard
-      }
-    ]
+        card_data: mockCard,
+      },
+    ],
   };
 
   beforeEach(() => {
@@ -92,8 +92,8 @@ describe('E2E: Complete Card Detection and Sync Flow (Task 15.4)', () => {
         CardMetadataIntegrationService,
         { provide: CardIdentifierService, useValue: cardIdentifierSpy },
         { provide: SWUCardService, useValue: swuCardSpy },
-        { provide: WebRTCService, useValue: webRTCSpy1 }
-      ]
+        { provide: WebRTCService, useValue: webRTCSpy1 },
+      ],
     });
 
     service1 = TestBed.inject(CardMetadataIntegrationService);
@@ -102,11 +102,7 @@ describe('E2E: Complete Card Detection and Sync Flow (Task 15.4)', () => {
     webRTCService1 = TestBed.inject(WebRTCService) as jasmine.SpyObj<WebRTCService>;
 
     // Create second service instance for Client 2
-    service2 = new CardMetadataIntegrationService(
-      cardIdentifierService,
-      swuCardService,
-      webRTCSpy2
-    );
+    service2 = new CardMetadataIntegrationService(cardIdentifierService, swuCardService, webRTCSpy2);
     webRTCService2 = webRTCSpy2;
 
     // Setup default mock responses
@@ -137,22 +133,22 @@ describe('E2E: Complete Card Detection and Sync Flow (Task 15.4)', () => {
         if (event.event === GameEvent.ShareCard) {
           receivedCards.push(event.payload);
           console.log('✓ Step 4: Client 2 received card:', event.payload.name);
-          
+
           // Step 5: Verify synchronization
           expect(receivedCards.length).toBe(1);
           expect(receivedCards[0].id).toBe('SOR_001');
           expect(receivedCards[0].name).toBe('Luke Skywalker');
           expect(receivedCards[0].classificationConfidence).toBe(0.95);
           console.log('✓ Step 5: State synchronized - both clients see the same card');
-          
+
           done();
         }
       });
 
       // Step 3: Client 1 detects a card with camera
       const mockImageBlob = new Blob(['fake-image-data'], { type: 'image/jpeg' });
-      
-      service1.detectAndFetchMetadata(mockImageBlob, 0.5, 0.5, true).subscribe(result => {
+
+      service1.detectAndFetchMetadata(mockImageBlob, 0.5, 0.5, true).subscribe((result) => {
         expect(result.success).toBe(true);
         expect(result.card?.name).toBe('Luke Skywalker');
         console.log('✓ Step 3: Client 1 detected card:', result.card?.name);
@@ -163,7 +159,7 @@ describe('E2E: Complete Card Detection and Sync Flow (Task 15.4)', () => {
           const sentEvent = webRTCService1.sendGameEvent.calls.mostRecent().args[0];
           expect(sentEvent.event).toBe(GameEvent.ShareCard);
           expect(sentEvent.payload.id).toBe('SOR_001');
-          
+
           // Simulate the Signaller broadcasting the event to Client 2
           gameEventSubject2.next(sentEvent);
         }, 600); // Wait for debounce (500ms) + buffer
@@ -172,7 +168,7 @@ describe('E2E: Complete Card Detection and Sync Flow (Task 15.4)', () => {
 
     it('should handle multiple rapid detections with debouncing', (done) => {
       const receivedCards: any[] = [];
-      
+
       // Client 2 listens for ShareCard events
       gameEventSubject2.subscribe((event: IGameEvent) => {
         if (event.event === GameEvent.ShareCard) {
@@ -184,11 +180,11 @@ describe('E2E: Complete Card Detection and Sync Flow (Task 15.4)', () => {
 
       // Detect 3 cards rapidly (within debounce window)
       service1.detectAndFetchMetadata(mockImageBlob, 0.5, 0.5, true).subscribe();
-      
+
       setTimeout(() => {
         service1.detectAndFetchMetadata(mockImageBlob, 0.5, 0.5, true).subscribe();
       }, 100);
-      
+
       setTimeout(() => {
         service1.detectAndFetchMetadata(mockImageBlob, 0.5, 0.5, true).subscribe();
       }, 200);
@@ -197,11 +193,11 @@ describe('E2E: Complete Card Detection and Sync Flow (Task 15.4)', () => {
       setTimeout(() => {
         expect(webRTCService1.sendGameEvent).toHaveBeenCalledTimes(1);
         console.log('✓ Debouncing works: 3 rapid detections → 1 sync event');
-        
+
         // Simulate broadcast to Client 2
         const sentEvent = webRTCService1.sendGameEvent.calls.mostRecent().args[0];
         gameEventSubject2.next(sentEvent);
-        
+
         setTimeout(() => {
           expect(receivedCards.length).toBe(1);
           console.log('✓ Client 2 received only 1 card (debounced)');
@@ -212,12 +208,12 @@ describe('E2E: Complete Card Detection and Sync Flow (Task 15.4)', () => {
 
     it('should not sync when syncToPlayers is false', (done) => {
       const mockImageBlob = new Blob(['fake-image-data'], { type: 'image/jpeg' });
-      
+
       // Detect card with sync disabled
-      service1.detectAndFetchMetadata(mockImageBlob, 0.5, 0.5, false).subscribe(result => {
+      service1.detectAndFetchMetadata(mockImageBlob, 0.5, 0.5, false).subscribe((result) => {
         expect(result.success).toBe(true);
         console.log('✓ Card detected locally (sync disabled)');
-        
+
         // Wait for potential sync (should not happen)
         setTimeout(() => {
           expect(webRTCService1.sendGameEvent).not.toHaveBeenCalled();
@@ -230,13 +226,13 @@ describe('E2E: Complete Card Detection and Sync Flow (Task 15.4)', () => {
     it('should handle WebSocket disconnection gracefully', (done) => {
       // Simulate disconnected WebSocket
       webRTCService1.socket = null as any;
-      
+
       const mockImageBlob = new Blob(['fake-image-data'], { type: 'image/jpeg' });
-      
-      service1.detectAndFetchMetadata(mockImageBlob, 0.5, 0.5, true).subscribe(result => {
+
+      service1.detectAndFetchMetadata(mockImageBlob, 0.5, 0.5, true).subscribe((result) => {
         expect(result.success).toBe(true);
         console.log('✓ Card detected even with disconnected WebSocket');
-        
+
         // Wait for potential sync attempt
         setTimeout(() => {
           expect(webRTCService1.sendGameEvent).not.toHaveBeenCalled();
@@ -248,21 +244,21 @@ describe('E2E: Complete Card Detection and Sync Flow (Task 15.4)', () => {
 
     it('should sync cards from cache', (done) => {
       const mockImageBlob = new Blob(['fake-image-data'], { type: 'image/jpeg' });
-      
+
       // First detection - caches the card
-      service1.detectAndFetchMetadata(mockImageBlob, 0.5, 0.5, true).subscribe(result => {
+      service1.detectAndFetchMetadata(mockImageBlob, 0.5, 0.5, true).subscribe((result) => {
         expect(result.success).toBe(true);
-        
+
         // Wait for first sync
         setTimeout(() => {
           expect(webRTCService1.sendGameEvent).toHaveBeenCalledTimes(1);
           console.log('✓ First detection synced');
-          
+
           // Second detection - should use cache and still sync
-          service1.detectAndFetchMetadata(mockImageBlob, 0.5, 0.5, true).subscribe(result2 => {
+          service1.detectAndFetchMetadata(mockImageBlob, 0.5, 0.5, true).subscribe((result2) => {
             expect(result2.success).toBe(true);
             expect(swuCardService.getCardById).toHaveBeenCalledTimes(1); // Only called once (cached)
-            
+
             setTimeout(() => {
               expect(webRTCService1.sendGameEvent).toHaveBeenCalledTimes(2);
               console.log('✓ Cached card also synced to other players');
@@ -276,11 +272,11 @@ describe('E2E: Complete Card Detection and Sync Flow (Task 15.4)', () => {
 
   describe('Requirements Validation', () => {
     it('validates Requirement 6.2: Game State Synchronization', (done) => {
-      // Requirement 6.2: WHEN a card is detected THEN the Signaller SHALL transmit 
+      // Requirement 6.2: WHEN a card is detected THEN the Signaller SHALL transmit
       // the information to all clients connected
-      
+
       const receivedByClient2: any[] = [];
-      
+
       gameEventSubject2.subscribe((event: IGameEvent) => {
         if (event.event === GameEvent.ShareCard) {
           receivedByClient2.push(event.payload);
@@ -288,15 +284,15 @@ describe('E2E: Complete Card Detection and Sync Flow (Task 15.4)', () => {
       });
 
       const mockImageBlob = new Blob(['fake-image-data'], { type: 'image/jpeg' });
-      
-      service1.detectAndFetchMetadata(mockImageBlob, 0.5, 0.5, true).subscribe(result => {
+
+      service1.detectAndFetchMetadata(mockImageBlob, 0.5, 0.5, true).subscribe((result) => {
         expect(result.success).toBe(true);
-        
+
         setTimeout(() => {
           // Simulate Signaller broadcast
           const sentEvent = webRTCService1.sendGameEvent.calls.mostRecent().args[0];
           gameEventSubject2.next(sentEvent);
-          
+
           setTimeout(() => {
             expect(receivedByClient2.length).toBe(1);
             expect(receivedByClient2[0].id).toBe(result.card?.id);
@@ -309,17 +305,17 @@ describe('E2E: Complete Card Detection and Sync Flow (Task 15.4)', () => {
 
     it('validates Requirement 6.3: Real-time Communication', (done) => {
       // Requirement 6.3: THE System SHALL synchronize state of jogo between múltiplos jogadores
-      
+
       const client1State: any[] = [];
       const client2State: any[] = [];
-      
+
       // Both clients track their state
       gameEventSubject1.subscribe((event: IGameEvent) => {
         if (event.event === GameEvent.ShareCard) {
           client1State.push(event.payload);
         }
       });
-      
+
       gameEventSubject2.subscribe((event: IGameEvent) => {
         if (event.event === GameEvent.ShareCard) {
           client2State.push(event.payload);
@@ -327,15 +323,15 @@ describe('E2E: Complete Card Detection and Sync Flow (Task 15.4)', () => {
       });
 
       const mockImageBlob = new Blob(['fake-image-data'], { type: 'image/jpeg' });
-      
-      service1.detectAndFetchMetadata(mockImageBlob, 0.5, 0.5, true).subscribe(_result => {
+
+      service1.detectAndFetchMetadata(mockImageBlob, 0.5, 0.5, true).subscribe((_result) => {
         setTimeout(() => {
           const sentEvent = webRTCService1.sendGameEvent.calls.mostRecent().args[0];
-          
+
           // Simulate Signaller broadcasting to both clients
           gameEventSubject1.next(sentEvent);
           gameEventSubject2.next(sentEvent);
-          
+
           setTimeout(() => {
             expect(client1State.length).toBe(1);
             expect(client2State.length).toBe(1);
@@ -352,9 +348,7 @@ describe('E2E: Complete Card Detection and Sync Flow (Task 15.4)', () => {
   describe('Edge Cases', () => {
     it('should handle API errors and still sync fallback data', (done) => {
       // Simulate API error
-      swuCardService.getCardById.and.returnValue(
-        new Observable(observer => observer.error(new Error('API Error')))
-      );
+      swuCardService.getCardById.and.returnValue(new Observable((observer) => observer.error(new Error('API Error'))));
 
       const receivedCards: any[] = [];
       gameEventSubject2.subscribe((event: IGameEvent) => {
@@ -364,17 +358,17 @@ describe('E2E: Complete Card Detection and Sync Flow (Task 15.4)', () => {
       });
 
       const mockImageBlob = new Blob(['fake-image-data'], { type: 'image/jpeg' });
-      
-      service1.detectAndFetchMetadata(mockImageBlob, 0.5, 0.5, true).subscribe(result => {
+
+      service1.detectAndFetchMetadata(mockImageBlob, 0.5, 0.5, true).subscribe((result) => {
         expect(result.success).toBe(true);
         expect(result.usedFallback).toBe(true);
         console.log('✓ Fallback data used when API fails');
-        
+
         setTimeout(() => {
           expect(webRTCService1.sendGameEvent).toHaveBeenCalled();
           const sentEvent = webRTCService1.sendGameEvent.calls.mostRecent().args[0];
           gameEventSubject2.next(sentEvent);
-          
+
           setTimeout(() => {
             expect(receivedCards.length).toBe(1);
             console.log('✓ Fallback data synced to other players');
@@ -386,21 +380,23 @@ describe('E2E: Complete Card Detection and Sync Flow (Task 15.4)', () => {
 
     it('should handle no card detected scenario', (done) => {
       // Simulate no card detected
-      cardIdentifierService.classifyCard.and.returnValue(of({
-        detected_card_id: null,
-        detection_confidence: 0,
-        classification_confidence: 0,
-        bbox: { x1: 0, y1: 0, x2: 0, y2: 0 },
-        top_matches: []
-      } as any));
+      cardIdentifierService.classifyCard.and.returnValue(
+        of({
+          detected_card_id: null,
+          detection_confidence: 0,
+          classification_confidence: 0,
+          bbox: { x1: 0, y1: 0, x2: 0, y2: 0 },
+          top_matches: [],
+        } as any),
+      );
 
       const mockImageBlob = new Blob(['fake-image-data'], { type: 'image/jpeg' });
-      
-      service1.detectAndFetchMetadata(mockImageBlob, 0.5, 0.5, true).subscribe(result => {
+
+      service1.detectAndFetchMetadata(mockImageBlob, 0.5, 0.5, true).subscribe((result) => {
         expect(result.success).toBe(false);
         expect(result.error).toContain('No card detected');
         console.log('✓ Handled no card detected gracefully');
-        
+
         setTimeout(() => {
           expect(webRTCService1.sendGameEvent).not.toHaveBeenCalled();
           console.log('✓ No sync when no card detected');

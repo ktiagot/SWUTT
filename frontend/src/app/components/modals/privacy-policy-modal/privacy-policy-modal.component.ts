@@ -8,7 +8,7 @@ import { environment } from '../../../../environments/environment';
   standalone: true,
   imports: [NgIf, TranslatePipe],
   templateUrl: './privacy-policy-modal.component.html',
-  styleUrl: './privacy-policy-modal.component.css'
+  styleUrl: './privacy-policy-modal.component.css',
 })
 export class PrivacyPolicyModalComponent {
   /** Configured contact e-mail (runtime config); empty hides the contact section. */
@@ -21,7 +21,7 @@ export class PrivacyPolicyModalComponent {
     }
   }
 
-  close(){
+  close() {
     const closeModalButton = document.getElementById('closePrivacyPolicy');
     if (closeModalButton) {
       closeModalButton.click();

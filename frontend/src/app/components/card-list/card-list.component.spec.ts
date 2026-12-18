@@ -10,9 +10,8 @@ describe('CardListComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       providers: [...COMMON_TEST_PROVIDERS],
-      imports: [CardListComponent]
-    })
-    .compileComponents();
+      imports: [CardListComponent],
+    }).compileComponents();
 
     fixture = TestBed.createComponent(CardListComponent);
     component = fixture.componentInstance;

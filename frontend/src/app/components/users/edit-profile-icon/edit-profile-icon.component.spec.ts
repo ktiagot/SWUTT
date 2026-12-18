@@ -8,9 +8,8 @@ describe('EditProfileIconComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [EditProfileIconComponent]
-    })
-    .compileComponents();
+      imports: [EditProfileIconComponent],
+    }).compileComponents();
 
     fixture = TestBed.createComponent(EditProfileIconComponent);
     component = fixture.componentInstance;

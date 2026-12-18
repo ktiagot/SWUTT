@@ -1,24 +1,24 @@
-.cardHover{
-    /* right:300px;
+.cardHover {
+  /* right:300px;
     top: 30%; */
-    position: fixed;
+  position: fixed;
 }
 
-.cardHoverImg{
-    /* height: 375px; */
-    height: 600px;
+.cardHoverImg {
+  /* height: 375px; */
+  height: 600px;
 }
 
-.cardLoad{
-    width:250px;
+.cardLoad {
+  width: 250px;
 }
 
-#classificationMatch{
-    bottom:0px;
-    right:0px;
+#classificationMatch {
+  bottom: 0px;
+  right: 0px;
 }
 
-#purchasePanel{
-    bottom:0px;
-    left:0px;
+#purchasePanel {
+  bottom: 0px;
+  left: 0px;
 }

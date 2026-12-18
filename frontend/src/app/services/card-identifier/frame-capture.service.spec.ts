@@ -9,7 +9,7 @@ describe('FrameCaptureService', () => {
   beforeEach(() => {
     TestBed.configureTestingModule({
       imports: [HttpClientTestingModule],
-      providers: [CardIdentifierService]
+      providers: [CardIdentifierService],
     });
     service = TestBed.inject(FrameCaptureService);
   });

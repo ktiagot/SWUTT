@@ -4,18 +4,16 @@ import { ISound } from '../../interfaces/IEffects';
 import { SettingsService } from '../settings/settings.service';
 
 @Injectable({
-  providedIn: 'root'
+  providedIn: 'root',
 })
 export class SoundService {
+  constructor(private settingService: SettingsService) {}
 
-  constructor(private settingService:SettingsService) { }
-
-  playSound(sound: ISound){
+  playSound(sound: ISound) {
     const audio = new Howl({
       src: [sound.url],
-      volume: this.settingService.effectVolume
+      volume: this.settingService.effectVolume,
     });
     audio.play();
   }
-  
 }

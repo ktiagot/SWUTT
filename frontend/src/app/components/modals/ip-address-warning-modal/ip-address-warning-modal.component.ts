@@ -7,23 +7,22 @@ import { LocalStorageService } from '../../../services/local-storage/local-stora
   standalone: true,
   imports: [TranslatePipe],
   templateUrl: './ip-address-warning-modal.component.html',
-  styleUrl: './ip-address-warning-modal.component.css'
+  styleUrl: './ip-address-warning-modal.component.css',
 })
 export class IpAddressWarningModalComponent {
-  constructor(private localStorageService: LocalStorageService){}
+  constructor(private localStorageService: LocalStorageService) {}
 
   @Output() agreeClicked: EventEmitter<any> = new EventEmitter<any>();
 
-  open(){
+  open() {
     const dialogCheckbox = document.getElementById('toggleIpAddressWarningModal');
     if (dialogCheckbox) {
       dialogCheckbox.click();
     }
   }
 
-  iAgree(){
-    this.localStorageService.setDisclaimer("true");
+  iAgree() {
+    this.localStorageService.setDisclaimer('true');
     this.agreeClicked.emit();
   }
-
 }

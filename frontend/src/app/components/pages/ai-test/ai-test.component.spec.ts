@@ -10,9 +10,8 @@ describe('AiTestComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       providers: [...COMMON_TEST_PROVIDERS],
-      imports: [AiTestComponent]
-    })
-    .compileComponents();
+      imports: [AiTestComponent],
+    }).compileComponents();
 
     fixture = TestBed.createComponent(AiTestComponent);
     component = fixture.componentInstance;

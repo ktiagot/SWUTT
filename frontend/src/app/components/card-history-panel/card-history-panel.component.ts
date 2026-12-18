@@ -12,7 +12,7 @@ import { TranslatePipe } from '@ngx-translate/core';
   standalone: true,
   imports: [NgFor, NgIf, TranslatePipe],
   templateUrl: './card-history-panel.component.html',
-  styleUrl: './card-history-panel.component.css'
+  styleUrl: './card-history-panel.component.css',
 })
 export class CardHistoryPanelComponent {
   @Input() cards: any[] = [];
@@ -43,8 +43,11 @@ export class CardHistoryPanelComponent {
   }
 
   isLowConfidence(card: any): boolean {
-    return typeof card?.classificationConfidence === 'number' && card.classificationConfidence > 0
-      && card.classificationConfidence < 0.5;
+    return (
+      typeof card?.classificationConfidence === 'number' &&
+      card.classificationConfidence > 0 &&
+      card.classificationConfidence < 0.5
+    );
   }
 
   onShare(card: any): void {

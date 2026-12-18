@@ -10,9 +10,8 @@ describe('IpAddressWarningModalComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       providers: [...COMMON_TEST_PROVIDERS],
-      imports: [IpAddressWarningModalComponent]
-    })
-    .compileComponents();
+      imports: [IpAddressWarningModalComponent],
+    }).compileComponents();
 
     fixture = TestBed.createComponent(IpAddressWarningModalComponent);
     component = fixture.componentInstance;

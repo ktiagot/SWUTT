@@ -14,22 +14,22 @@ import { GameEvent } from '../../../interfaces/IGame';
   standalone: true,
   imports: [NgIf, FormsModule, CommonModule, ReactiveFormsModule, TranslatePipe],
   templateUrl: './report-user-modal.component.html',
-  styleUrl: './report-user-modal.component.css'
+  styleUrl: './report-user-modal.component.css',
 })
 export class ReportUserModalComponent implements OnInit {
-  reportingUser:boolean  = false;
+  reportingUser: boolean = false;
   reportForm!: FormGroup;
   submitting: boolean = false;
   errorMessage: string | null = null;
   successMessage: string | null = null;
 
   constructor(
-    private fb: FormBuilder, 
-    private userService: UserService, 
-    private alertService: AlertsService, 
+    private fb: FormBuilder,
+    private userService: UserService,
+    private alertService: AlertsService,
     private logger: LoggerService,
-    private webRTC:WebRTCService
-  ) { }
+    private webRTC: WebRTCService,
+  ) {}
 
   open = (offenderPlayerId: string, roomId: string) => {
     const dialogCheckbox = document.getElementById('toggleReportUserModal');
@@ -39,9 +39,9 @@ export class ReportUserModalComponent implements OnInit {
 
     this.reportForm.patchValue({
       offenderPlayerId: offenderPlayerId,
-      roomId: roomId
+      roomId: roomId,
     });
-  }
+  };
 
   close() {
     const closeModalButton = document.getElementById('closeReportUserModal');
@@ -55,7 +55,7 @@ export class ReportUserModalComponent implements OnInit {
       offenderPlayerId: ['', Validators.required],
       reason: ['', Validators.required],
       roomId: ['', Validators.required],
-      notes: ['']
+      notes: [''],
     });
   }
 
@@ -66,11 +66,10 @@ export class ReportUserModalComponent implements OnInit {
         playerId: this.reportForm.value.offenderPlayerId,
       },
     });
-  }
+  };
 
   onSubmit(): void {
-
-    if(!this.reportingUser){
+    if (!this.reportingUser) {
       this.kickPlayer();
       this.close();
       return;
@@ -80,7 +79,6 @@ export class ReportUserModalComponent implements OnInit {
       this.errorMessage = 'Please fill out all required fields.';
       return;
     }
-    
 
     this.submitting = true;
     this.errorMessage = null;
@@ -90,7 +88,7 @@ export class ReportUserModalComponent implements OnInit {
 
     this.userService.reportUser(payload).subscribe({
       next: () => {
-        this.alertService.addAlert('success', 'alerts.reportSubmitted')
+        this.alertService.addAlert('success', 'alerts.reportSubmitted');
         this.kickPlayer();
         this.reportForm.reset();
         this.close();
@@ -101,7 +99,7 @@ export class ReportUserModalComponent implements OnInit {
       },
       complete: () => {
         this.submitting = false;
-      }
+      },
     });
   }
 }

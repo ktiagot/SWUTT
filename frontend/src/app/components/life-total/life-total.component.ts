@@ -20,28 +20,33 @@ import { FormsModule } from '@angular/forms';
   imports: [NgClass, NgIf, TitleCasePipe, TooltipDirective, NgIcon, FormsModule, TranslatePipe],
   templateUrl: './life-total.component.html',
   styleUrl: './life-total.component.css',
-  viewProviders: [provideIcons({
-    bootstrapChevronDoubleUp,
-    bootstrapChevronDoubleDown,
-    gameHearts,
-    gameEyeTarget
-  })]
+  viewProviders: [
+    provideIcons({
+      bootstrapChevronDoubleUp,
+      bootstrapChevronDoubleDown,
+      gameHearts,
+      gameEyeTarget,
+    }),
+  ],
 })
 export class LifeTotalComponent implements AfterViewInit, OnDestroy {
   @Input() player!: IPlayer;
   @Input() modifyCallback!: (amount: number) => void;
   @Input() editable!: boolean;
-  @Input() id!:string;
+  @Input() id!: string;
 
-  showTopBar:boolean = true;
-  topBarPanelHidden:boolean = false;
+  showTopBar: boolean = true;
+  topBarPanelHidden: boolean = false;
 
-  setLifeTotalAmount!:number;
+  setLifeTotalAmount!: number;
 
   private inputSubscription!: Subscription;
 
-  constructor(private inputService: InputService, private webRtc: WebRTCService, public gameService: GameService) {
-  }
+  constructor(
+    private inputService: InputService,
+    private webRtc: WebRTCService,
+    public gameService: GameService,
+  ) {}
 
   ngAfterViewInit() {
     if (this.editable) {
@@ -51,7 +56,7 @@ export class LifeTotalComponent implements AfterViewInit, OnDestroy {
         } else if (action == UserInputAction.ModifyHealthMinus1) {
           this.modifyCallback(-1);
         }
-      })
+      });
     }
   }
 
@@ -63,31 +68,30 @@ export class LifeTotalComponent implements AfterViewInit, OnDestroy {
 
   setToZero = () => {
     this.modifyCallback(-this.player.lifeTotal);
-  }
+  };
 
-  setLifeTotal = ()=>{
-    const difference:number = this.setLifeTotalAmount - this.player.lifeTotal;
+  setLifeTotal = () => {
+    const difference: number = this.setLifeTotalAmount - this.player.lifeTotal;
     this.modifyCallback(difference);
-  }
+  };
 
   toggleInitiative = () => {
     this.webRtc.sendGameEvent({ event: GameEvent.ToggleInitiative });
-  }
+  };
 
   toggleTopBar() {
     this.showTopBar = !this.showTopBar;
-  
+
     // if showing, immediately unhide the wrapper
     if (this.showTopBar) {
       this.topBarPanelHidden = false;
     }
   }
-  
+
   onTransitionEnd() {
     // hide wrapper only if we're hiding the sidebar
     if (!this.showTopBar) {
       this.topBarPanelHidden = true;
     }
   }
-  
 }

@@ -10,10 +10,12 @@ describe('CoinFlipComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      providers: [...COMMON_TEST_PROVIDERS, { provide: GameService, useValue: { room: { game: { coinImagePathPrefix: 'coin' } } } }],
-      imports: [CoinFlipComponent]
-    })
-    .compileComponents();
+      providers: [
+        ...COMMON_TEST_PROVIDERS,
+        { provide: GameService, useValue: { room: { game: { coinImagePathPrefix: 'coin' } } } },
+      ],
+      imports: [CoinFlipComponent],
+    }).compileComponents();
 
     fixture = TestBed.createComponent(CoinFlipComponent);
     component = fixture.componentInstance;

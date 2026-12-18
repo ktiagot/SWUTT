@@ -5,10 +5,9 @@ import { Component, Input } from '@angular/core';
   standalone: true,
   imports: [],
   templateUrl: './stat.component.html',
-  styleUrl: './stat.component.css'
+  styleUrl: './stat.component.css',
 })
 export class StatComponent {
-
-  @Input() title: string|null = "";
-  @Input() value: string | number | null = "";
+  @Input() title: string | null = '';
+  @Input() value: string | number | null = '';
 }

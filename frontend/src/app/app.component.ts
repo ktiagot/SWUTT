@@ -9,9 +9,8 @@ import { LanguageToggleComponent } from './components/language-toggle/language-t
   standalone: true,
   imports: [RouterOutlet, AlertsComponent, NewsComponent, LanguageToggleComponent],
   templateUrl: './app.component.html',
-  styleUrl: './app.component.css'
+  styleUrl: './app.component.css',
 })
 export class AppComponent {
   title = 'Cantina SWU';
-
 }

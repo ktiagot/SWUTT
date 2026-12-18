@@ -1,7 +1,7 @@
 /**
  * Property-Based Tests for SWU Card Component
  * Feature: star-wars-unlimited-integration
- * 
+ *
  * These tests validate universal properties that should hold for all SWU cards.
  * They use property-based testing to generate many test cases automatically.
  */
@@ -18,9 +18,9 @@ describe('SwuCardComponent - Property-Based Tests', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       providers: [...COMMON_TEST_PROVIDERS],
-      imports: [SwuCardComponent]
+      imports: [SwuCardComponent],
     }).compileComponents();
-    
+
     fixture = TestBed.createComponent(SwuCardComponent);
     component = fixture.componentInstance;
   });
@@ -28,13 +28,12 @@ describe('SwuCardComponent - Property-Based Tests', () => {
   /**
    * Property 7: SWU Card Display Completeness
    * Validates: Requirements 5.2
-   * 
-   * For any SWU card rendered in the UI, the displayed information should include 
-   * all SWU-specific fields that are present in the card data: type, aspects, cost, 
+   *
+   * For any SWU card rendered in the UI, the displayed information should include
+   * all SWU-specific fields that are present in the card data: type, aspects, cost,
    * power (if unit), HP (if unit/base), and abilities.
    */
   describe('Property 7: SWU Card Display Completeness', () => {
-    
     it('should display all required SWU-specific fields when present', () => {
       // Generate test cases with different card configurations
       const testCases: ISWUCard[] = [
@@ -57,10 +56,10 @@ describe('SwuCardComponent - Property-Based Tests', () => {
           image_uris: {
             small: 'https://example.com/small.jpg',
             normal: 'https://example.com/normal.jpg',
-            large: 'https://example.com/large.jpg'
+            large: 'https://example.com/large.jpg',
           },
           arena: SWUArena.Ground,
-          unique: true
+          unique: true,
         },
         // Event card without power/hp
         {
@@ -77,8 +76,8 @@ describe('SwuCardComponent - Property-Based Tests', () => {
           image_uris: {
             small: 'https://example.com/small.jpg',
             normal: 'https://example.com/normal.jpg',
-            large: 'https://example.com/large.jpg'
-          }
+            large: 'https://example.com/large.jpg',
+          },
         },
         // Base card with HP but no power
         {
@@ -96,8 +95,8 @@ describe('SwuCardComponent - Property-Based Tests', () => {
           image_uris: {
             small: 'https://example.com/small.jpg',
             normal: 'https://example.com/normal.jpg',
-            large: 'https://example.com/large.jpg'
-          }
+            large: 'https://example.com/large.jpg',
+          },
         },
         // Leader card
         {
@@ -118,11 +117,11 @@ describe('SwuCardComponent - Property-Based Tests', () => {
           image_uris: {
             small: 'https://example.com/small.jpg',
             normal: 'https://example.com/normal.jpg',
-            large: 'https://example.com/large.jpg'
+            large: 'https://example.com/large.jpg',
           },
           arena: SWUArena.Ground,
-          unique: true
-        }
+          unique: true,
+        },
       ];
 
       // Test each card configuration
@@ -137,7 +136,7 @@ describe('SwuCardComponent - Property-Based Tests', () => {
         // Verify aspects are displayed
         expect(component.card.aspects).toBeDefined();
         expect(component.card.aspects.length).toBeGreaterThan(0);
-        component.card.aspects.forEach(aspect => {
+        component.card.aspects.forEach((aspect) => {
           expect(component.getAspectColor(aspect)).toBeTruthy();
         });
 
@@ -184,8 +183,8 @@ describe('SwuCardComponent - Property-Based Tests', () => {
         image_uris: {
           small: 'https://example.com/small.jpg',
           normal: 'https://example.com/normal.jpg',
-          large: 'https://example.com/large.jpg'
-        }
+          large: 'https://example.com/large.jpg',
+        },
       };
 
       component.card = minimalCard;
@@ -204,10 +203,10 @@ describe('SwuCardComponent - Property-Based Tests', () => {
         SWUAspect.Aggression,
         SWUAspect.Cunning,
         SWUAspect.Heroism,
-        SWUAspect.Villainy
+        SWUAspect.Villainy,
       ];
 
-      allAspects.forEach(aspect => {
+      allAspects.forEach((aspect) => {
         const color = component.getAspectColor(aspect);
         expect(color).toBeTruthy();
         expect(color).toMatch(/^#[0-9A-Fa-f]{6}$/); // Valid hex color
@@ -215,15 +214,9 @@ describe('SwuCardComponent - Property-Based Tests', () => {
     });
 
     it('should display correct icons for all card types', () => {
-      const allTypes = [
-        SWUCardType.Unit,
-        SWUCardType.Event,
-        SWUCardType.Upgrade,
-        SWUCardType.Leader,
-        SWUCardType.Base
-      ];
+      const allTypes = [SWUCardType.Unit, SWUCardType.Event, SWUCardType.Upgrade, SWUCardType.Leader, SWUCardType.Base];
 
-      allTypes.forEach(type => {
+      allTypes.forEach((type) => {
         const icon = component.getCardTypeIcon(type);
         expect(icon).toBeTruthy();
         expect(icon.length).toBeGreaterThan(0);

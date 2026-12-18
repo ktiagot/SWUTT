@@ -6,9 +6,10 @@
       <app-main-logo [size]="'small'" [animationClass]="'swu-fade-in'"></app-main-logo>
     </div>
     <div class="">
-      <div *ngIf="!showRoomList || activeTab === 'create'"
-        class="max-w-lg min-w-96 w-full mx-auto p-6 pb-3 bg-base-200 text-white swu-fade-in rounded border border-base-300">
-
+      <div
+        *ngIf="!showRoomList || activeTab === 'create'"
+        class="max-w-lg min-w-96 w-full mx-auto p-6 pb-3 bg-base-200 text-white swu-fade-in rounded border border-base-300"
+      >
         <!-- Create Game Form -->
         <div *ngIf="activeTab === 'create'" class="swu-fade-in">
           <div class="flex flex-row">
@@ -22,45 +23,109 @@
 
           <form #createForm="ngForm" (ngSubmit)="onCreateGame()">
             <div class="mb-4">
-              <label for="playerName" class="block text-sm font-medium text-white text-left">{{ 'home.createGame.playerName' | translate }}</label>
-              <input type="text" id="playerName" name="name" [(ngModel)]="player.name" required maxlength="40" [disabled]="player.public"
-                class="mt-1 p-2 w-full rounded-md bg-base-300 border border-steel/20 text-white focus:outline-none focus:ring-2 focus:ring-steel/50 focus:border-steel transition-all disabled:text-gray-500 disabled:border-base-300 disabled:cursor-not-allowed">
+              <label for="playerName" class="block text-sm font-medium text-white text-left">{{
+                'home.createGame.playerName' | translate
+              }}</label>
+              <input
+                type="text"
+                id="playerName"
+                name="name"
+                [(ngModel)]="player.name"
+                required
+                maxlength="40"
+                [disabled]="player.public"
+                class="mt-1 p-2 w-full rounded-md bg-base-300 border border-steel/20 text-white focus:outline-none focus:ring-2 focus:ring-steel/50 focus:border-steel transition-all disabled:text-gray-500 disabled:border-base-300 disabled:cursor-not-allowed"
+              />
             </div>
             <div class="mb-4">
-              <label for="gameName" class="block text-sm font-medium text-white text-left">{{ 'home.createGame.roomName' | translate }}</label>
-              <input type="text" id="gameName" name="gameName" [(ngModel)]="player.roomName" required maxlength="40"
-                class="mt-1 p-2 w-full rounded-md bg-base-300 border border-steel/20 text-white focus:outline-none focus:ring-2 focus:ring-steel/50 focus:border-steel transition-all">
+              <label for="gameName" class="block text-sm font-medium text-white text-left">{{
+                'home.createGame.roomName' | translate
+              }}</label>
+              <input
+                type="text"
+                id="gameName"
+                name="gameName"
+                [(ngModel)]="player.roomName"
+                required
+                maxlength="40"
+                class="mt-1 p-2 w-full rounded-md bg-base-300 border border-steel/20 text-white focus:outline-none focus:ring-2 focus:ring-steel/50 focus:border-steel transition-all"
+              />
             </div>
             <div class="mb-4">
-              <label for="password" class="block text-sm font-medium text-white text-left">{{ 'home.createGame.password' | translate }}</label>
-              <input type="text" id="password" name="password" [(ngModel)]="player.password" maxlength="40"
-                class="mt-1 p-2 w-full rounded-md bg-base-300 border border-steel/20 text-white focus:outline-none focus:ring-2 focus:ring-steel/50 focus:border-steel transition-all">
+              <label for="password" class="block text-sm font-medium text-white text-left">{{
+                'home.createGame.password' | translate
+              }}</label>
+              <input
+                type="text"
+                id="password"
+                name="password"
+                [(ngModel)]="player.password"
+                maxlength="40"
+                class="mt-1 p-2 w-full rounded-md bg-base-300 border border-steel/20 text-white focus:outline-none focus:ring-2 focus:ring-steel/50 focus:border-steel transition-all"
+              />
             </div>
             <div class="mb-6">
-              <label for="gameType" class="block text-sm font-medium text-white text-left">{{ 'home.createGame.gameType' | translate }}</label>
-              <select id="gameType" name="gameType" [(ngModel)]="selectedFormatIndex"
+              <label for="gameType" class="block text-sm font-medium text-white text-left">{{
+                'home.createGame.gameType' | translate
+              }}</label>
+              <select
+                id="gameType"
+                name="gameType"
+                [(ngModel)]="selectedFormatIndex"
                 (ngModelChange)="onFormatChange($event)"
-                class="mt-1 p-2 w-full rounded-md bg-base-300 border border-steel/20 text-white focus:outline-none focus:ring-2 focus:ring-steel/50 focus:border-steel transition-all" required>
+                class="mt-1 p-2 w-full rounded-md bg-base-300 border border-steel/20 text-white focus:outline-none focus:ring-2 focus:ring-steel/50 focus:border-steel transition-all"
+                required
+              >
                 <option *ngFor="let type of gameTypes; let i = index" [value]="i">{{ type.label }}</option>
               </select>
             </div>
             <div class="flex flex-row gap-x-4 mb-4">
               <div class="text-left flex flex-row items-center">
-                <label for="public"
-                  class="text-sm font-medium text-white text-left mr-2 cursor-pointer" appTooltip="{{userService.isLoggedIn ? ('home.createGame.publicTooltip' | translate) : ('home.createGame.publicRequired' | translate)}}" [tooltipDirection]="'bottom'">{{ 'home.createGame.public' | translate }}</label>
-                <input type="checkbox" id="public" name="public" class="cursor-pointer" (click)="publicToggled()" [(ngModel)]="player.public" [disabled]="!userService.isLoggedIn">
+                <label
+                  for="public"
+                  class="text-sm font-medium text-white text-left mr-2 cursor-pointer"
+                  appTooltip="{{
+                    userService.isLoggedIn
+                      ? ('home.createGame.publicTooltip' | translate)
+                      : ('home.createGame.publicRequired' | translate)
+                  }}"
+                  [tooltipDirection]="'bottom'"
+                  >{{ 'home.createGame.public' | translate }}</label
+                >
+                <input
+                  type="checkbox"
+                  id="public"
+                  name="public"
+                  class="cursor-pointer"
+                  (click)="publicToggled()"
+                  [(ngModel)]="player.public"
+                  [disabled]="!userService.isLoggedIn"
+                />
               </div>
               <div class="text-left flex flex-row items-center">
-                <label for="allowSpectators"
-                  class="text-sm font-medium text-white text-left mr-2 cursor-pointer" appTooltip="{{ 'home.createGame.spectatorsTooltip' | translate }}" [tooltipDirection]="'bottom'">{{ 'home.createGame.allowSpectators' | translate }}</label>
-                <input type="checkbox" id="allowSpectators" name="allowSpectators" class="cursor-pointer"
-                  [(ngModel)]="player.allowSpectators" [disabled]="player.public">
+                <label
+                  for="allowSpectators"
+                  class="text-sm font-medium text-white text-left mr-2 cursor-pointer"
+                  appTooltip="{{ 'home.createGame.spectatorsTooltip' | translate }}"
+                  [tooltipDirection]="'bottom'"
+                  >{{ 'home.createGame.allowSpectators' | translate }}</label
+                >
+                <input
+                  type="checkbox"
+                  id="allowSpectators"
+                  name="allowSpectators"
+                  class="cursor-pointer"
+                  [(ngModel)]="player.allowSpectators"
+                  [disabled]="player.public"
+                />
               </div>
             </div>
 
-            <button type="submit"
+            <button
+              type="submit"
               class="btn-brass w-full py-2 px-4 rounded-lg font-bold text-brass"
-              [disabled]="!createForm.valid">
+              [disabled]="!createForm.valid"
+            >
               {{ 'home.createGame.submit' | translate }}
             </button>
           </form>
@@ -68,61 +133,94 @@
 
         <!-- Join Game Form -->
         <div *ngIf="activeTab === 'join' && !showRoomList">
-
           <div class="flex flex-row">
             <div class="grow">
               <h1 class="text-white text-2xl">{{ 'home.joinGame.title' | translate }}</h1>
             </div>
-            <button (click)="setTab('join'); showRoomList = true;" class="btn-brass text-primary py-2 px-3 rounded-md">
+            <button (click)="setTab('join'); showRoomList = true" class="btn-brass text-primary py-2 px-3 rounded-md">
               <span>{{ 'home.joinGame.back' | translate }}</span>
             </button>
           </div>
 
           <form #joinForm="ngForm" (ngSubmit)="onJoinGame()">
             <div class="mb-4">
-              <label for="playerName" class="block text-sm font-medium text-white text-left">{{ 'home.joinGame.playerName' | translate }}</label>
-              <input type="text" id="playerName" name="name" [(ngModel)]="player.name" required
-                class="mt-1 p-2 w-full rounded-md bg-base-300 border border-steel/20 text-white focus:outline-none focus:ring-2 focus:ring-steel/50 focus:border-steel transition-all">
+              <label for="playerName" class="block text-sm font-medium text-white text-left">{{
+                'home.joinGame.playerName' | translate
+              }}</label>
+              <input
+                type="text"
+                id="playerName"
+                name="name"
+                [(ngModel)]="player.name"
+                required
+                class="mt-1 p-2 w-full rounded-md bg-base-300 border border-steel/20 text-white focus:outline-none focus:ring-2 focus:ring-steel/50 focus:border-steel transition-all"
+              />
             </div>
             <div class="mb-6">
-              <label for="roomId" class="block text-sm font-medium text-white text-left">{{ 'home.joinGame.roomId' | translate }}</label>
-              <input type="text" id="roomId" name="roomId" [(ngModel)]="player.roomId" required
+              <label for="roomId" class="block text-sm font-medium text-white text-left">{{
+                'home.joinGame.roomId' | translate
+              }}</label>
+              <input
+                type="text"
+                id="roomId"
+                name="roomId"
+                [(ngModel)]="player.roomId"
+                required
                 pattern="^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-5][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$"
-                class="mt-1 p-2 w-full rounded-md bg-base-300 border border-steel/20 text-white focus:outline-none focus:ring-2 focus:ring-steel/50 focus:border-steel transition-all">
+                class="mt-1 p-2 w-full rounded-md bg-base-300 border border-steel/20 text-white focus:outline-none focus:ring-2 focus:ring-steel/50 focus:border-steel transition-all"
+              />
             </div>
             <div class="mb-6 flex">
-              <label for="isSpectator" class="text-sm font-medium text-white text-left">{{ 'home.joinGame.spectator' | translate }}</label>
-              <input type="checkbox" id="isSpectator" name="isSpectator" [(ngModel)]="player.isSpectator"
-                class="mt-1 ml-2">
+              <label for="isSpectator" class="text-sm font-medium text-white text-left">{{
+                'home.joinGame.spectator' | translate
+              }}</label>
+              <input
+                type="checkbox"
+                id="isSpectator"
+                name="isSpectator"
+                [(ngModel)]="player.isSpectator"
+                class="mt-1 ml-2"
+              />
             </div>
-            <button type="submit"
+            <button
+              type="submit"
               class="btn-brass w-full py-2 px-4 rounded-lg font-bold text-brass"
-              [disabled]="!joinForm.valid">
+              [disabled]="!joinForm.valid"
+            >
               {{ 'home.joinGame.submit' | translate }}
             </button>
           </form>
         </div>
 
         <div *ngIf="showTermsOfService">
-          <p class="text-white text-base mt-4 text-left">{{ 'home.terms.agreement' | translate }} <strong class="cursor-pointer text-primary"
-              role="button" tabindex="0" (keydown.enter)="privacyPolicyModal.open()" (keydown.space)="$event.preventDefault(); privacyPolicyModal.open()" (click)="privacyPolicyModal.open()">{{ 'home.terms.termsLink' | translate }}</strong></p>
+          <p class="text-white text-base mt-4 text-left">
+            {{ 'home.terms.agreement' | translate }}
+            <strong
+              class="cursor-pointer text-primary"
+              role="button"
+              tabindex="0"
+              (keydown.enter)="privacyPolicyModal.open()"
+              (keydown.space)="$event.preventDefault(); privacyPolicyModal.open()"
+              (click)="privacyPolicyModal.open()"
+              >{{ 'home.terms.termsLink' | translate }}</strong
+            >
+          </p>
 
-          <p *ngIf="contactEmail" class="text-white text-base mt-4 text-left">{{ 'home.terms.feedback' | translate: { email: contactEmail } }}</p>
+          <p *ngIf="contactEmail" class="text-white text-base mt-4 text-left">
+            {{ 'home.terms.feedback' | translate: { email: contactEmail } }}
+          </p>
         </div>
-
       </div>
 
-      <div *ngIf="activeTab === 'join' && showRoomList"
-        class="flex flex-row justify-center swu-fade-in">
+      <div *ngIf="activeTab === 'join' && showRoomList" class="flex flex-row justify-center swu-fade-in">
         <div class="">
-          <app-room-list [roomClickedCallback]="onRoomClick"
-            [createGameClickedCallback]="onCreateGameButtonClicked"></app-room-list>
+          <app-room-list
+            [roomClickedCallback]="onRoomClick"
+            [createGameClickedCallback]="onCreateGameButtonClicked"
+          ></app-room-list>
         </div>
-
       </div>
-
     </div>
-
   </div>
 </div>
 

@@ -10,9 +10,8 @@ describe('VerifyEmailComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       providers: [...COMMON_TEST_PROVIDERS],
-      imports: [VerifyEmailComponent]
-    })
-    .compileComponents();
+      imports: [VerifyEmailComponent],
+    }).compileComponents();
 
     fixture = TestBed.createComponent(VerifyEmailComponent);
     component = fixture.componentInstance;

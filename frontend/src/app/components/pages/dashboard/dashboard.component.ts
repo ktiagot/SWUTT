@@ -8,7 +8,7 @@ import { StatComponent } from '../../stat/stat.component';
 @Component({
   selector: 'app-dashboard',
   standalone: true,
-  imports: [AsyncPipe, BarGraphComponent, NgIf ,StatComponent],
+  imports: [AsyncPipe, BarGraphComponent, NgIf, StatComponent],
   templateUrl: './dashboard.component.html',
   styleUrl: './dashboard.component.css',
 })
@@ -20,11 +20,10 @@ export class DashboardComponent {
   activePlayers$: Observable<number> = of();
   activeRooms$: Observable<number> = of();
   isAnalyticLoaded$: Observable<boolean> = of(false);
-  totalPlayersToday$: Observable<number|null> = of();
-  totalRoomsToday$: Observable<number|null> = of();
+  totalPlayersToday$: Observable<number | null> = of();
+  totalRoomsToday$: Observable<number | null> = of();
   gameTypes$: Observable<string[]> = of();
   numberOfRoomsPerGameType$: Observable<number[]> = of();
-
 
   constructor(private analyticsService: AnalyticsService) {
     this.numberOfRooms$ = this.analyticsService.numberOfRooms$;
@@ -39,5 +38,4 @@ export class DashboardComponent {
     this.gameTypes$ = this.analyticsService.gameTypes$;
     this.numberOfRoomsPerGameType$ = this.analyticsService.numberOfRoomsPerGameType$;
   }
-
 }

@@ -14,10 +14,10 @@ describe('IndexComponent', () => {
       providers: [
         provideTranslateService({
           lang: 'pt-br',
-          fallbackLang: 'pt-br'
+          fallbackLang: 'pt-br',
         }),
-        provideRouter([])
-      ]
+        provideRouter([]),
+      ],
     }).compileComponents();
 
     fixture = TestBed.createComponent(IndexComponent);
@@ -39,9 +39,7 @@ describe('IndexComponent', () => {
   it('should have a CTA button that navigates to /join', () => {
     // Validates: Requirements 5.3
     const links: HTMLAnchorElement[] = fixture.nativeElement.querySelectorAll('a[routerLink]');
-    const ctaLink = Array.from(links).find(
-      (link) => link.getAttribute('routerLink') === '/join'
-    );
+    const ctaLink = Array.from(links).find((link) => link.getAttribute('routerLink') === '/join');
     expect(ctaLink).toBeTruthy();
   });
 

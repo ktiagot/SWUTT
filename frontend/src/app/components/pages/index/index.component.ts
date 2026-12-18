@@ -10,7 +10,7 @@ import { environment } from '../../../../environments/environment';
   standalone: true,
   imports: [NgIf, RouterLink, TranslatePipe],
   templateUrl: './index.component.html',
-  styleUrl: './index.component.css'
+  styleUrl: './index.component.css',
 })
 export class IndexComponent implements OnInit {
   readonly featureKeys = [

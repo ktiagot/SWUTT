@@ -137,20 +137,25 @@ describe('GameComponent — Removed Components & Essential Controls', () => {
         { provide: ActivatedRoute, useValue: mockActivatedRoute },
       ],
     })
-    .overrideComponent(GameComponent, {
-      set: {
-        imports: [
-          NgFor, NgIf, NgClass, NgStyle, TranslatePipe, TooltipDirective,
-          UserStreamStubComponent,
-          PasswordModalStubComponent,
-          ReportUserModalStubComponent,
-          CardListStubComponent,
-          LanguageToggleStubComponent,
-          CardHistoryPanelStubComponent,
-        ],
-      },
-    })
-    .compileComponents();
+      .overrideComponent(GameComponent, {
+        set: {
+          imports: [
+            NgFor,
+            NgIf,
+            NgClass,
+            NgStyle,
+            TranslatePipe,
+            TooltipDirective,
+            UserStreamStubComponent,
+            PasswordModalStubComponent,
+            ReportUserModalStubComponent,
+            CardListStubComponent,
+            LanguageToggleStubComponent,
+            CardHistoryPanelStubComponent,
+          ],
+        },
+      })
+      .compileComponents();
 
     fixture = TestBed.createComponent(GameComponent);
     component = fixture.componentInstance;
@@ -266,7 +271,6 @@ describe('GameComponent — Removed Components & Essential Controls', () => {
 
       expect(passwordModal).not.toBeNull();
     });
-
   });
 
   describe('Card sharing through the history', () => {
@@ -277,7 +281,13 @@ describe('GameComponent — Removed Components & Essential Controls', () => {
     });
 
     it('shares a slim copy of a history card', () => {
-      const card: any = { id: 'leia', name: 'Leia', image_uris: { normal: 'l.png' }, boundingBox: { x1: 0 }, allGuesses: [] };
+      const card: any = {
+        id: 'leia',
+        name: 'Leia',
+        image_uris: { normal: 'l.png' },
+        boundingBox: { x1: 0 },
+        allGuesses: [],
+      };
       component.shareFromHistory(card);
       const sent = mockWebRTCService.sendGameEvent.calls.mostRecent().args[0];
       expect(sent.event).toBe(5); // GameEvent.ShareCard
@@ -290,16 +300,22 @@ describe('GameComponent — Removed Components & Essential Controls', () => {
     it('marks our own card as shared when the server echoes it', () => {
       const card: any = { id: 'leia', name: 'Leia', scannedSide: 'back', sharing: true };
       component.cardHistory = [card];
-      component.receiveSharedCard({ event: 5, callingPlayer: { id: 'player-1' } as any,
-        response: { id: 'leia', name: 'Leia', scannedSide: 'back', sharedById: 'player-1', sharedBy: 'Player 1' } });
+      component.receiveSharedCard({
+        event: 5,
+        callingPlayer: { id: 'player-1' } as any,
+        response: { id: 'leia', name: 'Leia', scannedSide: 'back', sharedById: 'player-1', sharedBy: 'Player 1' },
+      });
       expect(card.shared).toBeTrue();
       expect(component.cardHistory.length).toBe(1);
     });
 
     it('adds cards shared by other players to the top of the history', () => {
       component.cardHistory = [{ id: 'old', name: 'Old' }];
-      component.receiveSharedCard({ event: 5, callingPlayer: { id: 'player-2' } as any,
-        response: { id: 'scorch', name: 'Scorch', sharedById: 'player-2', sharedBy: 'Player 2' } });
+      component.receiveSharedCard({
+        event: 5,
+        callingPlayer: { id: 'player-2' } as any,
+        response: { id: 'scorch', name: 'Scorch', sharedById: 'player-2', sharedBy: 'Player 2' },
+      });
       expect(component.cardHistory[0].id).toBe('scorch');
       expect(component.cardHistory[0].sharedBy).toBe('Player 2');
     });
@@ -308,7 +324,7 @@ describe('GameComponent — Removed Components & Essential Controls', () => {
       for (const id of ['newest', 'older']) {
         component.receiveSharedCard({ event: 5, response: { id, name: id, sharedById: 'player-2', sharedBy: 'P2' } });
       }
-      expect(component.cardHistory.map(c => c.id)).toEqual(['newest', 'older']);
+      expect(component.cardHistory.map((c) => c.id)).toEqual(['newest', 'older']);
     });
   });
 });

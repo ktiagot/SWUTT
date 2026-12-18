@@ -10,9 +10,8 @@ describe('CheckPasswordComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       providers: [...COMMON_TEST_PROVIDERS],
-      imports: [CheckPasswordComponent]
-    })
-    .compileComponents();
+      imports: [CheckPasswordComponent],
+    }).compileComponents();
 
     fixture = TestBed.createComponent(CheckPasswordComponent);
     component = fixture.componentInstance;

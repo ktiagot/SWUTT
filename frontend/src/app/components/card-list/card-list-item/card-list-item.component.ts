@@ -6,8 +6,8 @@ import { IPlayingCard } from '../../../interfaces/IPlayingCard';
   standalone: true,
   imports: [],
   templateUrl: './card-list-item.component.html',
-  styleUrl: './card-list-item.component.css'
+  styleUrl: './card-list-item.component.css',
 })
 export class CardListItemComponent {
-  @Input() card!:IPlayingCard;
+  @Input() card!: IPlayingCard;
 }

@@ -10,9 +10,8 @@ describe('UserLoginModalComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       providers: [...COMMON_TEST_PROVIDERS],
-      imports: [UserLoginModalComponent]
-    })
-    .compileComponents();
+      imports: [UserLoginModalComponent],
+    }).compileComponents();
 
     fixture = TestBed.createComponent(UserLoginModalComponent);
     component = fixture.componentInstance;

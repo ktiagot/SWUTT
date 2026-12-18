@@ -10,18 +10,20 @@ import { TranslatePipe, TranslateService } from '@ngx-translate/core';
     <div class="flex gap-1 bg-base-300/60 rounded-lg p-1 border border-secondary/20">
       <button
         (click)="switchLanguage('pt-br')"
-        [ngClass]="{'btn-primary': currentLang === 'pt-br', 'btn-ghost': currentLang !== 'pt-br'}"
-        class="btn btn-xs">
+        [ngClass]="{ 'btn-primary': currentLang === 'pt-br', 'btn-ghost': currentLang !== 'pt-br' }"
+        class="btn btn-xs"
+      >
         PT
       </button>
       <button
         (click)="switchLanguage('en')"
-        [ngClass]="{'btn-primary': currentLang === 'en', 'btn-ghost': currentLang !== 'en'}"
-        class="btn btn-xs">
+        [ngClass]="{ 'btn-primary': currentLang === 'en', 'btn-ghost': currentLang !== 'en' }"
+        class="btn btn-xs"
+      >
         EN
       </button>
     </div>
-  `
+  `,
 })
 export class LanguageToggleComponent implements OnInit {
   currentLang: string = 'pt-br';

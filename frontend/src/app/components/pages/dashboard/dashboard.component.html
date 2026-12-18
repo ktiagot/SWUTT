@@ -12,7 +12,8 @@
         [yAxis]="numberOfRoomsPerGameType$ | async"
         [xAxis]="gameTypes$ | async"
         [seriesName]="'Total Games per type'"
-        [id]="'totalGamePerType'">
+        [id]="'totalGamePerType'"
+      >
       </app-bar-graph>
     </div>
     <div class="p-4">
@@ -20,7 +21,8 @@
         [yAxis]="numberOfPlayers$ | async"
         [xAxis]="timeFrames$ | async"
         [seriesName]="'Total Players'"
-        [id]="'totalPlayers'">
+        [id]="'totalPlayers'"
+      >
       </app-bar-graph>
     </div>
     <div class="p-4">
@@ -28,7 +30,8 @@
         [yAxis]="numberOfRooms$ | async"
         [xAxis]="timeFrames$ | async"
         [seriesName]="'Total Rooms'"
-        [id]="'totalRooms'">
+        [id]="'totalRooms'"
+      >
       </app-bar-graph>
     </div>
     <div class="p-4">
@@ -36,7 +39,8 @@
         [yAxis]="roomDurationMinutes$ | async"
         [xAxis]="timeFrames$ | async"
         [seriesName]="'Average Minutes'"
-        [id]="'totalMinutes'">
+        [id]="'totalMinutes'"
+      >
       </app-bar-graph>
     </div>
   </div>

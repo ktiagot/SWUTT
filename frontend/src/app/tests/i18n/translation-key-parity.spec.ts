@@ -38,8 +38,8 @@ describe('Property 1: Translation key parity between language files', () => {
     const ptBrSet = new Set(ptBrKeys);
     const enSet = new Set(enKeys);
 
-    const missingInEn = ptBrKeys.filter(k => !enSet.has(k));
-    const missingInPtBr = enKeys.filter(k => !ptBrSet.has(k));
+    const missingInEn = ptBrKeys.filter((k) => !enSet.has(k));
+    const missingInPtBr = enKeys.filter((k) => !ptBrSet.has(k));
 
     if (missingInEn.length > 0 || missingInPtBr.length > 0) {
       let message = 'Translation key parity violation:\n';
@@ -58,18 +58,14 @@ describe('Property 1: Translation key parity between language files', () => {
   it('every key in pt-br.json SHALL exist in en.json', () => {
     const enSet = new Set(enKeys);
     for (const key of ptBrKeys) {
-      expect(enSet.has(key))
-        .withContext(`Key "${key}" exists in pt-br.json but is missing from en.json`)
-        .toBeTrue();
+      expect(enSet.has(key)).withContext(`Key "${key}" exists in pt-br.json but is missing from en.json`).toBeTrue();
     }
   });
 
   it('every key in en.json SHALL exist in pt-br.json', () => {
     const ptBrSet = new Set(ptBrKeys);
     for (const key of enKeys) {
-      expect(ptBrSet.has(key))
-        .withContext(`Key "${key}" exists in en.json but is missing from pt-br.json`)
-        .toBeTrue();
+      expect(ptBrSet.has(key)).withContext(`Key "${key}" exists in en.json but is missing from pt-br.json`).toBeTrue();
     }
   });
 

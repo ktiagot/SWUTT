@@ -11,10 +11,9 @@ import { SoundService } from '../../../services/sounds/sound.service';
   standalone: true,
   imports: [CoinFlipComponent, NgFor, NgIf],
   templateUrl: './coin-flipper.component.html',
-  styleUrl: './coin-flipper.component.css'
+  styleUrl: './coin-flipper.component.css',
 })
 export class CoinFlipperComponent implements OnInit, OnDestroy {
-
   @Input() playerId!: string;
 
   visible = false;
@@ -24,19 +23,20 @@ export class CoinFlipperComponent implements OnInit, OnDestroy {
   private clearCoinTimeout: any;
   private subscriptions: Subscription = new Subscription();
 
-  constructor(private webRTC: WebRTCService, private soundService:SoundService) {}
+  constructor(
+    private webRTC: WebRTCService,
+    private soundService: SoundService,
+  ) {}
 
   ngOnInit() {
-    this.subscriptions.add(
-      this.webRTC.gameEvent.subscribe(event => this.handleGameEvent(event))
-    );
+    this.subscriptions.add(this.webRTC.gameEvent.subscribe((event) => this.handleGameEvent(event)));
 
     this.subscriptions.add(
-      this.webRTC.localGameEvent.subscribe((localGameEvent:IGameEvent)=>{
+      this.webRTC.localGameEvent.subscribe((localGameEvent: IGameEvent) => {
         if (localGameEvent.event === LocalGameEvent.FlipCoins && localGameEvent.callingPlayer?.id === this.playerId) {
           return this.flipCoins(localGameEvent.payload.coinsToFlip);
         }
-      })
+      }),
     );
   }
 
@@ -55,7 +55,7 @@ export class CoinFlipperComponent implements OnInit, OnDestroy {
 
     this.webRTC.sendGameEvent({
       event: GameEvent.FlipCoins,
-      payload: { coinsToFlip: amountToFlip }
+      payload: { coinsToFlip: amountToFlip },
     });
 
     this.setClearCoinTimeout();
@@ -66,28 +66,28 @@ export class CoinFlipperComponent implements OnInit, OnDestroy {
     this.clearTimeouts();
 
     // Populate activeCoins with the flip results
-    this.activeCoins = flips.results.map(result => ({ result: result as 'heads' | 'tails' }));
+    this.activeCoins = flips.results.map((result) => ({ result: result as 'heads' | 'tails' }));
 
     this.setClearCoinTimeout();
 
     this.soundService.playSound({
       name: 'Coin Flip',
       url: '/assets/sounds/coinFlip.mp3',
-      animojiId: ''
-    })
+      animojiId: '',
+    });
   }
 
   handleGameEvent = (event: IGameEvent) => {
     if (event.event === GameEvent.FlipCoins && event.callingPlayer?.id === this.playerId) {
       return this.showFlips(event.response as ICoinFlipResults);
     }
-  }
+  };
 
   private clearCoins = () => {
     this.activeCoins = [];
     this.visible = false;
     this.clearCoinTimeout = null;
-  }
+  };
 
   // Helper methods to manage timeouts
   private setApiTimeout() {

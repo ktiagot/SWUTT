@@ -4,7 +4,7 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
 import { Subscription } from 'rxjs';
 import { TooltipDirective } from '../../../directives/tooltip.directive';
-import { GameEvent, IGameEvent, LocalGameEvent} from '../../../interfaces/IGame';
+import { GameEvent, IGameEvent, LocalGameEvent } from '../../../interfaces/IGame';
 import { UserInputAction } from '../../../interfaces/inputs';
 import { IPlayer, IUser, UserType } from '../../../interfaces/IPlayer';
 import { IKickPlayerResponse, IRoom, PasswordCheckResponse } from '../../../interfaces/IRoom';
@@ -39,7 +39,7 @@ import { CardHistoryPanelComponent } from '../../card-history-panel/card-history
     TranslatePipe,
     LanguageToggleComponent,
     CardHistoryPanelComponent,
-],
+  ],
   templateUrl: './game.component.html',
   styleUrl: './game.component.css',
 })
@@ -57,7 +57,7 @@ export class GameComponent implements OnInit, OnDestroy {
   showCardHistory: boolean = true;
 
   get localPlayer() {
-    return this.gameService.getPlayerById(this.localPlayerId) ?? null
+    return this.gameService.getPlayerById(this.localPlayerId) ?? null;
   }
 
   constructor(
@@ -68,7 +68,8 @@ export class GameComponent implements OnInit, OnDestroy {
     private route: ActivatedRoute,
     private alertService: AlertsService,
     private logger: LoggerService,
-    public localStorageService: LocalStorageService) {
+    public localStorageService: LocalStorageService,
+  ) {
     this.gameService.room = {
       name: 'temp',
       players: [],
@@ -80,7 +81,7 @@ export class GameComponent implements OnInit, OnDestroy {
     this.roomId = this.route.snapshot.queryParamMap.get('id')!;
     const previousRoomId = this.localStorageService.roomId;
     const hasSetSpectator = this.localStorageService.hasSetSpectator;
-    
+
     if (!this.localStorageService.playerName || !hasSetSpectator || (previousRoomId && this.roomId != previousRoomId)) {
       if (this.roomId) {
         this.router.navigate(['/join'], {
@@ -100,25 +101,21 @@ export class GameComponent implements OnInit, OnDestroy {
     this.checkPasswordProtection(this.roomId);
   }
 
-  subscribeToGameEvent(){
-    this.subscriptions.add(
-      this.webRTC.gameEvent.subscribe((event) => this.handleGameEvent(event))
-    );
+  subscribeToGameEvent() {
+    this.subscriptions.add(this.webRTC.gameEvent.subscribe((event) => this.handleGameEvent(event)));
   }
 
-  subscribeToUserJoined(){
-    this.subscriptions.add(
-      this.webRTC.userJoined.subscribe((user) => this.userJoined(user))
-    );
+  subscribeToUserJoined() {
+    this.subscriptions.add(this.webRTC.userJoined.subscribe((user) => this.userJoined(user)));
   }
-  
-  subscribeToPassTurn(){
+
+  subscribeToPassTurn() {
     this.subscriptions.add(
       this.inputService.subscribe(({ action }: { action: UserInputAction; payload?: any }) => {
         if (action == UserInputAction.PassTurn) {
           this.webRTC.sendGameEvent({ event: GameEvent.EndCurrentTurn });
         }
-      })
+      }),
     );
   }
 
@@ -144,43 +141,38 @@ export class GameComponent implements OnInit, OnDestroy {
           const errorMsg = error?.message || error?.statusText || JSON.stringify(error);
           alert('Error joining game: ' + errorMsg);
         },
-      })
+      }),
     );
   };
 
+  loadIntoGame(password: string | null) {
+    this.localStorageService.setPassword(password + '');
 
-  loadIntoGame(password: string|null) {
-    this.localStorageService.setPassword(password + "");
+    this.webRTC.joinRoom(this.roomId, password, (me: IUser, roomName: string, room: IRoom) => {
+      this.gameService.setRoom(room);
+      this.passwordModal.close();
+      this.localPlayerId = me.id;
 
-    this.webRTC.joinRoom(
-      this.roomId,
-      password,
-      (me: IUser, roomName: string, room: IRoom) => {
-        this.gameService.setRoom(room);
-        this.passwordModal.close();
-        this.localPlayerId = me.id;
+      this.localStorageService.setRoomId(room.id + '');
+      this.localStorageService.setPlayerId(me.id);
+      this.router.navigate([], {
+        queryParams: { id: room.id },
+        queryParamsHandling: 'merge', // This merges with any existing query params
+        replaceUrl: true, // Replace the current URL in history
+      });
 
-        this.localStorageService.setRoomId(room.id + "");
-        this.localStorageService.setPlayerId(me.id);
-        this.router.navigate([], {
-          queryParams: { id: room.id },
-          queryParamsHandling: 'merge', // This merges with any existing query params
-          replaceUrl: true // Replace the current URL in history
-        });
-
-        if (me.type == UserType.Player) {
-          this.addPlayer(me as IPlayer);
-        }
-
-        room.players.forEach((p: IPlayer) => {
-          if (p.id != me.id) {
-            this.addPlayer(p);
-          }
-        });
-
-        this.initialLoad = false;
+      if (me.type == UserType.Player) {
+        this.addPlayer(me as IPlayer);
       }
-    );
+
+      room.players.forEach((p: IPlayer) => {
+        if (p.id != me.id) {
+          this.addPlayer(p);
+        }
+      });
+
+      this.initialLoad = false;
+    });
   }
 
   ngOnDestroy(): void {
@@ -231,7 +223,7 @@ export class GameComponent implements OnInit, OnDestroy {
         this.receiveSharedCard(event);
         break;
       case GameEvent.KickPlayer: {
-        const kickedResponse:IKickPlayerResponse = event.response
+        const kickedResponse: IKickPlayerResponse = event.response;
 
         //remove player
         this.gameService.removePlayer(kickedResponse.kickedPlayer?.id);
@@ -245,11 +237,15 @@ export class GameComponent implements OnInit, OnDestroy {
 
   /** Sends a card from the local history to every player's history. */
   shareFromHistory = (card: any) => {
-    if (!card || card.sharing || card.shared) { return; }
+    if (!card || card.sharing || card.shared) {
+      return;
+    }
     card.sharing = true;
     this.webRTC.sendGameEvent({ event: GameEvent.ShareCard, payload: GameComponent.sharePayload(card) });
     // If the server rejects it (e.g. shared twice), let the player try again.
-    setTimeout(() => { card.sharing = false; }, 5000);
+    setTimeout(() => {
+      card.sharing = false;
+    }, 5000);
   };
 
   /** Only what other players need to show the card (no detection data). */
@@ -264,7 +260,7 @@ export class GameComponent implements OnInit, OnDestroy {
       scannedSide: card.scannedSide,
       classificationConfidence: card.classificationConfidence,
     };
-    Object.keys(payload).forEach(k => payload[k] === undefined && delete payload[k]);
+    Object.keys(payload).forEach((k) => payload[k] === undefined && delete payload[k]);
     return payload;
   }
 
@@ -279,11 +275,13 @@ export class GameComponent implements OnInit, OnDestroy {
    */
   receiveSharedCard(event: IGameEvent) {
     const shared = event.response;
-    if (!shared || !shared.id) { return; }
+    if (!shared || !shared.id) {
+      return;
+    }
     const replay = !event.callingPlayer;
 
     if (shared.sharedById && shared.sharedById === this.localPlayerId) {
-      const local = this.cardHistory.find(c => !c.sharedBy && !c.shared && GameComponent.sameCard(c, shared));
+      const local = this.cardHistory.find((c) => !c.sharedBy && !c.shared && GameComponent.sameCard(c, shared));
       if (local) {
         local.shared = true;
         local.sharing = false;
@@ -318,12 +316,12 @@ export class GameComponent implements OnInit, OnDestroy {
   };
 
   updatePlayers(newPlayers: IPlayer[]): void {
-    if (!newPlayers) { return; }
+    if (!newPlayers) {
+      return;
+    }
 
     newPlayers.forEach((newPlayer) => {
-      const existingPlayer = this.gameService.room.players.find(
-        (p) => p.id === newPlayer.id
-      );
+      const existingPlayer = this.gameService.room.players.find((p) => p.id === newPlayer.id);
       if (existingPlayer) {
         Object.assign(existingPlayer, newPlayer); // This updates only the fields that have changed
       }
@@ -343,21 +341,24 @@ export class GameComponent implements OnInit, OnDestroy {
   };
 
   // This is purely for the chrome autoplay policy, user needs to interact with the page before we can auto play the video streams
-  rejoinGame = ()=>{
+  rejoinGame = () => {
     this.webRTC.sendLocalGameEvent({
-      event: LocalGameEvent.RejoinGame
+      event: LocalGameEvent.RejoinGame,
     });
 
     this.localStorageService.setUserInteractedWithSite(true);
-  }
+  };
 
   copyUrl() {
     const currentUrl = window.location.href;
-    navigator.clipboard.writeText(currentUrl).then(() => {
-      this.alertService.addAlert('success', 'alerts.urlCopied');
-    }).catch(err => {
-      this.logger.error("Failed to copy", err)
-    });
+    navigator.clipboard
+      .writeText(currentUrl)
+      .then(() => {
+        this.alertService.addAlert('success', 'alerts.urlCopied');
+      })
+      .catch((err) => {
+        this.logger.error('Failed to copy', err);
+      });
   }
 
   goBack() {
@@ -374,35 +375,36 @@ export class GameComponent implements OnInit, OnDestroy {
 
   toggleCardHistory = () => {
     this.showCardHistory = !this.showCardHistory;
-  }
+  };
 
   openCardSearch = () => {
     this.cardList.openSearchModal();
-  }
+  };
 
-  openReportUserModal = (offenderPlayerId:string)=>{
-    this.reportUserModal.open(offenderPlayerId, this.gameService.room.id + "")
-  }
+  openReportUserModal = (offenderPlayerId: string) => {
+    this.reportUserModal.open(offenderPlayerId, this.gameService.room.id + '');
+  };
 
   computeSizeClasses(i: number): string {
     const len = this.gameService.room.players.length;
     switch (len) {
-      case 1: return 'basis-full h-full';
-      case 2: return 'basis-1/2 h-full';
+      case 1:
+        return 'basis-full h-full';
+      case 2:
+        return 'basis-1/2 h-full';
       case 3:
-        return i < 2
-          ? 'basis-1/2 h-1/2'
-          : 'basis-full h-1/2';
-      case 4: return 'basis-1/2 h-1/2';
+        return i < 2 ? 'basis-1/2 h-1/2' : 'basis-full h-1/2';
+      case 4:
+        return 'basis-1/2 h-1/2';
     }
     return 'basis-1/2 h-1/2';
   }
 
-   /**
+  /**
    * Returns the CSS flex‐order for the i'th player in the raw array,
    * so they appear in the correct slot in the layout.
    */
-   getOrder(i: number): number {
+  getOrder(i: number): number {
     const n = this.gameService.room.players.length;
     const turnOrder = this.gameService.room.players[i].turnOrder;
     // Clockwise slots for 2–4 players:
@@ -433,11 +435,26 @@ export class GameComponent implements OnInit, OnDestroy {
 
     let topCount: number, bottomCount: number;
     switch (n) {
-      case 1: topCount = 1; bottomCount = 0; break;
-      case 2: topCount = 2; bottomCount = 0; break;
-      case 3: topCount = 2; bottomCount = 1; break;
-      case 4: topCount = 2; bottomCount = 2; break;
-      default: topCount = 2; bottomCount = Math.max(0, n - 2); break;
+      case 1:
+        topCount = 1;
+        bottomCount = 0;
+        break;
+      case 2:
+        topCount = 2;
+        bottomCount = 0;
+        break;
+      case 3:
+        topCount = 2;
+        bottomCount = 1;
+        break;
+      case 4:
+        topCount = 2;
+        bottomCount = 2;
+        break;
+      default:
+        topCount = 2;
+        bottomCount = Math.max(0, n - 2);
+        break;
     }
 
     if (i < topCount) {
@@ -457,5 +474,4 @@ export class GameComponent implements OnInit, OnDestroy {
       };
     }
   }
-
 }

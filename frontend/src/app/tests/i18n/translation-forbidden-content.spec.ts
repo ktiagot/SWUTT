@@ -13,7 +13,6 @@ import ptBr from '../../../assets/i18n/pt-br.json';
 import en from '../../../assets/i18n/en.json';
 
 describe('Property 6: No forbidden content in translation values', () => {
-
   /**
    * Known exceptions: keys that currently contain terms that match patterns
    * but are legacy/intentional and tracked separately for cleanup.
@@ -112,7 +111,7 @@ describe('Property 6: No forbidden content in translation values', () => {
    */
   function checkForbiddenContent(
     value: string,
-    keyPath: string
+    keyPath: string,
   ): Array<{ keyPath: string; matched: string; label: string }> {
     const violations: Array<{ keyPath: string; matched: string; label: string }> = [];
 
@@ -153,11 +152,12 @@ describe('Property 6: No forbidden content in translation values', () => {
         allViolations.push(...violations);
       }
 
-      expect(allViolations.length).toBe(0,
+      expect(allViolations.length).toBe(
+        0,
         allViolations.length > 0
           ? `Found ${allViolations.length} forbidden content violation(s) in pt-br.json:\n` +
-            allViolations.map(v => `  Key: "${v.keyPath}" | Found: "${v.matched}" (${v.label})`).join('\n')
-          : ''
+              allViolations.map((v) => `  Key: "${v.keyPath}" | Found: "${v.matched}" (${v.label})`).join('\n')
+          : '',
       );
     });
   });
@@ -177,11 +177,12 @@ describe('Property 6: No forbidden content in translation values', () => {
         allViolations.push(...violations);
       }
 
-      expect(allViolations.length).toBe(0,
+      expect(allViolations.length).toBe(
+        0,
         allViolations.length > 0
           ? `Found ${allViolations.length} forbidden content violation(s) in en.json:\n` +
-            allViolations.map(v => `  Key: "${v.keyPath}" | Found: "${v.matched}" (${v.label})`).join('\n')
-          : ''
+              allViolations.map((v) => `  Key: "${v.keyPath}" | Found: "${v.matched}" (${v.label})`).join('\n')
+          : '',
       );
     });
   });
@@ -206,11 +207,14 @@ describe('Property 6: No forbidden content in translation values', () => {
         }
       }
 
-      expect(allViolations.length).toBe(0,
+      expect(allViolations.length).toBe(
+        0,
         allViolations.length > 0
           ? `Found ${allViolations.length} forbidden content violation(s) across translation files:\n` +
-            allViolations.map(v => `  [${v.file}] Key: "${v.keyPath}" | Found: "${v.matched}" (${v.label})`).join('\n')
-          : ''
+              allViolations
+                .map((v) => `  [${v.file}] Key: "${v.keyPath}" | Found: "${v.matched}" (${v.label})`)
+                .join('\n')
+          : '',
       );
     });
   });

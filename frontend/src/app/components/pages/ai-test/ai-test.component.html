@@ -2,14 +2,24 @@
   <h1 class="font-heading uppercase text-3xl text-primary mb-6">{{ 'aiTest.title' | translate }}</h1>
 
   <label class="block text-sm mb-1" for="photo">{{ 'aiTest.upload' | translate }}</label>
-  <input id="photo" type="file" accept="image/*" class="file-input file-input-bordered w-full mb-6"
-    (change)="onPhotoSelected($event)" />
+  <input
+    id="photo"
+    type="file"
+    accept="image/*"
+    class="file-input file-input-bordered w-full mb-6"
+    (change)="onPhotoSelected($event)"
+  />
 
   @if (photoPreview) {
     <p class="text-sm text-base-content/70 mb-2">{{ 'aiTest.hint' | translate }}</p>
     <!-- eslint-disable-next-line @angular-eslint/template/click-events-have-key-events, @angular-eslint/template/interactive-supports-focus -- the click position is the input -->
-    <img [src]="photoPreview" alt="" (click)="onImageClick($event)" (load)="onImageLoad($event)"
-      class="cursor-crosshair max-w-full border border-base-300 rounded mb-6" />
+    <img
+      [src]="photoPreview"
+      alt=""
+      (click)="onImageClick($event)"
+      (load)="onImageLoad($event)"
+      class="cursor-crosshair max-w-full border border-base-300 rounded mb-6"
+    />
   }
 
   @if (loading) {
@@ -24,11 +34,15 @@
     <section class="border border-base-300 rounded bg-base-200 p-4">
       <dl class="grid grid-cols-[10rem_1fr] gap-y-2 text-sm">
         <dt class="text-base-content/60">{{ 'aiTest.card' | translate }}</dt>
-        <dd class="font-semibold">{{ topMatchName }}@if (topMatchSubtitle) { — {{ topMatchSubtitle }}}</dd>
+        <dd class="font-semibold">
+          {{ topMatchName }}
+          @if (topMatchSubtitle) {
+            — {{ topMatchSubtitle }}
+          }
+        </dd>
 
         <dt class="text-base-content/60">{{ 'aiTest.method' | translate }}</dt>
         <dd>{{ 'aiTest.methods.' + (result.method || 'artwork') | translate }}</dd>
-
 
         <dt class="text-base-content/60">{{ 'aiTest.confidence' | translate }}</dt>
         <dd>{{ result.classification_confidence * 100 | number: '1.0-1' }}%</dd>
@@ -38,7 +52,9 @@
       </dl>
 
       @if (result.top_matches.length > 1) {
-        <h2 class="font-heading uppercase tracking-wider text-primary mt-5 mb-2">{{ 'aiTest.otherMatches' | translate }}</h2>
+        <h2 class="font-heading uppercase tracking-wider text-primary mt-5 mb-2">
+          {{ 'aiTest.otherMatches' | translate }}
+        </h2>
         <ul class="divide-y divide-base-300 text-sm">
           @for (match of result.top_matches.slice(1); track match.card_id) {
             <li class="py-2 flex justify-between gap-4">

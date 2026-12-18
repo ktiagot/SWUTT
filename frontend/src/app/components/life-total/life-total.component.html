@@ -1,70 +1,154 @@
 <div class="flex flex-col pt-1 items-center">
-
   <div class="flex justify-center z-10" *ngIf="player.hasInitiative">
     <div *ngIf="player.hasInitiative" [appTooltip]="'tooltips.takeInitiative' | translate" [tooltipDirection]="'right'">
-      <img src="initiative.png" alt="Initiative" class="w-16 animate__animated animate__bounceIn cursor-pointer"
-        role="button" tabindex="0" (keydown.enter)="toggleInitiative()" (keydown.space)="$event.preventDefault(); toggleInitiative()" (click)="toggleInitiative()">
+      <img
+        src="initiative.png"
+        alt="Initiative"
+        class="w-16 animate__animated animate__bounceIn cursor-pointer"
+        role="button"
+        tabindex="0"
+        (keydown.enter)="toggleInitiative()"
+        (keydown.space)="$event.preventDefault(); toggleInitiative()"
+        (click)="toggleInitiative()"
+      />
     </div>
   </div>
 
-  <div class="relative transition-all duration-300 ease-in-out z-10" (transitionend)="onTransitionEnd()"
+  <div
+    class="relative transition-all duration-300 ease-in-out z-10"
+    (transitionend)="onTransitionEnd()"
     [ngClass]="{
       'h-0 opacity-0 pointer-events-none': topBarPanelHidden,
       'h-auto': !topBarPanelHidden,
       'opacity-0': !showTopBar,
-      'opacity-100': showTopBar
-    }">
-    <div class="transition-transform duration-300 ease-in-out " [ngClass]="{
-          'translate-y-0 h-full': showTopBar,
-          '-translate-y-full': !showTopBar
-    }">
-      <div *ngIf="player" class="flex flex-row  flex-wrap w-full justify-center">
-
+      'opacity-100': showTopBar,
+    }"
+  >
+    <div
+      class="transition-transform duration-300 ease-in-out"
+      [ngClass]="{
+        'translate-y-0 h-full': showTopBar,
+        '-translate-y-full': !showTopBar,
+      }"
+    >
+      <div *ngIf="player" class="flex flex-row flex-wrap w-full justify-center">
         <div class="ml-1 mr-1">
           <div class="join bg-black bg-opacity-50 text-sm">
-            <button *ngIf="editable" type="button"
-              class="button text-steel p-1 join-item btn-plain" (click)="modifyCallback(-10)">-10</button>
-            <button *ngIf="editable" type="button"
-              class="button text-steel p-1 join-item btn-plain" (click)="modifyCallback(-1)">-1</button>
+            <button
+              *ngIf="editable"
+              type="button"
+              class="button text-steel p-1 join-item btn-plain"
+              (click)="modifyCallback(-10)"
+            >
+              -10
+            </button>
+            <button
+              *ngIf="editable"
+              type="button"
+              class="button text-steel p-1 join-item btn-plain"
+              (click)="modifyCallback(-1)"
+            >
+              -1
+            </button>
 
-            <div class="dropdown join-item button text-white pl-4 pr-4" [appTooltip]="'components.lifeTotal.clickForOptions' | translate"
-              [tooltipDirection]="'bottom'" [tooltipStartOpen]="editable" >
+            <div
+              class="dropdown join-item button text-white pl-4 pr-4"
+              [appTooltip]="'components.lifeTotal.clickForOptions' | translate"
+              [tooltipDirection]="'bottom'"
+              [tooltipStartOpen]="editable"
+            >
               <div tabindex="0" role="button" class="flex flex-col h-full justify-center">
-                <p class="text-center">{{player.name | titlecase}}</p>
-                <p class="text-center text-brass font-semibold">{{ 'components.lifeTotal.damage' | translate }}: {{player.lifeTotal}}</p>
+                <p class="text-center">{{ player.name | titlecase }}</p>
+                <p class="text-center text-brass font-semibold">
+                  {{ 'components.lifeTotal.damage' | translate }}: {{ player.lifeTotal }}
+                </p>
               </div>
-              <ul *ngIf="editable" tabindex="0"
-                class="dropdown-content menu popupColors rounded-box z-[1] w-52 shadow text-base-200">
+              <ul
+                *ngIf="editable"
+                tabindex="0"
+                class="dropdown-content menu popupColors rounded-box z-[1] w-52 shadow text-base-200"
+              >
                 <li class="relative group" *ngIf="editable">
-                  <a><ng-icon class="mr-1 text-lg text-red-600" name="gameHearts"></ng-icon> {{ 'components.lifeTotal.modifyLife' | translate }}</a>
+                  <a
+                    ><ng-icon class="mr-1 text-lg text-red-600" name="gameHearts"></ng-icon>
+                    {{ 'components.lifeTotal.modifyLife' | translate }}</a
+                  >
                   <ul
-                    class="absolute subMenuLeft top-0 hidden group-hover:block menu popupColors rounded-box w-56 shadow  z-10">
+                    class="absolute subMenuLeft top-0 hidden group-hover:block menu popupColors rounded-box w-56 shadow z-10"
+                  >
                     <li class="flex flex-row items-center">
-                      <input type="number" [(ngModel)]="setLifeTotalAmount" class="w-36 mr-2 text-center text-lg border border-gray-300 rounded px-0 py-2" />
-                      <div class="flex flex-col" style="gap: 1px !important;">
-                        <button (click)="modifyCallback(setLifeTotalAmount); setLifeTotalAmount = 0;" class="text-xl text-primary-content bg-primary hover:brightness-110 w-6 h-6 p-0 m-0 btn-action" style="line-height: inherit;">+</button>
-                        <button (click)="modifyCallback(-setLifeTotalAmount); setLifeTotalAmount = 0;" class="text-xl text-primary-content bg-primary hover:brightness-110 w-6 h-6 p-0 m-0 btn-action" style="line-height: inherit;">-</button>
+                      <input
+                        type="number"
+                        [(ngModel)]="setLifeTotalAmount"
+                        class="w-36 mr-2 text-center text-lg border border-gray-300 rounded px-0 py-2"
+                      />
+                      <div class="flex flex-col" style="gap: 1px !important">
+                        <button
+                          (click)="modifyCallback(setLifeTotalAmount); setLifeTotalAmount = 0"
+                          class="text-xl text-primary-content bg-primary hover:brightness-110 w-6 h-6 p-0 m-0 btn-action"
+                          style="line-height: inherit"
+                        >
+                          +
+                        </button>
+                        <button
+                          (click)="modifyCallback(-setLifeTotalAmount); setLifeTotalAmount = 0"
+                          class="text-xl text-primary-content bg-primary hover:brightness-110 w-6 h-6 p-0 m-0 btn-action"
+                          style="line-height: inherit"
+                        >
+                          -
+                        </button>
                       </div>
                     </li>
                   </ul>
                 </li>
-                <li role="button" tabindex="0" (keydown.enter)="toggleTopBar()" (keydown.space)="$event.preventDefault(); toggleTopBar()" (click)="toggleTopBar()"><a><ng-icon class="mr-1 text-lg text-secondary" name="gameEyeTarget"></ng-icon> {{showTopBar ? ('components.lifeTotal.hidePanel' | translate) : ('components.lifeTotal.showPanel' | translate)}}</a></li>
+                <li
+                  role="button"
+                  tabindex="0"
+                  (keydown.enter)="toggleTopBar()"
+                  (keydown.space)="$event.preventDefault(); toggleTopBar()"
+                  (click)="toggleTopBar()"
+                >
+                  <a
+                    ><ng-icon class="mr-1 text-lg text-secondary" name="gameEyeTarget"></ng-icon>
+                    {{
+                      showTopBar
+                        ? ('components.lifeTotal.hidePanel' | translate)
+                        : ('components.lifeTotal.showPanel' | translate)
+                    }}</a
+                  >
+                </li>
               </ul>
             </div>
 
-            <button *ngIf="editable" type="button"
-              class="button text-steel p-1 join-item btn-plain" (click)="modifyCallback(1)">+1</button>
-            <button *ngIf="editable" type="button"
-              class="button text-steel p-1 join-item btn-plain" (click)="modifyCallback(10)">+10</button>
-
+            <button
+              *ngIf="editable"
+              type="button"
+              class="button text-steel p-1 join-item btn-plain"
+              (click)="modifyCallback(1)"
+            >
+              +1
+            </button>
+            <button
+              *ngIf="editable"
+              type="button"
+              class="button text-steel p-1 join-item btn-plain"
+              (click)="modifyCallback(10)"
+            >
+              +10
+            </button>
           </div>
         </div>
-
       </div>
     </div>
   </div>
-  <button type="button" (click)="toggleTopBar()" class="topBarContainer text-md text-white hover:text-yellow-400" [ngClass]="{'topBarContainerOpen': showTopBar}">
-    <div *ngIf="!showTopBar" class="flex items-center"><ng-icon class="text-md"
-        name="bootstrapChevronDoubleDown"></ng-icon></div>
+  <button
+    type="button"
+    (click)="toggleTopBar()"
+    class="topBarContainer text-md text-white hover:text-yellow-400"
+    [ngClass]="{ topBarContainerOpen: showTopBar }"
+  >
+    <div *ngIf="!showTopBar" class="flex items-center">
+      <ng-icon class="text-md" name="bootstrapChevronDoubleDown"></ng-icon>
+    </div>
   </button>
 </div>

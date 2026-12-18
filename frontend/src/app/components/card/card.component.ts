@@ -9,22 +9,22 @@ import { TranslatePipe } from '@ngx-translate/core';
   standalone: true,
   imports: [NgIf, NgClass, DecimalPipe, NgStyle, TranslatePipe],
   templateUrl: './card.component.html',
-  styleUrl: './card.component.css'
+  styleUrl: './card.component.css',
 })
 export class CardComponent implements OnChanges {
-  @Input() card!:IPlayingCard | null;
-  @Input() showPopup:boolean = true;
-  @Input() showPurchaseInfo:boolean = true;
-  @Input() maximumRightMargin:number = 0;
-  @Input() hoverMinDistance:number = 50;
+  @Input() card!: IPlayingCard | null;
+  @Input() showPopup: boolean = true;
+  @Input() showPurchaseInfo: boolean = true;
+  @Input() maximumRightMargin: number = 0;
+  @Input() hoverMinDistance: number = 50;
 
   @Output() deleteClicked = new EventEmitter<void>();
 
   popupStyle: any = {};
 
-  flipped:boolean = false;
-  canFlip:boolean = false;
-  loadingCard:boolean = true;
+  flipped: boolean = false;
+  canFlip: boolean = false;
+  loadingCard: boolean = true;
 
   ngOnChanges(changes: SimpleChanges): void {
     if (changes['card']) {
@@ -32,36 +32,38 @@ export class CardComponent implements OnChanges {
     }
   }
 
-  imageUrl = ()=>{
-    if(!this.card){return "";}
+  imageUrl = () => {
+    if (!this.card) {
+      return '';
+    }
     const card: any = this.card;
 
     // SWU format: frontImageUrl or images array
-    if(card.frontImageUrl){
+    if (card.frontImageUrl) {
       return this.flipped && card.backImageUrl ? card.backImageUrl : card.frontImageUrl;
     }
 
-    if(card.images && card.images.length > 0){
+    if (card.images && card.images.length > 0) {
       const face = this.flipped ? 'back' : 'front';
       const img = card.images.find((i: any) => i.face === face) || card.images[0];
-      if(img?.url) return img.url;
+      if (img?.url) return img.url;
     }
 
     // Fallback: image_uris format
-    if(card.image_uris?.normal){
+    if (card.image_uris?.normal) {
       return card.image_uris?.normal;
     }
 
-    if(card.card_faces){
-      if(card.card_faces.length > 1){
+    if (card.card_faces) {
+      if (card.card_faces.length > 1) {
         return card.card_faces[this.flipped ? 1 : 0].image_uris?.normal;
-      }else{
+      } else {
         return card.card_faces[0].image_uris?.normal;
       }
     }
 
-    return ""
-  }
+    return '';
+  };
 
   onMouseEnter(event: MouseEvent) {
     const mouseX = event.clientX;
@@ -70,9 +72,9 @@ export class CardComponent implements OnChanges {
     const viewportHeight = window.innerHeight;
 
     // Calculate position with constraints
-    const popupWidth = 427; 
+    const popupWidth = 427;
     const popupHeight = 600;
-    const xOffset = this.hoverMinDistance; 
+    const xOffset = this.hoverMinDistance;
 
     let left = mouseX + xOffset;
     if (left + popupWidth > viewportWidth) {
@@ -80,13 +82,13 @@ export class CardComponent implements OnChanges {
     }
 
     // Ensure left is not within maximumRightMargin px of the right side if the number is set
-    if (this.maximumRightMargin > 0 && (left + popupWidth) > (viewportWidth - this.maximumRightMargin)) {
+    if (this.maximumRightMargin > 0 && left + popupWidth > viewportWidth - this.maximumRightMargin) {
       left = viewportWidth - popupWidth - this.maximumRightMargin;
     }
 
-    let top = (mouseY - (popupHeight/2));//pretend the click is a bit lower than it is so the card is right in the middle
+    let top = mouseY - popupHeight / 2; //pretend the click is a bit lower than it is so the card is right in the middle
     //cursor is at bottom of screen
-    if ((top + popupHeight) >= viewportHeight) {
+    if (top + popupHeight >= viewportHeight) {
       top = viewportHeight - popupHeight;
     }
     if (top < 0) {
@@ -99,9 +101,9 @@ export class CardComponent implements OnChanges {
     };
   }
 
-  flipImage = ()=>{
+  flipImage = () => {
     this.flipped = !this.flipped;
-  }
+  };
 
   onImageLoad(): void {
     this.loadingCard = false;
@@ -115,25 +117,28 @@ export class CardComponent implements OnChanges {
     return this.deleteClicked.observed;
   }
 
-  get showPurchaseButtons():boolean{
-    return this.showPurchaseInfo && this.card && !this.loadingCard && this.card.purchase_uris && this.card.purchase_uris.tcgplayer ? true : false;
+  get showPurchaseButtons(): boolean {
+    return this.showPurchaseInfo &&
+      this.card &&
+      !this.loadingCard &&
+      this.card.purchase_uris &&
+      this.card.purchase_uris.tcgplayer
+      ? true
+      : false;
   }
 
   get tcgAffiliateLink(): string {
     const tcgplayerLink = this.card?.purchase_uris?.tcgplayer;
     if (!tcgplayerLink) return '';
-  
+
     try {
       const url = new URL(tcgplayerLink);
       const rawProductUrl = url.searchParams.get('u');
       const decodedUrl = rawProductUrl ? decodeURIComponent(rawProductUrl) : '';
-  
-      return decodedUrl
-        ? `${environment.tcgPlayerAffiliateLink}?u=${encodeURIComponent(decodedUrl)}`
-        : '';
+
+      return decodedUrl ? `${environment.tcgPlayerAffiliateLink}?u=${encodeURIComponent(decodedUrl)}` : '';
     } catch {
       return '';
     }
   }
-  
 }

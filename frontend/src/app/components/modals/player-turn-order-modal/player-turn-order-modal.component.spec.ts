@@ -10,9 +10,8 @@ describe('PlayerTurnOrderModalComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       providers: [...COMMON_TEST_PROVIDERS],
-      imports: [PlayerTurnOrderModalComponent]
-    })
-    .compileComponents();
+      imports: [PlayerTurnOrderModalComponent],
+    }).compileComponents();
 
     fixture = TestBed.createComponent(PlayerTurnOrderModalComponent);
     component = fixture.componentInstance;

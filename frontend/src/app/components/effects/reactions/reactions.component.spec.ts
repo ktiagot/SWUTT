@@ -10,9 +10,8 @@ describe('ReactionsComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       providers: [...COMMON_TEST_PROVIDERS],
-      imports: [ReactionsComponent]
-    })
-    .compileComponents();
+      imports: [ReactionsComponent],
+    }).compileComponents();
 
     fixture = TestBed.createComponent(ReactionsComponent);
     component = fixture.componentInstance;

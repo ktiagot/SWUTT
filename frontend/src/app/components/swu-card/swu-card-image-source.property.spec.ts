@@ -2,10 +2,10 @@
  * Property-Based Tests for SWU Card Image Source Validation
  * Feature: star-wars-unlimited-integration
  * Property 8: Card Image Source Validation
- * 
+ *
  * Validates: Requirements 5.5
- * 
- * For any card image displayed in the UI, the image URL should originate 
+ *
+ * For any card image displayed in the UI, the image URL should originate
  * from the configured SWU API domain (e.g., swudb.com or official API domain).
  */
 
@@ -22,25 +22,24 @@ describe('SwuCardComponent - Property 8: Card Image Source Validation', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       providers: [...COMMON_TEST_PROVIDERS],
-      imports: [SwuCardComponent]
+      imports: [SwuCardComponent],
     }).compileComponents();
-    
+
     fixture = TestBed.createComponent(SwuCardComponent);
     component = fixture.componentInstance;
   });
 
   /**
    * Property 8: Card Image Source Validation
-   * 
-   * For any card image displayed in the UI, the image URL should originate 
+   *
+   * For any card image displayed in the UI, the image URL should originate
    * from the configured SWU API domain.
    */
   describe('Image Source Validation', () => {
-    
     it('should use image URLs from the configured SWU API domain', () => {
       // Extract the domain from the configured SWU API URL
       const swuApiDomain = new URL(environment.swuApiUrl).hostname;
-      
+
       // Test cases with different image URL configurations
       const testCases: ISWUCard[] = [
         {
@@ -56,8 +55,8 @@ describe('SwuCardComponent - Property 8: Card Image Source Validation', () => {
           image_uris: {
             small: `https://${swuApiDomain}/images/small/test1.jpg`,
             normal: `https://${swuApiDomain}/images/normal/test1.jpg`,
-            large: `https://${swuApiDomain}/images/large/test1.jpg`
-          }
+            large: `https://${swuApiDomain}/images/large/test1.jpg`,
+          },
         },
         {
           id: 'test-2',
@@ -72,9 +71,9 @@ describe('SwuCardComponent - Property 8: Card Image Source Validation', () => {
           image_uris: {
             small: `https://${swuApiDomain}/cards/small/test2.png`,
             normal: `https://${swuApiDomain}/cards/normal/test2.png`,
-            large: `https://${swuApiDomain}/cards/large/test2.png`
-          }
-        }
+            large: `https://${swuApiDomain}/cards/large/test2.png`,
+          },
+        },
       ];
 
       testCases.forEach((card) => {
@@ -82,7 +81,7 @@ describe('SwuCardComponent - Property 8: Card Image Source Validation', () => {
         fixture.detectChanges();
 
         const imageUrl = component.imageUrl();
-        
+
         // Verify image URL is not empty
         expect(imageUrl).toBeTruthy();
         expect(imageUrl.length).toBeGreaterThan(0);
@@ -111,8 +110,8 @@ describe('SwuCardComponent - Property 8: Card Image Source Validation', () => {
         image_uris: {
           small: 'https://api.swudb.com/images/small/test.jpg',
           normal: 'https://api.swudb.com/images/normal/test.jpg',
-          large: 'https://api.swudb.com/images/large/test.jpg'
-        }
+          large: 'https://api.swudb.com/images/large/test.jpg',
+        },
       };
 
       component.card = card;
@@ -137,8 +136,8 @@ describe('SwuCardComponent - Property 8: Card Image Source Validation', () => {
         image_uris: {
           small: 'https://api.swudb.com/images/small/test.jpg',
           normal: '',
-          large: 'https://api.swudb.com/images/large/test.jpg'
-        }
+          large: 'https://api.swudb.com/images/large/test.jpg',
+        },
       };
 
       component.card = cardWithoutNormal;
@@ -159,8 +158,8 @@ describe('SwuCardComponent - Property 8: Card Image Source Validation', () => {
         image_uris: {
           small: 'https://api.swudb.com/images/small/test.jpg',
           normal: '',
-          large: ''
-        }
+          large: '',
+        },
       };
 
       component.card = cardWithOnlySmall;
@@ -188,8 +187,8 @@ describe('SwuCardComponent - Property 8: Card Image Source Validation', () => {
         image_uris: {
           small: '',
           normal: '',
-          large: ''
-        }
+          large: '',
+        },
       };
 
       component.card = cardWithoutImages;
@@ -211,8 +210,8 @@ describe('SwuCardComponent - Property 8: Card Image Source Validation', () => {
         image_uris: {
           small: 'https://api.swudb.com/images/small/test.jpg',
           normal: 'https://api.swudb.com/images/normal/test.jpg',
-          large: 'https://api.swudb.com/images/large/test.jpg'
-        }
+          large: 'https://api.swudb.com/images/large/test.jpg',
+        },
       };
 
       component.card = card;

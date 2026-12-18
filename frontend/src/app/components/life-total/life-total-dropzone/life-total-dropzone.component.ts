@@ -12,13 +12,14 @@ import { bootstrapChevronDoubleRight, bootstrapChevronDoubleLeft } from '@ng-ico
   imports: [NgClass, NgIf, PropertyCounterComponent, NgIcon, FormsModule, CdkDrag, CdkDropList],
   templateUrl: './life-total-dropzone.component.html',
   styleUrl: './life-total-dropzone.component.css',
-  viewProviders: [provideIcons({
-    bootstrapChevronDoubleRight,
-    bootstrapChevronDoubleLeft
-  })]
+  viewProviders: [
+    provideIcons({
+      bootstrapChevronDoubleRight,
+      bootstrapChevronDoubleLeft,
+    }),
+  ],
 })
 export class LifeTotalDropzoneComponent {
-
   @Input() dropList!: any[];
   @Input() editable!: boolean;
   @Input() totalFunction!: any;
@@ -29,7 +30,7 @@ export class LifeTotalDropzoneComponent {
   @Input() cdkDropListConnectedTo!: any;
   @Input() isHorizontal!: boolean;
   @Input() justifyEnd!: boolean;
-  @Input() hideButtonLocation:string|null = null;
+  @Input() hideButtonLocation: string | null = null;
 
   @Output() draggingChanged = new EventEmitter<boolean>();
 
@@ -48,12 +49,7 @@ export class LifeTotalDropzoneComponent {
     if (event.previousContainer === event.container) {
       moveItemInArray(event.container.data, event.previousIndex, event.currentIndex);
     } else {
-      transferArrayItem(
-        event.previousContainer.data,
-        event.container.data,
-        event.previousIndex,
-        event.currentIndex,
-      );
+      transferArrayItem(event.previousContainer.data, event.container.data, event.previousIndex, event.currentIndex);
     }
   }
 
@@ -81,9 +77,11 @@ export class LifeTotalDropzoneComponent {
     // 1. Check if hideButtonLocation is true
     // 2. Check if dropList exists and has items
     // 3. Check if ANY item in dropList has a title that makes isHiddenFunction return true
-    return (this.hideButtonLocation &&
-           this.dropList &&
-           this.dropList.length > 0 &&
-           this.dropList.some(item => !this.isHiddenFunction(item.title))) == true;
+    return (
+      (this.hideButtonLocation &&
+        this.dropList &&
+        this.dropList.length > 0 &&
+        this.dropList.some((item) => !this.isHiddenFunction(item.title))) == true
+    );
   }
 }

@@ -2,10 +2,10 @@
  * Property-Based Tests for SWU Card Rendering Performance
  * Feature: star-wars-unlimited-integration
  * Property 14: UI Rendering Performance
- * 
+ *
  * Validates: Requirements 10.3
- * 
- * For any game state containing up to 20 cards in play, the UI should 
+ *
+ * For any game state containing up to 20 cards in play, the UI should
  * render the complete board state within 200ms.
  */
 
@@ -21,9 +21,9 @@ describe('SwuCardComponent - Property 14: UI Rendering Performance', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       providers: [...COMMON_TEST_PROVIDERS],
-      imports: [SwuCardComponent]
+      imports: [SwuCardComponent],
     }).compileComponents();
-    
+
     fixture = TestBed.createComponent(SwuCardComponent);
     component = fixture.componentInstance;
   });
@@ -33,7 +33,14 @@ describe('SwuCardComponent - Property 14: UI Rendering Performance', () => {
    */
   function generateTestCard(index: number): ISWUCard {
     const types = [SWUCardType.Unit, SWUCardType.Event, SWUCardType.Upgrade, SWUCardType.Leader, SWUCardType.Base];
-    const aspects = [SWUAspect.Vigilance, SWUAspect.Command, SWUAspect.Aggression, SWUAspect.Cunning, SWUAspect.Heroism, SWUAspect.Villainy];
+    const aspects = [
+      SWUAspect.Vigilance,
+      SWUAspect.Command,
+      SWUAspect.Aggression,
+      SWUAspect.Cunning,
+      SWUAspect.Heroism,
+      SWUAspect.Villainy,
+    ];
     const rarities = [SWURarity.Common, SWURarity.Uncommon, SWURarity.Rare, SWURarity.Legendary];
     const arenas = [SWUArena.Ground, SWUArena.Space];
 
@@ -55,31 +62,30 @@ describe('SwuCardComponent - Property 14: UI Rendering Performance', () => {
       image_uris: {
         small: `https://api.swudb.com/images/small/card${index}.jpg`,
         normal: `https://api.swudb.com/images/normal/card${index}.jpg`,
-        large: `https://api.swudb.com/images/large/card${index}.jpg`
+        large: `https://api.swudb.com/images/large/card${index}.jpg`,
       },
       arena: index % 2 === 0 ? arenas[index % arenas.length] : undefined,
-      unique: index % 4 === 0
+      unique: index % 4 === 0,
     };
   }
 
   /**
    * Property 14: UI Rendering Performance
-   * 
-   * For any game state containing up to 20 cards in play, the UI should 
+   *
+   * For any game state containing up to 20 cards in play, the UI should
    * render the complete board state within 200ms.
    */
   describe('Rendering Performance', () => {
-    
     it('should render a single card within performance threshold', () => {
       const card = generateTestCard(1);
-      
+
       const startTime = performance.now();
       component.card = card;
       fixture.detectChanges();
       const endTime = performance.now();
-      
+
       const renderTime = endTime - startTime;
-      
+
       // Single card should render very quickly (well under 200ms)
       expect(renderTime).toBeLessThan(50);
     });
@@ -88,12 +94,12 @@ describe('SwuCardComponent - Property 14: UI Rendering Performance', () => {
       const cards = Array.from({ length: 10 }, (_, i) => generateTestCard(i));
       const renderTimes: number[] = [];
 
-      cards.forEach(card => {
+      cards.forEach((card) => {
         const startTime = performance.now();
         component.card = card;
         fixture.detectChanges();
         const endTime = performance.now();
-        
+
         renderTimes.push(endTime - startTime);
       });
 
@@ -102,7 +108,7 @@ describe('SwuCardComponent - Property 14: UI Rendering Performance', () => {
       expect(avgRenderTime).toBeLessThan(20);
 
       // No single render should exceed threshold
-      renderTimes.forEach(time => {
+      renderTimes.forEach((time) => {
         expect(time).toBeLessThan(50);
       });
     });
@@ -124,8 +130,8 @@ describe('SwuCardComponent - Property 14: UI Rendering Performance', () => {
           image_uris: {
             small: 'https://api.swudb.com/images/small/minimal.jpg',
             normal: 'https://api.swudb.com/images/normal/minimal.jpg',
-            large: 'https://api.swudb.com/images/large/minimal.jpg'
-          }
+            large: 'https://api.swudb.com/images/large/minimal.jpg',
+          },
         },
         // Complex card with all fields
         {
@@ -141,7 +147,7 @@ describe('SwuCardComponent - Property 14: UI Rendering Performance', () => {
           abilities: [
             'First ability with a very long description that goes on and on',
             'Second ability that is also quite lengthy',
-            'Third ability for good measure'
+            'Third ability for good measure',
           ],
           set: 'SOR',
           set_name: 'Spark of Rebellion',
@@ -150,11 +156,11 @@ describe('SwuCardComponent - Property 14: UI Rendering Performance', () => {
           image_uris: {
             small: 'https://api.swudb.com/images/small/complex.jpg',
             normal: 'https://api.swudb.com/images/normal/complex.jpg',
-            large: 'https://api.swudb.com/images/large/complex.jpg'
+            large: 'https://api.swudb.com/images/large/complex.jpg',
           },
           arena: SWUArena.Ground,
-          unique: true
-        }
+          unique: true,
+        },
       ];
 
       testCases.forEach((card) => {
@@ -162,7 +168,7 @@ describe('SwuCardComponent - Property 14: UI Rendering Performance', () => {
         component.card = card as ISWUCard;
         fixture.detectChanges();
         const endTime = performance.now();
-        
+
         const renderTime = endTime - startTime;
         expect(renderTime).toBeLessThan(50);
       });
@@ -178,14 +184,14 @@ describe('SwuCardComponent - Property 14: UI Rendering Performance', () => {
         component.card = card;
         fixture.detectChanges();
         const endTime = performance.now();
-        
+
         renderTimes.push(endTime - startTime);
       }
 
       // Performance should not degrade over multiple renders
       const firstHalf = renderTimes.slice(0, iterations / 2);
       const secondHalf = renderTimes.slice(iterations / 2);
-      
+
       const avgFirst = firstHalf.reduce((a, b) => a + b, 0) / firstHalf.length;
       const avgSecond = secondHalf.reduce((a, b) => a + b, 0) / secondHalf.length;
 
@@ -200,19 +206,29 @@ describe('SwuCardComponent - Property 14: UI Rendering Performance', () => {
 
       // Measure time to update various properties
       const propertyUpdates = [
-        () => { card.cost = 5; },
-        () => { card.power = 7; },
-        () => { card.hp = 10; },
-        () => { card.aspects = [SWUAspect.Aggression]; },
-        () => { card.abilities = ['New ability']; }
+        () => {
+          card.cost = 5;
+        },
+        () => {
+          card.power = 7;
+        },
+        () => {
+          card.hp = 10;
+        },
+        () => {
+          card.aspects = [SWUAspect.Aggression];
+        },
+        () => {
+          card.abilities = ['New ability'];
+        },
       ];
 
-      propertyUpdates.forEach(update => {
+      propertyUpdates.forEach((update) => {
         const startTime = performance.now();
         update();
         fixture.detectChanges();
         const endTime = performance.now();
-        
+
         const updateTime = endTime - startTime;
         expect(updateTime).toBeLessThan(30);
       });
@@ -223,7 +239,7 @@ describe('SwuCardComponent - Property 14: UI Rendering Performance', () => {
       component.card = null;
       fixture.detectChanges();
       const endTime = performance.now();
-      
+
       const renderTime = endTime - startTime;
       expect(renderTime).toBeLessThan(20);
     });
@@ -235,46 +251,40 @@ describe('SwuCardComponent - Property 14: UI Rendering Performance', () => {
         SWUAspect.Aggression,
         SWUAspect.Cunning,
         SWUAspect.Heroism,
-        SWUAspect.Villainy
+        SWUAspect.Villainy,
       ];
 
       const iterations = 100;
       const startTime = performance.now();
-      
+
       for (let i = 0; i < iterations; i++) {
-        aspects.forEach(aspect => {
+        aspects.forEach((aspect) => {
           component.getAspectColor(aspect);
         });
       }
-      
+
       const endTime = performance.now();
       const totalTime = endTime - startTime;
-      
+
       // Should be able to compute colors very quickly
       expect(totalTime).toBeLessThan(50);
     });
 
     it('should efficiently compute card type icons', () => {
-      const types = [
-        SWUCardType.Unit,
-        SWUCardType.Event,
-        SWUCardType.Upgrade,
-        SWUCardType.Leader,
-        SWUCardType.Base
-      ];
+      const types = [SWUCardType.Unit, SWUCardType.Event, SWUCardType.Upgrade, SWUCardType.Leader, SWUCardType.Base];
 
       const iterations = 100;
       const startTime = performance.now();
-      
+
       for (let i = 0; i < iterations; i++) {
-        types.forEach(type => {
+        types.forEach((type) => {
           component.getCardTypeIcon(type);
         });
       }
-      
+
       const endTime = performance.now();
       const totalTime = endTime - startTime;
-      
+
       // Should be able to compute icons very quickly
       expect(totalTime).toBeLessThan(50);
     });
@@ -286,7 +296,7 @@ describe('SwuCardComponent - Property 14: UI Rendering Performance', () => {
   describe('Memory Management', () => {
     it('should not leak memory with repeated card changes', () => {
       const initialMemory = (performance as any).memory?.usedJSHeapSize || 0;
-      
+
       // Render many cards
       for (let i = 0; i < 50; i++) {
         component.card = generateTestCard(i);
@@ -298,7 +308,7 @@ describe('SwuCardComponent - Property 14: UI Rendering Performance', () => {
       fixture.detectChanges();
 
       const finalMemory = (performance as any).memory?.usedJSHeapSize || 0;
-      
+
       // Memory growth should be reasonable (less than 10MB)
       if (initialMemory > 0 && finalMemory > 0) {
         const memoryGrowth = finalMemory - initialMemory;

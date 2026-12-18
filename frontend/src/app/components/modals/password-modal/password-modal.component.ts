@@ -10,20 +10,19 @@ import { WebRTCService } from '../../../services/webRTC/web-rtc.service';
   standalone: true,
   imports: [FormsModule, NgIf, AsyncPipe, TranslatePipe],
   templateUrl: './password-modal.component.html',
-  styleUrl: './password-modal.component.css'
+  styleUrl: './password-modal.component.css',
 })
 export class PasswordModalComponent implements OnDestroy {
-  
   @Output() joinGame: EventEmitter<any> = new EventEmitter<any>();
   @Output() goBackEvent: EventEmitter<any> = new EventEmitter<any>();
 
-  password: string = "";
-  roomPasswordValid = of<boolean|null>(null);
-  
-  constructor(public webRtcService: WebRTCService){
+  password: string = '';
+  roomPasswordValid = of<boolean | null>(null);
+
+  constructor(public webRtcService: WebRTCService) {
     this.roomPasswordValid = webRtcService.roomPasswordValid;
   }
-  
+
   open() {
     const dialogCheckbox = document.getElementById('togglePasswordModal');
     if (dialogCheckbox) {
@@ -35,18 +34,18 @@ export class PasswordModalComponent implements OnDestroy {
     this.joinGame.emit(this.password);
   }
 
-  close(){
+  close() {
     const closeModalButton = document.getElementById('closePasswordModal');
     if (closeModalButton) {
       closeModalButton.click();
     }
   }
 
-  goBack(){
+  goBack() {
     this.goBackEvent.emit();
   }
 
-  ngOnDestroy(){
+  ngOnDestroy() {
     this.webRtcService.resetRoomPasswordInvalid();
   }
 }

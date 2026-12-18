@@ -4,18 +4,17 @@ import { firstValueFrom, Observable } from 'rxjs';
 import { environment } from '../../../environments/environment';
 
 @Injectable({
-  providedIn: 'root'
+  providedIn: 'root',
 })
 export class TwilioService {
-
   constructor(private http: HttpClient) {}
 
-  getIceServerList =  async () => {
+  getIceServerList = async () => {
     const response = await firstValueFrom(this.getTwilioIceServerList());
     return response.servers;
   };
 
   getTwilioIceServerList(): Observable<any> {
-    return this.http.get<any>(environment.socketUrl + "/turn-id");
+    return this.http.get<any>(environment.socketUrl + '/turn-id');
   }
 }

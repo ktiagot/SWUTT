@@ -42,19 +42,19 @@ describe('i18n Completeness', () => {
 
   describe('Key parity', () => {
     it('every key in en.json should have a corresponding entry in pt-br.json', () => {
-      const missingInPtBr = Object.keys(enFlat).filter(key => !(key in ptBrFlat));
+      const missingInPtBr = Object.keys(enFlat).filter((key) => !(key in ptBrFlat));
 
-      expect(missingInPtBr).withContext(
-        `Keys present in en.json but missing in pt-br.json:\n${missingInPtBr.join('\n')}`
-      ).toEqual([]);
+      expect(missingInPtBr)
+        .withContext(`Keys present in en.json but missing in pt-br.json:\n${missingInPtBr.join('\n')}`)
+        .toEqual([]);
     });
 
     it('every key in pt-br.json should have a corresponding entry in en.json', () => {
-      const missingInEn = Object.keys(ptBrFlat).filter(key => !(key in enFlat));
+      const missingInEn = Object.keys(ptBrFlat).filter((key) => !(key in enFlat));
 
-      expect(missingInEn).withContext(
-        `Keys present in pt-br.json but missing in en.json:\n${missingInEn.join('\n')}`
-      ).toEqual([]);
+      expect(missingInEn)
+        .withContext(`Keys present in pt-br.json but missing in en.json:\n${missingInEn.join('\n')}`)
+        .toEqual([]);
     });
   });
 
@@ -79,12 +79,12 @@ describe('i18n Completeness', () => {
 
     // Patterns that should be allowed (regex-based)
     const allowlistPatterns: RegExp[] = [
-      /^\d+$/,                    // Pure numbers
-      /^{{.*}}$/,                 // Pure interpolation tokens like {{name}}
-      /^https?:\/\//,            // URLs
-      /^[a-z]$/i,                // Single characters
-      /^\W$/,                     // Single non-word characters (symbols)
-      /^\(.*\)$/,                // Parenthetical shortcuts like (ctrl+q)
+      /^\d+$/, // Pure numbers
+      /^{{.*}}$/, // Pure interpolation tokens like {{name}}
+      /^https?:\/\//, // URLs
+      /^[a-z]$/i, // Single characters
+      /^\W$/, // Single non-word characters (symbols)
+      /^\(.*\)$/, // Parenthetical shortcuts like (ctrl+q)
     ];
 
     it('pt-br.json values should differ from en.json values (with reasonable exceptions)', () => {
@@ -101,15 +101,17 @@ describe('i18n Completeness', () => {
           if (allowlist.has(enValue)) continue;
 
           // Check if value matches any allowlist pattern
-          if (allowlistPatterns.some(pattern => pattern.test(enValue))) continue;
+          if (allowlistPatterns.some((pattern) => pattern.test(enValue))) continue;
 
           identicalValues.push(`${key}: "${enValue}"`);
         }
       }
 
-      expect(identicalValues).withContext(
-        `These pt-br.json values are identical to their en.json counterparts (possible untranslated strings):\n${identicalValues.join('\n')}`
-      ).toEqual([]);
+      expect(identicalValues)
+        .withContext(
+          `These pt-br.json values are identical to their en.json counterparts (possible untranslated strings):\n${identicalValues.join('\n')}`,
+        )
+        .toEqual([]);
     });
   });
 
@@ -123,9 +125,9 @@ describe('i18n Completeness', () => {
         }
       }
 
-      expect(tableStreamKeys).withContext(
-        `en.json values containing "Table Stream":\n${tableStreamKeys.join('\n')}`
-      ).toEqual([]);
+      expect(tableStreamKeys)
+        .withContext(`en.json values containing "Table Stream":\n${tableStreamKeys.join('\n')}`)
+        .toEqual([]);
     });
 
     it('no value in pt-br.json should contain "Table Stream" (case-insensitive)', () => {
@@ -137,9 +139,9 @@ describe('i18n Completeness', () => {
         }
       }
 
-      expect(tableStreamKeys).withContext(
-        `pt-br.json values containing "Table Stream":\n${tableStreamKeys.join('\n')}`
-      ).toEqual([]);
+      expect(tableStreamKeys)
+        .withContext(`pt-br.json values containing "Table Stream":\n${tableStreamKeys.join('\n')}`)
+        .toEqual([]);
     });
   });
 });

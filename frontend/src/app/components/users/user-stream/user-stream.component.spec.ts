@@ -11,15 +11,25 @@ describe('UserStreamComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      providers: [...COMMON_TEST_PROVIDERS, { provide: GameService, useValue: { room: { game: { gameType: 1, active: false } } } }],
+      providers: [
+        ...COMMON_TEST_PROVIDERS,
+        { provide: GameService, useValue: { room: { game: { gameType: 1, active: false } } } },
+      ],
       imports: [UserStreamComponent],
       schemas: [NO_ERRORS_SCHEMA],
-    })
-    .compileComponents();
+    }).compileComponents();
 
     fixture = TestBed.createComponent(UserStreamComponent);
     component = fixture.componentInstance;
-    component.player = { id: 'p1', socketId: 's1', name: 'P1', turnOrder: 0, cameraFlipped: false, isTakingTurn: false, lifeTotal: 0 } as any;
+    component.player = {
+      id: 'p1',
+      socketId: 's1',
+      name: 'P1',
+      turnOrder: 0,
+      cameraFlipped: false,
+      isTakingTurn: false,
+      lifeTotal: 0,
+    } as any;
     component.localStream = true;
     fixture.detectChanges();
   });

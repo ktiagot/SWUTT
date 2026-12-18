@@ -7,13 +7,13 @@ const sameHost = (port: number) =>
   typeof window === 'undefined' ? '' : `${window.location.protocol}//${window.location.hostname}:${port}`;
 
 export const environment = {
-    production: true,
-    cardIdentifierActive: true,
-    socketUrl: runtimeValue('socketUrl', sameHost(3001)),
-    cardIdentifierUrl: runtimeValue('cardIdentifierUrl', sameHost(5050)),
-    contactEmail: runtimeValue('contactEmail', ''),
-    discordUrl: runtimeValue('discordUrl', ''),
-    swuApiUrl: 'https://api.swudb.com/v1',
-    gameType: 'StarWarsUnlimited',
-    tcgPlayerAffiliateLink: 'https://www.tcgplayer.com'
+  production: true,
+  cardIdentifierActive: true,
+  socketUrl: runtimeValue('socketUrl', sameHost(3001)),
+  cardIdentifierUrl: runtimeValue('cardIdentifierUrl', sameHost(5050)),
+  contactEmail: runtimeValue('contactEmail', ''),
+  discordUrl: runtimeValue('discordUrl', ''),
+  swuApiUrl: 'https://api.swudb.com/v1',
+  gameType: 'StarWarsUnlimited',
+  tcgPlayerAffiliateLink: 'https://www.tcgplayer.com',
 };

@@ -17,12 +17,22 @@ import { ProfileIconComponent } from '../../users/profile-icon/profile-icon.comp
 @Component({
   selector: 'app-user-login-modal',
   standalone: true,
-  imports: [CommonModule, FormsModule, ReactiveFormsModule, RouterModule, InputErrorComponent, ProfileIconComponent, TranslatePipe],
+  imports: [
+    CommonModule,
+    FormsModule,
+    ReactiveFormsModule,
+    RouterModule,
+    InputErrorComponent,
+    ProfileIconComponent,
+    TranslatePipe,
+  ],
   templateUrl: './user-login-modal.component.html',
   styleUrl: './user-login-modal.component.css',
-  viewProviders: [provideIcons({ 
-    bootstrapPersonCircle,
-   })]
+  viewProviders: [
+    provideIcons({
+      bootstrapPersonCircle,
+    }),
+  ],
 })
 export class UserLoginModalComponent implements OnInit, OnDestroy {
   authMode: 'login' | 'signup' = 'login';
@@ -40,8 +50,8 @@ export class UserLoginModalComponent implements OnInit, OnDestroy {
     private inputService: InputService,
     private alertService: AlertsService,
     private router: Router,
-    private localStorageService: LocalStorageService
-  ) { }
+    private localStorageService: LocalStorageService,
+  ) {}
 
   ngOnInit(): void {
     this.subscriptions.add(
@@ -49,7 +59,7 @@ export class UserLoginModalComponent implements OnInit, OnDestroy {
         if (action == UserInputAction.OpenUserLogin) {
           this.open();
         }
-      })
+      }),
     );
 
     this.loginForm = this.fb.group({
@@ -63,9 +73,9 @@ export class UserLoginModalComponent implements OnInit, OnDestroy {
       password: ['', [Validators.required, Validators.minLength(10), Validators.maxLength(100)]],
     });
 
-    if(this.localStorageService.userEmail){
+    if (this.localStorageService.userEmail) {
       this.loginForm.patchValue({
-        email: this.localStorageService.userEmail
+        email: this.localStorageService.userEmail,
       });
     }
   }
@@ -98,17 +108,17 @@ export class UserLoginModalComponent implements OnInit, OnDestroy {
     this.inputService.clearServerErrors(this.loginForm);
 
     this.userService.login(this.loginForm.value).subscribe({
-      next: _res => {
+      next: (_res) => {
         this.localStorageService.setUserEmail(this.loginForm.value.email);
         this.close();
       },
-      error: err => {
+      error: (err) => {
         if (err?.error?.errors?.length) {
           this.inputService.applyServerValidationErrors(this.loginForm, err.error.errors);
         } else {
           console.error('Unexpected login error:', err);
         }
-      }
+      },
     });
   }
 
@@ -118,23 +128,23 @@ export class UserLoginModalComponent implements OnInit, OnDestroy {
     this.inputService.clearServerErrors(this.signupForm);
 
     this.userService.signup(this.signupForm.value).subscribe({
-      next: _res => {
-        this.alertService.addAlert("success", "alerts.accountCreated")
+      next: (_res) => {
+        this.alertService.addAlert('success', 'alerts.accountCreated');
         this.showEmailVerificationMessage = true;
       },
-      error: err => {
+      error: (err) => {
         if (err?.error?.errors?.length) {
           this.inputService.applyServerValidationErrors(this.signupForm, err.error.errors);
         } else {
           console.error('Unexpected signup error:', err);
         }
-      }
+      },
     });
   }
 
-  onForgotPassword(){
+  onForgotPassword() {
     this.close();
-    this.router.navigate(["/reset-password"])
+    this.router.navigate(['/reset-password']);
   }
 
   get isGamePage(): boolean {

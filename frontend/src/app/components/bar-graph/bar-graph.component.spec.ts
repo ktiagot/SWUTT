@@ -10,9 +10,8 @@ describe('BarGraphComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       providers: [...COMMON_TEST_PROVIDERS],
-      imports: [BarGraphComponent]
-    })
-    .compileComponents();
+      imports: [BarGraphComponent],
+    }).compileComponents();
 
     fixture = TestBed.createComponent(BarGraphComponent);
     component = fixture.componentInstance;

@@ -10,9 +10,8 @@ describe('MessengerComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       providers: [...COMMON_TEST_PROVIDERS],
-      imports: [MessengerComponent]
-    })
-    .compileComponents();
+      imports: [MessengerComponent],
+    }).compileComponents();
 
     fixture = TestBed.createComponent(MessengerComponent);
     component = fixture.componentInstance;

@@ -10,9 +10,8 @@ describe('ReportModalComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       providers: [...COMMON_TEST_PROVIDERS],
-      imports: [ReportModalComponent]
-    })
-    .compileComponents();
+      imports: [ReportModalComponent],
+    }).compileComponents();
 
     fixture = TestBed.createComponent(ReportModalComponent);
     component = fixture.componentInstance;

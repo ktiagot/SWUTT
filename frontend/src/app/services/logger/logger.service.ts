@@ -4,26 +4,25 @@ import { ILog } from '../../interfaces/IGame';
 import { HttpClient } from '@angular/common/http';
 
 @Injectable({
-  providedIn: 'root'
+  providedIn: 'root',
 })
 export class LoggerService {
-
-  constructor(private http: HttpClient) { }
+  constructor(private http: HttpClient) {}
 
   public error(message: string, ...args: any[]) {
-    console.error(message, args)
-    if (environment.production && (args && args.length > 1)) {
+    console.error(message, args);
+    if (environment.production && args && args.length > 1) {
       args[0].browser = navigator.userAgent;
-      if(args[0].error){
-        args[0].error = this.parseJSError(args[0].error)
+      if (args[0].error) {
+        args[0].error = this.parseJSError(args[0].error);
       }
       this.sendToServer({
         message: message,
         data: args && args.length > 0 ? args[0] : null,
-        severity: "ERROR",
-        source: args && args.length > 1 ? args[1] : "Unknown",
-        application: "TABLE_STREAM_FRONT_END"
-      })
+        severity: 'ERROR',
+        source: args && args.length > 1 ? args[1] : 'Unknown',
+        application: 'TABLE_STREAM_FRONT_END',
+      });
     }
   }
 
@@ -37,19 +36,21 @@ export class LoggerService {
   sendToServer(log: ILog) {
     try {
       this.http.post<ILog>(`${environment.socketUrl}/log`, log).subscribe({
-        error: (error) => console.log("Error logging log: ", error)
+        error: (error) => console.log('Error logging log: ', error),
       });
     } catch (error) {
-      console.log("Error logging: ", error);
+      console.log('Error logging: ', error);
     }
   }
 
-  parseJSError(error:any):any{
-    if(!error){return {}}
+  parseJSError(error: any): any {
+    if (!error) {
+      return {};
+    }
     return {
       name: error.name,
       message: error.message,
-      stack: error.stack
-    }
+      stack: error.stack,
+    };
   }
 }

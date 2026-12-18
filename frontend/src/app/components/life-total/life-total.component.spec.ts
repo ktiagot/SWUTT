@@ -10,9 +10,8 @@ describe('LifeTotalComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       providers: [...COMMON_TEST_PROVIDERS],
-      imports: [LifeTotalComponent]
-    })
-    .compileComponents();
+      imports: [LifeTotalComponent],
+    }).compileComponents();
 
     fixture = TestBed.createComponent(LifeTotalComponent);
     component = fixture.componentInstance;

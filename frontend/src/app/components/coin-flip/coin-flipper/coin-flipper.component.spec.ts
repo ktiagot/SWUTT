@@ -10,9 +10,8 @@ describe('CoinFlipperComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       providers: [...COMMON_TEST_PROVIDERS],
-      imports: [CoinFlipperComponent]
-    })
-    .compileComponents();
+      imports: [CoinFlipperComponent],
+    }).compileComponents();
 
     fixture = TestBed.createComponent(CoinFlipperComponent);
     component = fixture.componentInstance;

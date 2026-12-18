@@ -7,9 +7,9 @@ import { FormGroup } from '@angular/forms';
   standalone: true,
   imports: [NgIf, NgClass],
   templateUrl: './input-error.component.html',
-  styleUrl: './input-error.component.css'
+  styleUrl: './input-error.component.css',
 })
 export class InputErrorComponent {
-  @Input() inputForm!:FormGroup;
-  @Input() inputKey!:string;
+  @Input() inputForm!: FormGroup;
+  @Input() inputKey!: string;
 }

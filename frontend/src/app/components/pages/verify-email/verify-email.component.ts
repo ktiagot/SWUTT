@@ -6,16 +6,16 @@ import { UserService } from '../../../services/user/user.service';
 @Component({
   selector: 'app-verify-email',
   standalone: true,
-  imports: [NgSwitch,NgSwitchCase,RouterLink],
+  imports: [NgSwitch, NgSwitchCase, RouterLink],
   templateUrl: './verify-email.component.html',
-  styleUrl: './verify-email.component.css'
+  styleUrl: './verify-email.component.css',
 })
 export class VerifyEmailComponent implements OnInit {
   status: 'pending' | 'success' | 'error' = 'pending';
 
   constructor(
     private route: ActivatedRoute,
-    private userService: UserService
+    private userService: UserService,
   ) {}
 
   ngOnInit() {

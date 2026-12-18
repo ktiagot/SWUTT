@@ -8,7 +8,7 @@ import { WebRTCService } from '../../../services/webRTC/web-rtc.service';
 import { IpAddressWarningModalComponent } from '../../modals/ip-address-warning-modal/ip-address-warning-modal.component';
 import { PrivacyPolicyModalComponent } from '../../modals/privacy-policy-modal/privacy-policy-modal.component';
 import { LocalStorageService } from '../../../services/local-storage/local-storage.service';
-import { MainLogoComponent } from "../../main-logo/main-logo.component";
+import { MainLogoComponent } from '../../main-logo/main-logo.component';
 import { Subscription } from 'rxjs';
 import { environment } from '../../../../environments/environment';
 import { UserService } from '../../../services/user/user.service';
@@ -29,7 +29,7 @@ import { TranslatePipe } from '@ngx-translate/core';
     MainLogoComponent,
     RoomListComponent,
     TooltipDirective,
-    TranslatePipe
+    TranslatePipe,
   ],
   templateUrl: './home.component.html',
   styleUrl: './home.component.css',
@@ -61,7 +61,7 @@ export class HomeComponent implements OnInit, OnDestroy {
     gameType: GameType.StarWarsUnlimited,
     maxPlayers: 2,
     reactionsEnabled: true,
-    allowSpectators: false
+    allowSpectators: false,
   };
 
   constructor(
@@ -69,8 +69,8 @@ export class HomeComponent implements OnInit, OnDestroy {
     private webRTC: WebRTCService,
     private route: ActivatedRoute,
     private localStorageService: LocalStorageService,
-    public userService:UserService
-  ) { }
+    public userService: UserService,
+  ) {}
 
   ngOnInit() {
     const joinRoomId = this.route.snapshot.queryParamMap.get('id')!;
@@ -88,14 +88,13 @@ export class HomeComponent implements OnInit, OnDestroy {
     //when the user changes we should update our name (if its been set in localstorage)
     //also update any form configs
     this.subscriptions.add(
-      this.userService.user$
-        .subscribe(_user => {
-          this.loadInitialValues();
+      this.userService.user$.subscribe((_user) => {
+        this.loadInitialValues();
 
-          if(!this.userService.isLoggedIn){
-            this.player.public = false;
-          }
-        })
+        if (!this.userService.isLoggedIn) {
+          this.player.public = false;
+        }
+      }),
     );
   }
 
@@ -113,21 +112,21 @@ export class HomeComponent implements OnInit, OnDestroy {
     this.activeTab = tab;
   }
 
-  setJoinRoomId = (roomId:string)=>{
-    this.setTab('join')
+  setJoinRoomId = (roomId: string) => {
+    this.setTab('join');
     this.player.roomId = roomId;
     this.showRoomList = false;
-  }
+  };
 
-  publicToggled = ()=>{
-    if(!this.player.public){
+  publicToggled = () => {
+    if (!this.player.public) {
       this.player.allowSpectators = false;
 
-      if(this.userService.isLoggedIn){
-        this.player.name = this.userService.user?.name + "";
+      if (this.userService.isLoggedIn) {
+        this.player.name = this.userService.user?.name + '';
       }
     }
-  }
+  };
 
   onCreateGame() {
     this.isCreateGame = true;
@@ -154,13 +153,13 @@ export class HomeComponent implements OnInit, OnDestroy {
     this.onAgreeClicked();
   }
 
-  onRoomClick = (room:IRoom)=>{
-    this.setJoinRoomId(room.id + "");
-  }
+  onRoomClick = (room: IRoom) => {
+    this.setJoinRoomId(room.id + '');
+  };
 
-  onCreateGameButtonClicked = ()=>{
-    this.setTab('create')
-  }
+  onCreateGameButtonClicked = () => {
+    this.setTab('create');
+  };
 
   onAgreeClicked(): void {
     if (this.isCreateGame) {
@@ -183,7 +182,7 @@ export class HomeComponent implements OnInit, OnDestroy {
 
   private setLocalStorageForJoin(): void {
     this.localStorageService.setPlayerName(this.player.name);
-    this.localStorageService.setIsSpectator(this.player.isSpectator.toString())
+    this.localStorageService.setIsSpectator(this.player.isSpectator.toString());
   }
 
   private navigateOnJoin() {
@@ -195,13 +194,13 @@ export class HomeComponent implements OnInit, OnDestroy {
 
   get backgroundImage(): string {
     if (this.player.gameType == GameType.StarWarsUnlimited) {
-      return "playing-board"
+      return 'playing-board';
     }
 
-    return "playing-board"
+    return 'playing-board';
   }
 
-  get showTermsOfService(): boolean{
-    return !this.showRoomList || this.activeTab == 'create'
+  get showTermsOfService(): boolean {
+    return !this.showRoomList || this.activeTab == 'create';
   }
 }

@@ -26,10 +26,10 @@ describe('SWUCardService', () => {
     image_uris: {
       small: 'https://example.com/small.jpg',
       normal: 'https://example.com/normal.jpg',
-      large: 'https://example.com/large.jpg'
+      large: 'https://example.com/large.jpg',
     },
     arena: SWUArena.Ground,
-    unique: true
+    unique: true,
   };
 
   const mockCards: ISWUCard[] = [
@@ -52,17 +52,17 @@ describe('SWUCardService', () => {
       image_uris: {
         small: 'https://example.com/vader-small.jpg',
         normal: 'https://example.com/vader-normal.jpg',
-        large: 'https://example.com/vader-large.jpg'
+        large: 'https://example.com/vader-large.jpg',
       },
       arena: SWUArena.Ground,
-      unique: true
-    }
+      unique: true,
+    },
   ];
 
   beforeEach(() => {
     TestBed.configureTestingModule({
       imports: [HttpClientTestingModule],
-      providers: [SWUCardService]
+      providers: [SWUCardService],
     });
     service = TestBed.inject(SWUCardService);
     httpMock = TestBed.inject(HttpTestingController);
@@ -78,14 +78,14 @@ describe('SWUCardService', () => {
 
   describe('searchCardByName', () => {
     it('should return empty array for empty name', (done) => {
-      service.searchCardByName('').subscribe(cards => {
+      service.searchCardByName('').subscribe((cards) => {
         expect(cards).toEqual([]);
         done();
       });
     });
 
     it('should return empty array for whitespace-only name', (done) => {
-      service.searchCardByName('   ').subscribe(cards => {
+      service.searchCardByName('   ').subscribe((cards) => {
         expect(cards).toEqual([]);
         done();
       });
@@ -93,54 +93,46 @@ describe('SWUCardService', () => {
 
     it('should search cards by name successfully', (done) => {
       const searchName = 'Luke';
-      
-      service.searchCardByName(searchName).subscribe(cards => {
+
+      service.searchCardByName(searchName).subscribe((cards) => {
         expect(cards).toEqual(mockCards);
         expect(cards.length).toBe(2);
         done();
       });
 
-      const req = httpMock.expectOne(
-        `${environment.socketUrl}/swu-cards/search?name=${searchName}`
-      );
+      const req = httpMock.expectOne(`${environment.socketUrl}/swu-cards/search?name=${searchName}`);
       expect(req.request.method).toBe('GET');
       req.flush(mockCards);
     });
 
     it('should trim search name', (done) => {
       const searchName = '  Luke  ';
-      
+
       service.searchCardByName(searchName).subscribe(() => {
         done();
       });
 
-      const req = httpMock.expectOne(
-        `${environment.socketUrl}/swu-cards/search?name=Luke`
-      );
+      const req = httpMock.expectOne(`${environment.socketUrl}/swu-cards/search?name=Luke`);
       req.flush(mockCards);
     });
 
     it('should handle search error gracefully', (done) => {
-      service.searchCardByName('Luke').subscribe(cards => {
+      service.searchCardByName('Luke').subscribe((cards) => {
         expect(cards).toEqual([]);
         done();
       });
 
-      const req = httpMock.expectOne(
-        `${environment.socketUrl}/swu-cards/search?name=Luke`
-      );
+      const req = httpMock.expectOne(`${environment.socketUrl}/swu-cards/search?name=Luke`);
       req.error(new ProgressEvent('error'));
     });
 
     it('should return empty array when API returns null', (done) => {
-      service.searchCardByName('Luke').subscribe(cards => {
+      service.searchCardByName('Luke').subscribe((cards) => {
         expect(cards).toEqual([]);
         done();
       });
 
-      const req = httpMock.expectOne(
-        `${environment.socketUrl}/swu-cards/search?name=Luke`
-      );
+      const req = httpMock.expectOne(`${environment.socketUrl}/swu-cards/search?name=Luke`);
       req.flush(null);
     });
   });
@@ -148,8 +140,8 @@ describe('SWUCardService', () => {
   describe('getCardById', () => {
     it('should fetch card by ID successfully', (done) => {
       const cardId = 'test-card-1';
-      
-      service.getCardById(cardId).subscribe(card => {
+
+      service.getCardById(cardId).subscribe((card) => {
         expect(card).toEqual(mockCard);
         done();
       });
@@ -161,13 +153,13 @@ describe('SWUCardService', () => {
 
     it('should cache fetched card', (done) => {
       const cardId = 'test-card-1';
-      
+
       // First call - should hit API
-      service.getCardById(cardId).subscribe(card => {
+      service.getCardById(cardId).subscribe((card) => {
         expect(card).toEqual(mockCard);
-        
+
         // Second call - should use cache
-        service.getCardById(cardId).subscribe(cachedCard => {
+        service.getCardById(cardId).subscribe((cachedCard) => {
           expect(cachedCard).toEqual(mockCard);
           done();
         });
@@ -175,15 +167,15 @@ describe('SWUCardService', () => {
 
       const req = httpMock.expectOne(`${environment.socketUrl}/swu-cards/${cardId}`);
       req.flush(mockCard);
-      
+
       // No second request should be made
       httpMock.expectNone(`${environment.socketUrl}/swu-cards/${cardId}`);
     });
 
     it('should handle fetch error gracefully', (done) => {
       const cardId = 'invalid-id';
-      
-      service.getCardById(cardId).subscribe(card => {
+
+      service.getCardById(cardId).subscribe((card) => {
         expect(card).toBeNull();
         done();
       });
@@ -194,8 +186,8 @@ describe('SWUCardService', () => {
 
     it('should not cache null responses', (done) => {
       const cardId = 'test-card-1';
-      
-      service.getCardById(cardId).subscribe(card => {
+
+      service.getCardById(cardId).subscribe((card) => {
         expect(card).toBeNull();
         done();
       });
@@ -207,14 +199,14 @@ describe('SWUCardService', () => {
 
   describe('getCardsBySet', () => {
     it('should return empty array for empty set code', (done) => {
-      service.getCardsBySet('').subscribe(cards => {
+      service.getCardsBySet('').subscribe((cards) => {
         expect(cards).toEqual([]);
         done();
       });
     });
 
     it('should return empty array for whitespace-only set code', (done) => {
-      service.getCardsBySet('   ').subscribe(cards => {
+      service.getCardsBySet('   ').subscribe((cards) => {
         expect(cards).toEqual([]);
         done();
       });
@@ -222,61 +214,53 @@ describe('SWUCardService', () => {
 
     it('should fetch cards by set successfully', (done) => {
       const setCode = 'SOR';
-      
-      service.getCardsBySet(setCode).subscribe(cards => {
+
+      service.getCardsBySet(setCode).subscribe((cards) => {
         expect(cards).toEqual(mockCards);
         expect(cards.length).toBe(2);
         done();
       });
 
-      const req = httpMock.expectOne(
-        `${environment.socketUrl}/swu-cards/set?set=${setCode}`
-      );
+      const req = httpMock.expectOne(`${environment.socketUrl}/swu-cards/set?set=${setCode}`);
       expect(req.request.method).toBe('GET');
       req.flush(mockCards);
     });
 
     it('should trim set code', (done) => {
       const setCode = '  SOR  ';
-      
+
       service.getCardsBySet(setCode).subscribe(() => {
         done();
       });
 
-      const req = httpMock.expectOne(
-        `${environment.socketUrl}/swu-cards/set?set=SOR`
-      );
+      const req = httpMock.expectOne(`${environment.socketUrl}/swu-cards/set?set=SOR`);
       req.flush(mockCards);
     });
 
     it('should handle fetch error gracefully', (done) => {
-      service.getCardsBySet('SOR').subscribe(cards => {
+      service.getCardsBySet('SOR').subscribe((cards) => {
         expect(cards).toEqual([]);
         done();
       });
 
-      const req = httpMock.expectOne(
-        `${environment.socketUrl}/swu-cards/set?set=SOR`
-      );
+      const req = httpMock.expectOne(`${environment.socketUrl}/swu-cards/set?set=SOR`);
       req.error(new ProgressEvent('error'));
     });
 
     it('should return empty array when API returns null', (done) => {
-      service.getCardsBySet('SOR').subscribe(cards => {
+      service.getCardsBySet('SOR').subscribe((cards) => {
         expect(cards).toEqual([]);
         done();
       });
 
-      const req = httpMock.expectOne(
-        `${environment.socketUrl}/swu-cards/set?set=SOR`
-      );
+      const req = httpMock.expectOne(`${environment.socketUrl}/swu-cards/set?set=SOR`);
       req.flush(null);
     });
   });
 
   describe('getAllCards', () => {
     it('should fetch all cards successfully', (done) => {
-      service.getAllCards().subscribe(cards => {
+      service.getAllCards().subscribe((cards) => {
         expect(cards).toEqual(mockCards);
         expect(cards.length).toBe(2);
         done();
@@ -288,7 +272,7 @@ describe('SWUCardService', () => {
     });
 
     it('should handle fetch error gracefully', (done) => {
-      service.getAllCards().subscribe(cards => {
+      service.getAllCards().subscribe((cards) => {
         expect(cards).toEqual([]);
         done();
       });
@@ -298,7 +282,7 @@ describe('SWUCardService', () => {
     });
 
     it('should return empty array when API returns null', (done) => {
-      service.getAllCards().subscribe(cards => {
+      service.getAllCards().subscribe((cards) => {
         expect(cards).toEqual([]);
         done();
       });
@@ -311,17 +295,17 @@ describe('SWUCardService', () => {
   describe('cache management', () => {
     it('should clear all cached cards', (done) => {
       const cardId = 'test-card-1';
-      
+
       // Cache a card
       service.getCardById(cardId).subscribe(() => {
         // Clear cache
         service.clearCache();
-        
+
         // Next call should hit API again
         service.getCardById(cardId).subscribe(() => {
           done();
         });
-        
+
         const req2 = httpMock.expectOne(`${environment.socketUrl}/swu-cards/${cardId}`);
         req2.flush(mockCard);
       });
@@ -332,7 +316,7 @@ describe('SWUCardService', () => {
 
     it('should cleanup expired cache entries', (done) => {
       const cardId = 'test-card-1';
-      
+
       // Cache a card
       service.getCardById(cardId).subscribe(() => {
         // Manually expire the cache by manipulating time
@@ -341,15 +325,15 @@ describe('SWUCardService', () => {
         if (entry) {
           entry.timestamp = Date.now() - 3700000; // 1 hour + 100 seconds ago
         }
-        
+
         // Cleanup should remove expired entry
         service.cleanupCache();
-        
+
         // Next call should hit API again
         service.getCardById(cardId).subscribe(() => {
           done();
         });
-        
+
         const req2 = httpMock.expectOne(`${environment.socketUrl}/swu-cards/${cardId}`);
         req2.flush(mockCard);
       });
@@ -360,7 +344,7 @@ describe('SWUCardService', () => {
 
     it('should not return expired cached cards', (done) => {
       const cardId = 'test-card-1';
-      
+
       // Cache a card
       service.getCardById(cardId).subscribe(() => {
         // Manually expire the cache
@@ -369,12 +353,12 @@ describe('SWUCardService', () => {
         if (entry) {
           entry.timestamp = Date.now() - 3700000; // 1 hour + 100 seconds ago
         }
-        
+
         // Next call should hit API because cache is expired
         service.getCardById(cardId).subscribe(() => {
           done();
         });
-        
+
         const req2 = httpMock.expectOne(`${environment.socketUrl}/swu-cards/${cardId}`);
         req2.flush(mockCard);
       });

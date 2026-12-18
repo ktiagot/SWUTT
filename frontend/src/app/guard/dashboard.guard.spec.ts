@@ -4,8 +4,8 @@ import { CanActivateFn } from '@angular/router';
 import { dashboardGuard } from './dashboard.guard';
 
 describe('dashboardGuard', () => {
-  const executeGuard: CanActivateFn = (...guardParameters) => 
-      TestBed.runInInjectionContext(() => dashboardGuard(...guardParameters));
+  const executeGuard: CanActivateFn = (...guardParameters) =>
+    TestBed.runInInjectionContext(() => dashboardGuard(...guardParameters));
 
   beforeEach(() => {
     TestBed.configureTestingModule({});

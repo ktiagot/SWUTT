@@ -10,34 +10,37 @@ import { LocalStorageService } from '../../../services/local-storage/local-stora
   standalone: true,
   imports: [FormsModule],
   templateUrl: './check-password.component.html',
-  styleUrl: './check-password.component.css'
+  styleUrl: './check-password.component.css',
 })
-export class CheckPasswordComponent implements OnInit, OnDestroy  {
-
+export class CheckPasswordComponent implements OnInit, OnDestroy {
   password!: string;
   subscriptions: Subscription = new Subscription();
 
-  constructor(private analyticsService: AnalyticsService, private router: Router, private localStorageService:LocalStorageService){
-  }
+  constructor(
+    private analyticsService: AnalyticsService,
+    private router: Router,
+    private localStorageService: LocalStorageService,
+  ) {}
 
   ngOnInit() {
-    this.password = this.localStorageService.devPassword + "";
+    this.password = this.localStorageService.devPassword + '';
   }
 
   submitPassword(): void {
-    this.subscriptions.add(this.analyticsService.getAnalytic(this.password).subscribe({
-      next: (_response) => {
-        this.localStorageService.setDevPassword(this.password);
-        this.router.navigate(['/dev-dashboard']);
-      },
-      error: (error) => {
-        console.error('Error fetching analytics:', error);
-      }
-    }));
+    this.subscriptions.add(
+      this.analyticsService.getAnalytic(this.password).subscribe({
+        next: (_response) => {
+          this.localStorageService.setDevPassword(this.password);
+          this.router.navigate(['/dev-dashboard']);
+        },
+        error: (error) => {
+          console.error('Error fetching analytics:', error);
+        },
+      }),
+    );
   }
 
-  ngOnDestroy(){
+  ngOnDestroy() {
     this.subscriptions.unsubscribe();
   }
-
 }

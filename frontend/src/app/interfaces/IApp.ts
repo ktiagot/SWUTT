@@ -1,11 +1,11 @@
 export interface INews {
-    serverMaintenance?:IMaintenanceAlert;
+  serverMaintenance?: IMaintenanceAlert;
 }
 
-export interface IMaintenanceAlert{
-    message:string;
-    startTime:Date;
-    endTime:Date;
-    id:string;
-    severity:string;
+export interface IMaintenanceAlert {
+  message: string;
+  startTime: Date;
+  endTime: Date;
+  id: string;
+  severity: string;
 }

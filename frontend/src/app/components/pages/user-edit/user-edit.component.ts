@@ -11,17 +11,17 @@ import { RouterLink } from '@angular/router';
 @Component({
   selector: 'app-user-edit',
   standalone: true,
-  imports: [NgIf, FormsModule, InputErrorComponent, ReactiveFormsModule,EditProfileIconComponent,RouterLink],
+  imports: [NgIf, FormsModule, InputErrorComponent, ReactiveFormsModule, EditProfileIconComponent, RouterLink],
   templateUrl: './user-edit.component.html',
-  styleUrl: './user-edit.component.css'
+  styleUrl: './user-edit.component.css',
 })
 export class UserEditComponent implements OnInit, OnDestroy {
   private subscriptions: Subscription = new Subscription();
 
   updateForm!: FormGroup;
 
-  selectedIcon!:string;
-  selectedColor:string = '#ffffff';
+  selectedIcon!: string;
+  selectedColor: string = '#ffffff';
 
   success = false;
   errors: string[] = [];
@@ -29,31 +29,28 @@ export class UserEditComponent implements OnInit, OnDestroy {
   constructor(
     private fb: FormBuilder,
     public userService: UserService,
-    private inputService: InputService
-  ) { }
+    private inputService: InputService,
+  ) {}
 
   ngOnInit() {
     this.updateForm = this.fb.group({
       name: ['', [Validators.required, Validators.minLength(3), Validators.maxLength(30)]],
-      email: [{value: "", disabled: true}],
+      email: [{ value: '', disabled: true }],
     });
 
     this.subscriptions.add(
-      this.userService.user$
-        .subscribe(user => {
-          if (user?.name) {
-            this.updateForm.patchValue({ name: user.name });
-          }
-          if(user?.email){
-            this.updateForm.patchValue({email: user.email});
-          }
-          this.selectedIcon = this.userService.user?.profileSettings?.icon?.id + "";
-          this.selectedColor = this.userService.user?.profileSettings?.icon?.color || this.selectedColor;
-        })
+      this.userService.user$.subscribe((user) => {
+        if (user?.name) {
+          this.updateForm.patchValue({ name: user.name });
+        }
+        if (user?.email) {
+          this.updateForm.patchValue({ email: user.email });
+        }
+        this.selectedIcon = this.userService.user?.profileSettings?.icon?.id + '';
+        this.selectedColor = this.userService.user?.profileSettings?.icon?.color || this.selectedColor;
+      }),
     );
-
   }
-
 
   ngOnDestroy(): void {
     this.subscriptions.unsubscribe();
@@ -71,21 +68,21 @@ export class UserEditComponent implements OnInit, OnDestroy {
     updates.profileSettings = {
       icon: {
         id: this.selectedIcon,
-        color: this.selectedColor
-      }
+        color: this.selectedColor,
+      },
     };
 
     this.userService.updateUser(updates).subscribe({
       next: () => {
         this.success = true;
       },
-      error: err => {
+      error: (err) => {
         if (err?.error?.errors?.length) {
           this.inputService.applyServerValidationErrors(this.updateForm, err.error.errors);
         } else {
           console.error('Unexpected update user error:', err);
         }
-      }
+      },
     });
   }
 }

@@ -10,11 +10,9 @@ import { IHomeAnalytic } from '../../interfaces/IHomeAnalytic';
   providedIn: 'root',
 })
 export class AnalyticsService {
-  private _adminAnalytic: BehaviorSubject<IAdminAnalytic | null> =
-    new BehaviorSubject<IAdminAnalytic | null>(null);
+  private _adminAnalytic: BehaviorSubject<IAdminAnalytic | null> = new BehaviorSubject<IAdminAnalytic | null>(null);
 
-  private _homeAnalytic: BehaviorSubject<IHomeAnalytic | null> =
-    new BehaviorSubject<IHomeAnalytic | null>(null);
+  private _homeAnalytic: BehaviorSubject<IHomeAnalytic | null> = new BehaviorSubject<IHomeAnalytic | null>(null);
 
   private _isAuthorized: boolean = false;
 
@@ -38,7 +36,7 @@ export class AnalyticsService {
     return this.adminAnalytic$.pipe(
       map((analytic) => {
         return analytic?.redisAnalytic.activePlayers ?? 0;
-      })
+      }),
     );
   }
 
@@ -46,7 +44,7 @@ export class AnalyticsService {
     return this.adminAnalytic$.pipe(
       map((analytic) => {
         return analytic?.redisAnalytic.activeRooms ?? 0;
-      })
+      }),
     );
   }
 
@@ -69,7 +67,7 @@ export class AnalyticsService {
           timeframes.push(dateString);
         });
         return timeframes;
-      })
+      }),
     );
   }
 
@@ -78,13 +76,11 @@ export class AnalyticsService {
       map((analytic) => {
         const roomDurationInMinutes: number[] = [];
         analytic?.mongoAnalytic.mongoAnalyticsByDate.forEach((ma) => {
-          const formattedDuration = parseFloat(
-            ma.averageRoomDurationInMinutes.toFixed()
-          );
+          const formattedDuration = parseFloat(ma.averageRoomDurationInMinutes.toFixed());
           roomDurationInMinutes.push(formattedDuration);
         });
         return roomDurationInMinutes;
-      })
+      }),
     );
   }
 
@@ -92,11 +88,9 @@ export class AnalyticsService {
     return this.adminAnalytic$.pipe(
       map((analytic) => {
         const numberOfPlayers: number[] = [];
-        analytic?.mongoAnalytic.mongoAnalyticsByDate.forEach((ma) =>
-          numberOfPlayers.push(ma.totalPlayers)
-        );
+        analytic?.mongoAnalytic.mongoAnalyticsByDate.forEach((ma) => numberOfPlayers.push(ma.totalPlayers));
         return numberOfPlayers;
-      })
+      }),
     );
   }
 
@@ -104,11 +98,9 @@ export class AnalyticsService {
     return this.adminAnalytic$.pipe(
       map((analytic) => {
         const numberOfRooms: number[] = [];
-        analytic?.mongoAnalytic.mongoAnalyticsByDate.forEach((ma) =>
-          numberOfRooms.push(ma.roomCount)
-        );
+        analytic?.mongoAnalytic.mongoAnalyticsByDate.forEach((ma) => numberOfRooms.push(ma.roomCount));
         return numberOfRooms;
-      })
+      }),
     );
   }
 
@@ -116,7 +108,7 @@ export class AnalyticsService {
     return this.adminAnalytic$.pipe(
       map((analytic) => {
         return analytic?.mongoAnalytic.totalPlayersToday ?? null;
-      })
+      }),
     );
   }
 
@@ -124,19 +116,15 @@ export class AnalyticsService {
     return this.adminAnalytic$.pipe(
       map((analytic) => {
         return analytic?.mongoAnalytic.totalRoomsToday ?? null;
-      })
+      }),
     );
   }
 
   get numberOfRoomsPerGameType$(): Observable<number[]> {
     return this.adminAnalytic$.pipe(
       map((analytic) => {
-        return (
-          analytic?.mongoAnalytic.gameAnalytics.map(
-            (gameAnalytic) => gameAnalytic.numberOfRooms
-          ) ?? []
-        );
-      })
+        return analytic?.mongoAnalytic.gameAnalytics.map((gameAnalytic) => gameAnalytic.numberOfRooms) ?? [];
+      }),
     );
   }
 
@@ -149,7 +137,7 @@ export class AnalyticsService {
             return enumValue.toString();
           }) ?? []
         );
-      })
+      }),
     );
   }
 
@@ -161,27 +149,23 @@ export class AnalyticsService {
     const headers = new HttpHeaders({
       Authorization: `Bearer ${password}`,
     });
-    return this.http
-      .get<IAdminAnalytic>(environment.socketUrl + '/analytics', { headers })
-      .pipe(
-        tap((response: IAdminAnalytic) => {
-          response.mongoAnalytic.mongoAnalyticsByDate.forEach((ma) => {
-            ma.startDate = new Date(ma.startDate);
-            ma.endDate = new Date(ma.endDate);
-          });
-          this._adminAnalytic.next(response);
-          this._isAuthorized = true;
-        })
-      );
+    return this.http.get<IAdminAnalytic>(environment.socketUrl + '/analytics', { headers }).pipe(
+      tap((response: IAdminAnalytic) => {
+        response.mongoAnalytic.mongoAnalyticsByDate.forEach((ma) => {
+          ma.startDate = new Date(ma.startDate);
+          ma.endDate = new Date(ma.endDate);
+        });
+        this._adminAnalytic.next(response);
+        this._isAuthorized = true;
+      }),
+    );
   }
 
   public getHomeAnalytic(): Observable<IHomeAnalytic> {
-    return this.http.get<IHomeAnalytic>(environment.socketUrl + '/homeAnalytic')
-    .pipe(
-      tap((analytic: IHomeAnalytic)=>{
+    return this.http.get<IHomeAnalytic>(environment.socketUrl + '/homeAnalytic').pipe(
+      tap((analytic: IHomeAnalytic) => {
         this._homeAnalytic.next(analytic);
-      })
-    )
+      }),
+    );
   }
-
 }

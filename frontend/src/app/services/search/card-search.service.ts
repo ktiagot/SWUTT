@@ -6,20 +6,19 @@ import { environment } from '../../../environments/environment';
 import { Game } from '../../classes/game/game';
 
 @Injectable({
-  providedIn: 'root'
+  providedIn: 'root',
 })
 export class CardSearchService {
-
-  constructor(private http: HttpClient) { }
+  constructor(private http: HttpClient) {}
 
   searchCards(query: string, _fuzzy: boolean = true, _game: Game, _options: any): Observable<any> {
     if (!query || query.length < 2) {
       return of({ data: [] });
     }
     const params = new HttpParams().set('name', query);
-    return this.http.get<any[]>(environment.socketUrl + "/swu-cards", { params }).pipe(
-      map(cards => ({ data: cards || [] }))
-    );
+    return this.http
+      .get<any[]>(environment.socketUrl + '/swu-cards', { params })
+      .pipe(map((cards) => ({ data: cards || [] })));
   }
 
   searchByOracleId(_oracleId: string): Observable<IPlayingCard> {

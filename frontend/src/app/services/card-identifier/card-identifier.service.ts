@@ -50,12 +50,12 @@ export interface ClassificationResponse {
 }
 
 @Injectable({
-  providedIn: 'root'
+  providedIn: 'root',
 })
 export class CardIdentifierService {
   private pollingSubject = new Subject<void>();
 
-  constructor(private http: HttpClient) { }
+  constructor(private http: HttpClient) {}
 
   /**
    * Detect all cards in an image frame
@@ -106,10 +106,7 @@ export class CardIdentifierService {
    * @param intervalMs Polling interval in milliseconds (default: 1000ms)
    * @returns Observable that emits detection results
    */
-  public startFramePolling(
-    getFrameFn: () => Blob | null,
-    intervalMs: number = 1000
-  ): Observable<DetectionResponse> {
+  public startFramePolling(getFrameFn: () => Blob | null, intervalMs: number = 1000): Observable<DetectionResponse> {
     return interval(intervalMs).pipe(
       takeUntil(this.pollingSubject),
       switchMap(() => {
@@ -118,15 +115,15 @@ export class CardIdentifierService {
           return this.detectCards(frame);
         }
         // Return empty result if no frame available
-        return new Observable<DetectionResponse>(observer => {
+        return new Observable<DetectionResponse>((observer) => {
           observer.next({
             num_detected: 0,
             detections: [],
-            processing_time_ms: 0
+            processing_time_ms: 0,
           });
           observer.complete();
         });
-      })
+      }),
     );
   }
 

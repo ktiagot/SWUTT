@@ -9,33 +9,32 @@ import { environment } from '../../../environments/environment';
 import { Observable } from 'rxjs';
 
 @Injectable({
-  providedIn: 'root'
+  providedIn: 'root',
 })
 export class GameService {
   public room!: IRoom;
 
-  constructor(private http: HttpClient) {
-  }
+  constructor(private http: HttpClient) {}
 
-  public setRoom(room:IRoom){
-    if(room.game?.gameType){
+  public setRoom(room: IRoom) {
+    if (room.game?.gameType) {
       const newGame = GameService.createGame(room.game?.gameType);
-      room.game = Object.assign(newGame,room.game);
+      room.game = Object.assign(newGame, room.game);
     }
 
     this.room = room;
   }
 
-  public getPlayerById = (playerId:string):IPlayer | undefined=>{
-    if(this.room && this.room.players){
-      return this.room.players.find(p=> p.id == playerId);
+  public getPlayerById = (playerId: string): IPlayer | undefined => {
+    if (this.room && this.room.players) {
+      return this.room.players.find((p) => p.id == playerId);
     }
 
     return undefined;
-  }
+  };
 
-  public removePlayer(playerId: string){
-    this.room.players = this.room.players.filter(p => p.id != playerId);
+  public removePlayer(playerId: string) {
+    this.room.players = this.room.players.filter((p) => p.id != playerId);
     this.sortPlayers();
   }
 
@@ -46,25 +45,24 @@ export class GameService {
   }
 
   public getPlayerTakingTurnIndex = (): number => {
-    return this.room?.players?.findIndex(p => p.isTakingTurn) ?? 0;
+    return this.room?.players?.findIndex((p) => p.isTakingTurn) ?? 0;
   };
 
-  public isStarWarsUnlimitedGame = ():boolean =>{
+  public isStarWarsUnlimitedGame = (): boolean => {
     return this.room.game?.gameType == GameType.StarWarsUnlimited;
-  }
+  };
 
-  public isCommanderGame = ():boolean =>{
+  public isCommanderGame = (): boolean => {
     // Commander is not a supported game type in this SWU version
     return false;
-  }
+  };
 
-  public isDomainGame = ():boolean =>{
+  public isDomainGame = (): boolean => {
     // Domain is not a supported game type in this SWU version
     return false;
-  }
+  };
 
-
-  static createGame(gameType: GameType) : Game {
+  static createGame(gameType: GameType): Game {
     switch (gameType) {
       case GameType.StarWarsUnlimited: {
         const game = new Game();
@@ -76,8 +74,8 @@ export class GameService {
         return new Game();
     }
   }
-  
-  public checkPasswordProtection(roomId: string): Observable<PasswordCheckResponse>{
-    return this.http.post<PasswordCheckResponse>(environment.socketUrl + '/password-check', { roomId: roomId })
+
+  public checkPasswordProtection(roomId: string): Observable<PasswordCheckResponse> {
+    return this.http.post<PasswordCheckResponse>(environment.socketUrl + '/password-check', { roomId: roomId });
   }
 }

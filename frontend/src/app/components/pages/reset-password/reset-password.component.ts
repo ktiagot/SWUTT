@@ -8,32 +8,32 @@ import { InputErrorComponent } from '../../forms/input-error/input-error.compone
 @Component({
   selector: 'app-reset-password',
   standalone: true,
-  imports: [NgIf, InputErrorComponent,FormsModule, ReactiveFormsModule, RouterLink],
+  imports: [NgIf, InputErrorComponent, FormsModule, ReactiveFormsModule, RouterLink],
   templateUrl: './reset-password.component.html',
-  styleUrl: './reset-password.component.css'
+  styleUrl: './reset-password.component.css',
 })
 export class ResetPasswordComponent implements OnInit {
   token: string | null = null;
-  requestingReset:boolean = true;
+  requestingReset: boolean = true;
   success = false;
   error = '';
 
-  resetForm!:FormGroup;
-  sendResetForm!:FormGroup
+  resetForm!: FormGroup;
+  sendResetForm!: FormGroup;
 
   constructor(
     private fb: FormBuilder,
     private route: ActivatedRoute,
-    private userService: UserService
+    private userService: UserService,
   ) {}
 
   ngOnInit(): void {
     this.sendResetForm = this.fb.group({
-      email: ['', [Validators.email]]
+      email: ['', [Validators.email]],
     });
 
     this.resetForm = this.fb.group({
-      password: ['', [Validators.required, Validators.minLength(10),Validators.maxLength(100)]],
+      password: ['', [Validators.required, Validators.minLength(10), Validators.maxLength(100)]],
       confirm: ['', [Validators.required]],
     });
 
@@ -57,21 +57,21 @@ export class ResetPasswordComponent implements OnInit {
 
     this.userService.resetPassword(this.token!, password!).subscribe({
       next: () => (this.success = true),
-      error: err => {
+      error: (err) => {
         console.error(err);
         this.error = err?.error?.message || 'Something went wrong';
       },
     });
   }
 
-  onRequestResetPassword(){
+  onRequestResetPassword() {
     if (this.sendResetForm.invalid) return;
     this.error = '';
     this.success = false;
 
     this.userService.sendResetPasswordEmail(this.sendResetForm.get('email')?.value).subscribe({
       next: () => (this.success = true),
-      error: err => {
+      error: (err) => {
         console.error(err);
         this.error = err?.error?.message || 'Something went wrong';
       },

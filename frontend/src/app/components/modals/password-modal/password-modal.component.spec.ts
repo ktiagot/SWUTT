@@ -10,9 +10,8 @@ describe('PasswordModalComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       providers: [...COMMON_TEST_PROVIDERS],
-      imports: [PasswordModalComponent]
-    })
-    .compileComponents();
+      imports: [PasswordModalComponent],
+    }).compileComponents();
 
     fixture = TestBed.createComponent(PasswordModalComponent);
     component = fixture.componentInstance;

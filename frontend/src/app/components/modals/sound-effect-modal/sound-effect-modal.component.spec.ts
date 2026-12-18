@@ -10,9 +10,8 @@ describe('SoundEffectModalComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       providers: [...COMMON_TEST_PROVIDERS],
-      imports: [SoundEffectModalComponent]
-    })
-    .compileComponents();
+      imports: [SoundEffectModalComponent],
+    }).compileComponents();
 
     fixture = TestBed.createComponent(SoundEffectModalComponent);
     component = fixture.componentInstance;

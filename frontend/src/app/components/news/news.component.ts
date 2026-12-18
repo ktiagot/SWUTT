@@ -12,23 +12,28 @@ import { NgIcon, provideIcons } from '@ng-icons/core';
   imports: [NgIf, NgIcon],
   templateUrl: './news.component.html',
   styleUrl: './news.component.css',
-  viewProviders: [provideIcons({ bootstrapXLg })]
+  viewProviders: [provideIcons({ bootstrapXLg })],
 })
 export class NewsComponent implements OnInit, OnDestroy {
-
   activeMaintenanceAlert!: IMaintenanceAlert | null;
   seenAlerts: any = {};
-  refreshTimer:any;
+  refreshTimer: any;
 
   hoursBeforeWarningShows: number = 3;
-  refreshIntervalInMins:number = 10;
+  refreshIntervalInMins: number = 10;
 
-  constructor(private newsService: NewsService, private logger: LoggerService) { }
+  constructor(
+    private newsService: NewsService,
+    private logger: LoggerService,
+  ) {}
 
   ngOnInit() {
-    this.refreshTimer = setInterval(()=>{
-      this.checkNews();
-    },1000 * 60 * this.refreshIntervalInMins);
+    this.refreshTimer = setInterval(
+      () => {
+        this.checkNews();
+      },
+      1000 * 60 * this.refreshIntervalInMins,
+    );
 
     this.checkNews();
   }
@@ -45,10 +50,10 @@ export class NewsComponent implements OnInit, OnDestroy {
         }
       },
       error: (error: any) => {
-        this.logger.error("Error getting server news: ", error);
+        this.logger.error('Error getting server news: ', error);
       },
     });
-  }
+  };
 
   addServiceMaintenanceAlert = (incomingServerMaintenance: IMaintenanceAlert) => {
     const startTime = new Date(incomingServerMaintenance.startTime);
@@ -63,17 +68,17 @@ export class NewsComponent implements OnInit, OnDestroy {
       if (!this.seenAlerts[incomingServerMaintenance.id]) {
         incomingServerMaintenance.message = `Server maintenance is currently ongoing and is expected to end at ${endTime}. Games might be unresponsive during this time.`;
         this.activeMaintenanceAlert = incomingServerMaintenance;
-        this.activeMaintenanceAlert.severity = 'alert-error'
+        this.activeMaintenanceAlert.severity = 'alert-error';
       }
     } else if (startTime.getTime() - now.getTime() <= this.hoursBeforeWarningShows * 60 * 60 * 1000) {
       // console.log("Close to start time");
       if (!this.seenAlerts[incomingServerMaintenance.id]) {
-        incomingServerMaintenance.message = `Server maintenance scheduled at ${startTime} for 30 minutes. Games might become unresponsive during this time.`
+        incomingServerMaintenance.message = `Server maintenance scheduled at ${startTime} for 30 minutes. Games might become unresponsive during this time.`;
         this.activeMaintenanceAlert = incomingServerMaintenance;
-        this.activeMaintenanceAlert.severity = 'alert-warning'
+        this.activeMaintenanceAlert.severity = 'alert-warning';
       }
     }
-  }
+  };
 
   removeAlert() {
     if (this.activeMaintenanceAlert) {
@@ -82,5 +87,4 @@ export class NewsComponent implements OnInit, OnDestroy {
 
     this.activeMaintenanceAlert = null;
   }
-
 }

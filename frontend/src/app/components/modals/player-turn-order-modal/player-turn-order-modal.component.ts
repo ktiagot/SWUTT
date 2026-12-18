@@ -11,16 +11,16 @@ import { GameEvent } from '../../../interfaces/IGame';
   standalone: true,
   imports: [NgIf, NgFor, TranslatePipe],
   templateUrl: './player-turn-order-modal.component.html',
-  styleUrl: './player-turn-order-modal.component.css'
+  styleUrl: './player-turn-order-modal.component.css',
 })
 export class PlayerTurnOrderModalComponent {
-
   //copy of what is actually in gameService so we can modify player order without affecting gameService
-  temporaryPlayers:IPlayer[] = [];
+  temporaryPlayers: IPlayer[] = [];
 
-  constructor(private webRTC:WebRTCService, public gameService:GameService){
-  }
-
+  constructor(
+    private webRTC: WebRTCService,
+    public gameService: GameService,
+  ) {}
 
   open() {
     const dialogCheckbox = document.getElementById('playerTurnOrderToggleModal');
@@ -31,31 +31,31 @@ export class PlayerTurnOrderModalComponent {
     this.temporaryPlayers = JSON.parse(JSON.stringify(this.gameService.room.players));
   }
 
-  close(){
+  close() {
     const closeModalButton = document.getElementById('closePlayerTurnOrderModal');
     if (closeModalButton) {
       closeModalButton.click();
     }
   }
 
-  save = ()=>{
+  save = () => {
     this.webRTC.sendGameEvent({
       event: GameEvent.SetPlayerTurnOrders,
-      payload: this.temporaryPlayers.map((trimmedPlayer: IPlayer)=>{
+      payload: this.temporaryPlayers.map((trimmedPlayer: IPlayer) => {
         return {
           id: trimmedPlayer.id,
-          turnOrder: trimmedPlayer.turnOrder
-        }
-      })
-    })
+          turnOrder: trimmedPlayer.turnOrder,
+        };
+      }),
+    });
 
     this.close();
-  }
+  };
 
   randomizeTurnOrder = () => {
     this.webRTC.sendGameEvent({ event: GameEvent.RandomizePlayerOrder });
     this.close();
-  }
+  };
 
   get getTemporaryPlayers() {
     return this.temporaryPlayers.sort((a: IPlayer, b: IPlayer) => a.turnOrder - b.turnOrder);
@@ -65,30 +65,26 @@ export class PlayerTurnOrderModalComponent {
     const currentOrder = player.turnOrder;
     if (currentOrder > 0) {
       // Find the player currently in the new desired position
-      const swapPlayer = this.temporaryPlayers.find(
-        (p) => p.turnOrder === currentOrder - 1
-      );
+      const swapPlayer = this.temporaryPlayers.find((p) => p.turnOrder === currentOrder - 1);
       if (swapPlayer) {
         // Swap their turnOrder values
         swapPlayer.turnOrder = currentOrder;
         player.turnOrder = currentOrder - 1;
       }
     }
-  }
-  
+  };
+
   movePlayerDown = (player: IPlayer) => {
     const currentOrder = player.turnOrder;
     const maxOrder = this.temporaryPlayers.length - 1;
     if (currentOrder < maxOrder) {
       // Find the player currently in the new desired position
-      const swapPlayer = this.temporaryPlayers.find(
-        (p) => p.turnOrder === currentOrder + 1
-      );
+      const swapPlayer = this.temporaryPlayers.find((p) => p.turnOrder === currentOrder + 1);
       if (swapPlayer) {
         // Swap their turnOrder values
         swapPlayer.turnOrder = currentOrder;
         player.turnOrder = currentOrder + 1;
       }
     }
-  }
+  };
 }

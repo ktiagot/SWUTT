@@ -8,15 +8,12 @@ import { GameService } from '../../../services/game/game.service';
   standalone: true,
   imports: [CommonModule, TranslatePipe],
   templateUrl: './game-log-modal.component.html',
-  styleUrl: './game-log-modal.component.css'
+  styleUrl: './game-log-modal.component.css',
 })
 export class GameLogModalComponent {
-
   @ViewChild('historyContainer') private historyContainer!: ElementRef;
 
-  constructor(public gameService: GameService) {
-  }
-
+  constructor(public gameService: GameService) {}
 
   open() {
     const dialogCheckbox = document.getElementById('gameLogToggle');
@@ -60,7 +57,7 @@ export class GameLogModalComponent {
       case 'ModifyPlayerProperty': {
         const sign = item.value > 0 ? '+' : '';
         return `[${time}] ${item.player.name} changed ${item.property} by ${sign}${item.value}.`;
-        }
+      }
       case 'PlayerAdded':
         return `[${time}] ${item.value.name} joined the game.`;
       case 'PlayerRemoved':
@@ -81,18 +78,18 @@ export class GameLogModalComponent {
   }
 
   copyHistory(): void {
-    if (!this.gameService.room.history || this.gameService.room.history.length < 1) { return; }
+    if (!this.gameService.room.history || this.gameService.room.history.length < 1) {
+      return;
+    }
 
-    const historyText = this.gameService.room.history
-      .map(item => this.formatHistoryForCopy(item))
-      .join('\n');
+    const historyText = this.gameService.room.history.map((item) => this.formatHistoryForCopy(item)).join('\n');
 
     if (!historyText) return;
 
-    navigator.clipboard.writeText(historyText)
-      .then(() => {
-      })
-      .catch(err => {
+    navigator.clipboard
+      .writeText(historyText)
+      .then(() => {})
+      .catch((err) => {
         console.error('Failed to copy: ', err);
       });
   }

@@ -4,14 +4,13 @@ import { BehaviorSubject, fromEvent, Observable, Subscription, tap } from 'rxjs'
 import { environment } from '../../../environments/environment';
 import { ILoginPayload, IReportUserPayload, ISignupPayload, IUpdateUserPayload, IUser } from '../../interfaces/IUser';
 import { AlertsService } from '../alerts/alerts.service';
-import { jwtDecode, JwtPayload } from "jwt-decode";
+import { jwtDecode, JwtPayload } from 'jwt-decode';
 import { LocalStorageService } from '../local-storage/local-storage.service';
 
 @Injectable({
-  providedIn: 'root'
+  providedIn: 'root',
 })
 export class UserService implements OnDestroy {
-
   private tokenKey = 'authToken';
   private userKey = 'user';
   private logoutTimer: any = null;
@@ -24,7 +23,11 @@ export class UserService implements OnDestroy {
     return this.userSubject.value;
   }
 
-  constructor(private http: HttpClient, private alertService: AlertsService, private localStorageService: LocalStorageService) {
+  constructor(
+    private http: HttpClient,
+    private alertService: AlertsService,
+    private localStorageService: LocalStorageService,
+  ) {
     this.restoreSession();
     this.focusSub = fromEvent(window, 'focus').subscribe(() => this.checkTokenValidity());
   }
@@ -36,11 +39,11 @@ export class UserService implements OnDestroy {
 
   login(payload: ILoginPayload): Observable<any> {
     return this.http.post<any>(environment.socketUrl + '/users/login', payload).pipe(
-      tap(res => {
+      tap((res) => {
         localStorage.setItem(this.tokenKey, res.token);
         this.scheduleAutoLogout(res.token);
         this.fetchUser();
-      })
+      }),
     );
   }
 
@@ -78,33 +81,27 @@ export class UserService implements OnDestroy {
     this.clearLogoutTimer();
     localStorage.removeItem(this.tokenKey);
     this.setUser(null);
-    this.alertService.addAlert("warning", "alerts.loggedOut", 2)
+    this.alertService.addAlert('warning', 'alerts.loggedOut', 2);
   }
 
   get isLoggedIn(): boolean {
     return !!this.jwtToken;
   }
 
-  get jwtToken():string | null{
-    return localStorage.getItem(this.tokenKey)
+  get jwtToken(): string | null {
+    return localStorage.getItem(this.tokenKey);
   }
 
   updateUser(updates: IUpdateUserPayload): Observable<any> {
-    return this.http.post<{ user: IUser }>(
-      environment.socketUrl + '/users',
-      updates,
-      { headers: this.getAuthHeaders() }
-    ).pipe(
-      tap(res => this.setUser(res.user))
-    );
+    return this.http
+      .post<{ user: IUser }>(environment.socketUrl + '/users', updates, { headers: this.getAuthHeaders() })
+      .pipe(tap((res) => this.setUser(res.user)));
   }
 
   reportUser(updates: IReportUserPayload): Observable<any> {
-    return this.http.post<{ user: IUser }>(
-      environment.socketUrl + '/users/reports',
-      updates,
-      { headers: this.getAuthHeaders() }
-    )
+    return this.http.post<{ user: IUser }>(environment.socketUrl + '/users/reports', updates, {
+      headers: this.getAuthHeaders(),
+    });
   }
 
   private restoreSession(): void {
@@ -119,22 +116,22 @@ export class UserService implements OnDestroy {
     }
   }
 
-  private fetchUser(showAlert:boolean = true): void {
+  private fetchUser(showAlert: boolean = true): void {
     this.http.get<{ user: IUser }>(environment.socketUrl + '/users/me', { headers: this.getAuthHeaders() }).subscribe({
-      next: res => {
-        if(!this.localStorageService.playerName){
+      next: (res) => {
+        if (!this.localStorageService.playerName) {
           this.localStorageService.setPlayerName(res.user.name);
         }
 
         this.setUser(res.user);
-        
-        if(showAlert){
-          this.alertService.addAlert("success", "alerts.welcomeUser", 3, { name: res.user.name })
+
+        if (showAlert) {
+          this.alertService.addAlert('success', 'alerts.welcomeUser', 3, { name: res.user.name });
         }
       },
       error: () => {
         this.logout(); // token invalid
-      }
+      },
     });
   }
 
@@ -156,7 +153,7 @@ export class UserService implements OnDestroy {
       return this.logout();
     }
 
-    const expiresAt = decoded.exp ? decoded.exp * 1000 : 0;           // ms
+    const expiresAt = decoded.exp ? decoded.exp * 1000 : 0; // ms
     const now = Date.now();
     const delay = expiresAt - now;
 

@@ -24,18 +24,17 @@ describe('SwuCardComponent', () => {
     image_uris: {
       small: 'https://example.com/small.jpg',
       normal: 'https://example.com/normal.jpg',
-      large: 'https://example.com/large.jpg'
+      large: 'https://example.com/large.jpg',
     },
     arena: SWUArena.Ground,
-    unique: true
+    unique: true,
   };
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [SwuCardComponent]
-    })
-    .compileComponents();
-    
+      imports: [SwuCardComponent],
+    }).compileComponents();
+
     fixture = TestBed.createComponent(SwuCardComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
@@ -58,7 +57,10 @@ describe('SwuCardComponent', () => {
     });
 
     it('should return small image URL when normal and large are not available', () => {
-      const cardWithOnlySmall = { ...mockCard, image_uris: { small: 'https://example.com/small.jpg', normal: '', large: '' } };
+      const cardWithOnlySmall = {
+        ...mockCard,
+        image_uris: { small: 'https://example.com/small.jpg', normal: '', large: '' },
+      };
       component.card = cardWithOnlySmall;
       expect(component.imageUrl()).toBe('https://example.com/small.jpg');
     });
@@ -164,7 +166,7 @@ describe('SwuCardComponent', () => {
     it('should calculate popup position on mouse enter', () => {
       const mockEvent = {
         clientX: 500,
-        clientY: 300
+        clientY: 300,
       } as MouseEvent;
 
       component.onMouseEnter(mockEvent);
@@ -177,7 +179,7 @@ describe('SwuCardComponent', () => {
     it('should position popup to the right of cursor by default', () => {
       const mockEvent = {
         clientX: 100,
-        clientY: 100
+        clientY: 100,
       } as MouseEvent;
 
       component.hoverMinDistance = 50;
@@ -189,10 +191,10 @@ describe('SwuCardComponent', () => {
 
     it('should position popup to the left if not enough space on right', () => {
       spyOn(window, 'innerWidth').and.returnValue(600);
-      
+
       const mockEvent = {
         clientX: 500,
-        clientY: 100
+        clientY: 100,
       } as MouseEvent;
 
       component.onMouseEnter(mockEvent);
@@ -203,10 +205,10 @@ describe('SwuCardComponent', () => {
 
     it('should respect maximum right margin', () => {
       spyOn(window, 'innerWidth').and.returnValue(1000);
-      
+
       const mockEvent = {
         clientX: 800,
-        clientY: 100
+        clientY: 100,
       } as MouseEvent;
 
       component.maximumRightMargin = 200;
@@ -218,10 +220,10 @@ describe('SwuCardComponent', () => {
 
     it('should adjust top position if popup would go below viewport', () => {
       spyOn(window, 'innerHeight').and.returnValue(700);
-      
+
       const mockEvent = {
         clientX: 100,
-        clientY: 650
+        clientY: 650,
       } as MouseEvent;
 
       component.onMouseEnter(mockEvent);
@@ -233,7 +235,7 @@ describe('SwuCardComponent', () => {
     it('should not position popup above viewport', () => {
       const mockEvent = {
         clientX: 100,
-        clientY: 50
+        clientY: 50,
       } as MouseEvent;
 
       component.onMouseEnter(mockEvent);

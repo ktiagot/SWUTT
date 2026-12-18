@@ -2,25 +2,29 @@ import { Directive, ElementRef, HostListener, Input, OnChanges, Renderer2, Simpl
 
 @Directive({
   selector: '[appTooltip]',
-  standalone: true
+  standalone: true,
 })
 export class TooltipDirective implements OnChanges, OnInit {
-
   @Input('appTooltip') tooltipText!: string;
   @Input() tooltipDirection: 'top' | 'bottom' | 'left' | 'right' = 'top'; // Default to 'top'
-  @Input() tooltipStartOpen:boolean  = false;
+  @Input() tooltipStartOpen: boolean = false;
 
   private hasHovered = false;
 
-  constructor(private el: ElementRef, private renderer: Renderer2) {}
+  constructor(
+    private el: ElementRef,
+    private renderer: Renderer2,
+  ) {}
 
   ngOnInit() {
-    if(!this.tooltipText){return;}
+    if (!this.tooltipText) {
+      return;
+    }
     // Add Daisy UI tooltip classes
     this.renderer.addClass(this.el.nativeElement, 'tooltip');
     this.renderer.setAttribute(this.el.nativeElement, 'data-tip', this.tooltipText);
 
-    if(this.tooltipStartOpen){
+    if (this.tooltipStartOpen) {
       // Initially show the tooltip
       this.renderer.addClass(this.el.nativeElement, 'tooltip-open');
     }
@@ -41,12 +45,13 @@ export class TooltipDirective implements OnChanges, OnInit {
 
   @HostListener('mouseover')
   onMouseOver() {
-    if(!this.tooltipText){return;}
+    if (!this.tooltipText) {
+      return;
+    }
     if (!this.hasHovered) {
       // Remove the initial open state after the first hover
       this.renderer.removeClass(this.el.nativeElement, 'tooltip-open');
       this.hasHovered = true;
     }
   }
-
 }

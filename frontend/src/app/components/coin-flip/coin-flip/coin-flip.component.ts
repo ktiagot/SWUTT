@@ -7,18 +7,16 @@ import { TranslatePipe } from '@ngx-translate/core';
 @Component({
   selector: 'app-coin-flip',
   standalone: true,
-  imports: [FormsModule,NgClass,NgIf, TranslatePipe],
+  imports: [FormsModule, NgClass, NgIf, TranslatePipe],
   templateUrl: './coin-flip.component.html',
-  styleUrl: './coin-flip.component.css'
+  styleUrl: './coin-flip.component.css',
 })
 export class CoinFlipComponent implements OnInit {
   @Input() result!: string;
 
   isFlipping: boolean = false;
 
-  constructor(private gameService:GameService){
-
-  }
+  constructor(private gameService: GameService) {}
 
   ngOnInit(): void {
     this.flipCoin();
@@ -40,15 +38,15 @@ export class CoinFlipComponent implements OnInit {
     return '';
   }
 
-  get headsImg(){
-    return `${this.gameService.room.game?.coinImagePathPrefix}-heads.png`
+  get headsImg() {
+    return `${this.gameService.room.game?.coinImagePathPrefix}-heads.png`;
   }
 
-  get tailsImg(){
-    return `${this.gameService.room.game?.coinImagePathPrefix}-tails.png`
+  get tailsImg() {
+    return `${this.gameService.room.game?.coinImagePathPrefix}-tails.png`;
   }
 
-  get winnerImg(){
+  get winnerImg() {
     return this.result == 'tails' ? this.tailsImg : this.headsImg;
   }
 }

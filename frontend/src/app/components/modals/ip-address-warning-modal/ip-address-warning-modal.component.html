@@ -2,23 +2,44 @@
 <button class="hidden" onclick="ipAddressWarningModal.close()" id="toggleIpAddressWarningModalClose">toggle</button>
 
 <dialog id="ipAddressWarningModal" class="modal">
-    <div class="modal-box top-2 bg-white">
-            <button class="btn btn-sm btn-circle btn-ghost absolute right-2 top-2 btn-action" onclick="ipAddressWarningModal.close()" id="closeipAddressingWarningModal" >✕</button>
-            <div class="bg-white text-black">
-                <h2>{{ 'modals.ipWarning.title' | translate }}</h2>
-                <p><strong>{{ 'modals.ipWarning.subtitle' | translate }}</strong></p>
-                <p>{{ 'modals.ipWarning.description' | translate }}</p>
-                <p><strong>{{ 'modals.ipWarning.protectPrivacy' | translate }}</strong></p>
-                <ul>
-                    <li>{{ 'modals.ipWarning.tip1' | translate }}</li>
-                    <li>{{ 'modals.ipWarning.tip2' | translate }}</li>
-                </ul>
-                <p>{{ 'modals.ipWarning.acknowledgment' | translate }}</p>
-            </div>
-            <button (click)="iAgree()" class="w-full btn btn-neutral text-white py-2 px-4 rounded mt-3 btn-action" id="iAgreeBtn" >{{ 'modals.ipWarning.agree' | translate }}</button>
-            <button onclick="ipAddressWarningModal.close()" class="w-full btn btn-outline btn-ghost py-2 px-4 rounded mt-3 btn-action" >{{ 'modals.ipWarning.goBack' | translate }}</button>
+  <div class="modal-box top-2 bg-white">
+    <button
+      class="btn btn-sm btn-circle btn-ghost absolute right-2 top-2 btn-action"
+      onclick="ipAddressWarningModal.close()"
+      id="closeipAddressingWarningModal"
+    >
+      ✕
+    </button>
+    <div class="bg-white text-black">
+      <h2>{{ 'modals.ipWarning.title' | translate }}</h2>
+      <p>
+        <strong>{{ 'modals.ipWarning.subtitle' | translate }}</strong>
+      </p>
+      <p>{{ 'modals.ipWarning.description' | translate }}</p>
+      <p>
+        <strong>{{ 'modals.ipWarning.protectPrivacy' | translate }}</strong>
+      </p>
+      <ul>
+        <li>{{ 'modals.ipWarning.tip1' | translate }}</li>
+        <li>{{ 'modals.ipWarning.tip2' | translate }}</li>
+      </ul>
+      <p>{{ 'modals.ipWarning.acknowledgment' | translate }}</p>
     </div>
-    <form method="dialog" class="modal-backdrop">
-        <button>close</button>
-    </form>
+    <button
+      (click)="iAgree()"
+      class="w-full btn btn-neutral text-white py-2 px-4 rounded mt-3 btn-action"
+      id="iAgreeBtn"
+    >
+      {{ 'modals.ipWarning.agree' | translate }}
+    </button>
+    <button
+      onclick="ipAddressWarningModal.close()"
+      class="w-full btn btn-outline btn-ghost py-2 px-4 rounded mt-3 btn-action"
+    >
+      {{ 'modals.ipWarning.goBack' | translate }}
+    </button>
+  </div>
+  <form method="dialog" class="modal-backdrop">
+    <button>close</button>
+  </form>
 </dialog>

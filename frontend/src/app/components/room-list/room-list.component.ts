@@ -20,7 +20,7 @@ import { TranslatePipe } from '@ngx-translate/core';
   imports: [NgIf, NgFor, NgIcon, TimerComponent, HomeAnalyticComponent, TranslatePipe],
   templateUrl: './room-list.component.html',
   styleUrl: './room-list.component.css',
-  viewProviders: [provideIcons({ gameCombinationLock, bootstrapUnlock, bootstrapLock, bootstrapLockFill })]
+  viewProviders: [provideIcons({ gameCombinationLock, bootstrapUnlock, bootstrapLock, bootstrapLockFill })],
 })
 export class RoomListComponent implements OnInit, OnDestroy {
   @Input() roomClickedCallback!: (room: IRoom) => void;
@@ -43,25 +43,23 @@ export class RoomListComponent implements OnInit, OnDestroy {
   constructor(
     private roomListService: RoomListService,
     private inputService: InputService,
-    public userService: UserService
-  ) {
-
-  }
+    public userService: UserService,
+  ) {}
 
   ngOnInit() {
     this.subscriptions.add(
-      this.roomListService.rooms$.subscribe(rooms => {
+      this.roomListService.rooms$.subscribe((rooms) => {
         this.setRooms(rooms);
-      })
+      }),
     );
 
     this.startListUpdater();
   }
 
-  setRooms = (rooms:IRoom[] | null)=>{
+  setRooms = (rooms: IRoom[] | null) => {
     this.allRooms = rooms || [];
     this.sortedRooms = this.sortRooms;
-  }
+  };
 
   ngOnDestroy(): void {
     this.subscriptions.unsubscribe();
@@ -82,7 +80,7 @@ export class RoomListComponent implements OnInit, OnDestroy {
     this.timerRef = setInterval(() => {
       this.updateList();
     }, this.secondsBetweenUpdates * 1000);
-  }
+  };
 
   updateList = () => {
     this.roomListService.getRooms();
@@ -91,14 +89,14 @@ export class RoomListComponent implements OnInit, OnDestroy {
     if (this.timesUpdated >= this.maxTimesUpdated) {
       this.stopListUpdater();
     }
-  }
+  };
 
   stopListUpdater = () => {
     if (this.timerRef) {
       clearInterval(this.timerRef);
     }
     this.timerRef = null;
-  }
+  };
 
   get countDownTimerDate(): Date {
     return new Date(this.updateTimerDate.getTime() + this.secondsBetweenUpdates * 1000);
@@ -133,13 +131,11 @@ export class RoomListComponent implements OnInit, OnDestroy {
   }
 
   gameTypeDisplay(gameType: any): string {
-    return this.splitCamelCase(GameType[gameType] + "");
+    return this.splitCamelCase(GameType[gameType] + '');
   }
 
   splitCamelCase(str: string) {
-    return str
-      .replace(/([a-z0-9])([A-Z])/g, '$1 $2')
-      .replace(/([A-Z])([A-Z][a-z])/g, '$1 $2');
+    return str.replace(/([a-z0-9])([A-Z])/g, '$1 $2').replace(/([A-Z])([A-Z][a-z])/g, '$1 $2');
   }
 
   openUserLogin() {

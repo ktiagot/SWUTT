@@ -6,9 +6,9 @@ import { AnalyticsService } from '../services/analytics/analytics.service';
 export const dashboardGuard: CanActivateFn = (_route, _state) => {
   const router = inject(Router);
   const analyticService = inject(AnalyticsService);
-  
+
   const isAuthorized = analyticService.isAuthorized;
-  
+
   if (!isAuthorized) {
     router.navigate(['/check-password']);
     return false;

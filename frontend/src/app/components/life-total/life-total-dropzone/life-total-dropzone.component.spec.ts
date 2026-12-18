@@ -8,9 +8,8 @@ describe('LifeTotalDropzoneComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [LifeTotalDropzoneComponent]
-    })
-    .compileComponents();
+      imports: [LifeTotalDropzoneComponent],
+    }).compileComponents();
 
     fixture = TestBed.createComponent(LifeTotalDropzoneComponent);
     component = fixture.componentInstance;

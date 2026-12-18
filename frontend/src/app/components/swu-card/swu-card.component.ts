@@ -8,7 +8,7 @@ import { TranslatePipe } from '@ngx-translate/core';
   standalone: true,
   imports: [NgIf, NgFor, NgClass, DecimalPipe, NgStyle, TranslatePipe],
   templateUrl: './swu-card.component.html',
-  styleUrl: './swu-card.component.css'
+  styleUrl: './swu-card.component.css',
 })
 export class SwuCardComponent {
   @Input() card!: ISWUCard | null;
@@ -43,12 +43,12 @@ export class SwuCardComponent {
       left = mouseX - popupWidth - xOffset;
     }
 
-    if (this.maximumRightMargin > 0 && (left + popupWidth) > (viewportWidth - this.maximumRightMargin)) {
+    if (this.maximumRightMargin > 0 && left + popupWidth > viewportWidth - this.maximumRightMargin) {
       left = viewportWidth - popupWidth - this.maximumRightMargin;
     }
 
-    let top = (mouseY - (popupHeight / 2));
-    if ((top + popupHeight) >= viewportHeight) {
+    let top = mouseY - popupHeight / 2;
+    if (top + popupHeight >= viewportHeight) {
       top = viewportHeight - popupHeight;
     }
     if (top < 0) {
@@ -80,7 +80,7 @@ export class SwuCardComponent {
       [SWUAspect.Aggression]: '#E74C3C',
       [SWUAspect.Cunning]: '#F39C12',
       [SWUAspect.Heroism]: '#2ECC71',
-      [SWUAspect.Villainy]: '#8E44AD'
+      [SWUAspect.Villainy]: '#8E44AD',
     };
     return aspectColors[aspect] || '#666';
   }
@@ -91,7 +91,7 @@ export class SwuCardComponent {
       [SWUCardType.Event]: '⚡',
       [SWUCardType.Upgrade]: '⬆️',
       [SWUCardType.Leader]: '👑',
-      [SWUCardType.Base]: '🏰'
+      [SWUCardType.Base]: '🏰',
     };
     return typeIcons[type] || '';
   }

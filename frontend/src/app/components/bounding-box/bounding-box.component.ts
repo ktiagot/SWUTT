@@ -21,7 +21,7 @@ export interface FrameBoundingBox {
   standalone: true,
   imports: [NgIf, NgStyle],
   templateUrl: './bounding-box.component.html',
-  styleUrl: './bounding-box.component.css'
+  styleUrl: './bounding-box.component.css',
 })
 export class BoundingBoxComponent implements OnChanges, OnDestroy {
   @Input() boundingBox!: FrameBoundingBox;
@@ -62,12 +62,13 @@ export class BoundingBoxComponent implements OnChanges, OnDestroy {
     this.overlaySize = { width: layout.elementWidth, height: layout.elementHeight };
 
     const quad = b.quad;
-    this.polygonPoints = Array.isArray(quad) && quad.length === 4
-      ? quad
-          .map(([x, y]) => frameToElement(x, y, layout))
-          .map(p => `${p.x.toFixed(1)},${p.y.toFixed(1)}`)
-          .join(' ')
-      : null;
+    this.polygonPoints =
+      Array.isArray(quad) && quad.length === 4
+        ? quad
+            .map(([x, y]) => frameToElement(x, y, layout))
+            .map((p) => `${p.x.toFixed(1)},${p.y.toFixed(1)}`)
+            .join(' ')
+        : null;
   }
 
   private showBoundingBox() {
@@ -75,8 +76,12 @@ export class BoundingBoxComponent implements OnChanges, OnDestroy {
     this.boundingBoxVisible = true;
     this.boxOpacity = 1;
     this.timers = [
-      setTimeout(() => { this.boxOpacity = 0; }, 2000),
-      setTimeout(() => { this.boundingBoxVisible = false; }, 2500),
+      setTimeout(() => {
+        this.boxOpacity = 0;
+      }, 2000),
+      setTimeout(() => {
+        this.boundingBoxVisible = false;
+      }, 2500),
     ];
   }
 }

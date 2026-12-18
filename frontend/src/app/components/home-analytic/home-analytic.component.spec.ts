@@ -9,9 +9,8 @@ describe('HomeAnalyticComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       providers: [...COMMON_TEST_PROVIDERS],
-      imports: [HomeAnalyticComponent]
-    })
-    .compileComponents();
+      imports: [HomeAnalyticComponent],
+    }).compileComponents();
 
     fixture = TestBed.createComponent(HomeAnalyticComponent);
     component = fixture.componentInstance;

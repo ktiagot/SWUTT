@@ -5,13 +5,12 @@ import { INews } from '../../interfaces/IApp';
 import { environment } from '../../../environments/environment';
 
 @Injectable({
-  providedIn: 'root'
+  providedIn: 'root',
 })
 export class NewsService {
+  constructor(private http: HttpClient) {}
 
-  constructor(private http: HttpClient) { }
-
-  public getNews(): Observable<INews>{
-    return this.http.get<INews>(environment.socketUrl + '/news')
+  public getNews(): Observable<INews> {
+    return this.http.get<INews>(environment.socketUrl + '/news');
   }
 }

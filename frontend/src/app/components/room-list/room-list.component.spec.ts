@@ -10,9 +10,8 @@ describe('RoomListComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       providers: [...COMMON_TEST_PROVIDERS],
-      imports: [RoomListComponent]
-    })
-    .compileComponents();
+      imports: [RoomListComponent],
+    }).compileComponents();
 
     fixture = TestBed.createComponent(RoomListComponent);
     component = fixture.componentInstance;

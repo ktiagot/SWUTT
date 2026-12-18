@@ -7,7 +7,7 @@ import { CardIdentifierService, DetectionResponse } from './card-identifier.serv
  * Service for capturing video frames and sending them to Card Identifier
  */
 @Injectable({
-  providedIn: 'root'
+  providedIn: 'root',
 })
 export class FrameCaptureService {
   private stopPolling$ = new Subject<void>();
@@ -41,11 +41,7 @@ export class FrameCaptureService {
       this.context.drawImage(videoElement, 0, 0, this.canvas.width, this.canvas.height);
 
       // Convert canvas to blob
-      this.canvas.toBlob(
-        (blob) => resolve(blob),
-        'image/jpeg',
-        quality
-      );
+      this.canvas.toBlob((blob) => resolve(blob), 'image/jpeg', quality);
     });
   }
 
@@ -76,7 +72,7 @@ export class FrameCaptureService {
 
       video.onloadedmetadata = () => {
         video.play();
-        
+
         // Wait a bit for the video to start
         setTimeout(() => {
           this.captureFrame(video, quality).then((blob) => {
@@ -103,7 +99,7 @@ export class FrameCaptureService {
   public startContinuousDetection(
     videoElement: HTMLVideoElement,
     intervalMs: number = 1000,
-    quality: number = 0.8
+    quality: number = 0.8,
   ): Observable<DetectionResponse> {
     return interval(intervalMs).pipe(
       takeUntil(this.stopPolling$),
@@ -111,26 +107,30 @@ export class FrameCaptureService {
         const frame = await this.captureFrame(videoElement, quality);
         if (frame) {
           const result = await this.cardIdentifierService.detectCards(frame).toPromise();
-          return result || {
-            num_detected: 0,
-            detections: [],
-            processing_time_ms: 0
-          };
+          return (
+            result || {
+              num_detected: 0,
+              detections: [],
+              processing_time_ms: 0,
+            }
+          );
         }
         return {
           num_detected: 0,
           detections: [],
-          processing_time_ms: 0
+          processing_time_ms: 0,
         };
       }),
       catchError((error) => {
         console.error('Frame detection error:', error);
-        return [{
-          num_detected: 0,
-          detections: [],
-          processing_time_ms: 0
-        }];
-      })
+        return [
+          {
+            num_detected: 0,
+            detections: [],
+            processing_time_ms: 0,
+          },
+        ];
+      }),
     );
   }
 
@@ -144,7 +144,7 @@ export class FrameCaptureService {
   public startContinuousDetectionFromStream(
     stream: MediaStream,
     intervalMs: number = 1000,
-    quality: number = 0.8
+    quality: number = 0.8,
   ): Observable<DetectionResponse> {
     return interval(intervalMs).pipe(
       takeUntil(this.stopPolling$),
@@ -152,26 +152,30 @@ export class FrameCaptureService {
         const frame = await this.captureFrameFromStream(stream, quality);
         if (frame) {
           const result = await this.cardIdentifierService.detectCards(frame).toPromise();
-          return result || {
-            num_detected: 0,
-            detections: [],
-            processing_time_ms: 0
-          };
+          return (
+            result || {
+              num_detected: 0,
+              detections: [],
+              processing_time_ms: 0,
+            }
+          );
         }
         return {
           num_detected: 0,
           detections: [],
-          processing_time_ms: 0
+          processing_time_ms: 0,
         };
       }),
       catchError((error) => {
         console.error('Frame detection error:', error);
-        return [{
-          num_detected: 0,
-          detections: [],
-          processing_time_ms: 0
-        }];
-      })
+        return [
+          {
+            num_detected: 0,
+            detections: [],
+            processing_time_ms: 0,
+          },
+        ];
+      }),
     );
   }
 
@@ -194,7 +198,7 @@ export class FrameCaptureService {
     videoElement: HTMLVideoElement,
     x: number,
     y: number,
-    quality: number = 0.8
+    quality: number = 0.8,
   ): Promise<any> {
     const frame = await this.captureFrame(videoElement, quality);
     if (!frame) {
@@ -210,10 +214,7 @@ export class FrameCaptureService {
    * @param quality JPEG quality (0-1), default 0.8
    * @returns Promise with all detected and classified cards
    */
-  public async detectAndClassifyAll(
-    videoElement: HTMLVideoElement,
-    quality: number = 0.8
-  ): Promise<any> {
+  public async detectAndClassifyAll(videoElement: HTMLVideoElement, quality: number = 0.8): Promise<any> {
     const frame = await this.captureFrame(videoElement, quality);
     if (!frame) {
       throw new Error('Failed to capture frame');

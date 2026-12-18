@@ -6,7 +6,7 @@ import { ISWUCard } from '../interfaces/swu-card.interface';
 import { environment } from '../../environments/environment';
 
 @Injectable({
-  providedIn: 'root'
+  providedIn: 'root',
 })
 export class SWUCardService {
   private cache: Map<string, { card: ISWUCard; timestamp: number }> = new Map();
@@ -23,15 +23,14 @@ export class SWUCardService {
     }
 
     const params = new HttpParams().set('name', name.trim());
-    
-    return this.http.get<ISWUCard[]>(`${environment.socketUrl}/swu-cards/search`, { params })
-      .pipe(
-        map(cards => cards || []),
-        catchError(error => {
-          console.error('Error searching SWU cards:', error);
-          return of([]);
-        })
-      );
+
+    return this.http.get<ISWUCard[]>(`${environment.socketUrl}/swu-cards/search`, { params }).pipe(
+      map((cards) => cards || []),
+      catchError((error) => {
+        console.error('Error searching SWU cards:', error);
+        return of([]);
+      }),
+    );
   }
 
   /**
@@ -44,18 +43,17 @@ export class SWUCardService {
       return of(cached);
     }
 
-    return this.http.get<ISWUCard>(`${environment.socketUrl}/swu-cards/${id}`)
-      .pipe(
-        tap(card => {
-          if (card) {
-            this.setCached(id, card);
-          }
-        }),
-        catchError(error => {
-          console.error(`Error fetching SWU card ${id}:`, error);
-          return of(null);
-        })
-      );
+    return this.http.get<ISWUCard>(`${environment.socketUrl}/swu-cards/${id}`).pipe(
+      tap((card) => {
+        if (card) {
+          this.setCached(id, card);
+        }
+      }),
+      catchError((error) => {
+        console.error(`Error fetching SWU card ${id}:`, error);
+        return of(null);
+      }),
+    );
   }
 
   /**
@@ -67,29 +65,27 @@ export class SWUCardService {
     }
 
     const params = new HttpParams().set('set', setCode.trim());
-    
-    return this.http.get<ISWUCard[]>(`${environment.socketUrl}/swu-cards/set`, { params })
-      .pipe(
-        map(cards => cards || []),
-        catchError(error => {
-          console.error(`Error fetching cards from set ${setCode}:`, error);
-          return of([]);
-        })
-      );
+
+    return this.http.get<ISWUCard[]>(`${environment.socketUrl}/swu-cards/set`, { params }).pipe(
+      map((cards) => cards || []),
+      catchError((error) => {
+        console.error(`Error fetching cards from set ${setCode}:`, error);
+        return of([]);
+      }),
+    );
   }
 
   /**
    * Get all available cards
    */
   getAllCards(): Observable<ISWUCard[]> {
-    return this.http.get<ISWUCard[]>(`${environment.socketUrl}/swu-cards`)
-      .pipe(
-        map(cards => cards || []),
-        catchError(error => {
-          console.error('Error fetching all SWU cards:', error);
-          return of([]);
-        })
-      );
+    return this.http.get<ISWUCard[]>(`${environment.socketUrl}/swu-cards`).pipe(
+      map((cards) => cards || []),
+      catchError((error) => {
+        console.error('Error fetching all SWU cards:', error);
+        return of([]);
+      }),
+    );
   }
 
   /**
@@ -116,7 +112,7 @@ export class SWUCardService {
   private setCached(key: string, card: ISWUCard): void {
     this.cache.set(key, {
       card,
-      timestamp: Date.now()
+      timestamp: Date.now(),
     });
   }
 
@@ -140,6 +136,6 @@ export class SWUCardService {
       }
     });
 
-    keysToDelete.forEach(key => this.cache.delete(key));
+    keysToDelete.forEach((key) => this.cache.delete(key));
   }
 }

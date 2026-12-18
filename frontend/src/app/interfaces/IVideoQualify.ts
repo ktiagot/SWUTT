@@ -1,5 +1,5 @@
-export interface IVideoQualify{
-    idealAspectRatio:number;
-    idealWidth:number;
-    idealHeight:number;
+export interface IVideoQualify {
+  idealAspectRatio: number;
+  idealWidth: number;
+  idealHeight: number;
 }

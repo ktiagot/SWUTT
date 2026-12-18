@@ -8,9 +8,8 @@ describe('MainLogoComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [MainLogoComponent]
-    })
-    .compileComponents();
+      imports: [MainLogoComponent],
+    }).compileComponents();
 
     fixture = TestBed.createComponent(MainLogoComponent);
     component = fixture.componentInstance;

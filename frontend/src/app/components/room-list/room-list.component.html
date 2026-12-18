@@ -1,32 +1,73 @@
-<div class="text-white ">
+<div class="text-white">
   <!-- header row -->
   <div class="flex flex-row items-center p-4 font-semibold bg-base-100 bg-opacity-90">
-    <div class="cursor-pointer w-20 text-center  " role="button" tabindex="0" (keydown.enter)="toggleSort('passwordProtected')" (keydown.space)="$event.preventDefault(); toggleSort('passwordProtected')" (click)="toggleSort('passwordProtected')">
-      <ng-icon name="bootstrapUnlock"></ng-icon> 
+    <div
+      class="cursor-pointer w-20 text-center"
+      role="button"
+      tabindex="0"
+      (keydown.enter)="toggleSort('passwordProtected')"
+      (keydown.space)="$event.preventDefault(); toggleSort('passwordProtected')"
+      (click)="toggleSort('passwordProtected')"
+    >
+      <ng-icon name="bootstrapUnlock"></ng-icon>
       <span *ngIf="sortField === 'passwordProtected'">({{ sortDirectionSymbol }})</span>
     </div>
-    <div class="cursor-pointer w-44 text-left" role="button" tabindex="0" (keydown.enter)="toggleSort('name')" (keydown.space)="$event.preventDefault(); toggleSort('name')" (click)="toggleSort('name')">
+    <div
+      class="cursor-pointer w-44 text-left"
+      role="button"
+      tabindex="0"
+      (keydown.enter)="toggleSort('name')"
+      (keydown.space)="$event.preventDefault(); toggleSort('name')"
+      (click)="toggleSort('name')"
+    >
       {{ 'components.roomList.name' | translate }}
       <span *ngIf="sortField === 'name'">({{ sortDirectionSymbol }})</span>
     </div>
-    <div class="cursor-pointer  w-40 text-left" role="button" tabindex="0" (keydown.enter)="toggleSort('gameType')" (keydown.space)="$event.preventDefault(); toggleSort('gameType')" (click)="toggleSort('gameType')">
+    <div
+      class="cursor-pointer w-40 text-left"
+      role="button"
+      tabindex="0"
+      (keydown.enter)="toggleSort('gameType')"
+      (keydown.space)="$event.preventDefault(); toggleSort('gameType')"
+      (click)="toggleSort('gameType')"
+    >
       {{ 'components.roomList.gameType' | translate }}
       <span *ngIf="sortField === 'gameType'">({{ sortDirectionSymbol }})</span>
     </div>
-    
-    <div class="cursor-pointer  w-44 text-center" role="button" tabindex="0" (keydown.enter)="toggleSort('reactionsEnabled')" (keydown.space)="$event.preventDefault(); toggleSort('reactionsEnabled')" (click)="toggleSort('reactionsEnabled')">
+
+    <div
+      class="cursor-pointer w-44 text-center"
+      role="button"
+      tabindex="0"
+      (keydown.enter)="toggleSort('reactionsEnabled')"
+      (keydown.space)="$event.preventDefault(); toggleSort('reactionsEnabled')"
+      (click)="toggleSort('reactionsEnabled')"
+    >
       {{ 'components.roomList.reactionsEnabled' | translate }}
       <span *ngIf="sortField === 'reactionsEnabled'">({{ sortDirectionSymbol }})</span>
     </div>
-    <div class="cursor-pointer  w-40 text-center" role="button" tabindex="0" (keydown.enter)="toggleSort('currentPlayers')" (keydown.space)="$event.preventDefault(); toggleSort('currentPlayers')" (click)="toggleSort('currentPlayers')">
+    <div
+      class="cursor-pointer w-40 text-center"
+      role="button"
+      tabindex="0"
+      (keydown.enter)="toggleSort('currentPlayers')"
+      (keydown.space)="$event.preventDefault(); toggleSort('currentPlayers')"
+      (click)="toggleSort('currentPlayers')"
+    >
       {{ 'components.roomList.players' | translate }}
       <span *ngIf="sortField === 'currentPlayers'">({{ sortDirectionSymbol }})</span>
     </div>
     <div class="flex flex-row gap-x-2">
-      <button (click)="startListUpdater()" class="text-white p-2  hover:bg-base-200 w-28 btn-action">
-        <span>{{ 'components.roomList.refresh' | translate }} <app-timer [date]="countDownTimerDate" [countDown]="true"></app-timer></span>
+      <button (click)="startListUpdater()" class="text-white p-2 hover:bg-base-200 w-28 btn-action">
+        <span
+          >{{ 'components.roomList.refresh' | translate }}
+          <app-timer [date]="countDownTimerDate" [countDown]="true"></app-timer
+        ></span>
       </button>
-      <button (click)="createGameClickedCallback()" class="text-white p-2 buttonOutlineBorderMuted hover:bg-base-200 btn-action">
+      <button
+        (click)="createGameClickedCallback()"
+        class="text-white p-2 buttonOutlineBorderMuted hover:bg-base-200 btn-action"
+      >
         <span>{{ 'components.roomList.createGame' | translate }}</span>
       </button>
     </div>
@@ -36,26 +77,39 @@
   <ng-container *ngIf="sortedRooms.length; else noRooms">
     <div class="relative">
       <div class="flex flex-col gap-x-4">
-        <div *ngFor="let room of sortedRooms" role="button" tabindex="0" (keydown.enter)="roomClickedCallback(room)" (keydown.space)="$event.preventDefault(); roomClickedCallback(room)" (click)="roomClickedCallback(room)"
-          class="flex flex-row items-center p-2 py-4 bg-opacity-70 bg-base-100 hover:bg-base-200 text-white rounded-none cursor-pointer  rowListItem">
+        <div
+          *ngFor="let room of sortedRooms"
+          role="button"
+          tabindex="0"
+          (keydown.enter)="roomClickedCallback(room)"
+          (keydown.space)="$event.preventDefault(); roomClickedCallback(room)"
+          (click)="roomClickedCallback(room)"
+          class="flex flex-row items-center p-2 py-4 bg-opacity-70 bg-base-100 hover:bg-base-200 text-white rounded-none cursor-pointer rowListItem"
+        >
           <div class="w-20 text-center">
             <ng-icon *ngIf="room.passwordProtected" name="bootstrapLockFill"></ng-icon>
           </div>
           <div class="text-left w-44 mr-2">{{ room.name }}</div>
           <div class="text-left w-40">{{ gameTypeDisplay(room.gameType) }}</div>
-          <div class="text-center w-44">{{ room.reactionsEnabled ? ('components.roomList.yes' | translate) : ('components.roomList.no' | translate) }}</div>
-          <div class="text-center w-40">{{ room.currentPlayers + "/" + room.maxPlayers }}</div>
+          <div class="text-center w-44">
+            {{
+              room.reactionsEnabled ? ('components.roomList.yes' | translate) : ('components.roomList.no' | translate)
+            }}
+          </div>
+          <div class="text-center w-40">{{ room.currentPlayers + '/' + room.maxPlayers }}</div>
         </div>
       </div>
-
     </div>
-
   </ng-container>
   <ng-template #noRooms>
     <div class="bg-opacity-70 bg-base-100">
-      <div class="p-4 text-center">{{ 'components.roomList.noPublicRooms' | translate }} <button type="button" (click)="createGameClickedCallback()" class="text-pop hover:underline">{{ 'components.roomList.createOneNow' | translate }}</button></div>
+      <div class="p-4 text-center">
+        {{ 'components.roomList.noPublicRooms' | translate }}
+        <button type="button" (click)="createGameClickedCallback()" class="text-pop hover:underline">
+          {{ 'components.roomList.createOneNow' | translate }}
+        </button>
+      </div>
     </div>
   </ng-template>
-<app-home-analytic></app-home-analytic>
-
+  <app-home-analytic></app-home-analytic>
 </div>

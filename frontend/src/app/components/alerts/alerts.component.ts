@@ -8,7 +8,7 @@ import { TranslatePipe } from '@ngx-translate/core';
   standalone: true,
   imports: [NgClass, NgFor, TranslatePipe],
   templateUrl: './alerts.component.html',
-  styleUrl: './alerts.component.css'
+  styleUrl: './alerts.component.css',
 })
 export class AlertsComponent {
   constructor(public alertService: AlertsService) {}

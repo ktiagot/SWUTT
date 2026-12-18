@@ -8,7 +8,8 @@ describe('RoomListService', () => {
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      providers: [...COMMON_TEST_PROVIDERS],});
+      providers: [...COMMON_TEST_PROVIDERS],
+    });
     service = TestBed.inject(RoomListService);
   });
 

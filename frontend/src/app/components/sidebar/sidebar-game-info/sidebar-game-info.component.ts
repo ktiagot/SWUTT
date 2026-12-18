@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { TimerComponent } from "../../timer/timer.component";
+import { TimerComponent } from '../../timer/timer.component';
 import { GameService } from '../../../services/game/game.service';
 import { NgIcon, provideIcons } from '@ng-icons/core';
 import { bootstrapPersonCircle } from '@ng-icons/bootstrap-icons';
@@ -17,19 +17,22 @@ import { TranslatePipe } from '@ngx-translate/core';
   imports: [TimerComponent, NgIcon, TooltipDirective, ProfileIconComponent, TranslatePipe],
   templateUrl: './sidebar-game-info.component.html',
   styleUrl: './sidebar-game-info.component.css',
-  viewProviders: [provideIcons({ bootstrapPersonCircle, gameSandsOfTime, gameHouse, gameGamepadCross })]
+  viewProviders: [provideIcons({ bootstrapPersonCircle, gameSandsOfTime, gameHouse, gameGamepadCross })],
 })
 export class SidebarGameInfoComponent {
+  constructor(
+    public gameService: GameService,
+    public inputService: InputService,
+    public userService: UserService,
+  ) {}
 
-  constructor(public gameService: GameService, public inputService:InputService, public userService:UserService){
-
+  get adjustedRoomName() {
+    return this.gameService.room.name.length > 20
+      ? this.gameService.room.name.slice(0, 19) + '..'
+      : this.gameService.room.name;
   }
 
-  get adjustedRoomName(){
-    return this.gameService.room.name.length > 20 ? this.gameService.room.name.slice(0,19) + ".." : this.gameService.room.name;
-  }
-
-  openUserLogin(){
+  openUserLogin() {
     this.inputService.triggerEvent(UserInputAction.OpenUserLogin);
   }
 }

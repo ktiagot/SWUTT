@@ -38,13 +38,13 @@ describe('CardMetadataIntegrationService', () => {
           image_uris: {
             small: 'https://example.com/small.jpg',
             normal: 'https://example.com/normal.jpg',
-            large: 'https://example.com/large.jpg'
-          }
-        }
-      }
+            large: 'https://example.com/large.jpg',
+          },
+        },
+      },
     ],
     bbox: { x1: 100, y1: 100, x2: 200, y2: 300 },
-    processing_time_ms: 150
+    processing_time_ms: 150,
   };
 
   const mockSWUCard: ISWUCard = {
@@ -65,9 +65,9 @@ describe('CardMetadataIntegrationService', () => {
     image_uris: {
       small: 'https://example.com/small.jpg',
       normal: 'https://example.com/normal.jpg',
-      large: 'https://example.com/large.jpg'
+      large: 'https://example.com/large.jpg',
     },
-    unique: true
+    unique: true,
   };
 
   beforeEach(() => {
@@ -80,8 +80,8 @@ describe('CardMetadataIntegrationService', () => {
         CardMetadataIntegrationService,
         { provide: CardIdentifierService, useValue: cardIdentifierSpy },
         { provide: SWUCardService, useValue: swuCardSpy },
-        { provide: WebRTCService, useValue: webRTCSpy }
-      ]
+        { provide: WebRTCService, useValue: webRTCSpy },
+      ],
     });
 
     service = TestBed.inject(CardMetadataIntegrationService);
@@ -113,7 +113,9 @@ describe('CardMetadataIntegrationService', () => {
 
   it('shows the scanned back side (leader unit) as the main image', (done) => {
     cardIdentifierService.classifyCard.and.returnValue(of({ ...mockClassificationResponse, detected_side: 'back' }));
-    swuCardService.getCardById.and.returnValue(of({ ...mockSWUCard, frontImageUrl: 'front.png', backImageUrl: 'back.png' } as any));
+    swuCardService.getCardById.and.returnValue(
+      of({ ...mockSWUCard, frontImageUrl: 'front.png', backImageUrl: 'back.png' } as any),
+    );
 
     service.detectAndFetchMetadata(new Blob(['x'], { type: 'image/jpeg' }), 0.5, 0.5).subscribe((result) => {
       const card: any = result.card;
@@ -137,7 +139,12 @@ describe('CardMetadataIntegrationService', () => {
   });
 
   it('should pass the card outline (quad) through to the bounding box', (done) => {
-    const quad = [[100, 110], [200, 100], [210, 300], [95, 305]];
+    const quad = [
+      [100, 110],
+      [200, 100],
+      [210, 300],
+      [95, 305],
+    ];
     cardIdentifierService.classifyCard.and.returnValue(of({ ...mockClassificationResponse, quad }));
     swuCardService.getCardById.and.returnValue(of(mockSWUCard));
 
@@ -180,7 +187,7 @@ describe('CardMetadataIntegrationService', () => {
     const emptyResponse: ClassificationResponse = {
       ...mockClassificationResponse,
       detected_card_id: '',
-      top_matches: []
+      top_matches: [],
     };
     cardIdentifierService.classifyCard.and.returnValue(of(emptyResponse));
 
@@ -253,9 +260,9 @@ describe('CardMetadataIntegrationService', () => {
               event: GameEvent.ShareCard,
               payload: jasmine.objectContaining({
                 name: 'Luke Skywalker',
-                id: 'SOR_001'
-              })
-            })
+                id: 'SOR_001',
+              }),
+            }),
           );
           done();
         }, 600);
@@ -287,7 +294,7 @@ describe('CardMetadataIntegrationService', () => {
 
       // Trigger 3 rapid detections
       service.detectAndFetchMetadata(mockBlob, 0.5, 0.5, true).subscribe();
-      
+
       setTimeout(() => {
         service.detectAndFetchMetadata(mockBlob, 0.5, 0.5, true).subscribe();
       }, 100);

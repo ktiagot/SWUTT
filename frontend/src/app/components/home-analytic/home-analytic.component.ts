@@ -9,13 +9,12 @@ import { AsyncPipe, NgIf } from '@angular/common';
   standalone: true,
   imports: [NgIf, AsyncPipe],
   templateUrl: './home-analytic.component.html',
-  styleUrl: './home-analytic.component.css'
+  styleUrl: './home-analytic.component.css',
 })
 export class HomeAnalyticComponent {
+  homeAnalytic$: Observable<IHomeAnalytic | null> = of();
 
-  homeAnalytic$: Observable<IHomeAnalytic|null> = of();
-
-  constructor(analyticsService: AnalyticsService){
+  constructor(analyticsService: AnalyticsService) {
     this.homeAnalytic$ = analyticsService.homeAnalytic$;
   }
 }

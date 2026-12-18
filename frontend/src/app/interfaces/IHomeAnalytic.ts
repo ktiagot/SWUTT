@@ -1,6 +1,6 @@
-import { IRedisAnalytic } from "./IRedisAnalytic";
+import { IRedisAnalytic } from './IRedisAnalytic';
 
 export interface IHomeAnalytic {
-    redisAnalytic: IRedisAnalytic,
-    allRoomsCount: number
+  redisAnalytic: IRedisAnalytic;
+  allRoomsCount: number;
 }

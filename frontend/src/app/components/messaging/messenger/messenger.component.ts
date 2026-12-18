@@ -5,7 +5,9 @@ import {
   Input,
   Output,
   SimpleChanges,
-  ViewChild, OnInit, OnChanges,
+  ViewChild,
+  OnInit,
+  OnChanges,
 } from '@angular/core';
 import { IMessage } from '../../../interfaces/IMessage';
 import { FormsModule } from '@angular/forms';
@@ -47,8 +49,7 @@ export class MessengerComponent implements OnInit, OnChanges {
       this.unreadCountChange.emit(this.unreadMessageCount);
 
       setTimeout(() => {
-        this.messageBox.nativeElement.scrollTop =
-          this.messageBox.nativeElement.scrollHeight;
+        this.messageBox.nativeElement.scrollTop = this.messageBox.nativeElement.scrollHeight;
       }, 100);
     }
   }
@@ -69,8 +70,7 @@ export class MessengerComponent implements OnInit, OnChanges {
 
     if (this.showChatbox) {
       setTimeout(() => {
-        this.messageBox.nativeElement.scrollTop =
-          this.messageBox.nativeElement.scrollHeight;
+        this.messageBox.nativeElement.scrollTop = this.messageBox.nativeElement.scrollHeight;
       }, 100);
     }
   };

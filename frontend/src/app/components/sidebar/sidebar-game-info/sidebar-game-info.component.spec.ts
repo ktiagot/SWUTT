@@ -10,10 +10,15 @@ describe('SidebarGameInfoComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      providers: [...COMMON_TEST_PROVIDERS, { provide: GameService, useValue: { room: { name: 'Test Room', game: { name: 'SWU', startedAt: new Date() } } } }],
-      imports: [SidebarGameInfoComponent]
-    })
-    .compileComponents();
+      providers: [
+        ...COMMON_TEST_PROVIDERS,
+        {
+          provide: GameService,
+          useValue: { room: { name: 'Test Room', game: { name: 'SWU', startedAt: new Date() } } },
+        },
+      ],
+      imports: [SidebarGameInfoComponent],
+    }).compileComponents();
 
     fixture = TestBed.createComponent(SidebarGameInfoComponent);
     component = fixture.componentInstance;

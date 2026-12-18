@@ -9,9 +9,9 @@ describe('TranslateModule Configuration', () => {
       providers: [
         provideTranslateService({
           lang: 'pt-br',
-          fallbackLang: 'pt-br'
-        })
-      ]
+          fallbackLang: 'pt-br',
+        }),
+      ],
     });
 
     translateService = TestBed.inject(TranslateService);

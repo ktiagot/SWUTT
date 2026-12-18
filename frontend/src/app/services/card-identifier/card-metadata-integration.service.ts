@@ -32,7 +32,7 @@ export function toBoundingBox(response: ClassificationResponse): NonNullable<Enh
     x1: response.bbox.x1,
     y1: response.bbox.y1,
     x2: response.bbox.x2,
-    y2: response.bbox.y2
+    y2: response.bbox.y2,
   };
   if (Array.isArray(response.quad) && response.quad.length === 4) {
     box.quad = response.quad;
@@ -79,12 +79,12 @@ export interface CardDetectionResult {
  * Implements caching to avoid repeated API calls for the same cards.
  */
 @Injectable({
-  providedIn: 'root'
+  providedIn: 'root',
 })
 export class CardMetadataIntegrationService implements OnDestroy {
   private detectionCache: Map<string, { card: EnhancedCardData; timestamp: number }> = new Map();
   private cacheExpiry: number = 300000; // 5 minutes in milliseconds
-  
+
   // Debouncing for card detection synchronization
   private cardDetectionSubject = new Subject<EnhancedCardData>();
   private debounceTime: number = 500; // 500ms debounce to prevent spam
@@ -92,7 +92,7 @@ export class CardMetadataIntegrationService implements OnDestroy {
   constructor(
     private cardIdentifier: CardIdentifierService,
     private swuCardService: SWUCardService,
-    private webRTCService: WebRTCService
+    private webRTCService: WebRTCService,
   ) {
     // Setup debounced card detection synchronization
     this.setupCardDetectionSync();
@@ -103,17 +103,15 @@ export class CardMetadataIntegrationService implements OnDestroy {
    * This prevents spam by debouncing rapid card detections.
    */
   private setupCardDetectionSync(): void {
-    this.cardDetectionSubject
-      .pipe(debounceTime(this.debounceTime))
-      .subscribe((card: EnhancedCardData) => {
-        this.syncCardDetection(card);
-      });
+    this.cardDetectionSubject.pipe(debounceTime(this.debounceTime)).subscribe((card: EnhancedCardData) => {
+      this.syncCardDetection(card);
+    });
   }
 
   /**
    * Sync detected card to other players in the room via WebSocket.
    * Emits a ShareCard event that will be broadcast to all connected players.
-   * 
+   *
    * @param card The detected card to sync
    */
   private syncCardDetection(card: EnhancedCardData): void {
@@ -125,7 +123,7 @@ export class CardMetadataIntegrationService implements OnDestroy {
     // Emit ShareCard event via WebSocket
     this.webRTCService.sendGameEvent({
       event: GameEvent.ShareCard,
-      payload: card
+      payload: card,
     });
   }
 
@@ -133,7 +131,7 @@ export class CardMetadataIntegrationService implements OnDestroy {
    * Detect and classify a card at click coordinates, then fetch full metadata.
    * Uses cache to avoid repeated fetches for the same card.
    * Automatically syncs detected card to other players via WebSocket (with debouncing).
-   * 
+   *
    * @param imageFile The captured frame as a File or Blob
    * @param x Normalized x coordinate (0-1)
    * @param y Normalized y coordinate (0-1)
@@ -145,7 +143,7 @@ export class CardMetadataIntegrationService implements OnDestroy {
     imageFile: File | Blob,
     x: number,
     y: number,
-    syncToPlayers: boolean = false
+    syncToPlayers: boolean = false,
   ): Observable<CardDetectionResult> {
     return this.cardIdentifier.classifyCard(imageFile, x, y).pipe(
       switchMap((response: ClassificationResponse) => {
@@ -153,32 +151,35 @@ export class CardMetadataIntegrationService implements OnDestroy {
           return of({
             success: false,
             // i18n key: shown as "card not recognised, click on the card".
-            error: 'alerts.cardNotRecognized'
+            error: 'alerts.cardNotRecognized',
           });
         }
 
         const cardId = response.detected_card_id;
-        
+
         // Check cache first
         const cached = this.getCached(cardId);
         if (cached) {
           // Update detection metadata from current detection
-          const updatedCard: EnhancedCardData = applyScannedSide({
-            ...cached,
-            detectionConfidence: response.detection_confidence,
-            classificationConfidence: response.classification_confidence,
-            boundingBox: toBoundingBox(response)
-          }, response);
-          
+          const updatedCard: EnhancedCardData = applyScannedSide(
+            {
+              ...cached,
+              detectionConfidence: response.detection_confidence,
+              classificationConfidence: response.classification_confidence,
+              boundingBox: toBoundingBox(response),
+            },
+            response,
+          );
+
           // Sync to other players if enabled
           if (syncToPlayers) {
             this.cardDetectionSubject.next(updatedCard);
           }
-          
+
           return of({
             success: true,
             card: updatedCard,
-            usedFallback: false
+            usedFallback: false,
           });
         }
 
@@ -191,11 +192,11 @@ export class CardMetadataIntegrationService implements OnDestroy {
                 ...cardData,
                 detectionConfidence: response.detection_confidence,
                 classificationConfidence: response.classification_confidence,
-                allGuesses: response.top_matches.map(m => ({
+                allGuesses: response.top_matches.map((m) => ({
                   ...m.card_data,
-                  classificationConfidence: m.confidence
+                  classificationConfidence: m.confidence,
                 })),
-                boundingBox: toBoundingBox(response)
+                boundingBox: toBoundingBox(response),
               };
 
               // Cache the card as returned (front first); the scanned side is applied per detection.
@@ -210,17 +211,17 @@ export class CardMetadataIntegrationService implements OnDestroy {
               return {
                 success: true,
                 card: enhancedCard,
-                usedFallback: false
+                usedFallback: false,
               };
             } else {
               // Fallback to card_data from Card_Identifier
               const fallbackResult = this.createFallbackResult(response);
-              
+
               // Sync to other players if enabled and fallback succeeded
               if (syncToPlayers && fallbackResult.success && fallbackResult.card) {
                 this.cardDetectionSubject.next(fallbackResult.card);
               }
-              
+
               return fallbackResult;
             }
           }),
@@ -228,23 +229,23 @@ export class CardMetadataIntegrationService implements OnDestroy {
             console.error('Error fetching card metadata from Signaller:', error);
             // Fallback to card_data from Card_Identifier
             const fallbackResult = this.createFallbackResult(response);
-            
+
             // Sync to other players if enabled and fallback succeeded
             if (syncToPlayers && fallbackResult.success && fallbackResult.card) {
               this.cardDetectionSubject.next(fallbackResult.card);
             }
-            
+
             return of(fallbackResult);
-          })
+          }),
         );
       }),
       catchError((error) => {
         console.error('Error during card detection:', error);
         return of({
           success: false,
-          error: 'Card detection failed: ' + (error.message || 'Unknown error')
+          error: 'Card detection failed: ' + (error.message || 'Unknown error'),
         });
-      })
+      }),
     );
   }
 
@@ -253,29 +254,32 @@ export class CardMetadataIntegrationService implements OnDestroy {
    */
   private createFallbackResult(response: ClassificationResponse): CardDetectionResult {
     const fallbackCard = response.top_matches[0]?.card_data;
-    
+
     if (fallbackCard) {
-      const enhancedCard: EnhancedCardData = applyScannedSide({
-        ...fallbackCard,
-        id: response.detected_card_id || fallbackCard.id,
-        detectionConfidence: response.detection_confidence,
-        classificationConfidence: response.classification_confidence,
-        allGuesses: response.top_matches.map(m => ({
-          ...m.card_data,
-          classificationConfidence: m.confidence
-        })),
-        boundingBox: toBoundingBox(response)
-      }, response);
+      const enhancedCard: EnhancedCardData = applyScannedSide(
+        {
+          ...fallbackCard,
+          id: response.detected_card_id || fallbackCard.id,
+          detectionConfidence: response.detection_confidence,
+          classificationConfidence: response.classification_confidence,
+          allGuesses: response.top_matches.map((m) => ({
+            ...m.card_data,
+            classificationConfidence: m.confidence,
+          })),
+          boundingBox: toBoundingBox(response),
+        },
+        response,
+      );
 
       return {
         success: true,
         card: enhancedCard,
-        usedFallback: true
+        usedFallback: true,
       };
     } else {
       return {
         success: false,
-        error: 'Failed to fetch card metadata and no fallback available'
+        error: 'Failed to fetch card metadata and no fallback available',
       };
     }
   }
@@ -304,7 +308,7 @@ export class CardMetadataIntegrationService implements OnDestroy {
   private setCached(cardId: string, card: EnhancedCardData): void {
     this.detectionCache.set(cardId, {
       card,
-      timestamp: Date.now()
+      timestamp: Date.now(),
     });
   }
 
@@ -328,7 +332,7 @@ export class CardMetadataIntegrationService implements OnDestroy {
       }
     });
 
-    keysToDelete.forEach(key => this.detectionCache.delete(key));
+    keysToDelete.forEach((key) => this.detectionCache.delete(key));
   }
 
   /**
@@ -337,7 +341,7 @@ export class CardMetadataIntegrationService implements OnDestroy {
   getCacheStats(): { size: number; expiry: number } {
     return {
       size: this.detectionCache.size,
-      expiry: this.cacheExpiry
+      expiry: this.cacheExpiry,
     };
   }
 
@@ -345,7 +349,7 @@ export class CardMetadataIntegrationService implements OnDestroy {
    * Set the debounce time for card detection synchronization.
    * Lower values = more responsive but more network traffic.
    * Higher values = less network traffic but less responsive.
-   * 
+   *
    * @param milliseconds Debounce time in milliseconds (default: 500ms)
    */
   setDebounceTime(milliseconds: number): void {
