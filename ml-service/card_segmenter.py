@@ -11,7 +11,6 @@ from __future__ import annotations
 
 import logging
 from pathlib import Path
-from typing import Dict, List, Optional
 
 import cv2
 import numpy as np
@@ -57,17 +56,14 @@ def mask_to_quad(polygon: np.ndarray) -> np.ndarray:
 
 
 def card_candidates(polygons, x: float, y: float, frame_w: int, frame_h: int,
-                    close: bool = False) -> List[Dict]:
+                    close: bool = False) -> list[dict]:
     """Filter segmentation polygons (frame coordinates) down to card outlines at (x, y).
 
     ``close`` allows cards up to the whole frame (camera close to the table).
     Returns detections sorted largest first (the whole card before inner
     regions such as the artwork box), each with "bbox", "quad" and "fill".
     """
-    if close:
-        max_side = MAX_CARD_HEIGHT_CLOSE * max(frame_h, frame_w)
-    else:
-        max_side = MAX_CARD_HEIGHT * frame_h
+    max_side = MAX_CARD_HEIGHT_CLOSE * max(frame_h, frame_w) if close else MAX_CARD_HEIGHT * frame_h
     # Never accept (almost) the whole frame: that is the table, not a card.
     max_area = min(max_side * max_side * ASPECT_MAX, 0.85 * frame_w * frame_h)
     min_area = MIN_CARD_AREA * frame_w * frame_h
@@ -143,7 +139,7 @@ class CardSegmenter:
         self.device = device
         logger.info("FastSAM card segmenter loaded (%s, imgsz=%d)", weights, imgsz)
 
-    def find_cards_at(self, image: np.ndarray, x: int, y: int, max_results: int = 3) -> List[Dict]:
+    def find_cards_at(self, image: np.ndarray, x: int, y: int, max_results: int = 3) -> list[dict]:
         """Card outlines containing (x, y), largest first, in frame coordinates."""
         if image is None or image.size == 0:
             return []
@@ -164,7 +160,7 @@ class CardSegmenter:
             found = self._segment(image, (0, 0, w, h), x, y, close=True)
         return found[:max_results]
 
-    def _segment(self, image: np.ndarray, window, x: int, y: int, close: bool = False) -> List[Dict]:
+    def _segment(self, image: np.ndarray, window, x: int, y: int, close: bool = False) -> list[dict]:
         rx1, ry1, rx2, ry2 = window
         roi = image[ry1:ry2, rx1:rx2]
         # The model sees imgsz px anyway; full-res masks (retina_masks) on a
@@ -188,7 +184,7 @@ class CardSegmenter:
         return card_candidates(polygons, x, y, w, h, close=close)
 
 
-def load_segmenter() -> Optional[CardSegmenter]:
+def load_segmenter() -> CardSegmenter | None:
     """CardSegmenter, or None if FastSAM/weights are unavailable."""
     try:
         return CardSegmenter()

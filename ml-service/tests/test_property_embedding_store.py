@@ -11,9 +11,8 @@ from pathlib import Path
 from unittest.mock import MagicMock
 
 import numpy as np
-import pytest
-from hypothesis import given, settings, assume, strategies as st
-
+from hypothesis import assume, given, settings
+from hypothesis import strategies as st
 
 # --- Mock heavy dependencies before importing classify_swu ---
 

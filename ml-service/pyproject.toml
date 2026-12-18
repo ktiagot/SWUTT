@@ -10,3 +10,23 @@ requires-python = ">=3.10"
 testpaths = ["tests"]
 norecursedirs = [".git", "venv", "data", "models"]
 addopts = ["--durations=15", "--color=yes"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+extend-exclude = ["venv", "data", "models"]
+
+[tool.ruff.lint]
+# E/W pycodestyle, F pyflakes, I isort, B bugbear, UP pyupgrade, SIM simplify
+select = ["E", "W", "F", "I", "B", "UP", "SIM"]
+ignore = [
+    "E501",  # long lines: handled by the formatter where it matters
+    "B008",  # FastAPI's File(...)/Form(...) defaults are the documented pattern
+]
+
+[tool.ruff.lint.per-file-ignores]
+# Scripts put the service folder on sys.path before importing it
+"scripts/*.py" = ["E402"]
+# Tests stub heavy modules in sys.modules before importing the service, and
+# nest patch() context managers for readability
+"tests/*.py" = ["E402", "SIM117"]

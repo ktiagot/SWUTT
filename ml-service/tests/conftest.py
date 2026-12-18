@@ -9,13 +9,11 @@ from polluting the test suite when tests are collected alphabetically.
 
 # Import real modules to populate sys.modules before any test file
 # can insert MagicMock replacements.
-import torch  # noqa: F401
 import open_clip  # noqa: F401
 import PIL  # noqa: F401
 import PIL.Image  # noqa: F401
-
-
 import pytest
+import torch  # noqa: F401
 from hypothesis import settings
 
 # Property tests run CLIP/OpenCV on CPU; per-example timing varies with machine

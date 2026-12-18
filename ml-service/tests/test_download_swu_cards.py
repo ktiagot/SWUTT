@@ -20,8 +20,7 @@ import tempfile
 from pathlib import Path
 from unittest.mock import MagicMock, patch
 
-import pytest
-from hypothesis import given, settings, assume
+from hypothesis import given, settings
 from hypothesis import strategies as st
 
 # Ensure ml-service root is on sys.path
@@ -48,7 +47,7 @@ def _import_download_module():
     except ImportError:
         sys.modules["numpy"] = MagicMock()
 
-    from scripts.download_swu_cards import download_card_images, DownloadSummary
+    from scripts.download_swu_cards import DownloadSummary, download_card_images
     return download_card_images, DownloadSummary
 
 
@@ -350,7 +349,7 @@ class TestErrorResilience:
             output_dir = Path(tmp_dir) / "card_images"
 
             with patch("scripts.download_swu_cards.requests.get", side_effect=mock_get):
-                summary = download_card_images(cards, output_dir, skip_existing=False)
+                download_card_images(cards, output_dir, skip_existing=False)
 
             # Verify: only successful cards have files on disk
             files_on_disk = set(f.stem for f in output_dir.iterdir() if f.is_file())

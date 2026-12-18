@@ -31,8 +31,9 @@ for mod_name in _modules_to_mock:
         sys.modules[mod_name] = _mocked[mod_name]
 
 # Now we can safely import api_swu (its dependencies are mocked)
-import api_swu
 from fastapi.testclient import TestClient
+
+import api_swu
 
 
 def _create_test_image_bytes():

@@ -6,7 +6,6 @@ card aspect ratio in either orientation (portrait units, landscape leaders and
 bases, exhausted units turned sideways).
 """
 
-from typing import Dict, List
 
 import cv2
 import numpy as np
@@ -27,11 +26,11 @@ MIN_FILL = 0.80
 class SWUCardDetector:
     """Find card-shaped outlines in a frame."""
 
-    def detect(self, image: np.ndarray, max_det: int = MAX_CARDS_PER_FRAME) -> List[Dict]:
+    def detect(self, image: np.ndarray, max_det: int = MAX_CARDS_PER_FRAME) -> list[dict]:
         """Card outlines in the whole frame, largest first, at most max_det."""
         return self.detect_by_contour(image)[:max_det]
 
-    def detect_by_contour(self, image: np.ndarray) -> List[Dict]:
+    def detect_by_contour(self, image: np.ndarray) -> list[dict]:
         """Large convex quadrilateral contours with a card aspect ratio.
 
         Returns detections (largest first) with "bbox", an area-based
@@ -74,7 +73,7 @@ class SWUCardDetector:
         detections.sort(key=lambda d: d["confidence"], reverse=True)
         return detections
 
-    def find_card_at(self, image: np.ndarray, x: int, y: int, max_results: int = 3) -> List[Dict]:
+    def find_card_at(self, image: np.ndarray, x: int, y: int, max_results: int = 3) -> list[dict]:
         """Card outlines that contain the point (x, y).
 
         Searches a window around the click for contours at any nesting level
@@ -153,7 +152,7 @@ class SWUCardDetector:
         ]
 
     @classmethod
-    def is_card_shaped(cls, bbox: List[float]) -> bool:
+    def is_card_shaped(cls, bbox: list[float]) -> bool:
         """Card-like aspect ratio in either orientation."""
         x1, y1, x2, y2 = bbox
         w, h = x2 - x1, y2 - y1
@@ -163,7 +162,7 @@ class SWUCardDetector:
 
     @staticmethod
     def passes_aspect_ratio_filter(
-        bbox: List[float],
+        bbox: list[float],
         min_ratio: float = CARD_ASPECT_RATIO_MIN,
         max_ratio: float = CARD_ASPECT_RATIO_MAX,
     ) -> bool:

@@ -12,7 +12,6 @@ For any image, detect() returns at most max_det detections.
 from unittest.mock import MagicMock
 
 import numpy as np
-import pytest
 from hypothesis import assume, given, settings
 from hypothesis import strategies as st
 
@@ -165,7 +164,7 @@ class TestAspectRatioFilterCorrectness:
         # width/height = 0.55 -> width = 55, height = 100
         bbox = [0, 0, 55.0, 100.0]
         result = SWUCardDetector.passes_aspect_ratio_filter(bbox)
-        assert result is True, f"Expected True for ratio at min boundary (0.55)"
+        assert result is True, "Expected True for ratio at min boundary (0.55)"
 
     def test_exact_max_boundary(self):
         """
@@ -176,7 +175,7 @@ class TestAspectRatioFilterCorrectness:
         # width/height = 0.80 -> width = 80, height = 100
         bbox = [0, 0, 80.0, 100.0]
         result = SWUCardDetector.passes_aspect_ratio_filter(bbox)
-        assert result is True, f"Expected True for ratio at max boundary (0.80)"
+        assert result is True, "Expected True for ratio at max boundary (0.80)"
 
     def test_just_below_min_boundary(self):
         """
@@ -187,7 +186,7 @@ class TestAspectRatioFilterCorrectness:
         # ratio = 0.549 < 0.55
         bbox = [0, 0, 54.9, 100.0]
         result = SWUCardDetector.passes_aspect_ratio_filter(bbox)
-        assert result is False, f"Expected False for ratio below min (0.549)"
+        assert result is False, "Expected False for ratio below min (0.549)"
 
     def test_just_above_max_boundary(self):
         """
@@ -198,4 +197,4 @@ class TestAspectRatioFilterCorrectness:
         # ratio = 0.801 > 0.80
         bbox = [0, 0, 80.1, 100.0]
         result = SWUCardDetector.passes_aspect_ratio_filter(bbox)
-        assert result is False, f"Expected False for ratio above max (0.801)"
+        assert result is False, "Expected False for ratio above max (0.801)"

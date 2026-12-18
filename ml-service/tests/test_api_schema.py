@@ -29,8 +29,9 @@ for mod_name in _modules_to_mock:
         _mocked[mod_name] = MagicMock()
         sys.modules[mod_name] = _mocked[mod_name]
 
-import api_swu
 from fastapi.testclient import TestClient
+
+import api_swu
 
 
 def _create_test_image_bytes():

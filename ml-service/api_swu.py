@@ -6,7 +6,6 @@ Models are module globals so tests can patch them (api_swu.classifier, ...).
 
 import logging
 import time
-from typing import Optional
 
 import cv2
 import numpy as np
@@ -60,9 +59,9 @@ async def unhandled_exception_handler(request: Request, exc: Exception):
 
 
 # Populated at startup
-detector: Optional[SWUCardDetector] = None
-classifier: Optional[SWUCardClassifier] = None
-embedding_store: Optional[EmbeddingStore] = None
+detector: SWUCardDetector | None = None
+classifier: SWUCardClassifier | None = None
+embedding_store: EmbeddingStore | None = None
 segmenter = None  # card_segmenter.CardSegmenter
 
 

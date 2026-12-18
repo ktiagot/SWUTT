@@ -13,7 +13,6 @@ downloading weights or requiring GPU access.
 **Validates: Requirements 4.1, 5.1, 6.1, 6.2, 6.3, 6.4**
 """
 
-import io
 import json
 import sys
 from pathlib import Path
@@ -42,9 +41,9 @@ for mod_name in _modules_to_mock:
         sys.modules[mod_name] = _mocked[mod_name]
 
 # Now import the application modules safely
-import api_swu
 from fastapi.testclient import TestClient
 
+import api_swu
 
 # ---------------------------------------------------------------------------
 # Test Helpers

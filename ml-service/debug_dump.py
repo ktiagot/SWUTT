@@ -13,7 +13,6 @@ import json
 import logging
 from datetime import datetime
 from pathlib import Path
-from typing import Optional
 
 import cv2
 import numpy as np
@@ -21,7 +20,7 @@ import numpy as np
 logger = logging.getLogger(__name__)
 
 
-def dump_click(out_dir: str, image: np.ndarray, x: int, y: int, trace: list, best, processing_time_ms: float) -> Optional[Path]:
+def dump_click(out_dir: str, image: np.ndarray, x: int, y: int, trace: list, best, processing_time_ms: float) -> Path | None:
     """Write the dump; returns its folder (None on failure, never raises)."""
     try:
         out = Path(out_dir) / datetime.now().strftime("%Y%m%d-%H%M%S-%f")

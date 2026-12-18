@@ -58,7 +58,7 @@ def main(argv=None) -> int:
     import torch
     from PIL import Image
 
-    with open(CARD_INDEX_PATH, "r", encoding="utf-8") as f:
+    with open(CARD_INDEX_PATH, encoding="utf-8") as f:
         card_ids = json.load(f)
 
     model, _, preprocess = open_clip.create_model_and_transforms(

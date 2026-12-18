@@ -5,17 +5,13 @@ Uses Hypothesis to verify correctness properties from the design document.
 # Feature: clip-embeddings-migration, Property 9: classify_among Ordering
 """
 
-import sys
-from unittest.mock import MagicMock, patch
 
 import numpy as np
-import pytest
-import torch
-from hypothesis import given, settings, assume, strategies as st
-from PIL import Image
-
 import open_clip
-
+import pytest
+from hypothesis import given, settings
+from hypothesis import strategies as st
+from PIL import Image
 
 # --- Fixtures: Get CLIP preprocess transforms (lightweight, no model loading) ---
 

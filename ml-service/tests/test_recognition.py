@@ -4,7 +4,7 @@ from unittest.mock import MagicMock
 
 import numpy as np
 
-from recognition import CardRecognizer, NO_DETECTION, build_classify_response, click_inside_quad
+from recognition import NO_DETECTION, CardRecognizer, build_classify_response, click_inside_quad
 
 FRAME = np.zeros((1080, 1920, 3), np.uint8)
 QUAD = [[860, 380], [940, 380], [940, 492], [860, 492]]

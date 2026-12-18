@@ -8,7 +8,6 @@ extractor and cosine similarity against pre-computed embeddings identifies cards
 
 import json
 import logging
-from typing import Dict, List, Optional
 
 import numpy as np
 import open_clip
@@ -16,17 +15,17 @@ import torch
 from PIL import Image
 
 from swu_config import (
-    CATALOG_PATH,
-    CLASSIFY_ROTATIONS,
-    LOWRES_EMBEDDINGS_PATH,
-    USE_LOWRES_INDEX,
     ART_EMBEDDINGS_PATH,
     ART_WEIGHT,
-    VERIFY_CANDIDATES,
+    CATALOG_PATH,
+    CLASSIFY_ROTATIONS,
     CLIP_MODEL_NAME,
     CLIP_PRETRAINED,
     CONFIDENCE_THRESHOLD,
     EMBEDDING_DIM,
+    LOWRES_EMBEDDINGS_PATH,
+    USE_LOWRES_INDEX,
+    VERIFY_CANDIDATES,
 )
 
 logger = logging.getLogger(__name__)
@@ -48,8 +47,8 @@ class EmbeddingStore:
             embeddings_path: Path to the .npy file containing the embedding matrix.
             card_index_path: Path to the JSON file mapping row indices to card IDs.
         """
-        self.embeddings: Optional[np.ndarray] = None
-        self.card_ids: List[str] = []
+        self.embeddings: np.ndarray | None = None
+        self.card_ids: list[str] = []
         self._load(embeddings_path, card_index_path)
 
     def _load(self, embeddings_path: str, card_index_path: str) -> None:
@@ -83,7 +82,7 @@ class EmbeddingStore:
             return
 
         try:
-            with open(card_index_path, "r") as f:
+            with open(card_index_path) as f:
                 self.card_ids = json.load(f)
         except FileNotFoundError:
             logger.error(
@@ -135,7 +134,7 @@ class EmbeddingStore:
             self.embeddings = None
             self.card_ids = []
 
-    def load_companion(self, path: Optional[str]) -> Optional[np.ndarray]:
+    def load_companion(self, path: str | None) -> np.ndarray | None:
         """Load an optional companion matrix row-aligned with this store.
 
         Returns None (and logs) if missing or not aligned; the store keeps working.
@@ -190,12 +189,12 @@ class CardCatalog:
     Missing or unreadable catalog -> empty catalog (ids are returned without metadata).
     """
 
-    def __init__(self, path: Optional[str] = None):
-        self.cards: Dict[str, dict] = {}
+    def __init__(self, path: str | None = None):
+        self.cards: dict[str, dict] = {}
         if not path:
             return
         try:
-            with open(path, "r", encoding="utf-8") as f:
+            with open(path, encoding="utf-8") as f:
                 data = json.load(f)
             if isinstance(data, dict):
                 self.cards = data
@@ -220,7 +219,7 @@ class SWUCardClassifier:
         self,
         embedding_store: EmbeddingStore,
         device: str = "cpu",
-        catalog: Optional[CardCatalog] = None,
+        catalog: CardCatalog | None = None,
     ):
         """
         Initialize classifier with CLIP model and embedding store.
@@ -370,7 +369,7 @@ class SWUCardClassifier:
 
         return embedding
 
-    def embed_batch(self, images: List[np.ndarray], bgr: bool = True) -> np.ndarray:
+    def embed_batch(self, images: list[np.ndarray], bgr: bool = True) -> np.ndarray:
         """Embed several crops in a single CLIP forward pass.
 
         Equivalent to stacking compute_embedding() for each image, but much
@@ -398,7 +397,7 @@ class SWUCardClassifier:
         out[rows] = feats
         return out
 
-    def _embed_views(self, views: List[np.ndarray]) -> np.ndarray:
+    def _embed_views(self, views: list[np.ndarray]) -> np.ndarray:
         # Tests (and callers) may patch compute_embedding on the instance; honour
         # that so behaviour stays observable. Otherwise use the batched path.
         if "compute_embedding" in self.__dict__ or len(views) == 1:
@@ -452,7 +451,7 @@ class SWUCardClassifier:
         return new_order, {win: ranked[0][1]}
 
     @staticmethod
-    def _rotations(image: np.ndarray) -> List[np.ndarray]:
+    def _rotations(image: np.ndarray) -> list[np.ndarray]:
         """The crop at 0/90/180/270 degrees.
 
         Cards on a table can face any direction (opponent's side, exhausted
@@ -465,8 +464,8 @@ class SWUCardClassifier:
         self,
         image: np.ndarray,
         top_n: int = 5,
-        rotations: Optional[bool] = None,
-    ) -> List[Dict]:
+        rotations: bool | None = None,
+    ) -> list[dict]:
         """
         Identify a card crop by its artwork against the embedding store.
 
@@ -515,7 +514,7 @@ class SWUCardClassifier:
         if getattr(self, "verifier", None) is not None and isinstance(image, np.ndarray):
             order, verified = self._verify(image, similarities, order)
 
-        results: List[Dict] = []
+        results: list[dict] = []
         seen = set()
         for idx in order:
             card_id = self.store.card_ids[idx]

@@ -9,11 +9,9 @@ the value SHALL equal the specified default. When the environment variable is se
 valid value, the configuration SHALL use that value.
 """
 
-import importlib
 import os
 import sys
 
-import pytest
 from hypothesis import given, settings
 from hypothesis import strategies as st
 
@@ -147,7 +145,7 @@ class TestConfigurationDefaults:
         try:
             os.environ["EMBEDDINGS_PATH"] = value
             config = reload_swu_config()
-            assert config.EMBEDDINGS_PATH == value
+            assert value == config.EMBEDDINGS_PATH
         finally:
             _restore_env("EMBEDDINGS_PATH", prev)
 
@@ -164,7 +162,7 @@ class TestConfigurationDefaults:
         try:
             os.environ["CARD_INDEX_PATH"] = value
             config = reload_swu_config()
-            assert config.CARD_INDEX_PATH == value
+            assert value == config.CARD_INDEX_PATH
         finally:
             _restore_env("CARD_INDEX_PATH", prev)
 
@@ -181,7 +179,7 @@ class TestConfigurationDefaults:
         try:
             os.environ["MAX_CARDS_PER_FRAME"] = str(value)
             config = reload_swu_config()
-            assert config.MAX_CARDS_PER_FRAME == value
+            assert value == config.MAX_CARDS_PER_FRAME
         finally:
             _restore_env("MAX_CARDS_PER_FRAME", prev)
 
@@ -198,7 +196,7 @@ class TestConfigurationDefaults:
         try:
             os.environ["TOP_N_MATCHES"] = str(value)
             config = reload_swu_config()
-            assert config.TOP_N_MATCHES == value
+            assert value == config.TOP_N_MATCHES
         finally:
             _restore_env("TOP_N_MATCHES", prev)
 
@@ -215,6 +213,6 @@ class TestConfigurationDefaults:
         try:
             os.environ["SWUAPI_BASE_URL"] = value
             config = reload_swu_config()
-            assert config.SWUAPI_BASE_URL == value
+            assert value == config.SWUAPI_BASE_URL
         finally:
             _restore_env("SWUAPI_BASE_URL", prev)

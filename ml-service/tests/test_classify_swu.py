@@ -9,19 +9,16 @@ For any embedding vector stored in the embedding matrix, its L2 norm SHALL equal
 """
 
 import json
-import sys
 import tempfile
 from pathlib import Path
 from unittest.mock import MagicMock, patch
 
 import numpy as np
-import pytest
-from hypothesis import given, settings, assume
+from hypothesis import assume, given, settings
 from hypothesis import strategies as st
 from hypothesis.extra.numpy import arrays
 
 from classify_swu import EmbeddingStore, SWUCardClassifier
-
 
 # --- Configuration ---
 # CLIP ViT-B-32 default dimension
@@ -216,9 +213,8 @@ def _create_classifier_with_mock(dim: int = CLIP_DIM):
         return torch.randn(3, 224, 224)
 
     with patch.object(SWUCardClassifier, '_load_clip_model',
-                      return_value=(mock_model, mock_preprocess)):
-        with patch('classify_swu.EMBEDDING_DIM', dim):
-            classifier = SWUCardClassifier(embedding_store=store, device="cpu")
+                      return_value=(mock_model, mock_preprocess)), patch('classify_swu.EMBEDDING_DIM', dim):
+        classifier = SWUCardClassifier(embedding_store=store, device="cpu")
 
     return classifier
 
@@ -353,9 +349,8 @@ def _create_classifier_for_top_n(n_cards: int, dim: int = CLIP_DIM):
         return torch.randn(3, 224, 224)
 
     with patch.object(SWUCardClassifier, '_load_clip_model',
-                      return_value=(mock_model, mock_preprocess)):
-        with patch('classify_swu.EMBEDDING_DIM', dim):
-            classifier = SWUCardClassifier(embedding_store=store, device="cpu")
+                      return_value=(mock_model, mock_preprocess)), patch('classify_swu.EMBEDDING_DIM', dim):
+        classifier = SWUCardClassifier(embedding_store=store, device="cpu")
 
     # Mock compute_embedding to return a random unit-normalized vector
     query_embedding = _make_unit_normalized_vector(dim)
@@ -616,10 +611,7 @@ def _create_deterministic_classifier(dim: int = CLIP_DIM):
 
     def deterministic_encode_image(tensor):
         """Simulate CLIP encode_image deterministically using input hash as seed."""
-        if hasattr(tensor, 'numpy'):
-            data = tensor.numpy()
-        else:
-            data = np.zeros((1, 3, 224, 224), dtype=np.float32)
+        data = tensor.numpy() if hasattr(tensor, 'numpy') else np.zeros((1, 3, 224, 224), dtype=np.float32)
         data_bytes = data.tobytes()
         seed = int(hashlib.md5(data_bytes).hexdigest()[:8], 16)
         rng = np.random.RandomState(seed)
@@ -637,9 +629,8 @@ def _create_deterministic_classifier(dim: int = CLIP_DIM):
         return torch.from_numpy(rng.randn(3, 224, 224).astype(np.float32))
 
     with patch.object(SWUCardClassifier, '_load_clip_model',
-                      return_value=(mock_model, deterministic_preprocess)):
-        with patch('classify_swu.EMBEDDING_DIM', dim):
-            classifier = SWUCardClassifier(embedding_store=store, device="cpu")
+                      return_value=(mock_model, deterministic_preprocess)), patch('classify_swu.EMBEDDING_DIM', dim):
+        classifier = SWUCardClassifier(embedding_store=store, device="cpu")
 
     return classifier
 
@@ -766,9 +757,8 @@ class TestThresholdFlaggingCorrectness:
             return torch.randn(3, 224, 224)
 
         with patch.object(SWUCardClassifier, '_load_clip_model',
-                          return_value=(mock_model, mock_preprocess)):
-            with patch('classify_swu.EMBEDDING_DIM', CLIP_DIM):
-                classifier = SWUCardClassifier(embedding_store=store, device="cpu")
+                          return_value=(mock_model, mock_preprocess)), patch('classify_swu.EMBEDDING_DIM', CLIP_DIM):
+            classifier = SWUCardClassifier(embedding_store=store, device="cpu")
 
         with patch.object(classifier, 'compute_embedding', return_value=query_unit):
             image = np.random.randint(0, 256, size=(image_height, image_width, 3), dtype=np.uint8)
@@ -821,9 +811,8 @@ class TestThresholdFlaggingCorrectness:
             return torch.randn(3, 224, 224)
 
         with patch.object(SWUCardClassifier, '_load_clip_model',
-                          return_value=(mock_model, mock_preprocess)):
-            with patch('classify_swu.EMBEDDING_DIM', CLIP_DIM):
-                classifier = SWUCardClassifier(embedding_store=store, device="cpu")
+                          return_value=(mock_model, mock_preprocess)), patch('classify_swu.EMBEDDING_DIM', CLIP_DIM):
+            classifier = SWUCardClassifier(embedding_store=store, device="cpu")
 
         with patch.object(classifier, 'compute_embedding', return_value=query_unit):
             image = np.random.randint(0, 256, size=(64, 64, 3), dtype=np.uint8)

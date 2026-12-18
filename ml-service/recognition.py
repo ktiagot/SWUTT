@@ -17,8 +17,9 @@ Dependencies are passed in explicitly, so this module has no global state.
 from __future__ import annotations
 
 import logging
+from collections.abc import Callable, Sequence
 from dataclasses import dataclass, field
-from typing import Any, Callable, Dict, List, Optional, Sequence, Tuple
+from typing import Any
 
 import cv2
 import numpy as np
@@ -27,9 +28,9 @@ from preprocess import normalize_card_crop, warp_detected_quad
 
 logger = logging.getLogger(__name__)
 
-Detection = Dict[str, Any]
-Match = Dict[str, Any]
-Crop = Tuple[np.ndarray, Detection]
+Detection = dict[str, Any]
+Match = dict[str, Any]
+Crop = tuple[np.ndarray, Detection]
 
 # A perspective-corrected outline is a much cleaner crop than a blind window,
 # so it wins unless a window matches clearly better.
@@ -47,7 +48,7 @@ def click_inside(bbox: Sequence[float], x: float, y: float) -> bool:
     return x1 <= x <= x2 and y1 <= y <= y2
 
 
-def click_inside_quad(quad: Optional[Sequence[Sequence[float]]], x: float, y: float, margin_px: float = 4.0) -> bool:
+def click_inside_quad(quad: Sequence[Sequence[float]] | None, x: float, y: float, margin_px: float = 4.0) -> bool:
     """True when there is no outline, or the click lies inside it.
 
     A tilted neighbour's bounding box can cover a click that misses the card;
@@ -59,7 +60,7 @@ def click_inside_quad(quad: Optional[Sequence[Sequence[float]]], x: float, y: fl
     return cv2.pointPolygonTest(poly, (float(x), float(y)), True) >= -margin_px
 
 
-def _as_detections(found: Any) -> List[Detection]:
+def _as_detections(found: Any) -> list[Detection]:
     return [d for d in (found if isinstance(found, list) else []) if isinstance(d, dict) and "bbox" in d]
 
 
@@ -78,15 +79,15 @@ class CardRecognizer:
     top_n: int = 5
     multi_scale_ratios: Sequence[float] = field(default_factory=lambda: (0.12, 0.18, 0.25, 0.35, 0.5, 0.7))
 
-    def _outlines_at(self, image: np.ndarray, x: int, y: int) -> Tuple[List[Detection], bool]:
+    def _outlines_at(self, image: np.ndarray, x: int, y: int) -> tuple[list[Detection], bool]:
         """Card outlines around the click, and whether the segmenter found one."""
-        finders: List[Tuple[str, Callable[[], Any]]] = []
+        finders: list[tuple[str, Callable[[], Any]]] = []
         if self.segmenter is not None:
             finders.append(("segmenter", lambda: self.segmenter.find_cards_at(image, x, y)))
         if self.detector is not None:
             finders.append(("contour", lambda: self.detector.find_card_at(image, x, y)))
 
-        outlines: List[Detection] = []
+        outlines: list[Detection] = []
         for name, finder in finders:
             try:
                 found = _as_detections(finder())
@@ -101,7 +102,7 @@ class CardRecognizer:
                 return outlines, True
         return outlines, False
 
-    def candidate_crops(self, image: np.ndarray, detections: Sequence[Detection], x: int, y: int) -> List[Crop]:
+    def candidate_crops(self, image: np.ndarray, detections: Sequence[Detection], x: int, y: int) -> list[Crop]:
         """Possible crops of the clicked card, most specific first.
 
         detections: whole-frame card detections (e.g. detector.detect(image)).
@@ -113,7 +114,7 @@ class CardRecognizer:
             d for d in outlines + _as_detections(list(detections or []))
             if click_inside(d["bbox"], x, y) and click_inside_quad(d.get("quad"), x, y)
         ]
-        candidates: List[Crop] = []
+        candidates: list[Crop] = []
         for det in containing[:MAX_OUTLINES]:
             if det.get("quad"):
                 crop = warp_detected_quad(image, det["quad"])
@@ -158,8 +159,8 @@ class CardRecognizer:
         x: int,
         y: int,
         detections: Sequence[Detection] = (),
-        trace: Optional[list] = None,
-    ) -> Optional[Tuple[List[Match], Detection]]:
+        trace: list | None = None,
+    ) -> tuple[list[Match], Detection] | None:
         """(matches, detection) of the best crop, or None when nothing matched.
 
         When ``trace`` is a list, every (crop, detection, matches) tried is appended.
@@ -181,7 +182,7 @@ class CardRecognizer:
         return best
 
 
-def build_classify_response(matches: List[Match], detection: Detection, processing_time_ms: float = 0.0) -> dict:
+def build_classify_response(matches: list[Match], detection: Detection, processing_time_ms: float = 0.0) -> dict:
     """/classify response. ``detected_card_id`` is None when nothing was recognised."""
     bbox = detection["bbox"]
     response = {

@@ -14,9 +14,9 @@ import logging
 import os
 import threading
 from collections import OrderedDict
+from collections.abc import Callable
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
-from typing import Callable, List, Optional, Tuple
 
 import cv2
 import numpy as np
@@ -40,7 +40,7 @@ class CardVerifier:
         self._path = image_path
         cv2.SIFT_create(nfeatures=N_FEATURES)  # fail early if SIFT is unavailable
         self._local = threading.local()  # one SIFT/CLAHE/matcher per thread
-        self._cache: "OrderedDict[str, tuple]" = OrderedDict()
+        self._cache: OrderedDict[str, tuple] = OrderedDict()
         self._cache_size = cache_size
         self._lock = threading.Lock()
         workers = max(1, min(BATCH, (os.cpu_count() or 2) - 1))
@@ -91,7 +91,7 @@ class CardVerifier:
         _, mask = cv2.findHomography(src, dst, cv2.RANSAC, RANSAC_PX)
         return int(mask.sum()) if mask is not None else 0
 
-    def verify(self, crop: np.ndarray, card_ids: List[str]) -> List[Tuple[str, int]]:
+    def verify(self, crop: np.ndarray, card_ids: list[str]) -> list[tuple[str, int]]:
         """Inliers per candidate, in the given order. Stops after a clear match.
 
         Candidates are checked in parallel batches (OpenCV releases the GIL),
@@ -107,14 +107,14 @@ class CardVerifier:
                 scores = [self.inliers(query, cid) for cid in batch]
             else:
                 scores = list(self._pool.map(lambda cid: self.inliers(query, cid), batch))
-            for cid, n in zip(batch, scores):
+            for cid, n in zip(batch, scores, strict=True):
                 out.append((cid, n))
                 if n >= ACCEPT_INLIERS:
                     return out
         return out
 
 
-def load_verifier(images_dir) -> Optional[CardVerifier]:
+def load_verifier(images_dir) -> CardVerifier | None:
     try:
         return CardVerifier(lambda cid: Path(images_dir) / f"{cid}.jpg")
     except Exception as e:  # pragma: no cover - cv2 without SIFT

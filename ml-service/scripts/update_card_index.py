@@ -22,8 +22,8 @@ import json
 import logging
 import shutil
 import sys
+from collections.abc import Callable, Sequence
 from pathlib import Path
-from typing import Callable, List, Optional, Sequence, Tuple
 
 import numpy as np
 
@@ -53,7 +53,7 @@ def load_existing_index(embeddings_path: str, card_index_path: str, expected_dim
     """Load the current index, or return (None, []) if missing/incompatible."""
     try:
         embeddings = np.load(embeddings_path)
-        with open(card_index_path, "r", encoding="utf-8") as f:
+        with open(card_index_path, encoding="utf-8") as f:
             card_ids = json.load(f)
     except (FileNotFoundError, ValueError, OSError):
         return None, []
@@ -75,7 +75,7 @@ def load_existing_index(embeddings_path: str, card_index_path: str, expected_dim
     return embeddings.astype(np.float32, copy=False), list(card_ids)
 
 
-def list_image_paths(images_dir: Path) -> List[Path]:
+def list_image_paths(images_dir: Path) -> list[Path]:
     """Sorted image files in the directory (stem == card id)."""
     if not images_dir.exists():
         return []
@@ -84,7 +84,7 @@ def list_image_paths(images_dir: Path) -> List[Path]:
     )
 
 
-def find_new_images(image_paths: Sequence[Path], indexed_ids: Sequence[str]) -> List[Path]:
+def find_new_images(image_paths: Sequence[Path], indexed_ids: Sequence[str]) -> list[Path]:
     """Images whose card id is not in the index yet."""
     known = set(indexed_ids)
     return [p for p in image_paths if p.stem not in known]
@@ -96,8 +96,8 @@ def embed_images(
     preprocess: Callable,
     device: str = "cpu",
     batch_size: int = 32,
-    transform: Optional[Callable] = None,
-) -> Tuple[np.ndarray, List[str]]:
+    transform: Callable | None = None,
+) -> tuple[np.ndarray, list[str]]:
     """Embed images with a CLIP-like model. Unreadable images are skipped.
 
     `transform` (optional) maps a PIL RGB image to another PIL image before
@@ -109,8 +109,8 @@ def embed_images(
     import torch
     from PIL import Image
 
-    vectors: List[np.ndarray] = []
-    ids: List[str] = []
+    vectors: list[np.ndarray] = []
+    ids: list[str] = []
 
     for start in range(0, len(paths), batch_size):
         batch_paths = paths[start:start + batch_size]
@@ -147,7 +147,7 @@ def merge_index(
     old_ids: Sequence[str],
     new_embeddings: np.ndarray,
     new_ids: Sequence[str],
-) -> Tuple[np.ndarray, List[str]]:
+) -> tuple[np.ndarray, list[str]]:
     """Append new rows to the index, validating consistency."""
     if len(new_ids) != new_embeddings.shape[0]:
         raise ValueError("new embeddings and ids have different lengths")
@@ -189,7 +189,7 @@ def _card_id(card: dict):
 BACK_SUFFIX = "_back"
 
 
-def with_back_sides(cards: Sequence[dict]) -> List[dict]:
+def with_back_sides(cards: Sequence[dict]) -> list[dict]:
     """Add one pseudo-card per double-sided card for its back image.
 
     Leaders are double-sided: the landscape front and the portrait "Leader

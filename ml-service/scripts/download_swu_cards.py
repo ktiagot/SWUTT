@@ -17,7 +17,6 @@ import sys
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Dict, List
 
 import numpy as np
 import requests
@@ -40,7 +39,7 @@ class DownloadSummary:
     failed: int
 
 
-def fetch_card_list(base_url: str) -> List[Dict]:
+def fetch_card_list(base_url: str) -> list[dict]:
     """Fetch all cards from swuapi.com GET /cards with pagination.
 
     Args:
@@ -106,7 +105,7 @@ def _download_one(card_id: str, url: str, image_path: Path) -> bool:
 
 
 def download_card_images(
-    cards: List[Dict],
+    cards: list[dict],
     output_dir: Path,
     skip_existing: bool = True,
     max_workers: int = 8,
@@ -184,7 +183,7 @@ def download_card_images(
 
 def save_embedding_store(
     embeddings: np.ndarray,
-    card_ids: List[str],
+    card_ids: list[str],
     embeddings_path: str,
     card_index_path: str,
 ) -> None:
