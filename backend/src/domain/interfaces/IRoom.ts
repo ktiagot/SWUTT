@@ -1,5 +1,4 @@
 import { Player } from "../users/player";
-import { IGameEvent } from "./IGame";
 
 export interface IRoomEvent {
     callingPlayer?:Player;

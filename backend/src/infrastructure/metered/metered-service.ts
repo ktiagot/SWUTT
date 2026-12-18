@@ -1,4 +1,5 @@
 import axios from 'axios';
+import { logger } from '../logger';
 
 const backupIceServers = [
   { urls: 'stun:stun.l.google.com:19302' },
@@ -43,7 +44,7 @@ export const getIceServerList = async (): Promise<any[]> => {
       return backupIceServers.concat(serverResponse.data);
     }
   } catch (error) {
-    console.error("Error getting metered ICE servers: ", error);
+    logger.error("Error getting metered ICE servers: ", error);
   }
 
   return backupIceServers;

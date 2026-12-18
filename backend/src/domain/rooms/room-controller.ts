@@ -31,7 +31,7 @@ export const createRoom = async(params:ICreateRoomParams):Promise<IRoomCreationR
         throw({error: "Password too long, must be < 100 chars"});
     }
 
-    let newRoom = await RoomManager.getOrCreateRoom(params);
+    const newRoom = await RoomManager.getOrCreateRoom(params);
     //save room in redis
     await newRoom.saveAndClose(params.scheduledRoom);
 

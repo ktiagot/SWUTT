@@ -13,6 +13,8 @@ import roomRouter from './presentation/router/room-router';
 import "./infrastructure/mongo/mongo";
 import { getClientIp } from "./presentation/socket/socket-service";
 import { IRoomHistoryEvent, RoomEvent } from "./domain/interfaces/IRoom";
+import { logger } from './infrastructure/logger';
+import path from 'path';
 const swaggerJSDoc = require('swagger-jsdoc');
 
 const options = {
@@ -24,7 +26,8 @@ const options = {
       description: 'Rooms, signalling and SWU card data for Cantina SWU',
     },
   },
-  apis: ['src/presentation/router/router.ts'], // Path to the API routes
+  // JSDoc @swagger blocks of the routers (works from src/ with ts-node and from dist/)
+  apis: [path.join(__dirname, 'presentation/router/*.{ts,js}')],
 };
 
 const swaggerSpec = swaggerJSDoc(options);
@@ -48,7 +51,7 @@ const io = new Server(server, {
 const PORT = process.env.PORT || 3001;
 
 
-//app.use('/swagger', swaggerUi.serve, swaggerUi.setup(swaggerSpec));
+app.use('/docs', swaggerUi.serve, swaggerUi.setup(swaggerSpec));
 app.use(express.json());
 app.use(cors());
 
@@ -59,15 +62,15 @@ app.use('/users',userRouter);
 app.use('/rooms',roomRouter);
 
 io.on('connection', (socket:any) => {
-  console.log('A user connected:', socket.id);
+  logger.info('A user connected:', socket.id);
 
   const userIp:string = getClientIp(socket);
 
   socket.on('joinRoom', async ({playerId, roomId, roomName, password, gameType, playerName, userType, maxPlayers, reactionsEnabled, isSharingImages, isPublic, joinerJwtToken, allowSpectators }:any, callback:any) => {
     try{
-      console.log("Join Room: " + " " + playerName + " - " + roomName + " - " + roomId + " - " + playerId)
+      logger.info("Join Room: " + " " + playerName + " - " + roomName + " - " + roomId + " - " + playerId)
 
-      let currentRoom:Room = await RoomManager.getOrCreateRoom({roomName, roomId, password, gameType, maxPlayers, reactionsEnabled: reactionsEnabled, public: isPublic, creatorJwtToken: joinerJwtToken, allowSpectators });
+      const currentRoom:Room = await RoomManager.getOrCreateRoom({roomName, roomId, password, gameType, maxPlayers, reactionsEnabled: reactionsEnabled, public: isPublic, creatorJwtToken: joinerJwtToken, allowSpectators });
       let newUser:User = null;
   
       if (userType == UserType.Player && !currentRoom.canAddPlayer(playerId,socket.id)) {
@@ -86,8 +89,6 @@ io.on('connection', (socket:any) => {
               name: newUser.name
             }
           }));
-        }catch(error){
-          throw error;
         }finally{
           await currentRoom.saveAndClose();
         }
@@ -96,13 +97,11 @@ io.on('connection', (socket:any) => {
         try{
           newUser = await currentRoom.addSpectator(playerId, playerName, socket.id, password)
           currentRoom.spectatorSockets.push(socket.id);
-        }catch(error){
-          throw error;
         }finally{
           await currentRoom.saveAndClose();
         }
       }else{
-        console.error("Idk whats happening here: ", roomName, playerName, userType);
+        logger.error("Idk whats happening here: ", roomName, playerName, userType);
         socket.emit('error');
         return;
       }
@@ -116,8 +115,8 @@ io.on('connection', (socket:any) => {
       }); 
   
       socket.on('message', async(message:IMessage) => {
-        let room:Room = await RoomManager.getRoom(currentRoom.id);
-        let newMessage = room.addMessage(socket.id, message.text)
+        const room:Room = await RoomManager.getRoom(currentRoom.id);
+        const newMessage = room.addMessage(socket.id, message.text)
         if(newMessage){
           await room.saveAndClose();
           io.in(currentRoom.id).emit('message', newMessage);
@@ -126,7 +125,7 @@ io.on('connection', (socket:any) => {
   
       //primary game events
       socket.on('gameEvent', async(event:IGameEvent) => {
-        let room:Room = await RoomManager.getRoom(currentRoom.id);
+        const room:Room = await RoomManager.getRoom(currentRoom.id);
         try{
           event.response = room.gameEvent(socket.id, event)
           //if this event results in messages, add them
@@ -150,7 +149,7 @@ io.on('connection', (socket:any) => {
           io.in(currentRoom.id).emit('gameEvent', event);
         }
         catch(error){
-          console.log(error)
+          logger.info(error)
           await room.close();
           socket.emit('errorResponse', {type: error.type, message: error.message, severity: error.severity});
         }
@@ -158,7 +157,7 @@ io.on('connection', (socket:any) => {
 
       //private game events such as personal settings
       socket.on('privateGameEvent', async(event: IGameEvent, callback:any) => {
-        let room:Room = await RoomManager.getRoom(currentRoom.id);
+        const room:Room = await RoomManager.getRoom(currentRoom.id);
         try{
           event.isPrivate = true;
           event.response = room.gameEvent(socket.id, event)
@@ -166,22 +165,22 @@ io.on('connection', (socket:any) => {
           callback(event);
         }
         catch(error){
-          console.log(error)
+          logger.info(error)
           await room.close();
           socket.emit('errorResponse', {type: error.type, message: error.message, severity: error.severity});
         }
       });
   
       socket.on('disconnect', async() => {
-        console.log('A user disconnected:', socket.id);
-        let room:Room = await RoomManager.getRoom(currentRoom.id);
+        logger.info('A user disconnected:', socket.id);
+        const room:Room = await RoomManager.getRoom(currentRoom.id);
         if(!room){return;}
   
-        let history:IRoomHistoryEvent = room.userDisconnected(socket.id, null);
+        const history:IRoomHistoryEvent = room.userDisconnected(socket.id, null);
         socket.to(currentRoom.id).emit('peerDisconnected', { socketId: socket.id });
         //auto delete the room if its not a bot created room 
         if (room.playerSockets.length === 0 && !room.scheduledRoom) {
-          console.log("deleting room")
+          logger.info("deleting room")
           await RoomManager.deleteRoom(room);
         }else{
           io.in(currentRoom.id).emit('historyEvent',history);
@@ -191,7 +190,7 @@ io.on('connection', (socket:any) => {
   
       callback(newUser,currentRoom);
     }catch(error){
-      console.log(error);
+      logger.info(error);
       callback(null,null,{type: error.type, message: error.message, severity: error.severity})
     }
     
@@ -199,5 +198,5 @@ io.on('connection', (socket:any) => {
 });
 
 server.listen(PORT, () => {
-  console.log(`Server is running on port ${PORT}`);
+  logger.info(`Server is running on port ${PORT}`);
 });

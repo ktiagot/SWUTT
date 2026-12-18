@@ -126,7 +126,7 @@ describe('Property 10: Player Disconnect Notification', () => {
           const initialPlayerCount = room.players.length;
 
           // Simulate disconnect without playerId (spectator or temporary disconnect)
-          const historyEvent: IRoomHistoryEvent | undefined = room.userDisconnected(
+          room.userDisconnected(
             disconnectingPlayer.socketId,
             null
           );
@@ -165,7 +165,7 @@ describe('Property 10: Player Disconnect Notification', () => {
           const initialSpectatorCount = room.spectatorSockets.length;
 
           // Simulate spectator disconnect
-          const historyEvent: IRoomHistoryEvent | undefined = room.userDisconnected(
+          room.userDisconnected(
             disconnectingSocket,
             null
           );

@@ -1,5 +1,4 @@
 import { IAPIError } from "../../../presentation/router/interfaces/IAPIError";
-import { IUser } from "../../../domain/interfaces/IPlayer";
 import { IMongoUser } from "../models/user-model";
 import { IProfileSettings, ITrimmedUser, IUpdateUserPayload } from "../../../presentation/router/interfaces/IUser";
 import { apiError } from "../../../presentation/router/services/router-error-service";

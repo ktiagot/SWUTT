@@ -2,6 +2,7 @@ import { Player } from "../../domain/users/player";
 import { Room } from "../../domain/rooms/room";
 import MongoRoom, { IMongoRoom } from "../../infrastructure/mongo/models/room-model";
 import mongoose from "mongoose";
+import { logger } from '../logger';
 
 const trackingActive = process.env.MONGODB_URI ? true : false;
 
@@ -10,7 +11,7 @@ export const addRoom = async (room: Room): Promise<IMongoRoom> => {
   try {
     return await addRoomMongo(mapTableStreamRoomToMongoRoom(room));
   } catch (error) {
-    console.error("Error adding mongo room: ", error);
+    logger.error("Error adding mongo room: ", error);
   }
 }
 
@@ -27,7 +28,7 @@ export const updateRoom = async (room: Room): Promise<IMongoRoom | null> => {
   try {
     return await updateRoomMongo(room.id, mapTableStreamRoomToMongoRoom(room));
   } catch (error) {
-    console.error("Error updating mongo room: ", error);
+    logger.error("Error updating mongo room: ", error);
   }
 }
 
@@ -47,7 +48,7 @@ export const deleteRoom = async (room: Room): Promise<IMongoRoom | null> => {
       { new: true }
     );
   } catch (error) {
-    console.error("Error deleting mongo room: ", error);
+    logger.error("Error deleting mongo room: ", error);
   }
 }
 
@@ -79,7 +80,7 @@ export const totalRoomCount = async (startDate: Date, endDate: Date): Promise<nu
 }
 
 const mapTableStreamRoomToMongoRoom = (room: Room): Partial<IMongoRoom> => {
-  let mappedRoom: Partial<IMongoRoom> = {
+  const mappedRoom: Partial<IMongoRoom> = {
     name: room.name,
     playerIds: room.players.map((player: Player) => player.id),
     players: room.players.map((player: Player) => {

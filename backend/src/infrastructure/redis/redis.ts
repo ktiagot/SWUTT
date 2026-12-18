@@ -1,6 +1,7 @@
 import Redis from 'ioredis';
 import Redlock, { ResourceLockedError } from 'redlock';
 import { Room } from '../../domain/rooms/room';
+import { logger } from '../logger';
 
 const redisClient = new Redis({
   host: process.env.REDIS_HOST || 'localhost',
@@ -8,9 +9,9 @@ const redisClient = new Redis({
   password: process.env.REDIS_PASSWORD,
 });
 
-console.log("starting redis!!!!");
+logger.info("starting redis!!!!");
 
-redisClient.on('error', (err) => console.error('Redis Client Error', err));
+redisClient.on('error', (err) => logger.error('Redis Client Error', err));
 
 
 // Create a Redlock instance for distributed locking
@@ -30,7 +31,7 @@ redlock.on("error", (error) => {
   }
 
   // Log all other errors.
-  console.error("Redlock error:", error);
+  logger.error("Redlock error:", error);
 });
 
 // Function to lock a specific game room and return the game state
@@ -42,13 +43,13 @@ export async function lockRoomAndGetState(roomId:string = null): Promise<{ lock:
   try {
     // Acquire the lock
     const lock = await redlock.acquire([lockKey], ttl);
-    //console.log(`Room ${roomName} locked successfully.`);
+    //logger.info(`Room ${roomName} locked successfully.`);
 
     // Fetch the current game state from Redis using the same key
     const room = await redisClient.get(key);
 
     if(!room){
-      console.warn(`No existing room found for roomId=${roomId}`);
+      logger.warn(`No existing room found for roomId=${roomId}`);
     }
 
     // Parse the game state if it exists, or initialize it if not
@@ -58,7 +59,7 @@ export async function lockRoomAndGetState(roomId:string = null): Promise<{ lock:
     return { lock, room };
 
   } catch (error) {
-    console.error(`Failed to acquire lock for room ${roomId}:`, error);
+    logger.error(`Failed to acquire lock for room ${roomId}:`, error);
     throw error;
   }
 }
@@ -72,12 +73,12 @@ export async function getRoomUnsafe(roomId:string = null): Promise<{ room: strin
     const room = await redisClient.get(key);
 
     if(!room){
-      console.warn(`No existing room found for roomId=${roomId}`);
+      logger.warn(`No existing room found for roomId=${roomId}`);
     }
 
     return {  room };
   } catch (error) {
-    console.error(`Failed to get room ${roomId}:`, error);
+    logger.error(`Failed to get room ${roomId}:`, error);
     throw error;
   }
 }
@@ -85,23 +86,23 @@ export async function getRoomUnsafe(roomId:string = null): Promise<{ room: strin
 // Function to save the updated game state to Redis
 export async function saveRoomAndUnlock(room: Room, setScheduledTTL: boolean = false): Promise<void> {
   const key = `game_room:${room.id}`;  // Use the same key for saving the state
-  let lock = room.redisLock;
+  const lock = room.redisLock;
 
   try {
     // Save the game state back to Redis
     
     delete(room.redisLock);
     await redisClient.set(key, JSON.stringify(room),'EX',setScheduledTTL ? room.initialScheduleTTLInSeconds : room.inactivityTimeUntilDestroyedInSeconds);
-    //console.log(`Game state for room ${room.name} updated successfully.`);
+    //logger.info(`Game state for room ${room.name} updated successfully.`);
     //await unlockRoom(lock);
   } catch (error) {
-    console.error(`Failed to update game state for room ${room.id}:`, error);
+    logger.error(`Failed to update game state for room ${room.id}:`, error);
     throw error;
   } finally {
     // Always attempt to unlock, even if saving fails
     if (lock) {
       await unlockRoom(lock).catch((unlockErr) => {
-        console.error(`Failed to unlock room ${room.id}:`, unlockErr);
+        logger.error(`Failed to unlock room ${room.id}:`, unlockErr);
       });
     }
   }
@@ -109,20 +110,20 @@ export async function saveRoomAndUnlock(room: Room, setScheduledTTL: boolean = f
 
 export async function deleteRoomAndUnlock(room: Room): Promise<void> {
   const key = `game_room:${room.id}`;  // Use the same key for saving the state
-  let lock = room.redisLock;
+  const lock = room.redisLock;
   try {
     // Save the game state back to Redis
     await redisClient.del(key);
-    console.log(`Room ${room.id} deleted successfully.`);
+    logger.info(`Room ${room.id} deleted successfully.`);
     // await unlockRoom(lock);
   } catch (error) {
-    console.error(`Failed to delete room ${room.id}:`, error);
+    logger.error(`Failed to delete room ${room.id}:`, error);
     throw error;
   }finally {
     // Always attempt to unlock, even if delete fails
     if (lock) {
       await unlockRoom(lock).catch((unlockErr) => {
-        console.error(`Failed to unlock room on delete ${room.id}:`, unlockErr);
+        logger.error(`Failed to unlock room on delete ${room.id}:`, unlockErr);
       });
     }
   }
@@ -136,9 +137,9 @@ export async function unlockRoom(lock: any): Promise<void> {
   }
   try {
     await lock.release();
-    //console.log('Room unlocked successfully.');
+    //logger.info('Room unlocked successfully.');
   } catch (error) {
-    console.error('Failed to unlock room:', error);
+    logger.error('Failed to unlock room:', error);
     throw error;
   }
 }
@@ -148,7 +149,7 @@ export async function isRoomPasswordProtected(roomId:string):Promise<boolean>{
   const room = await redisClient.get(key);
   if(!room){return false}
 
-  let parsedRoom = JSON.parse(room);
+  const parsedRoom = JSON.parse(room);
   return parsedRoom.password ? true : false;
 }
 
@@ -177,7 +178,7 @@ export async function getAllRooms(params?: { public?: boolean, hasEmptySpots?: b
 
           rooms.push(roomJson);
         } catch (error) {
-          console.error(`Failed to parse room data for key ${key}:`, error);
+          logger.error(`Failed to parse room data for key ${key}:`, error);
         }
       }
     }

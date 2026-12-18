@@ -1,5 +1,5 @@
 import { Game } from "./game";
-import { GameType, IGameEvent, GameEvent, PlayerProperties } from "../interfaces/IGame";
+import { GameType, IGameEvent, GameEvent } from "../interfaces/IGame";
 import { Player } from "../users/player";
 import { Room } from "../rooms/room";
 import { ISWUCard } from "../interfaces/ISWUCard";

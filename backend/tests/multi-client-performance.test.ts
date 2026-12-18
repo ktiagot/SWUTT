@@ -14,7 +14,6 @@ import * as fc from 'fast-check';
 import { Room } from '../src/domain/rooms/room';
 import { GameType, GameEvent, IGameEvent } from '../src/domain/interfaces/IGame';
 import { Player } from '../src/domain/users/player';
-import { SWUGame } from '../src/domain/games/swu-game';
 import { ISWUCard, SWUCardType, SWUAspect, SWURarity } from '../src/domain/interfaces/ISWUCard';
 
 // Mock SWU card generator

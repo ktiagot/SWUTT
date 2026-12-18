@@ -12,6 +12,7 @@ import { getUserIdFromToken } from "../users/services/user-service";
 import User, { IMongoUser } from '../../infrastructure/mongo/models/user-model';
 import { IRoomEvent, IRoomHistoryEvent, RoomEvent } from "../interfaces/IRoom";
 import { scheduleRoomSave } from "../../infrastructure/mongo/services/room-update-scheduler";
+import { logger } from '../../infrastructure/logger';
 
 const { v4: uuidv4 } = require('uuid');
 
@@ -62,7 +63,7 @@ export class Room {
     try{
       saveRoomAndUnlock(this,setScheduledTTL);
     }catch(error){
-      console.log("catching save and close: ", error)
+      logger.info("catching save and close: ", error)
     }
   }
 
@@ -75,9 +76,11 @@ export class Room {
       gameType = Number(gameType);
     }
     switch (gameType) {
-      case GameType.StarWarsUnlimited:
+      case GameType.StarWarsUnlimited: {
+        // Lazy require: swu-game imports room types (avoids a circular import)
         const { SWUGame } = require('../games/swu-game');
         return new SWUGame();
+      }
       default:
         return new Game();
     }
@@ -98,10 +101,10 @@ export class Room {
     return this.password === password;
   }
 
-  public canAddPlayer(playerId:string, socketId:string):boolean{
+  public canAddPlayer(playerId:string, _socketId:string):boolean{
     //if a player is rejoining we let them in
     if(playerId){
-      let savedPlayer = this.players.find(e => e.id === playerId);
+      const savedPlayer = this.players.find(e => e.id === playerId);
       if(savedPlayer){
         return true;
       }
@@ -192,7 +195,7 @@ export class Room {
   }
 
   public userDisconnected(socketId: string, playerId: string | null): IRoomHistoryEvent {
-    console.log(socketId + " " + playerId)
+    logger.info(socketId + " " + playerId)
     const disconnectingPlayer:Player = this.players.find(p => p.socketId == socketId);
     this.playerSockets = this.playerSockets.filter((id: any) => id !== socketId);
     this.spectatorSockets = this.spectatorSockets.filter((id: any) => id !== socketId);
@@ -245,7 +248,7 @@ export class Room {
     const targetPlayer: Player = this.getPlayer(socketId);
 
     if (targetPlayer) {
-      let newMessage = {
+      const newMessage = {
         text: message,
         player: { name: targetPlayer.name, id: targetPlayer.id },
         date: new Date()
@@ -318,7 +321,7 @@ export class Room {
   logRoomEvent = (event: IRoomEvent) : IRoomHistoryEvent =>{
     if(!event){return;}
 
-    let historyEvent:IRoomHistoryEvent = {
+    const historyEvent:IRoomHistoryEvent = {
       type: RoomEvent[event.event],
       player: event.callingPlayer
     }
@@ -339,7 +342,7 @@ export class Room {
     if(!event){return;}
 
     try{
-      let historyEvent:IRoomHistoryEvent = {
+      const historyEvent:IRoomHistoryEvent = {
         player: {
           id: event.callingPlayer.id,
           name: event.callingPlayer.name
@@ -363,8 +366,7 @@ export class Room {
         case GameEvent.ModifyPlayerProperty:
           historyEvent.property = PlayerProperties[event.payload.property];
           historyEvent.value = event.payload.amountToModify;
-          // @ts-ignore
-          historyEvent.currentValue = event.callingPlayer[PlayerProperties[event.payload.property]] ;
+          historyEvent.currentValue = (event.callingPlayer as unknown as Record<string, unknown>)[PlayerProperties[event.payload.property]];
           break;
         case GameEvent.ResetGame:
           break;
@@ -401,7 +403,7 @@ export class Room {
 
       return this.logHistory(historyEvent);
     }catch(e){
-      console.error("Error logging game event: ", e);
+      logger.error("Error logging game event: ", e);
     }
     
   }

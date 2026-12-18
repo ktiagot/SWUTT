@@ -18,7 +18,7 @@ import { SWUGame } from '../src/domain/games/swu-game';
 import { Room } from '../src/domain/rooms/room';
 import { Player } from '../src/domain/users/player';
 import { GameType, GameEvent, IGameEvent } from '../src/domain/interfaces/IGame';
-import { ISWUCard, SWUCardType, SWUAspect, SWURarity, SWUArena } from '../src/domain/interfaces/ISWUCard';
+import { ISWUCard, SWUCardType, SWUAspect, SWURarity } from '../src/domain/interfaces/ISWUCard';
 
 describe('SWUGame Unit Tests', () => {
   let game: SWUGame;

@@ -2,20 +2,18 @@ import { Router, Request, Response, NextFunction } from 'express';
 import { body, validationResult } from 'express-validator';
 import bcrypt from 'bcrypt';
 import jwt from 'jsonwebtoken';
-import crypto from 'crypto';
 import User, { IMongoUser } from '../../infrastructure/mongo/models/user-model';
 import { apiError } from './services/router-error-service';
 import { JwtPayload } from 'jsonwebtoken';
 import { JWT_SECRET, JWT_EXPIRES_IN } from '../../domain/users/services/user-service';
 import { trimUser, updateUser, validName } from '../../infrastructure/mongo/services/user-service';
-import { IAPIError } from './interfaces/IAPIError';
 import MongoReport, { IMongoReport } from '../../infrastructure/mongo/models/report-model';
 import mongoose from 'mongoose';
 import { Room } from '../../domain/rooms/room';
-import { getRoomUnsafe } from '../../infrastructure/redis/redis';
 import { IMongoRoom } from '../../infrastructure/mongo/models/room-model';
 import RoomManager from "../../services/room-manager";
 import { getRoomByTableStreamId } from '../../infrastructure/mongo/mongo-repository';
+import { logger } from '../../infrastructure/logger';
 
 const { v4: uuidv4 } = require('uuid');
 
@@ -69,13 +67,13 @@ router.post(
     //verify email token
     const verifiyEmailToken: string = uuidv4();
 
-    const user = await User.create({ name, email, passwordHash, verifiyEmailToken });
+    await User.create({ name, email, passwordHash, verifiyEmailToken });
 
     try {
       // TODO: Re-integrate email service when new provider is configured
-      console.log(`[EMAIL] Verification email would be sent to ${email} with token ${verifiyEmailToken}`);
+      logger.info(`[EMAIL] Verification email would be sent to ${email} with token ${verifiyEmailToken}`);
     } catch (e) {
-      console.error(e);
+      logger.error(e);
       return res.status(400).json({ message: "User created but verification email failed to send" });
     }
 
@@ -132,7 +130,7 @@ router.post(
     await user.save();
 
     // TODO: Re-integrate email service when new provider is configured
-    console.log(`[EMAIL] Password reset email would be sent to ${email} with token ${token}`);
+    logger.info(`[EMAIL] Password reset email would be sent to ${email} with token ${token}`);
 
     res.json({ message: 'Reset link sent if email exists.' });
   }
@@ -265,13 +263,13 @@ router.post('/reports', authenticateToken, [
       messages: redisRoom.messages
     };
 
-    const savedReport = await MongoReport.create(newReport);
+    await MongoReport.create(newReport);
 
     res.status(201).json({
       message: 'Report created successfully',
     });
   } catch (err) {
-    console.error('Error creating report:', err);
+    logger.error('Error creating report:', err);
     res.status(500).json({
       errors: [apiError(err, "general")]
     });

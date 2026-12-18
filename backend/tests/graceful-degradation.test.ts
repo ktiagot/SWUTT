@@ -37,7 +37,7 @@ const mockSWUCard = (overrides?: Partial<ISWUCard>): ISWUCard => ({
 /**
  * Simulate high CPU load by performing intensive computation
  */
-function simulateHighCPU(duration: number): void {
+function simulateHighCPU(duration: number): number {
   const start = Date.now();
   let result = 0;
   while (Date.now() - start < duration) {
@@ -46,6 +46,7 @@ function simulateHighCPU(duration: number): void {
       result += Math.sqrt(i) * Math.sin(i);
     }
   }
+  return result;
 }
 
 /**
@@ -63,13 +64,6 @@ function simulateMemoryPressure(): { data: number[][]; cleanup: () => void } {
       data.length = 0;
     }
   };
-}
-
-/**
- * Simulate slow network by adding artificial delay
- */
-async function simulateSlowNetwork(delay: number): Promise<void> {
-  return new Promise(resolve => setTimeout(resolve, delay));
 }
 
 describe('Property 15: Graceful Degradation', () => {
@@ -125,7 +119,7 @@ describe('Property 15: Graceful Degradation', () => {
           let result;
           try {
             result = room.game.event(gameEvent, room);
-          } catch (error) {
+          } catch {
             crashed = true;
           }
 
@@ -193,7 +187,7 @@ describe('Property 15: Graceful Degradation', () => {
             let result;
             try {
               result = room.game.event(gameEvent, room);
-            } catch (error) {
+            } catch {
               crashed = true;
             }
 
@@ -272,7 +266,7 @@ describe('Property 15: Graceful Degradation', () => {
 
             try {
               room.game.event(gameEvent, room);
-            } catch (error) {
+            } catch {
               allSuccessful = false;
             }
           });
@@ -338,7 +332,7 @@ describe('Property 15: Graceful Degradation', () => {
               room.game.event(gameEvent, room);
               successCount++;
             }
-          } catch (error) {
+          } catch {
             crashed = true;
           }
 
@@ -401,7 +395,7 @@ describe('Property 15: Graceful Degradation', () => {
 
             try {
               result = room.game.event(gameEvent, room);
-            } catch (error) {
+            } catch {
               crashed = true;
             }
           }
@@ -484,7 +478,7 @@ describe('Property 15: Graceful Degradation', () => {
 
               try {
                 room.game.event(gameEvent, room);
-              } catch (error) {
+              } catch {
                 allSuccessful = false;
               }
             });
@@ -538,12 +532,12 @@ describe('Property 15: Graceful Degradation', () => {
             };
 
             let errorHandled = false;
-            let crashed = false;
+            const crashed = false;
 
             try {
               room.game.event(invalidEvent, room);
               errorHandled = true; // If it doesn't throw, it handled it
-            } catch (error) {
+            } catch {
               // Error thrown is also acceptable - just shouldn't crash the process
               errorHandled = true;
             }

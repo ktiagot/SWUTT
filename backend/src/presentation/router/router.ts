@@ -5,13 +5,12 @@ import { isRoomPasswordProtected} from "../../infrastructure/redis/redis";
 import axios from 'axios';
 import {createRoom} from '../../domain/rooms/room-controller';
 import { Room } from "../../domain/rooms/room";
-import { IPlayingCard } from "../../domain/interfaces/ICards";
 import {redisClient} from '../../infrastructure/redis/redis';
 import { logMessage } from "../../infrastructure/mongo/services/log-service";
-import { IMongoLog } from "../../infrastructure/mongo/models/log-model";
 import { checkBearerToken } from "./bearer-token-check";
 import { getAdminAnalytic, getHomeAnalytic } from "../../services/analytics-service";
 import { getIceServerList } from "../../infrastructure/metered/metered-service";
+import { logger } from '../../infrastructure/logger';
 
 router.get('/', (req: any, res: any) => {
   res.status(200).send('Beating...');
@@ -19,10 +18,10 @@ router.get('/', (req: any, res: any) => {
 
 router.post('/log', async(req: any, res: any) => {
   try{
-    let newLog:IMongoLog | {} = await logMessage(req.body);
+    const newLog = await logMessage(req.body);
     res.status(201).json(newLog);
   }catch(error){
-    console.log("Error logging: ", error)
+    logger.error("Error logging: ", error)
     res.status(500).json({ message: 'Failed to log'});
   }
 });
@@ -38,7 +37,7 @@ router.get('/analytics', checkBearerToken, async (req: any, res: any) => {
     const analytic = await getAdminAnalytic();
     res.json(analytic);
   } catch (error) {
-    console.error('Error fetching analytics data:', error);
+    logger.error('Error fetching analytics data:', error);
     res.status(500).json({ message: 'Internal server error' });
   }
 });
@@ -55,7 +54,7 @@ router.get('/homeAnalytic', async (req: any, res: any) => {
     const analytic = await getHomeAnalytic();
     res.json(analytic);
   } catch (error) {
-    console.error('Error fetching analytics data:', error);
+    logger.error('Error fetching analytics data:', error);
     res.status(500).json({ message: 'Internal server error' });
   }
 });
@@ -63,10 +62,10 @@ router.get('/homeAnalytic', async (req: any, res: any) => {
 
 router.get('/news', async(req: any, res: any) => {
   try{
-    let news = await redisClient.get("globalNews");
+    const news = await redisClient.get("globalNews");
     res.status(200).json(JSON.parse(news));
   }catch(error){
-    console.log("Error fetching news: ", error)
+    logger.info("Error fetching news: ", error)
     res.status(500).json({ message: 'Failed to get news'});
   }
 });
@@ -97,7 +96,7 @@ router.post('/report-issue', async (req: any, res: any) => {
 
     res.status(200).json({ message: 'Issue created successfully!', data: response.data });
   } catch (error) {
-    console.error('Error creating issue:', error);
+    logger.error('Error creating issue:', error);
     res.status(500).json({ message: 'Failed to create issue', error: error?.response?.data });
   }
 });
@@ -141,7 +140,7 @@ router.get('/swu-cards', async (req: any, res: any) => {
     });
     res.json(normalized);
   } catch (error: any) {
-    console.error('Error searching SWU cards:', error.message);
+    logger.error('Error searching SWU cards:', error.message);
     res.status(502).json({ message: 'Failed to search cards' });
   }
 });
@@ -187,7 +186,7 @@ router.get('/swu-cards/:id', async (req: any, res: any) => {
     if (error.response && error.response.status === 404) {
       return res.status(404).json({ message: 'Card not found' });
     }
-    console.error(`Error fetching SWU card ${cardId}:`, error.message);
+    logger.error(`Error fetching SWU card ${cardId}:`, error.message);
     res.status(502).json({ message: 'Failed to fetch card data' });
   }
 });
@@ -196,10 +195,10 @@ router.post('/password-check', async (req: any, res: any) => {
   const { roomId } = req.body;
 
   try {
-    let isPasswordPro = await isRoomPasswordProtected(roomId);
+    const isPasswordPro = await isRoomPasswordProtected(roomId);
     res.status(200).json({ result: isPasswordPro })
   }catch(error){
-    console.error("Error checking password: ", error)
+    logger.error("Error checking password: ", error)
     res.status(500).json({ message: 'Failed to check password'});
   }
   
@@ -209,7 +208,7 @@ router.post('/password-check', async (req: any, res: any) => {
 
 router.post('/create-room', async (req: any, res: any) => {
   try{
-    let newRoom = await createRoom({
+    const newRoom = await createRoom({
       roomName: req.body.roomName,
       gameType: Room.gameTypeMapping(req.body.gameType),
       maxPlayers: req.body.maxPlayers,
@@ -223,7 +222,7 @@ router.post('/create-room', async (req: any, res: any) => {
 
     res.status(201).json({ room: newRoom })
   }catch(error){
-    console.error("Error creating game controller: ", error)
+    logger.error("Error creating game controller: ", error)
     res.status(422).send(error)
   }
 })
@@ -253,10 +252,10 @@ router.post('/create-room', async (req: any, res: any) => {
 router.get('/turn-id', async(req: any, res: any) => {
   try{
     //let iceServers:ApiV2010AccountTokenIceServers[] = await getIceServerList();
-    let iceServers:any[] = await getIceServerList();
+    const iceServers:any[] = await getIceServerList();
     res.status(200).json({servers: iceServers});
   }catch(error){
-    console.log("Error getting turn id: ", error)
+    logger.info("Error getting turn id: ", error)
     res.status(500).json({ message: 'Failed to get turn id'});
   }
 });

@@ -23,7 +23,7 @@ export function scheduleRoomSave(roomId: string, delayInMs: number = 10000): voi
 
     // Create a new timer.
     const newTimeout = setTimeout(async() => {
-        let room:Room = await RoomManager.getRoomUnsafe(roomId);
+        const room:Room = await RoomManager.getRoomUnsafe(roomId);
 
         updateRoom(room);
 

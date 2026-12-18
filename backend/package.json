@@ -1,7 +1,8 @@
 {
-  "name": "tablestreamsignaller",
+  "name": "cantina-swu-backend",
   "version": "1.0.0",
-  "description": "",
+  "description": "Cantina SWU: rooms, WebRTC signalling and SWU card data",
+  "private": true,
   "main": "index.js",
   "scripts": {
     "build": "tsc",
@@ -9,7 +10,10 @@
     "dev": "npm run build && node dist/app.js",
     "test": "jest --runInBand",
     "test:watch": "jest --watch",
-    "test:coverage": "jest --coverage"
+    "test:coverage": "jest --coverage",
+    "lint": "eslint . --max-warnings 92",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
   },
   "keywords": [],
   "author": "",
@@ -44,10 +48,16 @@
     "uuid": "^10.0.0"
   },
   "devDependencies": {
-    "@types/node": "^22.3.0",
+    "@eslint/js": "^10.0.1",
     "@types/jest": "^29.5.12",
+    "@types/node": "^22.3.0",
+    "eslint": "^10.17.0",
+    "eslint-config-prettier": "^10.2.0",
     "fast-check": "^3.15.0",
+    "globals": "^16.5.0",
     "jest": "^29.7.0",
-    "ts-jest": "^29.1.2"
+    "prettier": "^3.10.3",
+    "ts-jest": "^29.1.2",
+    "typescript-eslint": "^8.76.0"
   }
 }

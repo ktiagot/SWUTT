@@ -10,6 +10,7 @@ import {
   englishDataset,
   englishRecommendedTransformers,
 } from 'obscenity';
+import { logger } from '../infrastructure/logger';
 
 
 //getOrCreateRoom can move all the if statements to the Room obj
@@ -19,8 +20,8 @@ import {
 class RoomManager {
 
   async getOrCreateRoom(params:ICreateRoomParams):Promise<Room> {
-    let redisResult = await lockRoomAndGetState(params.roomId);
-    let room = null;
+    const redisResult = await lockRoomAndGetState(params.roomId);
+    let room: Room;
     if(!redisResult.room){
       if(!params.roomName){
         throw new GameError(GameErrorType.GameNotStarted, "Room name required", GameErrorSeverity.Error);
@@ -77,33 +78,33 @@ class RoomManager {
   }
 
   async getRoom(roomId:string):Promise<Room> {
-    let redisResult = await lockRoomAndGetState(roomId);
-    let rawRoom = redisResult.room;
+    const redisResult = await lockRoomAndGetState(roomId);
+    const rawRoom = redisResult.room;
     if(!rawRoom){
       return null;
     }
 
-    let room:Room = this.parseRoom(rawRoom);
+    const room:Room = this.parseRoom(rawRoom);
     room.redisLock = redisResult.lock;
 
     return room;
   }
 
   async getRoomUnsafe(roomId:string):Promise<Room> {
-    let redisResult = await getRoomUnsafe(roomId);
-    let rawRoom = redisResult.room;
+    const redisResult = await getRoomUnsafe(roomId);
+    const rawRoom = redisResult.room;
     if(!rawRoom){
       return null;
     }
 
-    let room:Room = this.parseRoom(rawRoom);
+    const room:Room = this.parseRoom(rawRoom);
     return room;
   }
 
   parseRoom(roomString:string):Room{
-    let rawJSON = JSON.parse(roomString);
+    const rawJSON = JSON.parse(roomString);
 
-    let game = Room.createGame(rawJSON.game.gameType);
+    const game = Room.createGame(rawJSON.game.gameType);
 
     Object.assign(game,rawJSON.game);
     const room:Room = plainToInstance(Room, JSON.parse(roomString));
@@ -116,7 +117,7 @@ class RoomManager {
     try{
       await deleteRoomAndUnlock(room);
     }catch(error){
-      console.log("catching delete room: ", error);
+      logger.info("catching delete room: ", error);
     }
 
     await deleteRoom(room);

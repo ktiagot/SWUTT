@@ -4,7 +4,6 @@ import { Player } from "../users/player";
 import { IPlayingCard, slimCard } from "../interfaces/ICards";
 import { Type } from "class-transformer";
 import { IKickPlayerResponse } from "../interfaces/IKickPlayerReponse";
-const { v4: uuidv4 } = require('uuid');
 
 export class Game {
 
@@ -45,7 +44,8 @@ export class Game {
         }
     }
 
-    setPlayerDefaults(player: Player, room:Room){
+    /** Hook for game types to set per-player defaults (base game: none). */
+    setPlayerDefaults(_player: Player, _room: Room){
     }
 
     startGame(room: Room):Room{
@@ -61,7 +61,7 @@ export class Game {
             room.players[x].isDead = false;
         }
 
-        let firstPlayer:Player = room.players.find(p=> p.turnOrder == 0);
+        const firstPlayer:Player = room.players.find(p=> p.turnOrder == 0);
         this.startPlayerTurn(firstPlayer, room);
 
         this.active = true;
@@ -73,9 +73,9 @@ export class Game {
     endCurrentTurn(room:Room){
         if(!this.active){return null;}
 
-        let currentPlayer = room.players.find(p=>p.isTakingTurn == true);
+        const currentPlayer = room.players.find(p=>p.isTakingTurn == true);
 
-        let nextPlayer = this.findNextPlayer(currentPlayer,room);
+        const nextPlayer = this.findNextPlayer(currentPlayer,room);
 
         if(nextPlayer != null){
             this.startPlayerTurn(nextPlayer, room);
@@ -85,7 +85,7 @@ export class Game {
     }
 
     startPlayerTurn(nextPlayer: Player,room:Room){
-        let currentPlayer = room.players.find(p=>p.isTakingTurn == true);
+        const currentPlayer = room.players.find(p=>p.isTakingTurn == true);
 
         if(currentPlayer){
             // if the players turn was less than 500 ms dont count it as a turn and dont count the totalturntime, this is to prevent messing up averages when people are spamming pass turn
@@ -111,7 +111,7 @@ export class Game {
             tr = tr-room.players.length;
         }
 
-        let nextPlayer = room.players.find(p=> (p.turnOrder == tr && !p.isDead))
+        const nextPlayer = room.players.find(p=> (p.turnOrder == tr && !p.isDead))
         if(!nextPlayer){
             if(tries >= room.players.length){
                 return null;
@@ -145,11 +145,12 @@ export class Game {
             case PlayerProperties.sharingImages:
                callingPlayer.isSharingImages = modifyEvent.value;
                 break;
-            case PlayerProperties.isAdmin:
+            case PlayerProperties.isAdmin: {
                 const newAdmin = room.setNewAdmin(modifyEvent.value, callingPlayer)
                 updatedPlayers.push(newAdmin);
                 this.sendMessage(" gave admin privileges to " + newAdmin.name, gameEvent);
                 break;
+            }
         }
         
         return updatedPlayers;
@@ -158,7 +159,7 @@ export class Game {
     public kickPlayer(gameEvent: IGameEvent, room:Room):IKickPlayerResponse{
 
         //room will handle removing player
-        let kickedPlayer:Player = room.kickPlayer(gameEvent);
+        const kickedPlayer:Player = room.kickPlayer(gameEvent);
 
         //modify turn orders (remove 1 from every players turn order for each player above the removed players order)
         room.players.forEach((player:Player)=>{
@@ -168,7 +169,7 @@ export class Game {
         })
 
         //if we just kicked the player whos turn it was just choose the first player (players will figure out whos turn it should be)
-        let currentPlayer = room.players.find(p=>p.isTakingTurn == true);
+        const currentPlayer = room.players.find(p=>p.isTakingTurn == true);
         if(!currentPlayer){
             this.startPlayerTurn(room.players[0],room);
         }
@@ -184,7 +185,7 @@ export class Game {
         }
 
         room.players.forEach((player:Player)=>{
-            let incomingPlayer:Player = gameEvent.payload.find((p:Player) => p.id === player.id);
+            const incomingPlayer:Player = gameEvent.payload.find((p:Player) => p.id === player.id);
             player.turnOrder = incomingPlayer.turnOrder;
         })
         
@@ -244,9 +245,9 @@ export class Game {
 
 
     flipCoins = (gameEvent: IGameEvent): any=>{
-        let coinFlips: string[] = [];
+        const coinFlips: string[] = [];
         for(let x = 0; x < gameEvent.payload.coinsToFlip; x++){
-            let flipResult = Math.random() < 0.5 ? 'heads' : 'tails';
+            const flipResult = Math.random() < 0.5 ? 'heads' : 'tails';
             coinFlips.push(flipResult)
         }
 
@@ -259,9 +260,9 @@ export class Game {
     }
 
     rollDice = (gameEvent: IGameEvent): any=>{
-        let diceRolls: string[] = [];
+        const diceRolls: string[] = [];
         for(let x = 0; x < gameEvent.payload.dicesToRoll; x++){
-            let sidedDice:number = gameEvent.payload.sidedDice;
+            const sidedDice:number = gameEvent.payload.sidedDice;
             diceRolls.push(Math.ceil(Math.random() * sidedDice) + "");
         }
 

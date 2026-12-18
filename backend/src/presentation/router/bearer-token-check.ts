@@ -1,5 +1,6 @@
-import express, { Request, Response, NextFunction } from 'express';
+import { Response, NextFunction } from 'express';
 import MongoUser from '../../infrastructure/mongo/models/user-model';
+import { logger } from '../../infrastructure/logger';
 
 export const checkBearerToken = async (req: any, res: Response, next: NextFunction) => {
   try {
@@ -23,7 +24,7 @@ export const checkBearerToken = async (req: any, res: Response, next: NextFuncti
 
     next();
   } catch (error) {
-    console.error('Error in checkBearerToken middleware:', error);
+    logger.error('Error in checkBearerToken middleware:', error);
     res.status(500).json({ message: 'Internal Server Error' });
   }
 };
