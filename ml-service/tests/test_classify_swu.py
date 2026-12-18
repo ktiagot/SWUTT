@@ -32,6 +32,7 @@ embedding_vector_strategy = arrays(
     dtype=np.float32,
     shape=(CLIP_DIM,),
     elements=st.floats(
+        width=32,
         min_value=-1e3,
         max_value=1e3,
         allow_nan=False,
@@ -45,6 +46,7 @@ embedding_matrix_strategy = st.integers(min_value=1, max_value=20).flatmap(
         dtype=np.float32,
         shape=(n, CLIP_DIM),
         elements=st.floats(
+            width=32,
             min_value=-1e3,
             max_value=1e3,
             allow_nan=False,
