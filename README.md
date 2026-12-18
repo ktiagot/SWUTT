@@ -1,82 +1,58 @@
-# Table Stream — Star Wars Unlimited
+# Cantina SWU
 
-Plataforma para jogar Star Wars Unlimited online com detecção automática de cartas físicas via webcam.
-O sistema sincroniza o estado do jogo em tempo real entre jogadores usando WebSocket.
+Mesa online para jogar Star Wars Unlimited com cartas físicas: cada jogador mostra a mesa pela webcam, clica numa carta do vídeo e o sistema identifica a carta pela arte.
 
-## Componentes
+## Módulos
 
-| Serviço | Tecnologia | Porta |
-|---------|-----------|-------|
-| **frontend** | Angular 18, TailwindCSS | 4200 |
-| **backend** | Node.js, Express, Socket.io | 3001 |
-| **ml-service** | Python, YOLOv5, EfficientNet | 5000 |
-| **Redis** | Cache e sessões | 6379 |
-
-## Arquitetura
+| Módulo | Tecnologia | Porta local | Função |
+|--------|-----------|-------------|--------|
+| [`frontend/`](frontend/README.md) | Angular 18, TailwindCSS | 4200 | Salas, vídeo WebRTC, histórico e compartilhamento de cartas |
+| [`backend/`](backend/README.md) | Node.js, Express, Socket.IO | 3001 | Salas, sinalização WebRTC, eventos de jogo, proxy da swuapi.com |
+| [`ml-service/`](ml-service/README.md) | Python, FastAPI, FastSAM, CLIP, OpenCV | 5050 | Identifica a carta clicada no frame da webcam |
+| Redis | — | 6379 | Estado das salas |
 
 ```
-┌─────────────────┐
-│    frontend     │  Angular 18
-│   :4200         │
-└────────┬────────┘
-         │
-    ┌────┴────┐
-    │         │
-    ▼         ▼
-┌────────┐  ┌───────────┐
-│backend │  │ ml-service │
-│ :3001  │  │  :5000    │
-└───┬────┘  └───────────┘
-    │
-    ▼
-┌────────┐
-│ Redis  │
-│ :6379  │
-└────────┘
+navegador ──WebSocket──► backend ──► Redis
+    │                       └──► swuapi.com (dados das cartas)
+    └──HTTP /classify──► ml-service
 ```
 
-## Comandos de Desenvolvimento
+## Rodar localmente
+
+Pré-requisitos: Node 20, Python 3.10+, Docker (para o Redis).
 
 ```bash
-# Frontend
-cd frontend && npm install && npm start
+docker compose up -d redis
 
-# Backend
-cd backend && npm install && npm run dev
+cd backend && npm install && npm run dev            # :3001
+cd frontend && npm install && npm start             # :4200
 
-# ML Service
-cd ml-service && pip install -r requirements.txt && uvicorn api_swu:app --port 5000
+cd ml-service
+python -m venv venv && venv/Scripts/activate        # Linux/Mac: source venv/bin/activate
+pip install -r requirements.txt
+python scripts/update_card_index.py                 # primeira vez: baixa cartas e gera o índice
+python api_swu.py                                   # :5050
 ```
 
-## Docker (Quick Start)
+O ml-service também precisa do modelo `models/FastSAM-s.pt` (veja [`ml-service/README.md`](ml-service/README.md)).
+
+Configuração por variáveis de ambiente: copie `.env.example` para `.env`.
+
+## Testes e qualidade
 
 ```bash
-docker-compose up -d redis
-docker-compose --profile full-stack up -d
-docker-compose --profile full-stack --profile with-mongodb up -d
+cd backend    && npm test && npm run lint
+cd frontend   && npm test -- --watch=false && npm run lint
+cd ml-service && python -m pytest && ruff check .
 ```
-
-## Testes
-
-```bash
-cd frontend && npm test
-cd backend && npm test
-cd ml-service && python -m pytest
-```
-
-## Documentação
-
-- **[backend/README.md](backend/README.md)**: servidor de salas e sinalização
-- **[frontend/README.md](frontend/README.md)**: app Angular
-- **[ml-service/README.md](ml-service/README.md)**: reconhecimento de cartas (pipeline, configuração, índice)
 
 ## Licença
 
-MIT — veja `backend/LICENSE`.
+[GPL-3.0](LICENSE). Projeto derivado do [Table Stream](https://github.com/LouieBloo), também GPL-3.0.
 
 ## Créditos
 
-- [Ultralytics YOLOv5](https://github.com/ultralytics/yolov5)
-- [Angular](https://angular.dev)
-- [Socket.io](https://socket.io)
-- Comunidade Star Wars Unlimited
+- [FastSAM](https://github.com/CASIA-IVA-Lab/FastSAM) / [Ultralytics](https://github.com/ultralytics/ultralytics) — segmentação
+- [OpenCLIP](https://github.com/mlfoundations/open_clip) — embeddings de imagem
+- [swuapi.com](https://www.swuapi.com) — dados e imagens das cartas
+- Star Wars Unlimited é marca da Fantasy Flight Games / Lucasfilm. Projeto de fãs, sem afiliação.

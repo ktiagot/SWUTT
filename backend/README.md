@@ -341,4 +341,4 @@ docker-compose logs -f signaller
 
 ## 📄 Licença
 
-Este projeto está sob a licença MIT.
+GPL-3.0 — veja [`LICENSE`](../LICENSE).

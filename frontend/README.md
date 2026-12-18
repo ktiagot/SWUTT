@@ -157,4 +157,4 @@ Verifique se os serviços backend estão rodando:
 
 ## 📄 Licença
 
-MIT — veja `LICENSE`.
+GPL-3.0 — veja [`LICENSE`](../LICENSE).
