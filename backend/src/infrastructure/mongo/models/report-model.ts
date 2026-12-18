@@ -31,7 +31,7 @@ const ReportSchema: Schema = new Schema(
       },
     ],
   },
-  { timestamps: true }
+  { timestamps: true },
 );
 
 export default mongoose.model<IMongoReport>('Report', ReportSchema);

@@ -1,26 +1,26 @@
-import { Player } from "../users/player";
+import { Player } from '../users/player';
 
 export interface IRoomEvent {
-    callingPlayer?:Player;
-    event: RoomEvent;
-    property?:string;
-    value?:any;
+  callingPlayer?: Player;
+  event: RoomEvent;
+  property?: string;
+  value?: any;
 }
 
 export interface IRoomHistoryEvent {
-    createdAt?: Date;
-    player: {
-        id: string;
-        name: string;
-    }
-    property?:string;
-    type?: string;
-    value?: any;
-    currentValue?:any;
+  createdAt?: Date;
+  player: {
+    id: string;
+    name: string;
+  };
+  property?: string;
+  type?: string;
+  value?: any;
+  currentValue?: any;
 }
 
-export enum RoomEvent{
-    PlayerAdded,
-    PlayerRemoved,
-    TurnOrderChanged
+export enum RoomEvent {
+  PlayerAdded,
+  PlayerRemoved,
+  TurnOrderChanged,
 }

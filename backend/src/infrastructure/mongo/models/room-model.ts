@@ -12,10 +12,10 @@ export interface IMongoRoom extends Document {
   scheduledRoom: boolean;
   initialScheduleTTLInSeconds: number;
   inactivityTimeUntilDestroyedInSeconds: number;
-  reactionsEnabled?:boolean;
-  public?:boolean;
-  allowPlayerKicking?:boolean;
-  allowSpectators?:boolean;
+  reactionsEnabled?: boolean;
+  public?: boolean;
+  allowPlayerKicking?: boolean;
+  allowSpectators?: boolean;
   bannedUserIds?: Types.ObjectId[];
   createdAt?: Date;
   updatedAt?: Date;
@@ -33,7 +33,7 @@ const RoomSchema: Schema = new Schema(
       },
     ],
     gameType: { type: String, required: false },
-    log:{ type: Schema.Types.Mixed , required: false},
+    log: { type: Schema.Types.Mixed, required: false },
     maxPlayers: { type: Number, required: false },
     tableStreamId: { type: String, required: false, unique: true },
     scheduledRoom: { type: Boolean, required: false },
@@ -48,7 +48,7 @@ const RoomSchema: Schema = new Schema(
   },
   {
     timestamps: true, // Adds createdAt and updatedAt fields
-  }
+  },
 );
 
 // Ensure that 'id' is unique

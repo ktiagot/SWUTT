@@ -1,7 +1,7 @@
-import { IUser } from "./IPlayer";
+import { IUser } from './IPlayer';
 
 export interface IMessage {
-    text: string;
-    date: Date;
-    player:IUser;
+  text: string;
+  date: Date;
+  player: IUser;
 }

@@ -3,9 +3,9 @@
  * Feature: star-wars-unlimited-integration
  * Property 10: Player Disconnect Notification
  * Validates: Requirements 6.4
- * 
- * For any player disconnect event in a room with other connected players, 
- * all remaining players should receive a disconnect notification message 
+ *
+ * For any player disconnect event in a room with other connected players,
+ * all remaining players should receive a disconnect notification message
  * containing the disconnected player's ID.
  */
 
@@ -17,7 +17,6 @@ import { Player } from '../src/domain/users/player';
 import { IRoomHistoryEvent, RoomEvent } from '../src/domain/interfaces/IRoom';
 
 describe('Property 10: Player Disconnect Notification', () => {
-  
   test('userDisconnected creates history event with player info', () => {
     fc.assert(
       fc.property(
@@ -27,10 +26,10 @@ describe('Property 10: Player Disconnect Notification', () => {
         (numPlayers, disconnectIndex, namePrefix) => {
           // Ensure disconnect index is valid
           const validDisconnectIndex = disconnectIndex % numPlayers;
-          
+
           // Create room with SWU game
           const room = new Room('Test Room', '', GameType.StarWarsUnlimited, numPlayers);
-          
+
           // Add players
           const players: Player[] = [];
           for (let i = 0; i < numPlayers; i++) {
@@ -46,7 +45,7 @@ describe('Property 10: Player Disconnect Notification', () => {
           // Simulate player disconnect
           const historyEvent: IRoomHistoryEvent | undefined = room.userDisconnected(
             disconnectingPlayer.socketId,
-            disconnectingPlayer.id
+            disconnectingPlayer.id,
           );
 
           // Assertions
@@ -55,18 +54,18 @@ describe('Property 10: Player Disconnect Notification', () => {
           expect(historyEvent?.value).toBeDefined();
           expect(historyEvent?.value.id).toBe(disconnectingPlayer.id);
           expect(historyEvent?.value.name).toBe(disconnectingPlayer.name);
-          
+
           // Verify player was removed from room
           expect(room.players.length).toBe(initialPlayerCount - 1);
-          expect(room.players.find(p => p.id === disconnectingPlayer.id)).toBeUndefined();
-          
+          expect(room.players.find((p) => p.id === disconnectingPlayer.id)).toBeUndefined();
+
           // Verify socket was removed
           expect(room.playerSockets).not.toContain(disconnectingPlayer.socketId);
 
           return true;
-        }
+        },
       ),
-      { numRuns: 100 }
+      { numRuns: 100 },
     );
   });
 
@@ -77,30 +76,27 @@ describe('Property 10: Player Disconnect Notification', () => {
         (playerName) => {
           // Create room with single player
           const room = new Room('Test Room', '', GameType.StarWarsUnlimited, 4);
-          
+
           const player = new Player(playerName, 'socket1', 0, 30);
           room.players.push(player);
           room.playerSockets.push('socket1');
 
           // Simulate player disconnect
-          const historyEvent: IRoomHistoryEvent | undefined = room.userDisconnected(
-            player.socketId,
-            player.id
-          );
+          const historyEvent: IRoomHistoryEvent | undefined = room.userDisconnected(player.socketId, player.id);
 
           // Assertions
           expect(historyEvent).toBeDefined();
           expect(historyEvent?.value.id).toBe(player.id);
           expect(historyEvent?.value.name).toBe(playerName);
-          
+
           // Verify room is now empty
           expect(room.players.length).toBe(0);
           expect(room.playerSockets.length).toBe(0);
 
           return true;
-        }
+        },
       ),
-      { numRuns: 100 }
+      { numRuns: 100 },
     );
   });
 
@@ -111,10 +107,10 @@ describe('Property 10: Player Disconnect Notification', () => {
         fc.integer({ min: 0, max: 5 }), // index of player to disconnect
         (numPlayers, disconnectIndex) => {
           const validDisconnectIndex = disconnectIndex % numPlayers;
-          
+
           // Create room
           const room = new Room('Test Room', '', GameType.StarWarsUnlimited, numPlayers);
-          
+
           // Add players
           for (let i = 0; i < numPlayers; i++) {
             const player = new Player(`Player${i}`, `socket${i}`, i, 30);
@@ -126,22 +122,19 @@ describe('Property 10: Player Disconnect Notification', () => {
           const initialPlayerCount = room.players.length;
 
           // Simulate disconnect without playerId (spectator or temporary disconnect)
-          room.userDisconnected(
-            disconnectingPlayer.socketId,
-            null
-          );
+          room.userDisconnected(disconnectingPlayer.socketId, null);
 
           // Assertions
           // Socket should be removed
           expect(room.playerSockets).not.toContain(disconnectingPlayer.socketId);
-          
+
           // Player count should remain the same (player not removed, just socket)
           expect(room.players.length).toBe(initialPlayerCount);
 
           return true;
-        }
+        },
       ),
-      { numRuns: 100 }
+      { numRuns: 100 },
     );
   });
 
@@ -152,10 +145,10 @@ describe('Property 10: Player Disconnect Notification', () => {
         fc.integer({ min: 0, max: 3 }), // index of spectator to disconnect
         (numSpectators, disconnectIndex) => {
           const validDisconnectIndex = disconnectIndex % numSpectators;
-          
+
           // Create room
           const room = new Room('Test Room', '', GameType.StarWarsUnlimited, 4);
-          
+
           // Add spectators
           for (let i = 0; i < numSpectators; i++) {
             room.spectatorSockets.push(`spectator_socket${i}`);
@@ -165,10 +158,7 @@ describe('Property 10: Player Disconnect Notification', () => {
           const initialSpectatorCount = room.spectatorSockets.length;
 
           // Simulate spectator disconnect
-          room.userDisconnected(
-            disconnectingSocket,
-            null
-          );
+          room.userDisconnected(disconnectingSocket, null);
 
           // Assertions
           // Spectator socket should be removed
@@ -176,9 +166,9 @@ describe('Property 10: Player Disconnect Notification', () => {
           expect(room.spectatorSockets.length).toBe(initialSpectatorCount - 1);
 
           return true;
-        }
+        },
       ),
-      { numRuns: 100 }
+      { numRuns: 100 },
     );
   });
 
@@ -190,7 +180,7 @@ describe('Property 10: Player Disconnect Notification', () => {
         (numPlayers, disconnectIndices) => {
           // Create room
           const room = new Room('Test Room', '', GameType.StarWarsUnlimited, numPlayers);
-          
+
           // Add players
           const players: Player[] = [];
           for (let i = 0; i < numPlayers; i++) {
@@ -207,35 +197,32 @@ describe('Property 10: Player Disconnect Notification', () => {
           for (const index of disconnectIndices) {
             const validIndex = index % room.players.length;
             if (room.players.length === 0) break;
-            
+
             const playerToDisconnect = room.players[validIndex];
             disconnectedPlayers.push(playerToDisconnect);
-            
-            const historyEvent = room.userDisconnected(
-              playerToDisconnect.socketId,
-              playerToDisconnect.id
-            );
+
+            const historyEvent = room.userDisconnected(playerToDisconnect.socketId, playerToDisconnect.id);
 
             expectedPlayerCount--;
 
             // Verify event was created
             expect(historyEvent).toBeDefined();
             expect(historyEvent?.value.id).toBe(playerToDisconnect.id);
-            
+
             // Verify player count decreased
             expect(room.players.length).toBe(expectedPlayerCount);
           }
 
           // Verify all disconnected players are gone
-          disconnectedPlayers.forEach(disconnectedPlayer => {
-            expect(room.players.find(p => p.id === disconnectedPlayer.id)).toBeUndefined();
+          disconnectedPlayers.forEach((disconnectedPlayer) => {
+            expect(room.players.find((p) => p.id === disconnectedPlayer.id)).toBeUndefined();
             expect(room.playerSockets).not.toContain(disconnectedPlayer.socketId);
           });
 
           return true;
-        }
+        },
       ),
-      { numRuns: 100 }
+      { numRuns: 100 },
     );
   });
 
@@ -247,7 +234,7 @@ describe('Property 10: Player Disconnect Notification', () => {
         (numPlayers, playerName) => {
           // Create room
           const room = new Room('Test Room', '', GameType.StarWarsUnlimited, numPlayers);
-          
+
           // Add players
           for (let i = 0; i < numPlayers; i++) {
             const player = new Player(i === 0 ? playerName : `Player${i}`, `socket${i}`, i, 30);
@@ -263,16 +250,16 @@ describe('Property 10: Player Disconnect Notification', () => {
 
           // Verify history was updated
           expect(room.history.length).toBe(initialHistoryLength + 1);
-          
+
           const lastHistoryEvent = room.history[room.history.length - 1];
           expect(lastHistoryEvent.type).toBe(RoomEvent[RoomEvent.PlayerRemoved]);
           expect(lastHistoryEvent.value.name).toBe(playerName);
           expect(lastHistoryEvent.createdAt).toBeDefined();
 
           return true;
-        }
+        },
       ),
-      { numRuns: 100 }
+      { numRuns: 100 },
     );
   });
 });

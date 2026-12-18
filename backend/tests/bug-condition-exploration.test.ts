@@ -1,11 +1,11 @@
 /**
  * Bug Condition Exploration Test - MTG Features Present in SWU-Only Application
- * 
+ *
  * Property 1: Bug Condition — MTG Features Present in SWU-Only Application
- * 
+ *
  * This test asserts the ABSENCE of MTG-specific features from the codebase.
  * On UNFIXED code, this test MUST FAIL — confirming the bug exists.
- * 
+ *
  * Validates: Requirements 1.1, 1.2, 1.3, 1.4, 1.5, 1.6, 1.7, 1.8, 1.9, 1.10, 1.11, 1.12, 1.13
  */
 
@@ -19,10 +19,17 @@ const FRONTEND_IPLAYER_PATH = path.join(PROJECT_ROOT, 'frontend', 'src', 'app', 
 const FRONTEND_IGAME_PATH = path.join(PROJECT_ROOT, 'frontend', 'src', 'app', 'interfaces', 'IGame.ts');
 const BACKEND_IGAME_PATH = path.join(PROJECT_ROOT, 'backend', 'src', 'domain', 'interfaces', 'IGame.ts');
 const BACKEND_PLAYER_PATH = path.join(PROJECT_ROOT, 'backend', 'src', 'domain', 'users', 'player.ts');
-const LIFE_TOTAL_TEMPLATE_PATH = path.join(PROJECT_ROOT, 'frontend', 'src', 'app', 'components', 'life-total', 'life-total.component.html');
+const LIFE_TOTAL_TEMPLATE_PATH = path.join(
+  PROJECT_ROOT,
+  'frontend',
+  'src',
+  'app',
+  'components',
+  'life-total',
+  'life-total.component.html',
+);
 
 describe('Bug Condition Exploration: MTG Features Present in SWU-Only Application', () => {
-
   // Read source files once for all tests
   let frontendIPlayerContent: string;
   let frontendIGameContent: string;
@@ -40,7 +47,7 @@ describe('Bug Condition Exploration: MTG Features Present in SWU-Only Applicatio
 
   /**
    * **Validates: Requirements 1.9**
-   * 
+   *
    * Property: For any MTG-specific property identifier from the set
    * {poisonTotal, energyTotal, radiationTotal, commanderDamages, commanders, prizeCards, isMonarch, hasCitiesBlessing},
    * the IPlayer interface SHALL NOT contain that property.
@@ -58,52 +65,42 @@ describe('Bug Condition Exploration: MTG Features Present in SWU-Only Applicatio
     ];
 
     fc.assert(
-      fc.property(
-        fc.constantFrom(...mtgInterfaceProps),
-        (prop: string) => {
-          // Assert that the IPlayer interface does NOT contain this MTG property
-          const propPattern = new RegExp(`\\b${prop}\\b`);
-          const found = propPattern.test(frontendIPlayerContent);
-          return !found; // Property holds if MTG prop is NOT found
-        }
-      ),
-      { verbose: true }
+      fc.property(fc.constantFrom(...mtgInterfaceProps), (prop: string) => {
+        // Assert that the IPlayer interface does NOT contain this MTG property
+        const propPattern = new RegExp(`\\b${prop}\\b`);
+        const found = propPattern.test(frontendIPlayerContent);
+        return !found; // Property holds if MTG prop is NOT found
+      }),
+      { verbose: true },
     );
   });
 
   /**
    * **Validates: Requirements 1.10**
-   * 
+   *
    * Property: For any MTG-specific GameEvent enum value from the set
    * {ModifyPlayerCommanderDamage, SetCommander, ToggleMonarch},
    * the GameEvent enum SHALL NOT contain that value.
    */
   it('GameEvent enum does NOT contain MTG events', () => {
-    const mtgGameEvents = [
-      'ModifyPlayerCommanderDamage',
-      'SetCommander',
-      'ToggleMonarch',
-    ];
+    const mtgGameEvents = ['ModifyPlayerCommanderDamage', 'SetCommander', 'ToggleMonarch'];
 
     fc.assert(
-      fc.property(
-        fc.constantFrom(...mtgGameEvents),
-        (eventName: string) => {
-          // Check both frontend and backend GameEvent enums
-          const eventPattern = new RegExp(`\\b${eventName}\\b`);
-          const foundInFrontend = eventPattern.test(frontendIGameContent);
-          const foundInBackend = eventPattern.test(backendIGameContent);
-          // Property holds if NOT found in either location
-          return !foundInFrontend && !foundInBackend;
-        }
-      ),
-      { verbose: true }
+      fc.property(fc.constantFrom(...mtgGameEvents), (eventName: string) => {
+        // Check both frontend and backend GameEvent enums
+        const eventPattern = new RegExp(`\\b${eventName}\\b`);
+        const foundInFrontend = eventPattern.test(frontendIGameContent);
+        const foundInBackend = eventPattern.test(backendIGameContent);
+        // Property holds if NOT found in either location
+        return !foundInFrontend && !foundInBackend;
+      }),
+      { verbose: true },
     );
   });
 
   /**
    * **Validates: Requirements 1.11**
-   * 
+   *
    * Property: For any MTG-specific PlayerProperties enum value from the set
    * {poisonTotal, energyTotal, monarch, citiesBlessing, prizeCards, commanderCastAmount, radiationTotal},
    * the PlayerProperties enum SHALL NOT contain that value.
@@ -120,24 +117,21 @@ describe('Bug Condition Exploration: MTG Features Present in SWU-Only Applicatio
     ];
 
     fc.assert(
-      fc.property(
-        fc.constantFrom(...mtgPlayerProperties),
-        (propName: string) => {
-          // Check both frontend IPlayer.ts and backend IGame.ts for PlayerProperties enum
-          const propPattern = new RegExp(`\\b${propName}\\b`);
-          const foundInFrontend = propPattern.test(frontendIPlayerContent);
-          const foundInBackend = propPattern.test(backendIGameContent);
-          // Property holds if NOT found in either location
-          return !foundInFrontend && !foundInBackend;
-        }
-      ),
-      { verbose: true }
+      fc.property(fc.constantFrom(...mtgPlayerProperties), (propName: string) => {
+        // Check both frontend IPlayer.ts and backend IGame.ts for PlayerProperties enum
+        const propPattern = new RegExp(`\\b${propName}\\b`);
+        const foundInFrontend = propPattern.test(frontendIPlayerContent);
+        const foundInBackend = propPattern.test(backendIGameContent);
+        // Property holds if NOT found in either location
+        return !foundInFrontend && !foundInBackend;
+      }),
+      { verbose: true },
     );
   });
 
   /**
    * **Validates: Requirements 1.1, 1.2, 1.3, 1.4, 1.5, 1.6, 1.7, 1.8, 1.12, 1.13**
-   * 
+   *
    * Property: For any MTG-specific UI element identifier from the set
    * {Counters submenu, Modifiers submenu, heart emoji, Monarch icon, Poison, Energy, Rad,
    *  Become Monarch, Cities Blessing, Day/Night},
@@ -158,21 +152,18 @@ describe('Bug Condition Exploration: MTG Features Present in SWU-Only Applicatio
     ];
 
     fc.assert(
-      fc.property(
-        fc.constantFrom(...mtgUIElements),
-        (element: { name: string; pattern: RegExp }) => {
-          // Assert that the template does NOT contain this MTG UI element
-          const found = element.pattern.test(lifeTotalTemplateContent);
-          return !found; // Property holds if element is NOT found
-        }
-      ),
-      { verbose: true }
+      fc.property(fc.constantFrom(...mtgUIElements), (element: { name: string; pattern: RegExp }) => {
+        // Assert that the template does NOT contain this MTG UI element
+        const found = element.pattern.test(lifeTotalTemplateContent);
+        return !found; // Property holds if element is NOT found
+      }),
+      { verbose: true },
     );
   });
 
   /**
    * **Validates: Requirements 1.9**
-   * 
+   *
    * Property: For any MTG-specific property or method from the set
    * {isMonarch, hasCitiesBlessing, poisonTotal, energyTotal, radiationTotal, commanderDamages,
    *  commanders, prizeCards, takeCommanderDamage},
@@ -192,22 +183,19 @@ describe('Bug Condition Exploration: MTG Features Present in SWU-Only Applicatio
     ];
 
     fc.assert(
-      fc.property(
-        fc.constantFrom(...mtgPlayerElements),
-        (element: string) => {
-          // Assert that the Player class does NOT contain this MTG element
-          const elementPattern = new RegExp(`\\b${element}\\b`);
-          const found = elementPattern.test(backendPlayerContent);
-          return !found; // Property holds if element is NOT found
-        }
-      ),
-      { verbose: true }
+      fc.property(fc.constantFrom(...mtgPlayerElements), (element: string) => {
+        // Assert that the Player class does NOT contain this MTG element
+        const elementPattern = new RegExp(`\\b${element}\\b`);
+        const found = elementPattern.test(backendPlayerContent);
+        return !found; // Property holds if element is NOT found
+      }),
+      { verbose: true },
     );
   });
 
   /**
    * **Validates: Requirements 1.8**
-   * 
+   *
    * Property: The damage display SHALL show a "Damage" label (not heart emoji counting down).
    * On unfixed code, the template uses ❤️ and lifeTotal (counting down) instead of "Damage" (counting up from 0).
    */

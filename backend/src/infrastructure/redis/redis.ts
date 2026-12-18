@@ -9,36 +9,35 @@ const redisClient = new Redis({
   password: process.env.REDIS_PASSWORD,
 });
 
-logger.info("starting redis!!!!");
+logger.info('starting redis!!!!');
 
 redisClient.on('error', (err) => logger.error('Redis Client Error', err));
-
 
 // Create a Redlock instance for distributed locking
 const redlock = new Redlock(
   [redisClient], // Pass the Redis client instance
   {
-    retryCount: 10,        // Retry up to 10 times if lock can't be acquired
-    retryDelay: 200,       // Wait 200ms between retries
-    retryJitter: 100       // Add random jitter to avoid collisions
-  }
+    retryCount: 10, // Retry up to 10 times if lock can't be acquired
+    retryDelay: 200, // Wait 200ms between retries
+    retryJitter: 100, // Add random jitter to avoid collisions
+  },
 );
 
-redlock.on("error", (error) => {
+redlock.on('error', (error) => {
   // Ignore cases where a resource is explicitly marked as locked on a client.
   if (error instanceof ResourceLockedError) {
     return;
   }
 
   // Log all other errors.
-  logger.error("Redlock error:", error);
+  logger.error('Redlock error:', error);
 });
 
 // Function to lock a specific game room and return the game state
-export async function lockRoomAndGetState(roomId:string = null): Promise<{ lock: any, room: string }> {
+export async function lockRoomAndGetState(roomId: string = null): Promise<{ lock: any; room: string }> {
   const lockKey = `lock:${roomId}`;
-  const key = `game_room:${roomId}`; 
-  const ttl = 3000;  // Time to live (TTL) for the lock in milliseconds (3 seconds)
+  const key = `game_room:${roomId}`;
+  const ttl = 3000; // Time to live (TTL) for the lock in milliseconds (3 seconds)
 
   try {
     // Acquire the lock
@@ -48,7 +47,7 @@ export async function lockRoomAndGetState(roomId:string = null): Promise<{ lock:
     // Fetch the current game state from Redis using the same key
     const room = await redisClient.get(key);
 
-    if(!room){
+    if (!room) {
       logger.warn(`No existing room found for roomId=${roomId}`);
     }
 
@@ -57,7 +56,6 @@ export async function lockRoomAndGetState(roomId:string = null): Promise<{ lock:
 
     // Return the lock and the game state
     return { lock, room };
-
   } catch (error) {
     logger.error(`Failed to acquire lock for room ${roomId}:`, error);
     throw error;
@@ -65,18 +63,18 @@ export async function lockRoomAndGetState(roomId:string = null): Promise<{ lock:
 }
 
 // Function to get a specific game room. ONLY USE FOR READING, THIS DOES NOT LOCK THE ROOM
-export async function getRoomUnsafe(roomId:string = null): Promise<{ room: string }> {
-  const key = `game_room:${roomId}`; 
+export async function getRoomUnsafe(roomId: string = null): Promise<{ room: string }> {
+  const key = `game_room:${roomId}`;
 
   try {
     // Fetch the current game state from Redis using the same key
     const room = await redisClient.get(key);
 
-    if(!room){
+    if (!room) {
       logger.warn(`No existing room found for roomId=${roomId}`);
     }
 
-    return {  room };
+    return { room };
   } catch (error) {
     logger.error(`Failed to get room ${roomId}:`, error);
     throw error;
@@ -85,14 +83,19 @@ export async function getRoomUnsafe(roomId:string = null): Promise<{ room: strin
 
 // Function to save the updated game state to Redis
 export async function saveRoomAndUnlock(room: Room, setScheduledTTL: boolean = false): Promise<void> {
-  const key = `game_room:${room.id}`;  // Use the same key for saving the state
+  const key = `game_room:${room.id}`; // Use the same key for saving the state
   const lock = room.redisLock;
 
   try {
     // Save the game state back to Redis
-    
-    delete(room.redisLock);
-    await redisClient.set(key, JSON.stringify(room),'EX',setScheduledTTL ? room.initialScheduleTTLInSeconds : room.inactivityTimeUntilDestroyedInSeconds);
+
+    delete room.redisLock;
+    await redisClient.set(
+      key,
+      JSON.stringify(room),
+      'EX',
+      setScheduledTTL ? room.initialScheduleTTLInSeconds : room.inactivityTimeUntilDestroyedInSeconds,
+    );
     //logger.info(`Game state for room ${room.name} updated successfully.`);
     //await unlockRoom(lock);
   } catch (error) {
@@ -109,7 +112,7 @@ export async function saveRoomAndUnlock(room: Room, setScheduledTTL: boolean = f
 }
 
 export async function deleteRoomAndUnlock(room: Room): Promise<void> {
-  const key = `game_room:${room.id}`;  // Use the same key for saving the state
+  const key = `game_room:${room.id}`; // Use the same key for saving the state
   const lock = room.redisLock;
   try {
     // Save the game state back to Redis
@@ -119,7 +122,7 @@ export async function deleteRoomAndUnlock(room: Room): Promise<void> {
   } catch (error) {
     logger.error(`Failed to delete room ${room.id}:`, error);
     throw error;
-  }finally {
+  } finally {
     // Always attempt to unlock, even if delete fails
     if (lock) {
       await unlockRoom(lock).catch((unlockErr) => {
@@ -144,16 +147,18 @@ export async function unlockRoom(lock: any): Promise<void> {
   }
 }
 
-export async function isRoomPasswordProtected(roomId:string):Promise<boolean>{
+export async function isRoomPasswordProtected(roomId: string): Promise<boolean> {
   const key = `game_room:${roomId}`;
   const room = await redisClient.get(key);
-  if(!room){return false}
+  if (!room) {
+    return false;
+  }
 
   const parsedRoom = JSON.parse(room);
   return parsedRoom.password ? true : false;
 }
 
-export async function getAllRooms(params?: { public?: boolean, hasEmptySpots?: boolean }): Promise<any[]> {
+export async function getAllRooms(params?: { public?: boolean; hasEmptySpots?: boolean }): Promise<any[]> {
   const rooms: any[] = [];
 
   let cursor = '0';
@@ -172,7 +177,7 @@ export async function getAllRooms(params?: { public?: boolean, hasEmptySpots?: b
           }
 
           //empty player spots
-          if(params?.hasEmptySpots && roomJson.players.length >= roomJson.maxPlayers){            
+          if (params?.hasEmptySpots && roomJson.players.length >= roomJson.maxPlayers) {
             continue;
           }
 
@@ -186,7 +191,5 @@ export async function getAllRooms(params?: { public?: boolean, hasEmptySpots?: b
 
   return rooms;
 }
-
-
 
 export { redisClient, redlock };

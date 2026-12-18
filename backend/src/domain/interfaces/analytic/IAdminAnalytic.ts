@@ -1,7 +1,7 @@
-import { IMongoAnalytic } from "./IMongoAnalytic";
-import { IRedisAnalytic } from "./IRedisAnalytic";
+import { IMongoAnalytic } from './IMongoAnalytic';
+import { IRedisAnalytic } from './IRedisAnalytic';
 
 export interface IAdminAnalytic {
-    mongoAnalytic: IMongoAnalytic;
-    redisAnalytic: IRedisAnalytic;
+  mongoAnalytic: IMongoAnalytic;
+  redisAnalytic: IRedisAnalytic;
 }

@@ -5,6 +5,7 @@ Backend Node.js para **Table Stream**, gerenciando WebSocket, sincronização de
 ## 📋 Visão Geral
 
 O backend é o servidor backend que:
+
 - Gerencia conexões WebSocket em tempo real
 - Sincroniza estado de jogo entre múltiplos jogadores
 - Integra com API de cartas Star Wars Unlimited
@@ -159,7 +160,7 @@ backend/
 
 ### Serviços
 
-- **SWUCardService**: 
+- **SWUCardService**:
   - Busca cartas da API SWU
   - Cache em memória com TTL
   - Retry automático em falhas
@@ -173,6 +174,7 @@ backend/
 ### WebSocket Events
 
 #### Cliente → Servidor
+
 - `createRoom`: Criar sala de jogo
 - `joinRoom`: Entrar em sala
 - `leaveRoom`: Sair de sala
@@ -181,6 +183,7 @@ backend/
 - `setBase`: Definir base
 
 #### Servidor → Cliente
+
 - `roomCreated`: Sala criada
 - `playerJoined`: Jogador entrou
 - `playerLeft`: Jogador saiu

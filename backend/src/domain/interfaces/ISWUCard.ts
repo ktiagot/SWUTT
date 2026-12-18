@@ -5,53 +5,53 @@
 
 export interface ISWUCard {
   // Core identification
-  id: string;                           // Unique card identifier (set + cardNumber)
-  name: string;                         // Card name
-  title?: string;                       // Card subtitle (for unique characters)
-  
+  id: string; // Unique card identifier (set + cardNumber)
+  name: string; // Card name
+  title?: string; // Card subtitle (for unique characters)
+
   // SWU-specific properties
-  type: SWUCardType;                    // Unit, Event, Upgrade, Leader, Base
-  aspects: SWUAspect[];                 // Card aspects (Vigilance, Command, etc.)
-  cost: number;                         // Resource cost to play
-  power?: number;                       // Attack power (for units)
-  hitPoints?: number;                   // Health points (for units/bases)
-  
+  type: SWUCardType; // Unit, Event, Upgrade, Leader, Base
+  aspects: SWUAspect[]; // Card aspects (Vigilance, Command, etc.)
+  cost: number; // Resource cost to play
+  power?: number; // Attack power (for units)
+  hitPoints?: number; // Health points (for units/bases)
+
   // Card text and abilities
-  traits?: string[];                    // e.g., ["Vehicle", "Transport"]
-  frontText?: string;                   // Front face ability text
-  backText?: string;                    // Back face ability text (for double-sided cards)
-  epicActionText?: string;              // Epic action text (for leaders)
-  
+  traits?: string[]; // e.g., ["Vehicle", "Transport"]
+  frontText?: string; // Front face ability text
+  backText?: string; // Back face ability text (for double-sided cards)
+  epicActionText?: string; // Epic action text (for leaders)
+
   // Set information
-  set: string;                          // Set code (e.g., "SOR" for Spark of Rebellion)
-  setName?: string;                     // Full set name
-  cardNumber: string;                   // Card number in set
-  rarity: SWURarity;                    // Common, Uncommon, Rare, Legendary, Special
-  
+  set: string; // Set code (e.g., "SOR" for Spark of Rebellion)
+  setName?: string; // Full set name
+  cardNumber: string; // Card number in set
+  rarity: SWURarity; // Common, Uncommon, Rare, Legendary, Special
+
   // Images
-  images?: ISWUCardImage[];             // Array of image objects (front/back)
-  
+  images?: ISWUCardImage[]; // Array of image objects (front/back)
+
   // Arena and uniqueness
-  arena?: SWUArena;                     // Ground, Space (for units)
-  unique?: boolean;                     // Whether card is unique
-  
+  arena?: SWUArena; // Ground, Space (for units)
+  unique?: boolean; // Whether card is unique
+
   // Double-sided cards
-  doubleSided?: boolean;                // Whether card has two sides
-  frontLandscape?: boolean;             // Whether front is landscape orientation
-  backLandscape?: boolean;              // Whether back is landscape orientation
-  
+  doubleSided?: boolean; // Whether card has two sides
+  frontLandscape?: boolean; // Whether front is landscape orientation
+  backLandscape?: boolean; // Whether back is landscape orientation
+
   // Additional metadata
-  artist?: string;                      // Card artist name
-  spoilerSourceUrl?: string;            // URL where card was first revealed
-  
+  artist?: string; // Card artist name
+  spoilerSourceUrl?: string; // URL where card was first revealed
+
   // Detection metadata (added by Card_Identifier)
-  classificationConfidence?: number;    // Confidence score from ML model
-  allGuesses?: ISWUCard[];              // Alternative card matches
+  classificationConfidence?: number; // Confidence score from ML model
+  allGuesses?: ISWUCard[]; // Alternative card matches
 }
 
 export interface ISWUCardImage {
-  face: 'front' | 'back';               // Which face of the card
-  url: string;                          // CDN URL to card image
+  face: 'front' | 'back'; // Which face of the card
+  url: string; // CDN URL to card image
 }
 
 export enum SWUCardType {
@@ -59,7 +59,7 @@ export enum SWUCardType {
   Event = 'Event',
   Upgrade = 'Upgrade',
   Leader = 'Leader',
-  Base = 'Base'
+  Base = 'Base',
 }
 
 export enum SWUAspect {
@@ -68,7 +68,7 @@ export enum SWUAspect {
   Aggression = 'Aggression',
   Cunning = 'Cunning',
   Heroism = 'Heroism',
-  Villainy = 'Villainy'
+  Villainy = 'Villainy',
 }
 
 export enum SWURarity {
@@ -76,12 +76,12 @@ export enum SWURarity {
   Uncommon = 'Uncommon',
   Rare = 'Rare',
   Legendary = 'Legendary',
-  Special = 'Special'
+  Special = 'Special',
 }
 
 export enum SWUArena {
   Ground = 'Ground',
-  Space = 'Space'
+  Space = 'Space',
 }
 
 /**
@@ -97,7 +97,7 @@ export const slimSWUCard = (card: ISWUCard): ISWUCard => {
     cost: card.cost,
     set: card.set,
     cardNumber: card.cardNumber,
-    rarity: card.rarity
+    rarity: card.rarity,
   };
 
   // Include title if present
@@ -125,7 +125,7 @@ export const slimSWUCard = (card: ISWUCard): ISWUCard => {
 
   // Include only normal image URL (front face)
   if (card.images && card.images.length > 0) {
-    const frontImage = card.images.find(img => img.face === 'front');
+    const frontImage = card.images.find((img) => img.face === 'front');
     if (frontImage) {
       slimObj.images = [{ face: 'front', url: frontImage.url }];
     }
@@ -138,7 +138,7 @@ export const slimSWUCard = (card: ISWUCard): ISWUCard => {
 
   // Include alternative guesses (also slimmed)
   if (card.allGuesses && card.allGuesses.length > 0) {
-    slimObj.allGuesses = card.allGuesses.map(guess => slimSWUCard(guess));
+    slimObj.allGuesses = card.allGuesses.map((guess) => slimSWUCard(guess));
   }
 
   return slimObj;

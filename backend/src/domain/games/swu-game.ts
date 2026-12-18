@@ -1,8 +1,8 @@
-import { Game } from "./game";
-import { GameType, IGameEvent, GameEvent } from "../interfaces/IGame";
-import { Player } from "../users/player";
-import { Room } from "../rooms/room";
-import { ISWUCard } from "../interfaces/ISWUCard";
+import { Game } from './game';
+import { GameType, IGameEvent, GameEvent } from '../interfaces/IGame';
+import { Player } from '../users/player';
+import { Room } from '../rooms/room';
+import { ISWUCard } from '../interfaces/ISWUCard';
 
 /**
  * Star Wars Unlimited Game Implementation
@@ -10,13 +10,13 @@ import { ISWUCard } from "../interfaces/ISWUCard";
  */
 export class SWUGame extends Game {
   gameType: GameType = GameType.StarWarsUnlimited;
-  classifierActive: boolean = true;    // Enable card detection via camera click for SWU games
-  
+  classifierActive: boolean = true; // Enable card detection via camera click for SWU games
+
   // SWU-specific game state
-  bases: Map<string, ISWUCard>;        // Player bases (keyed by player ID)
-  leaders: Map<string, ISWUCard>;      // Player leaders (keyed by player ID)
-  initiatives: Map<string, boolean>;   // Who has initiative (keyed by player ID)
-  
+  bases: Map<string, ISWUCard>; // Player bases (keyed by player ID)
+  leaders: Map<string, ISWUCard>; // Player leaders (keyed by player ID)
+  initiatives: Map<string, boolean>; // Who has initiative (keyed by player ID)
+
   constructor() {
     super();
     this.bases = new Map();
@@ -31,10 +31,10 @@ export class SWUGame extends Game {
    */
   setPlayerDefaults(player: Player, room: Room): void {
     super.setPlayerDefaults(player, room);
-    
+
     // Initialize SWU-specific player properties
     this.initiatives.set(player.id, false);
-    
+
     // Set default resources to 0 (will be tracked in player.resources)
     if (player.resources === undefined) {
       player.resources = 0;
@@ -66,11 +66,11 @@ export class SWUGame extends Game {
   setLeader(gameEvent: IGameEvent): ISWUCard {
     const playerId = gameEvent.callingPlayer.id;
     const leader: ISWUCard = gameEvent.payload.card;
-    
+
     this.leaders.set(playerId, leader);
-    
+
     this.addGameMessage(`set their leader to ${leader.name}`, gameEvent);
-    
+
     return leader;
   }
 
@@ -80,11 +80,11 @@ export class SWUGame extends Game {
   setBase(gameEvent: IGameEvent): ISWUCard {
     const playerId = gameEvent.callingPlayer.id;
     const base: ISWUCard = gameEvent.payload.card;
-    
+
     this.bases.set(playerId, base);
-    
+
     this.addGameMessage(`set their base to ${base.name}`, gameEvent);
-    
+
     return base;
   }
 
@@ -95,12 +95,12 @@ export class SWUGame extends Game {
     const playerId = gameEvent.callingPlayer.id;
     const currentInitiative = this.initiatives.get(playerId) || false;
     const newInitiative = !currentInitiative;
-    
+
     this.initiatives.set(playerId, newInitiative);
-    
+
     const message = newInitiative ? 'gained initiative' : 'lost initiative';
     this.addGameMessage(message, gameEvent);
-    
+
     return newInitiative;
   }
 
@@ -110,22 +110,22 @@ export class SWUGame extends Game {
   modifyResources(gameEvent: IGameEvent): number {
     const player = gameEvent.callingPlayer;
     const amount: number = gameEvent.payload.amount;
-    
+
     // Initialize resources if not set
     if (player.resources === undefined) {
       player.resources = 0;
     }
-    
+
     player.resources += amount;
-    
+
     // Ensure resources don't go below 0
     if (player.resources < 0) {
       player.resources = 0;
     }
-    
+
     const action = amount > 0 ? 'gained' : 'spent';
     this.addGameMessage(`${action} ${Math.abs(amount)} resource${Math.abs(amount) !== 1 ? 's' : ''}`, gameEvent);
-    
+
     return player.resources;
   }
 
@@ -135,17 +135,17 @@ export class SWUGame extends Game {
   startGame(room: Room): Room {
     // Call parent startGame first
     super.startGame(room);
-    
+
     // Reset SWU-specific state
     this.bases.clear();
     this.leaders.clear();
-    
+
     // Reset initiatives for all players
-    room.players.forEach(player => {
+    room.players.forEach((player) => {
       this.initiatives.set(player.id, false);
       player.resources = 0;
     });
-    
+
     return room;
   }
 
@@ -156,7 +156,7 @@ export class SWUGame extends Game {
     gameEvent.messages.push({
       text: message,
       date: new Date(),
-      player: gameEvent.callingPlayer
+      player: gameEvent.callingPlayer,
     });
   }
 }

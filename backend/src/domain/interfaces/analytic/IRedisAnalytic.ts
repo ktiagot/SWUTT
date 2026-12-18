@@ -1,4 +1,4 @@
 export interface IRedisAnalytic {
-    activePlayers: number;
-    activeRooms: number;
+  activePlayers: number;
+  activeRooms: number;
 }

@@ -13,16 +13,19 @@ npm install
 ## Running Tests
 
 Run all tests:
+
 ```bash
 npm test
 ```
 
 Run tests in watch mode:
+
 ```bash
 npm run test:watch
 ```
 
 Run tests with coverage:
+
 ```bash
 npm run test:coverage
 ```
@@ -38,11 +41,13 @@ npm run test:coverage
 This test scans all source files in the project and verifies that no legacy game references remain after the cleanup phase.
 
 ### What it checks:
+
 - All `.ts`, `.js`, `.html`, `.css`, `.json`, `.yaml`, `.yml`, `.md` files
 - Excludes: `node_modules`, `.git`, `dist`, `build`, `.platform`
 - Searches for case-insensitive matches of legacy game terms
 
 ### Expected behavior:
+
 - Test should PASS after all legacy code has been removed
 - Test will FAIL if any legacy references are found, showing:
   - File path

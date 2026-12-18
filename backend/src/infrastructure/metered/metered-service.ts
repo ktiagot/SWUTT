@@ -14,7 +14,7 @@ const backupIceServers = [
   { urls: 'stun:stun.voipbuster.com' },
   { urls: 'stun:stun.voipstunt.com' },
   { urls: 'stun:stun.counterpath.net' },
-  { urls: 'stun:stun.sipgate.net:10000' }
+  { urls: 'stun:stun.sipgate.net:10000' },
 ];
 
 /**
@@ -26,26 +26,28 @@ const backupIceServers = [
 export const getIceServerList = async (): Promise<any[]> => {
   const domain = process.env.METERED_DOMAIN;
   const secret = process.env.METERED_API_KEY;
-  if (!domain || !secret) { return backupIceServers; }
+  if (!domain || !secret) {
+    return backupIceServers;
+  }
 
   try {
     const authResponse = await axios.post(
       `https://${domain}/api/v1/turn/credential?secretKey=${encodeURIComponent(secret)}`,
       { expiryInSeconds: 14400 },
-      { headers: { 'Content-Type': 'application/json' }, timeout: 8000 }
+      { headers: { 'Content-Type': 'application/json' }, timeout: 8000 },
     );
 
     const serverResponse = await axios.get(
       `https://${domain}/api/v1/turn/credentials?apiKey=${encodeURIComponent(authResponse.data.apiKey)}`,
-      { timeout: 8000 }
+      { timeout: 8000 },
     );
 
     if (serverResponse?.data) {
       return backupIceServers.concat(serverResponse.data);
     }
   } catch (error) {
-    logger.error("Error getting metered ICE servers: ", error);
+    logger.error('Error getting metered ICE servers: ', error);
   }
 
   return backupIceServers;
-}
+};

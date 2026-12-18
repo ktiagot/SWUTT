@@ -1,23 +1,22 @@
-import { IMongoRoom } from "../infrastructure/mongo/models/room-model";
-import { IMongoAnalyticByDate } from "../domain/interfaces/analytic/IMongoAnalyticByDate";
-import { IRedisAnalytic } from "../domain/interfaces/analytic/IRedisAnalytic";
-import { getAllRooms } from "../infrastructure/redis/redis";
-import { IAdminAnalytic } from "../domain/interfaces/analytic/IAdminAnalytic";
-import { IMongoAnalytic } from "../domain/interfaces/analytic/IMongoAnalytic";
-import { IGameAnalytic } from "../domain/interfaces/analytic/IGameAnalytic";
-import { IHomeAnalytic } from "../domain/interfaces/analytic/IHomeAnalytic";
-import { getRooms as getMongoRooms, totalRoomCount } from "../infrastructure/mongo/mongo-repository";
-import mongoose from "mongoose";
-
+import { IMongoRoom } from '../infrastructure/mongo/models/room-model';
+import { IMongoAnalyticByDate } from '../domain/interfaces/analytic/IMongoAnalyticByDate';
+import { IRedisAnalytic } from '../domain/interfaces/analytic/IRedisAnalytic';
+import { getAllRooms } from '../infrastructure/redis/redis';
+import { IAdminAnalytic } from '../domain/interfaces/analytic/IAdminAnalytic';
+import { IMongoAnalytic } from '../domain/interfaces/analytic/IMongoAnalytic';
+import { IGameAnalytic } from '../domain/interfaces/analytic/IGameAnalytic';
+import { IHomeAnalytic } from '../domain/interfaces/analytic/IHomeAnalytic';
+import { getRooms as getMongoRooms, totalRoomCount } from '../infrastructure/mongo/mongo-repository';
+import mongoose from 'mongoose';
 
 export const getHomeAnalytic = async (): Promise<IHomeAnalytic> => {
   const redisAnalytic = await getRedisAnalytic();
   const allRoomsCount = await getAllRoomsCount();
   return {
     redisAnalytic,
-    allRoomsCount
-  } as IHomeAnalytic
-} 
+    allRoomsCount,
+  } as IHomeAnalytic;
+};
 
 export const getAdminAnalytic = async (): Promise<IAdminAnalytic> => {
   const mongoAnalytic = await getMongoAnalytic();
@@ -25,11 +24,11 @@ export const getAdminAnalytic = async (): Promise<IAdminAnalytic> => {
 
   return {
     mongoAnalytic: mongoAnalytic,
-    redisAnalytic: redisAnalytic
-  } as IAdminAnalytic
-}
+    redisAnalytic: redisAnalytic,
+  } as IAdminAnalytic;
+};
 
-const getMongoAnalytic = async (): Promise<IMongoAnalytic|null> => {
+const getMongoAnalytic = async (): Promise<IMongoAnalytic | null> => {
   if (!isMongoConnected()) return null;
 
   const fourMonthsAgo = getDateFourMonthsAgo();
@@ -46,28 +45,28 @@ const getMongoAnalytic = async (): Promise<IMongoAnalytic|null> => {
   }
   const todaysRooms = getTodaysRooms(allRooms);
   const gameAnalytics = getGameAnalytics(allRooms);
-  const totalPlayersToday = calculateTotalPlayersToday(todaysRooms)
+  const totalPlayersToday = calculateTotalPlayersToday(todaysRooms);
 
   const mongoAnalytic: IMongoAnalytic = {
     totalPlayersToday: totalPlayersToday,
     totalRoomsToday: todaysRooms.length,
     mongoAnalyticsByDate: mongoAnalytics,
-    gameAnalytics: gameAnalytics
-  }
+    gameAnalytics: gameAnalytics,
+  };
 
   return mongoAnalytic;
-}
+};
 
 const getGameAnalytics = (rooms: IMongoRoom[]) => {
   const gameAnalytics: IGameAnalytic[] = [];
   const roomMap: Map<string, IMongoRoom[]> = new Map();
-  rooms.forEach(room => {
+  rooms.forEach((room) => {
     const gameType = room.gameType;
 
     if (!roomMap.has(gameType)) {
       roomMap.set(gameType, []);
     }
-    
+
     roomMap.get(gameType)?.push(room);
   });
 
@@ -79,28 +78,27 @@ const getGameAnalytics = (rooms: IMongoRoom[]) => {
     });
   });
 
+  return gameAnalytics;
+};
 
-  return gameAnalytics
-}
-
-const getRedisAnalytic = async(): Promise<IRedisAnalytic> => {
+const getRedisAnalytic = async (): Promise<IRedisAnalytic> => {
   const allRooms = await getAllRooms();
-  
+
   const redisAnalytic: IRedisAnalytic = {
     activePlayers: getActivePlayersFromRedis(allRooms),
-    activeRooms: allRooms.length
-  }
+    activeRooms: allRooms.length,
+  };
 
   return redisAnalytic;
-}
+};
 
 const getActivePlayersFromRedis = (rooms: any[]) => {
   let totalActivePlayers = 0;
   for (const room of rooms) {
     totalActivePlayers += room.players.length || 0;
   }
-  return totalActivePlayers
-}
+  return totalActivePlayers;
+};
 
 const calculateAnalyticForPeriod = (rooms: IMongoRoom[], startDate: Date, endDate: Date): IMongoAnalyticByDate => {
   const roomCount = rooms.length;
@@ -118,25 +116,25 @@ const calculateAnalyticForPeriod = (rooms: IMongoRoom[], startDate: Date, endDat
     totalPlayers,
     averagePlayers,
     averageRoomDurationInMinutes,
-  } as IMongoAnalyticByDate
-}
+  } as IMongoAnalyticByDate;
+};
 
 const getTodaysRooms = (rooms: IMongoRoom[]): IMongoRoom[] => {
   const today = new Date().setHours(0, 0, 0, 0);
   const tomorrow = today + 86400000; // Start of tomorrow
 
-  return rooms.filter(room => {
+  return rooms.filter((room) => {
     const roomCreatedDate = room.createdAt.getTime();
     return roomCreatedDate >= today && roomCreatedDate < tomorrow;
   });
-}
+};
 
 const getDateFourMonthsAgo = (): Date => {
   const currentDate = new Date();
   const fourMonthsAgo = new Date(currentDate);
   fourMonthsAgo.setMonth(currentDate.getMonth() - 4);
   return fourMonthsAgo;
-}
+};
 
 const getOneMonthPeriod = (fourMonthsAgo: Date, periodIndex: number): { startDate: Date; endDate: Date } => {
   const startDate = new Date(fourMonthsAgo);
@@ -146,24 +144,24 @@ const getOneMonthPeriod = (fourMonthsAgo: Date, periodIndex: number): { startDat
   endDate.setDate(endDate.getDate() + 30); // Add 30 days to the start date for the end date
 
   return { startDate, endDate };
-}
+};
 
 const calculateTotalPlayersToday = (rooms: IMongoRoom[]): number => {
   return rooms.reduce((total, room) => total + (room.playerIds?.length || 0), 0);
-}
+};
 
 const calculateTotalPlayers = (rooms: any[]): number => {
   return rooms.reduce((sum, room) => sum + room.playerIds.length, 0);
-}
+};
 
-const getAllRoomsCount = async(): Promise<number|null> => {
-if (!isMongoConnected()) return null;
+const getAllRoomsCount = async (): Promise<number | null> => {
+  if (!isMongoConnected()) return null;
 
   const beginningOfTime = new Date(0);
   const now = new Date();
   const roomCount = await totalRoomCount(beginningOfTime, now);
   return roomCount;
-}
+};
 
 const calculateTotalRoomDuration = (rooms: any[], maximumGameLength: number): number => {
   return rooms.reduce((sum, room) => {
@@ -174,6 +172,6 @@ const calculateTotalRoomDuration = (rooms: any[], maximumGameLength: number): nu
     }
     return sum + duration;
   }, 0);
-}
+};
 
 const isMongoConnected = (): boolean => mongoose.connection.readyState === 1;

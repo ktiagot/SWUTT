@@ -1,28 +1,28 @@
 const express = require('express');
 const router = express.Router();
 
-import { isRoomPasswordProtected} from "../../infrastructure/redis/redis";
+import { isRoomPasswordProtected } from '../../infrastructure/redis/redis';
 import axios from 'axios';
-import {createRoom} from '../../domain/rooms/room-controller';
-import { Room } from "../../domain/rooms/room";
-import {redisClient} from '../../infrastructure/redis/redis';
-import { logMessage } from "../../infrastructure/mongo/services/log-service";
-import { checkBearerToken } from "./bearer-token-check";
-import { getAdminAnalytic, getHomeAnalytic } from "../../services/analytics-service";
-import { getIceServerList } from "../../infrastructure/metered/metered-service";
+import { createRoom } from '../../domain/rooms/room-controller';
+import { Room } from '../../domain/rooms/room';
+import { redisClient } from '../../infrastructure/redis/redis';
+import { logMessage } from '../../infrastructure/mongo/services/log-service';
+import { checkBearerToken } from './bearer-token-check';
+import { getAdminAnalytic, getHomeAnalytic } from '../../services/analytics-service';
+import { getIceServerList } from '../../infrastructure/metered/metered-service';
 import { logger } from '../../infrastructure/logger';
 
 router.get('/', (req: any, res: any) => {
   res.status(200).send('Beating...');
 });
 
-router.post('/log', async(req: any, res: any) => {
-  try{
+router.post('/log', async (req: any, res: any) => {
+  try {
     const newLog = await logMessage(req.body);
     res.status(201).json(newLog);
-  }catch(error){
-    logger.error("Error logging: ", error)
-    res.status(500).json({ message: 'Failed to log'});
+  } catch (error) {
+    logger.error('Error logging: ', error);
+    res.status(500).json({ message: 'Failed to log' });
   }
 });
 
@@ -59,14 +59,13 @@ router.get('/homeAnalytic', async (req: any, res: any) => {
   }
 });
 
-
-router.get('/news', async(req: any, res: any) => {
-  try{
-    const news = await redisClient.get("globalNews");
+router.get('/news', async (req: any, res: any) => {
+  try {
+    const news = await redisClient.get('globalNews');
     res.status(200).json(JSON.parse(news));
-  }catch(error){
-    logger.info("Error fetching news: ", error)
-    res.status(500).json({ message: 'Failed to get news'});
+  } catch (error) {
+    logger.info('Error fetching news: ', error);
+    res.status(500).json({ message: 'Failed to get news' });
   }
 });
 
@@ -83,15 +82,15 @@ router.post('/report-issue', async (req: any, res: any) => {
       `https://api.github.com/repos/${repo}/issues`,
       {
         title: title,
-        body: "User Email: " + email + "\n" + body,
-        labels: ['user_submitted_issues']
+        body: 'User Email: ' + email + '\n' + body,
+        labels: ['user_submitted_issues'],
       },
       {
         headers: {
           Authorization: `token ${process.env.REPORT_GITHUB_CODE}`,
           'Content-Type': 'application/json',
         },
-      }
+      },
     );
 
     res.status(200).json({ message: 'Issue created successfully!', data: response.data });
@@ -108,10 +107,12 @@ router.get('/swu-cards', async (req: any, res: any) => {
     return res.json([]);
   }
   try {
-    const response = await axios.get(`https://www.swuapi.com/cards?name=${encodeURIComponent(name)}&limit=20`, { timeout: 8000 });
+    const response = await axios.get(`https://www.swuapi.com/cards?name=${encodeURIComponent(name)}&limit=20`, {
+      timeout: 8000,
+    });
     const data = response.data;
     const cards = data.cards || data.data || (Array.isArray(data) ? data : []);
-    
+
     const normalized = cards.map((card: any) => {
       const frontUrl = card.front_image_url || '';
       return {
@@ -196,18 +197,15 @@ router.post('/password-check', async (req: any, res: any) => {
 
   try {
     const isPasswordPro = await isRoomPasswordProtected(roomId);
-    res.status(200).json({ result: isPasswordPro })
-  }catch(error){
-    logger.error("Error checking password: ", error)
-    res.status(500).json({ message: 'Failed to check password'});
+    res.status(200).json({ result: isPasswordPro });
+  } catch (error) {
+    logger.error('Error checking password: ', error);
+    res.status(500).json({ message: 'Failed to check password' });
   }
-  
-})
-
-
+});
 
 router.post('/create-room', async (req: any, res: any) => {
-  try{
+  try {
     const newRoom = await createRoom({
       roomName: req.body.roomName,
       gameType: Room.gameTypeMapping(req.body.gameType),
@@ -217,16 +215,15 @@ router.post('/create-room', async (req: any, res: any) => {
       initialScheduleTTLInSeconds: req.body.initialScheduleTTLInSeconds,
       reactionsEnabled: req.body.reactionsEnabled,
       allowPlayerKicking: req.body.allowPlayerKicking,
-      scheduledRoom: true
+      scheduledRoom: true,
     });
 
-    res.status(201).json({ room: newRoom })
-  }catch(error){
-    logger.error("Error creating game controller: ", error)
-    res.status(422).send(error)
+    res.status(201).json({ room: newRoom });
+  } catch (error) {
+    logger.error('Error creating game controller: ', error);
+    res.status(422).send(error);
   }
-})
-
+});
 
 /**
  * @swagger
@@ -249,14 +246,14 @@ router.post('/create-room', async (req: any, res: any) => {
  *       500:
  *         description: Failed to generate TURN ID
  */
-router.get('/turn-id', async(req: any, res: any) => {
-  try{
+router.get('/turn-id', async (req: any, res: any) => {
+  try {
     //let iceServers:ApiV2010AccountTokenIceServers[] = await getIceServerList();
-    const iceServers:any[] = await getIceServerList();
-    res.status(200).json({servers: iceServers});
-  }catch(error){
-    logger.info("Error getting turn id: ", error)
-    res.status(500).json({ message: 'Failed to get turn id'});
+    const iceServers: any[] = await getIceServerList();
+    res.status(200).json({ servers: iceServers });
+  } catch (error) {
+    logger.info('Error getting turn id: ', error);
+    res.status(500).json({ message: 'Failed to get turn id' });
   }
 });
 

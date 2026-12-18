@@ -1,7 +1,7 @@
 /**
  * Unit Tests: SWUGame
  * Tests the SWU Game class events and state management
- * 
+ *
  * Coverage:
  * - Player defaults initialization
  * - SetLeader event
@@ -38,7 +38,7 @@ describe('SWUGame Unit Tests', () => {
     set: 'TEST',
     cardNumber: '001',
     rarity: SWURarity.Common,
-    ...overrides
+    ...overrides,
   });
 
   beforeEach(() => {
@@ -52,7 +52,7 @@ describe('SWUGame Unit Tests', () => {
     player2 = new Player('Player2', 'socket2', 1, 30);
 
     room.players.push(player1, player2);
-    
+
     // Initialize player defaults
     game.setPlayerDefaults(player1, room);
     game.setPlayerDefaults(player2, room);
@@ -104,14 +104,14 @@ describe('SWUGame Unit Tests', () => {
       const leaderCard = createMockCard({
         name: 'Darth Vader',
         type: SWUCardType.Leader,
-        aspects: [SWUAspect.Villainy]
+        aspects: [SWUAspect.Villainy],
       });
 
       const gameEvent: IGameEvent = {
         callingPlayer: player1,
         event: GameEvent.SetLeader,
         payload: { card: leaderCard },
-        messages: []
+        messages: [],
       };
 
       const result = game.event(gameEvent, room);
@@ -124,14 +124,14 @@ describe('SWUGame Unit Tests', () => {
     it('should create message when leader is set', () => {
       const leaderCard = createMockCard({
         name: 'Luke Skywalker',
-        type: SWUCardType.Leader
+        type: SWUCardType.Leader,
       });
 
       const gameEvent: IGameEvent = {
         callingPlayer: player1,
         event: GameEvent.SetLeader,
         payload: { card: leaderCard },
-        messages: []
+        messages: [],
       };
 
       game.event(gameEvent, room);
@@ -150,14 +150,14 @@ describe('SWUGame Unit Tests', () => {
         callingPlayer: player1,
         event: GameEvent.SetLeader,
         payload: { card: leader1 },
-        messages: []
+        messages: [],
       };
 
       const event2: IGameEvent = {
         callingPlayer: player2,
         event: GameEvent.SetLeader,
         payload: { card: leader2 },
-        messages: []
+        messages: [],
       };
 
       game.event(event1, room);
@@ -175,14 +175,14 @@ describe('SWUGame Unit Tests', () => {
         callingPlayer: player1,
         event: GameEvent.SetLeader,
         payload: { card: leader1 },
-        messages: []
+        messages: [],
       };
 
       const event2: IGameEvent = {
         callingPlayer: player1,
         event: GameEvent.SetLeader,
         payload: { card: leader2 },
-        messages: []
+        messages: [],
       };
 
       game.event(event1, room);
@@ -197,14 +197,14 @@ describe('SWUGame Unit Tests', () => {
       const baseCard = createMockCard({
         name: 'Echo Base',
         type: SWUCardType.Base,
-        hitPoints: 30
+        hitPoints: 30,
       });
 
       const gameEvent: IGameEvent = {
         callingPlayer: player1,
         event: GameEvent.SetBase,
         payload: { card: baseCard },
-        messages: []
+        messages: [],
       };
 
       const result = game.event(gameEvent, room);
@@ -217,14 +217,14 @@ describe('SWUGame Unit Tests', () => {
     it('should create message when base is set', () => {
       const baseCard = createMockCard({
         name: 'Death Star',
-        type: SWUCardType.Base
+        type: SWUCardType.Base,
       });
 
       const gameEvent: IGameEvent = {
         callingPlayer: player1,
         event: GameEvent.SetBase,
         payload: { card: baseCard },
-        messages: []
+        messages: [],
       };
 
       game.event(gameEvent, room);
@@ -242,14 +242,14 @@ describe('SWUGame Unit Tests', () => {
         callingPlayer: player1,
         event: GameEvent.SetBase,
         payload: { card: base1 },
-        messages: []
+        messages: [],
       };
 
       const event2: IGameEvent = {
         callingPlayer: player2,
         event: GameEvent.SetBase,
         payload: { card: base2 },
-        messages: []
+        messages: [],
       };
 
       game.event(event1, room);
@@ -268,7 +268,7 @@ describe('SWUGame Unit Tests', () => {
         callingPlayer: player1,
         event: GameEvent.ModifyResources,
         payload: { amount: 3 },
-        messages: []
+        messages: [],
       };
 
       const result = game.event(gameEvent, room);
@@ -284,7 +284,7 @@ describe('SWUGame Unit Tests', () => {
         callingPlayer: player1,
         event: GameEvent.ModifyResources,
         payload: { amount: -2 },
-        messages: []
+        messages: [],
       };
 
       const result = game.event(gameEvent, room);
@@ -300,7 +300,7 @@ describe('SWUGame Unit Tests', () => {
         callingPlayer: player1,
         event: GameEvent.ModifyResources,
         payload: { amount: -5 },
-        messages: []
+        messages: [],
       };
 
       const result = game.event(gameEvent, room);
@@ -316,7 +316,7 @@ describe('SWUGame Unit Tests', () => {
         callingPlayer: player1,
         event: GameEvent.ModifyResources,
         payload: { amount: 3 },
-        messages: []
+        messages: [],
       };
 
       const result = game.event(gameEvent, room);
@@ -332,7 +332,7 @@ describe('SWUGame Unit Tests', () => {
         callingPlayer: player1,
         event: GameEvent.ModifyResources,
         payload: { amount: 3 },
-        messages: []
+        messages: [],
       };
 
       game.event(gameEvent, room);
@@ -350,7 +350,7 @@ describe('SWUGame Unit Tests', () => {
         callingPlayer: player1,
         event: GameEvent.ModifyResources,
         payload: { amount: -2 },
-        messages: []
+        messages: [],
       };
 
       game.event(gameEvent, room);
@@ -367,7 +367,7 @@ describe('SWUGame Unit Tests', () => {
         callingPlayer: player1,
         event: GameEvent.ModifyResources,
         payload: { amount: 1 },
-        messages: []
+        messages: [],
       };
 
       game.event(gameEvent, room);
@@ -384,7 +384,7 @@ describe('SWUGame Unit Tests', () => {
         callingPlayer: player1,
         event: GameEvent.ModifyResources,
         payload: { amount: 0 },
-        messages: []
+        messages: [],
       };
 
       const result = game.event(gameEvent, room);
@@ -402,7 +402,7 @@ describe('SWUGame Unit Tests', () => {
         callingPlayer: player1,
         event: GameEvent.ToggleInitiative,
         payload: {},
-        messages: []
+        messages: [],
       };
 
       const result = game.event(gameEvent, room);
@@ -418,7 +418,7 @@ describe('SWUGame Unit Tests', () => {
         callingPlayer: player1,
         event: GameEvent.ToggleInitiative,
         payload: {},
-        messages: []
+        messages: [],
       };
 
       const result = game.event(gameEvent, room);
@@ -434,7 +434,7 @@ describe('SWUGame Unit Tests', () => {
         callingPlayer: player1,
         event: GameEvent.ToggleInitiative,
         payload: {},
-        messages: []
+        messages: [],
       };
 
       game.event(gameEvent, room);
@@ -450,7 +450,7 @@ describe('SWUGame Unit Tests', () => {
         callingPlayer: player1,
         event: GameEvent.ToggleInitiative,
         payload: {},
-        messages: []
+        messages: [],
       };
 
       game.event(gameEvent, room);
@@ -466,7 +466,7 @@ describe('SWUGame Unit Tests', () => {
         callingPlayer: player1,
         event: GameEvent.ToggleInitiative,
         payload: {},
-        messages: []
+        messages: [],
       };
 
       const result = game.event(gameEvent, room);
@@ -483,7 +483,7 @@ describe('SWUGame Unit Tests', () => {
         callingPlayer: player1,
         event: GameEvent.ToggleInitiative,
         payload: {},
-        messages: []
+        messages: [],
       };
 
       game.event(event1, room);
@@ -505,7 +505,7 @@ describe('SWUGame Unit Tests', () => {
         callingPlayer: player1,
         event: GameEvent.StartGame,
         payload: {},
-        messages: []
+        messages: [],
       };
 
       game.event(gameEvent, room);
@@ -530,7 +530,7 @@ describe('SWUGame Unit Tests', () => {
         callingPlayer: player1,
         event: GameEvent.StartGame,
         payload: {},
-        messages: []
+        messages: [],
       };
 
       game.event(gameEvent, room);
@@ -547,7 +547,7 @@ describe('SWUGame Unit Tests', () => {
         callingPlayer: player1,
         event: GameEvent.StartGame,
         payload: {},
-        messages: []
+        messages: [],
       };
 
       const result = game.event(gameEvent, room);
@@ -563,7 +563,7 @@ describe('SWUGame Unit Tests', () => {
         callingPlayer: player1,
         event: GameEvent.StartGame,
         payload: {},
-        messages: []
+        messages: [],
       };
       game.event(startEvent, room);
 
@@ -572,7 +572,7 @@ describe('SWUGame Unit Tests', () => {
         callingPlayer: player1,
         event: GameEvent.ModifyPlayerProperty,
         payload: { property: 0, amountToModify: -5 }, // lifeTotal property
-        messages: []
+        messages: [],
       };
 
       // Should not throw error
@@ -587,7 +587,7 @@ describe('SWUGame Unit Tests', () => {
         callingPlayer: player1,
         event: GameEvent.SetLeader,
         payload: { card: createMockCard({ name: 'Leader', type: SWUCardType.Leader }) },
-        messages: []
+        messages: [],
       };
       game.event(leaderEvent, room);
 
@@ -596,7 +596,7 @@ describe('SWUGame Unit Tests', () => {
         callingPlayer: player1,
         event: GameEvent.SetBase,
         payload: { card: createMockCard({ name: 'Base', type: SWUCardType.Base }) },
-        messages: []
+        messages: [],
       };
       game.event(baseEvent, room);
 
@@ -605,7 +605,7 @@ describe('SWUGame Unit Tests', () => {
         callingPlayer: player1,
         event: GameEvent.ModifyResources,
         payload: { amount: 5 },
-        messages: []
+        messages: [],
       };
       game.event(resourceEvent, room);
 
@@ -614,7 +614,7 @@ describe('SWUGame Unit Tests', () => {
         callingPlayer: player1,
         event: GameEvent.ToggleInitiative,
         payload: {},
-        messages: []
+        messages: [],
       };
       game.event(initiativeEvent, room);
 

@@ -1,9 +1,8 @@
-import { UserType } from "../interfaces/IGame";
-import { User } from "./user";
+import { UserType } from '../interfaces/IGame';
+import { User } from './user';
 
 export class Spectator extends User {
-    
-    constructor(name:string, socketId:string) {
-        super(name, socketId, UserType.Spectator);
-    }
+  constructor(name: string, socketId: string) {
+    super(name, socketId, UserType.Spectator);
+  }
 }

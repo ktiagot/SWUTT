@@ -3,9 +3,9 @@
  * Feature: star-wars-unlimited-integration
  * Property 9: Game State Synchronization
  * Validates: Requirements 6.2, 6.3
- * 
- * For any game state change event (card played, resource modified, leader set) 
- * in a room with multiple connected clients, all clients should receive the 
+ *
+ * For any game state change event (card played, resource modified, leader set)
+ * in a room with multiple connected clients, all clients should receive the
  * state update and reflect the same game state within acceptable latency.
  */
 
@@ -29,11 +29,10 @@ const mockSWUCard = (overrides?: Partial<ISWUCard>): ISWUCard => ({
   set: 'SOR',
   cardNumber: '001',
   rarity: SWURarity.Common,
-  ...overrides
+  ...overrides,
 });
 
 describe('Property 9: Game State Synchronization', () => {
-  
   test('SetLeader event synchronizes leader state across all players', () => {
     fc.assert(
       fc.property(
@@ -42,7 +41,7 @@ describe('Property 9: Game State Synchronization', () => {
         (numPlayers, leaderName) => {
           // Create room with SWU game
           const room = new Room('Test Room', '', GameType.StarWarsUnlimited, numPlayers);
-          
+
           // Add players
           const players: Player[] = [];
           for (let i = 0; i < numPlayers; i++) {
@@ -55,7 +54,7 @@ describe('Property 9: Game State Synchronization', () => {
           // Create leader card
           const leaderCard = mockSWUCard({
             name: leaderName,
-            type: SWUCardType.Leader
+            type: SWUCardType.Leader,
           });
 
           // First player sets their leader
@@ -63,7 +62,7 @@ describe('Property 9: Game State Synchronization', () => {
             callingPlayer: players[0],
             event: GameEvent.SetLeader,
             payload: { card: leaderCard },
-            messages: []
+            messages: [],
           };
 
           // Execute event
@@ -78,15 +77,15 @@ describe('Property 9: Game State Synchronization', () => {
           expect(storedLeader?.name).toBe(leaderName);
           expect(storedLeader?.type).toBe(SWUCardType.Leader);
           expect(result).toEqual(leaderCard);
-          
+
           // Verify message was created for broadcast
           expect(gameEvent.messages.length).toBeGreaterThan(0);
           expect(gameEvent.messages[0].text).toContain(leaderName);
 
           return true;
-        }
+        },
       ),
-      { numRuns: 100 }
+      { numRuns: 100 },
     );
   });
 
@@ -98,7 +97,7 @@ describe('Property 9: Game State Synchronization', () => {
         (numPlayers, baseName) => {
           // Create room with SWU game
           const room = new Room('Test Room', '', GameType.StarWarsUnlimited, numPlayers);
-          
+
           // Add players
           const players: Player[] = [];
           for (let i = 0; i < numPlayers; i++) {
@@ -112,7 +111,7 @@ describe('Property 9: Game State Synchronization', () => {
           const baseCard = mockSWUCard({
             name: baseName,
             type: SWUCardType.Base,
-            hitPoints: 30
+            hitPoints: 30,
           });
 
           // First player sets their base
@@ -120,7 +119,7 @@ describe('Property 9: Game State Synchronization', () => {
             callingPlayer: players[0],
             event: GameEvent.SetBase,
             payload: { card: baseCard },
-            messages: []
+            messages: [],
           };
 
           // Execute event
@@ -135,15 +134,15 @@ describe('Property 9: Game State Synchronization', () => {
           expect(storedBase?.name).toBe(baseName);
           expect(storedBase?.type).toBe(SWUCardType.Base);
           expect(result).toEqual(baseCard);
-          
+
           // Verify message was created for broadcast
           expect(gameEvent.messages.length).toBeGreaterThan(0);
           expect(gameEvent.messages[0].text).toContain(baseName);
 
           return true;
-        }
+        },
       ),
-      { numRuns: 100 }
+      { numRuns: 100 },
     );
   });
 
@@ -155,7 +154,7 @@ describe('Property 9: Game State Synchronization', () => {
         (numPlayers, resourceChange) => {
           // Create room with SWU game
           const room = new Room('Test Room', '', GameType.StarWarsUnlimited, numPlayers);
-          
+
           // Add players
           const players: Player[] = [];
           for (let i = 0; i < numPlayers; i++) {
@@ -173,7 +172,7 @@ describe('Property 9: Game State Synchronization', () => {
             callingPlayer: players[0],
             event: GameEvent.ModifyResources,
             payload: { amount: resourceChange },
-            messages: []
+            messages: [],
           };
 
           // Execute event
@@ -185,14 +184,14 @@ describe('Property 9: Game State Synchronization', () => {
           // Assertions
           expect(players[0].resources).toBe(expectedResources);
           expect(result).toBe(expectedResources);
-          
+
           // Verify message was created for broadcast
           expect(gameEvent.messages.length).toBeGreaterThan(0);
 
           return true;
-        }
+        },
       ),
-      { numRuns: 100 }
+      { numRuns: 100 },
     );
   });
 
@@ -204,7 +203,7 @@ describe('Property 9: Game State Synchronization', () => {
         (numPlayers, initialInitiative) => {
           // Create room with SWU game
           const room = new Room('Test Room', '', GameType.StarWarsUnlimited, numPlayers);
-          
+
           // Add players
           const players: Player[] = [];
           for (let i = 0; i < numPlayers; i++) {
@@ -223,7 +222,7 @@ describe('Property 9: Game State Synchronization', () => {
             callingPlayer: players[0],
             event: GameEvent.ToggleInitiative,
             payload: {},
-            messages: []
+            messages: [],
           };
 
           // Execute event
@@ -235,14 +234,14 @@ describe('Property 9: Game State Synchronization', () => {
           // Assertions
           expect(newInitiative).toBe(!initialInitiative);
           expect(result).toBe(!initialInitiative);
-          
+
           // Verify message was created for broadcast
           expect(gameEvent.messages.length).toBeGreaterThan(0);
 
           return true;
-        }
+        },
       ),
-      { numRuns: 100 }
+      { numRuns: 100 },
     );
   });
 
@@ -253,7 +252,7 @@ describe('Property 9: Game State Synchronization', () => {
         (numPlayers) => {
           // Create room with SWU game
           const room = new Room('Test Room', '', GameType.StarWarsUnlimited, numPlayers);
-          
+
           // Add players with some existing state
           const players: Player[] = [];
           for (let i = 0; i < numPlayers; i++) {
@@ -265,7 +264,7 @@ describe('Property 9: Game State Synchronization', () => {
           }
 
           const swuGame = room.game as unknown as SWUGame;
-          
+
           // Set some game state
           swuGame.leaders.set(players[0].id, mockSWUCard({ type: SWUCardType.Leader }));
           swuGame.bases.set(players[0].id, mockSWUCard({ type: SWUCardType.Base }));
@@ -276,7 +275,7 @@ describe('Property 9: Game State Synchronization', () => {
             callingPlayer: players[0],
             event: GameEvent.StartGame,
             payload: {},
-            messages: []
+            messages: [],
           };
 
           room.game.event(gameEvent, room);
@@ -284,17 +283,17 @@ describe('Property 9: Game State Synchronization', () => {
           // Verify all state was reset
           expect(swuGame.leaders.size).toBe(0);
           expect(swuGame.bases.size).toBe(0);
-          
+
           // Verify all players have reset resources and initiative
-          players.forEach(player => {
+          players.forEach((player) => {
             expect(player.resources).toBe(0);
             expect(swuGame.initiatives.get(player.id)).toBe(false);
           });
 
           return true;
-        }
+        },
       ),
-      { numRuns: 100 }
+      { numRuns: 100 },
     );
   });
 
@@ -306,7 +305,7 @@ describe('Property 9: Game State Synchronization', () => {
         (numPlayers, resourceChanges) => {
           // Create room with SWU game
           const room = new Room('Test Room', '', GameType.StarWarsUnlimited, numPlayers);
-          
+
           // Add players
           const players: Player[] = [];
           for (let i = 0; i < numPlayers; i++) {
@@ -319,12 +318,12 @@ describe('Property 9: Game State Synchronization', () => {
 
           // Apply multiple resource changes
           let expectedResources = 0;
-          resourceChanges.forEach(change => {
+          resourceChanges.forEach((change) => {
             const gameEvent: IGameEvent = {
               callingPlayer: players[0],
               event: GameEvent.ModifyResources,
               payload: { amount: change },
-              messages: []
+              messages: [],
             };
 
             room.game.event(gameEvent, room);
@@ -335,9 +334,9 @@ describe('Property 9: Game State Synchronization', () => {
           expect(players[0].resources).toBe(expectedResources);
 
           return true;
-        }
+        },
       ),
-      { numRuns: 100 }
+      { numRuns: 100 },
     );
   });
 });

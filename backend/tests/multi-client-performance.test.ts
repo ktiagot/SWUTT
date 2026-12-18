@@ -3,9 +3,9 @@
  * Feature: star-wars-unlimited-integration
  * Property 13: Multi-Client Performance
  * Validates: Requirements 10.2
- * 
- * For any number of connected clients up to the configured maximum (e.g., 50), 
- * the Signaller should maintain response times under 100ms for game events 
+ *
+ * For any number of connected clients up to the configured maximum (e.g., 50),
+ * the Signaller should maintain response times under 100ms for game events
  * and not degrade significantly.
  */
 
@@ -28,25 +28,19 @@ const mockSWUCard = (overrides?: Partial<ISWUCard>): ISWUCard => ({
   set: 'SOR',
   cardNumber: '001',
   rarity: SWURarity.Common,
-  ...overrides
+  ...overrides,
 });
 
 describe('Property 13: Multi-Client Performance', () => {
-  
   test('Game events complete within 100ms with multiple clients (2-10)', () => {
     fc.assert(
       fc.property(
         fc.integer({ min: 2, max: 10 }), // number of clients
-        fc.constantFrom(
-          GameEvent.SetLeader,
-          GameEvent.SetBase,
-          GameEvent.ModifyResources,
-          GameEvent.ToggleInitiative
-        ), // event type
+        fc.constantFrom(GameEvent.SetLeader, GameEvent.SetBase, GameEvent.ModifyResources, GameEvent.ToggleInitiative), // event type
         (numClients, eventType) => {
           // Create room with SWU game
           const room = new Room('Test Room', '', GameType.StarWarsUnlimited, numClients);
-          
+
           // Add players (simulating connected clients)
           const players: Player[] = [];
           for (let i = 0; i < numClients; i++) {
@@ -72,23 +66,23 @@ describe('Property 13: Multi-Client Performance', () => {
             callingPlayer: players[0],
             event: eventType,
             payload: payload,
-            messages: []
+            messages: [],
           };
 
           // Measure execution time
           const startTime = performance.now();
           room.game.event(gameEvent, room);
           const endTime = performance.now();
-          
+
           const executionTime = endTime - startTime;
 
           // Assert execution time is under 100ms
           expect(executionTime).toBeLessThan(100);
 
           return executionTime < 100;
-        }
+        },
       ),
-      { numRuns: 100 }
+      { numRuns: 100 },
     );
   });
 
@@ -96,16 +90,11 @@ describe('Property 13: Multi-Client Performance', () => {
     fc.assert(
       fc.property(
         fc.integer({ min: 10, max: 30 }), // number of clients
-        fc.constantFrom(
-          GameEvent.SetLeader,
-          GameEvent.SetBase,
-          GameEvent.ModifyResources,
-          GameEvent.ToggleInitiative
-        ), // event type
+        fc.constantFrom(GameEvent.SetLeader, GameEvent.SetBase, GameEvent.ModifyResources, GameEvent.ToggleInitiative), // event type
         (numClients, eventType) => {
           // Create room with SWU game
           const room = new Room('Test Room', '', GameType.StarWarsUnlimited, numClients);
-          
+
           // Add players (simulating connected clients)
           const players: Player[] = [];
           for (let i = 0; i < numClients; i++) {
@@ -131,23 +120,23 @@ describe('Property 13: Multi-Client Performance', () => {
             callingPlayer: players[0],
             event: eventType,
             payload: payload,
-            messages: []
+            messages: [],
           };
 
           // Measure execution time
           const startTime = performance.now();
           room.game.event(gameEvent, room);
           const endTime = performance.now();
-          
+
           const executionTime = endTime - startTime;
 
           // Assert execution time is under 100ms
           expect(executionTime).toBeLessThan(100);
 
           return executionTime < 100;
-        }
+        },
       ),
-      { numRuns: 100 }
+      { numRuns: 100 },
     );
   });
 
@@ -155,16 +144,11 @@ describe('Property 13: Multi-Client Performance', () => {
     fc.assert(
       fc.property(
         fc.integer({ min: 30, max: 50 }), // number of clients (up to configured max)
-        fc.constantFrom(
-          GameEvent.SetLeader,
-          GameEvent.SetBase,
-          GameEvent.ModifyResources,
-          GameEvent.ToggleInitiative
-        ), // event type
+        fc.constantFrom(GameEvent.SetLeader, GameEvent.SetBase, GameEvent.ModifyResources, GameEvent.ToggleInitiative), // event type
         (numClients, eventType) => {
           // Create room with SWU game
           const room = new Room('Test Room', '', GameType.StarWarsUnlimited, numClients);
-          
+
           // Add players (simulating connected clients)
           const players: Player[] = [];
           for (let i = 0; i < numClients; i++) {
@@ -190,44 +174,39 @@ describe('Property 13: Multi-Client Performance', () => {
             callingPlayer: players[0],
             event: eventType,
             payload: payload,
-            messages: []
+            messages: [],
           };
 
           // Measure execution time
           const startTime = performance.now();
           room.game.event(gameEvent, room);
           const endTime = performance.now();
-          
+
           const executionTime = endTime - startTime;
 
           // Assert execution time is under 100ms
           expect(executionTime).toBeLessThan(100);
 
           return executionTime < 100;
-        }
+        },
       ),
-      { numRuns: 100 }
+      { numRuns: 100 },
     );
   });
 
   test('Performance does not degrade significantly with increasing client count', () => {
     fc.assert(
       fc.property(
-        fc.constantFrom(
-          GameEvent.SetLeader,
-          GameEvent.SetBase,
-          GameEvent.ModifyResources,
-          GameEvent.ToggleInitiative
-        ), // event type
+        fc.constantFrom(GameEvent.SetLeader, GameEvent.SetBase, GameEvent.ModifyResources, GameEvent.ToggleInitiative), // event type
         (eventType) => {
           // Test with different client counts: 5, 15, 30, 50
           const clientCounts = [5, 15, 30, 50];
           const executionTimes: number[] = [];
 
-          clientCounts.forEach(numClients => {
+          clientCounts.forEach((numClients) => {
             // Create room with SWU game
             const room = new Room('Test Room', '', GameType.StarWarsUnlimited, numClients);
-            
+
             // Add players
             const players: Player[] = [];
             for (let i = 0; i < numClients; i++) {
@@ -253,7 +232,7 @@ describe('Property 13: Multi-Client Performance', () => {
               callingPlayer: players[0],
               event: eventType,
               payload: payload,
-              messages: []
+              messages: [],
             };
 
             // Warm up - run once to eliminate cold start effects
@@ -268,7 +247,7 @@ describe('Property 13: Multi-Client Performance', () => {
               const endTime = performance.now();
               times.push(endTime - startTime);
             }
-            
+
             // Use median time to reduce noise
             times.sort((a, b) => a - b);
             const medianTime = times[Math.floor(times.length / 2)];
@@ -276,7 +255,7 @@ describe('Property 13: Multi-Client Performance', () => {
           });
 
           // Check that all execution times are under 100ms
-          const allUnder100ms = executionTimes.every(time => time < 100);
+          const allUnder100ms = executionTimes.every((time) => time < 100);
 
           // Check that performance doesn't degrade significantly
           // The slowest execution should not be more than 5x the fastest
@@ -290,9 +269,9 @@ describe('Property 13: Multi-Client Performance', () => {
           expect(noDegradation).toBe(true);
 
           return allUnder100ms && noDegradation;
-        }
+        },
       ),
-      { numRuns: 50 } // Fewer runs since this test is more expensive
+      { numRuns: 50 }, // Fewer runs since this test is more expensive
     );
   });
 
@@ -300,17 +279,14 @@ describe('Property 13: Multi-Client Performance', () => {
     fc.assert(
       fc.property(
         fc.integer({ min: 5, max: 20 }), // number of clients
-        fc.array(
-          fc.constantFrom(
-            GameEvent.ModifyResources,
-            GameEvent.ToggleInitiative
-          ),
-          { minLength: 5, maxLength: 15 }
-        ), // sequence of events
+        fc.array(fc.constantFrom(GameEvent.ModifyResources, GameEvent.ToggleInitiative), {
+          minLength: 5,
+          maxLength: 15,
+        }), // sequence of events
         (numClients, eventSequence) => {
           // Create room with SWU game
           const room = new Room('Test Room', '', GameType.StarWarsUnlimited, numClients);
-          
+
           // Add players
           const players: Player[] = [];
           for (let i = 0; i < numClients; i++) {
@@ -323,10 +299,10 @@ describe('Property 13: Multi-Client Performance', () => {
 
           // Execute sequence of events and measure total time
           const startTime = performance.now();
-          
+
           eventSequence.forEach((eventType, index) => {
             const callingPlayer = players[index % numClients];
-            
+
             let payload: any = {};
             if (eventType === GameEvent.ModifyResources) {
               payload = { amount: 1 };
@@ -336,7 +312,7 @@ describe('Property 13: Multi-Client Performance', () => {
               callingPlayer: callingPlayer,
               event: eventType,
               payload: payload,
-              messages: []
+              messages: [],
             };
 
             room.game.event(gameEvent, room);
@@ -344,16 +320,16 @@ describe('Property 13: Multi-Client Performance', () => {
 
           const endTime = performance.now();
           const totalTime = endTime - startTime;
-          
+
           // Average time per event should be under 100ms
           const avgTimePerEvent = totalTime / eventSequence.length;
 
           expect(avgTimePerEvent).toBeLessThan(100);
 
           return avgTimePerEvent < 100;
-        }
+        },
       ),
-      { numRuns: 100 }
+      { numRuns: 100 },
     );
   });
 
@@ -364,10 +340,10 @@ describe('Property 13: Multi-Client Performance', () => {
         (numClients) => {
           // Create room with SWU game
           const room = new Room('Test Room', '', GameType.StarWarsUnlimited, numClients);
-          
+
           // Measure time to add all players
           const startAddPlayers = performance.now();
-          
+
           const players: Player[] = [];
           for (let i = 0; i < numClients; i++) {
             const player = new Player(`Player${i}`, `socket${i}`, i, 30);
@@ -376,7 +352,7 @@ describe('Property 13: Multi-Client Performance', () => {
             room.game.setPlayerDefaults(player, room);
             players.push(player);
           }
-          
+
           const endAddPlayers = performance.now();
           const addPlayersTime = endAddPlayers - startAddPlayers;
 
@@ -385,7 +361,7 @@ describe('Property 13: Multi-Client Performance', () => {
             callingPlayer: players[0],
             event: GameEvent.ModifyResources,
             payload: { amount: 3 },
-            messages: []
+            messages: [],
           };
 
           const startEvent = performance.now();
@@ -399,10 +375,10 @@ describe('Property 13: Multi-Client Performance', () => {
           // Event execution: under 100ms
           expect(eventTime).toBeLessThan(100);
 
-          return addPlayersTime < (numClients * 5) && eventTime < 100;
-        }
+          return addPlayersTime < numClients * 5 && eventTime < 100;
+        },
       ),
-      { numRuns: 100 }
+      { numRuns: 100 },
     );
   });
 });

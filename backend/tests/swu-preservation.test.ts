@@ -2,9 +2,9 @@
  * Property-Based Test: SWU Feature Preservation
  * Spec: swu-gameplay-cleanup (bugfix)
  * Property 2: Preservation — SWU Features Unchanged After MTG Removal
- * 
+ *
  * **Validates: Requirements 3.1, 3.2, 3.3, 3.4, 3.5, 3.6, 3.7, 3.8, 3.9, 3.10**
- * 
+ *
  * These tests observe and assert the current behavior of SWU-specific features
  * on UNFIXED code. They should all PASS, establishing a baseline that will be
  * re-run after the fix to confirm no regressions.
@@ -24,21 +24,20 @@ import {
 } from '../src/domain/interfaces/IGame';
 
 describe('Property 2: Preservation — SWU Features Unchanged After MTG Removal', () => {
-
   /**
    * Property: Player construction always initializes SWU-relevant fields correctly
    * (lifeTotal=startingLifeTotal, resources=0, initiative=false)
-   * 
+   *
    * **Validates: Requirements 3.2, 3.3, 3.5, 3.10**
    */
   describe('Player construction initializes SWU-relevant fields correctly', () => {
     test('for any valid player name, socketId, turnOrder, and startingLifeTotal, SWU fields are initialized', () => {
       fc.assert(
         fc.property(
-          fc.string({ minLength: 1, maxLength: 30 }),   // player name
-          fc.string({ minLength: 1, maxLength: 30 }),   // socketId
-          fc.integer({ min: 0, max: 10 }),              // turnOrder
-          fc.integer({ min: 0, max: 100 }),             // startingLifeTotal (SWU uses 0 for damage counting up)
+          fc.string({ minLength: 1, maxLength: 30 }), // player name
+          fc.string({ minLength: 1, maxLength: 30 }), // socketId
+          fc.integer({ min: 0, max: 10 }), // turnOrder
+          fc.integer({ min: 0, max: 100 }), // startingLifeTotal (SWU uses 0 for damage counting up)
           (name, socketId, turnOrder, startingLifeTotal) => {
             const player = new Player(name, socketId, turnOrder, startingLifeTotal);
 
@@ -50,25 +49,25 @@ describe('Property 2: Preservation — SWU Features Unchanged After MTG Removal'
             expect(player.totalTurns).toBe(0);
             expect(player.totalTurnTime).toBe(0);
             expect(player.isDead).toBe(false);
-          }
+          },
         ),
-        { numRuns: 100 }
+        { numRuns: 100 },
       );
     });
 
     test('for SWU games (startingLifeTotal=0), damage counter starts at 0', () => {
       fc.assert(
         fc.property(
-          fc.string({ minLength: 1, maxLength: 20 }),   // player name
-          fc.string({ minLength: 1, maxLength: 20 }),   // socketId
-          fc.integer({ min: 0, max: 7 }),               // turnOrder
+          fc.string({ minLength: 1, maxLength: 20 }), // player name
+          fc.string({ minLength: 1, maxLength: 20 }), // socketId
+          fc.integer({ min: 0, max: 7 }), // turnOrder
           (name, socketId, turnOrder) => {
             // SWU uses startingLifeTotal=0 for damage counting up
             const player = new Player(name, socketId, turnOrder, 0);
             expect(player.lifeTotal).toBe(0);
-          }
+          },
         ),
-        { numRuns: 50 }
+        { numRuns: 50 },
       );
     });
   });
@@ -76,15 +75,15 @@ describe('Property 2: Preservation — SWU Features Unchanged After MTG Removal'
   /**
    * Property: For all retained PlayerProperties values (lifeTotal, resources),
    * ModifyPlayerProperty event correctly updates player state.
-   * 
+   *
    * **Validates: Requirements 3.2, 3.3, 3.10**
    */
   describe('ModifyPlayerProperty event correctly updates player state for retained properties', () => {
     test('for all random lifeTotal modifications, player.lifeTotal is updated correctly', () => {
       fc.assert(
         fc.property(
-          fc.integer({ min: 2, max: 4 }),               // numPlayers
-          fc.integer({ min: -20, max: 20 }),            // amountToModify
+          fc.integer({ min: 2, max: 4 }), // numPlayers
+          fc.integer({ min: -20, max: 20 }), // amountToModify
           (numPlayers, amountToModify) => {
             const room = new Room('Test Room', '', GameType.StarWarsUnlimited, numPlayers);
 
@@ -102,7 +101,7 @@ describe('Property 2: Preservation — SWU Features Unchanged After MTG Removal'
               callingPlayer: players[0],
               event: GameEvent.StartGame,
               payload: {},
-              messages: []
+              messages: [],
             };
             room.game.event(startEvent, room);
 
@@ -116,7 +115,7 @@ describe('Property 2: Preservation — SWU Features Unchanged After MTG Removal'
                 property: PlayerProperties.lifeTotal,
                 amountToModify: amountToModify,
               } as IModifyPlayerProperty,
-              messages: []
+              messages: [],
             };
 
             const result = room.game.event(modifyEvent, room);
@@ -125,9 +124,9 @@ describe('Property 2: Preservation — SWU Features Unchanged After MTG Removal'
             expect(players[0].lifeTotal).toBe(initialLifeTotal + amountToModify);
             // Verify result returns updated players array
             expect(result).toContain(players[0]);
-          }
+          },
         ),
-        { numRuns: 100 }
+        { numRuns: 100 },
       );
     });
 
@@ -151,7 +150,7 @@ describe('Property 2: Preservation — SWU Features Unchanged After MTG Removal'
               callingPlayer: player,
               event: GameEvent.StartGame,
               payload: {},
-              messages: []
+              messages: [],
             };
             room.game.event(startEvent, room);
 
@@ -164,15 +163,15 @@ describe('Property 2: Preservation — SWU Features Unchanged After MTG Removal'
                 amountToModify: 0,
                 value: newValue,
               } as IModifyPlayerProperty,
-              messages: []
+              messages: [],
             };
 
             room.game.event(modifyEvent, room);
 
             expect(player.isSharingImages).toBe(newValue);
-          }
+          },
         ),
-        { numRuns: 50 }
+        { numRuns: 50 },
       );
     });
   });
@@ -180,17 +179,12 @@ describe('Property 2: Preservation — SWU Features Unchanged After MTG Removal'
   /**
    * Property: For all random +1/-1/+10/-10 button click sequences,
    * damage value is correctly computed and broadcast.
-   * 
+   *
    * **Validates: Requirements 3.2, 3.10**
    */
   describe('+1/-1/+10/-10 button click sequences correctly compute damage', () => {
     test('for any sequence of damage modifications, final value equals sum of all modifications', () => {
-      const buttonValues = fc.oneof(
-        fc.constant(1),
-        fc.constant(-1),
-        fc.constant(10),
-        fc.constant(-10)
-      );
+      const buttonValues = fc.oneof(fc.constant(1), fc.constant(-1), fc.constant(10), fc.constant(-10));
 
       fc.assert(
         fc.property(
@@ -211,7 +205,7 @@ describe('Property 2: Preservation — SWU Features Unchanged After MTG Removal'
               callingPlayer: player,
               event: GameEvent.StartGame,
               payload: {},
-              messages: []
+              messages: [],
             };
             room.game.event(startEvent, room);
 
@@ -224,7 +218,7 @@ describe('Property 2: Preservation — SWU Features Unchanged After MTG Removal'
                   property: PlayerProperties.lifeTotal,
                   amountToModify: amount,
                 } as IModifyPlayerProperty,
-                messages: []
+                messages: [],
               };
               room.game.event(modifyEvent, room);
             });
@@ -233,25 +227,25 @@ describe('Property 2: Preservation — SWU Features Unchanged After MTG Removal'
             // plus sum of all clicks
             const expectedTotal = room.game.startingLifeTotal + clickSequence.reduce((sum, v) => sum + v, 0);
             expect(player.lifeTotal).toBe(expectedTotal);
-          }
+          },
         ),
-        { numRuns: 100 }
+        { numRuns: 100 },
       );
     });
   });
 
   /**
    * Property: ToggleInitiative event correctly toggles initiative state for any player.
-   * 
+   *
    * **Validates: Requirements 3.5**
    */
   describe('ToggleInitiative event correctly toggles initiative state', () => {
     test('for any player and any initial initiative state, toggle flips the value', () => {
       fc.assert(
         fc.property(
-          fc.integer({ min: 2, max: 4 }),   // numPlayers
-          fc.integer({ min: 0, max: 3 }),   // which player toggles (index)
-          fc.boolean(),                      // initial initiative state
+          fc.integer({ min: 2, max: 4 }), // numPlayers
+          fc.integer({ min: 0, max: 3 }), // which player toggles (index)
+          fc.boolean(), // initial initiative state
           (numPlayers, playerIdx, initialState) => {
             const actualPlayerIdx = playerIdx % numPlayers;
 
@@ -274,7 +268,7 @@ describe('Property 2: Preservation — SWU Features Unchanged After MTG Removal'
               callingPlayer: players[actualPlayerIdx],
               event: GameEvent.ToggleInitiative,
               payload: {},
-              messages: []
+              messages: [],
             };
 
             const result = room.game.event(gameEvent, room);
@@ -286,9 +280,9 @@ describe('Property 2: Preservation — SWU Features Unchanged After MTG Removal'
 
             // Verify message was broadcast
             expect(gameEvent.messages.length).toBeGreaterThan(0);
-          }
+          },
         ),
-        { numRuns: 100 }
+        { numRuns: 100 },
       );
     });
 
@@ -315,7 +309,7 @@ describe('Property 2: Preservation — SWU Features Unchanged After MTG Removal'
               callingPlayer: player,
               event: GameEvent.ToggleInitiative,
               payload: {},
-              messages: []
+              messages: [],
             };
             room.game.event(event1, room);
 
@@ -323,14 +317,14 @@ describe('Property 2: Preservation — SWU Features Unchanged After MTG Removal'
               callingPlayer: player,
               event: GameEvent.ToggleInitiative,
               payload: {},
-              messages: []
+              messages: [],
             };
             room.game.event(event2, room);
 
             expect(swuGame.initiatives.get(player.id)).toBe(initialState);
-          }
+          },
         ),
-        { numRuns: 50 }
+        { numRuns: 50 },
       );
     });
   });
@@ -338,7 +332,7 @@ describe('Property 2: Preservation — SWU Features Unchanged After MTG Removal'
   /**
    * Property: For all retained GameEvent dispatches, events are handled without errors
    * and produce expected state changes.
-   * 
+   *
    * **Validates: Requirements 3.2, 3.3, 3.5, 3.6, 3.7**
    */
   describe('Retained GameEvent dispatches are handled without errors', () => {
@@ -346,7 +340,7 @@ describe('Property 2: Preservation — SWU Features Unchanged After MTG Removal'
       fc.assert(
         fc.property(
           fc.integer({ min: -10, max: 10 }), // resource change
-          fc.integer({ min: 0, max: 20 }),    // initial resources
+          fc.integer({ min: 0, max: 20 }), // initial resources
           (resourceChange, initialResources) => {
             const room = new Room('Test Room', '', GameType.StarWarsUnlimited, 2);
 
@@ -364,7 +358,7 @@ describe('Property 2: Preservation — SWU Features Unchanged After MTG Removal'
               callingPlayer: player,
               event: GameEvent.ModifyResources,
               payload: { amount: resourceChange },
-              messages: []
+              messages: [],
             };
 
             const result = room.game.event(gameEvent, room);
@@ -374,9 +368,9 @@ describe('Property 2: Preservation — SWU Features Unchanged After MTG Removal'
             expect(player.resources).toBe(expectedResources);
             expect(result).toBe(expectedResources);
             expect(gameEvent.messages.length).toBeGreaterThan(0);
-          }
+          },
         ),
-        { numRuns: 100 }
+        { numRuns: 100 },
       );
     });
 
@@ -400,7 +394,7 @@ describe('Property 2: Preservation — SWU Features Unchanged After MTG Removal'
               callingPlayer: player,
               event: GameEvent.StartGame,
               payload: {},
-              messages: []
+              messages: [],
             };
             room.game.event(startEvent, room);
 
@@ -409,7 +403,7 @@ describe('Property 2: Preservation — SWU Features Unchanged After MTG Removal'
               callingPlayer: player,
               event: GameEvent.FlipCoins,
               payload: { coinsToFlip },
-              messages: []
+              messages: [],
             };
 
             const result = room.game.event(gameEvent, room);
@@ -419,16 +413,16 @@ describe('Property 2: Preservation — SWU Features Unchanged After MTG Removal'
               expect(['heads', 'tails']).toContain(flip);
             });
             expect(gameEvent.messages.length).toBeGreaterThan(0);
-          }
+          },
         ),
-        { numRuns: 50 }
+        { numRuns: 50 },
       );
     });
 
     test('RollDice event produces valid dice roll results without errors', () => {
       fc.assert(
         fc.property(
-          fc.integer({ min: 1, max: 5 }),  // number of dice
+          fc.integer({ min: 1, max: 5 }), // number of dice
           fc.integer({ min: 2, max: 20 }), // sides per die
           (dicesToRoll, sidedDice) => {
             const room = new Room('Test Room', '', GameType.StarWarsUnlimited, 2);
@@ -446,7 +440,7 @@ describe('Property 2: Preservation — SWU Features Unchanged After MTG Removal'
               callingPlayer: player,
               event: GameEvent.StartGame,
               payload: {},
-              messages: []
+              messages: [],
             };
             room.game.event(startEvent, room);
 
@@ -455,7 +449,7 @@ describe('Property 2: Preservation — SWU Features Unchanged After MTG Removal'
               callingPlayer: player,
               event: GameEvent.RollDice,
               payload: { dicesToRoll, sidedDice },
-              messages: []
+              messages: [],
             };
 
             const result = room.game.event(gameEvent, room);
@@ -467,9 +461,9 @@ describe('Property 2: Preservation — SWU Features Unchanged After MTG Removal'
               expect(value).toBeLessThanOrEqual(sidedDice);
             });
             expect(gameEvent.messages.length).toBeGreaterThan(0);
-          }
+          },
         ),
-        { numRuns: 50 }
+        { numRuns: 50 },
       );
     });
 
@@ -496,7 +490,7 @@ describe('Property 2: Preservation — SWU Features Unchanged After MTG Removal'
               callingPlayer: player,
               event: GameEvent.SetLeader,
               payload: { card: { name: leaderName, type: 'Leader' } },
-              messages: []
+              messages: [],
             };
             const leaderResult = room.game.event(leaderEvent, room);
             expect(leaderResult.name).toBe(leaderName);
@@ -507,14 +501,14 @@ describe('Property 2: Preservation — SWU Features Unchanged After MTG Removal'
               callingPlayer: player,
               event: GameEvent.SetBase,
               payload: { card: { name: baseName, type: 'Base', hitPoints: 30 } },
-              messages: []
+              messages: [],
             };
             const baseResult = room.game.event(baseEvent, room);
             expect(baseResult.name).toBe(baseName);
             expect(swuGame.bases.get(player.id)?.name).toBe(baseName);
-          }
+          },
         ),
-        { numRuns: 50 }
+        { numRuns: 50 },
       );
     });
   });

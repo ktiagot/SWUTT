@@ -1,4 +1,4 @@
 export interface IGameAnalytic {
-    gameType: string;
-    numberOfRooms: number
+  gameType: string;
+  numberOfRooms: number;
 }

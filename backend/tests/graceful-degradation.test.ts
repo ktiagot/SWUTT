@@ -3,9 +3,9 @@
  * Feature: star-wars-unlimited-integration
  * Property 15: Graceful Degradation
  * Validates: Requirements 10.5
- * 
- * For any resource constraint scenario (high CPU, low memory, slow network), 
- * the system should continue to provide core functionality (card detection, 
+ *
+ * For any resource constraint scenario (high CPU, low memory, slow network),
+ * the system should continue to provide core functionality (card detection,
  * game state sync) even if performance degrades, without crashing.
  */
 
@@ -31,7 +31,7 @@ const mockSWUCard = (overrides?: Partial<ISWUCard>): ISWUCard => ({
   set: 'SOR',
   cardNumber: '001',
   rarity: SWURarity.Common,
-  ...overrides
+  ...overrides,
 });
 
 /**
@@ -62,30 +62,24 @@ function simulateMemoryPressure(): { data: number[][]; cleanup: () => void } {
     data,
     cleanup: () => {
       data.length = 0;
-    }
+    },
   };
 }
 
 describe('Property 15: Graceful Degradation', () => {
-  
   test('Core game functionality works under high CPU load', () => {
     fc.assert(
       fc.property(
         fc.integer({ min: 2, max: 10 }), // number of clients
-        fc.constantFrom(
-          GameEvent.SetLeader,
-          GameEvent.SetBase,
-          GameEvent.ModifyResources,
-          GameEvent.ToggleInitiative
-        ), // event type
+        fc.constantFrom(GameEvent.SetLeader, GameEvent.SetBase, GameEvent.ModifyResources, GameEvent.ToggleInitiative), // event type
         fc.integer({ min: 5, max: 20 }), // CPU load duration in ms
         (numClients, eventType, cpuLoadDuration) => {
           // Simulate high CPU load
           simulateHighCPU(cpuLoadDuration);
-          
+
           // Create room with SWU game
           const room = new Room('Test Room', '', GameType.StarWarsUnlimited, numClients);
-          
+
           // Add players
           const players: Player[] = [];
           for (let i = 0; i < numClients; i++) {
@@ -111,7 +105,7 @@ describe('Property 15: Graceful Degradation', () => {
             callingPlayer: players[0],
             event: eventType,
             payload: payload,
-            messages: []
+            messages: [],
           };
 
           // Should not crash - core functionality must work
@@ -125,14 +119,14 @@ describe('Property 15: Graceful Degradation', () => {
 
           // Assert: should not crash
           expect(crashed).toBe(false);
-          
+
           // Assert: should return a result (even if degraded)
           expect(result).toBeDefined();
 
           return !crashed && result !== undefined;
-        }
+        },
       ),
-      { numRuns: 100 }
+      { numRuns: 100 },
     );
   });
 
@@ -140,20 +134,15 @@ describe('Property 15: Graceful Degradation', () => {
     fc.assert(
       fc.property(
         fc.integer({ min: 2, max: 10 }), // number of clients
-        fc.constantFrom(
-          GameEvent.SetLeader,
-          GameEvent.SetBase,
-          GameEvent.ModifyResources,
-          GameEvent.ToggleInitiative
-        ), // event type
+        fc.constantFrom(GameEvent.SetLeader, GameEvent.SetBase, GameEvent.ModifyResources, GameEvent.ToggleInitiative), // event type
         (numClients, eventType) => {
           // Simulate memory pressure
           const memoryPressure = simulateMemoryPressure();
-          
+
           try {
             // Create room with SWU game
             const room = new Room('Test Room', '', GameType.StarWarsUnlimited, numClients);
-            
+
             // Add players
             const players: Player[] = [];
             for (let i = 0; i < numClients; i++) {
@@ -179,7 +168,7 @@ describe('Property 15: Graceful Degradation', () => {
               callingPlayer: players[0],
               event: eventType,
               payload: payload,
-              messages: []
+              messages: [],
             };
 
             // Should not crash - core functionality must work
@@ -193,7 +182,7 @@ describe('Property 15: Graceful Degradation', () => {
 
             // Assert: should not crash
             expect(crashed).toBe(false);
-            
+
             // Assert: should return a result
             expect(result).toBeDefined();
 
@@ -202,9 +191,9 @@ describe('Property 15: Graceful Degradation', () => {
             // Cleanup memory
             memoryPressure.cleanup();
           }
-        }
+        },
       ),
-      { numRuns: 100 }
+      { numRuns: 100 },
     );
   });
 
@@ -212,17 +201,14 @@ describe('Property 15: Graceful Degradation', () => {
     fc.assert(
       fc.property(
         fc.integer({ min: 5, max: 15 }), // number of clients
-        fc.array(
-          fc.constantFrom(
-            GameEvent.ModifyResources,
-            GameEvent.ToggleInitiative
-          ),
-          { minLength: 10, maxLength: 30 }
-        ), // sequence of events
+        fc.array(fc.constantFrom(GameEvent.ModifyResources, GameEvent.ToggleInitiative), {
+          minLength: 10,
+          maxLength: 30,
+        }), // sequence of events
         (numClients, eventSequence) => {
           // Create room with SWU game
           const room = new Room('Test Room', '', GameType.StarWarsUnlimited, numClients);
-          
+
           // Add players
           const players: Player[] = [];
           for (let i = 0; i < numClients; i++) {
@@ -235,7 +221,7 @@ describe('Property 15: Graceful Degradation', () => {
 
           // Track expected state
           const expectedResources = new Map<string, number>();
-          players.forEach(p => expectedResources.set(p.id, 5));
+          players.forEach((p) => expectedResources.set(p.id, 5));
 
           // Execute sequence of events under stress
           let allSuccessful = true;
@@ -246,12 +232,12 @@ describe('Property 15: Graceful Degradation', () => {
             }
 
             const callingPlayer = players[index % numClients];
-            
+
             let payload: any = {};
             if (eventType === GameEvent.ModifyResources) {
               const amount = (index % 3) - 1; // -1, 0, or 1
               payload = { amount };
-              
+
               // Update expected state
               const currentResources = expectedResources.get(callingPlayer.id) || 0;
               expectedResources.set(callingPlayer.id, currentResources + amount);
@@ -261,7 +247,7 @@ describe('Property 15: Graceful Degradation', () => {
               callingPlayer: callingPlayer,
               event: eventType,
               payload: payload,
-              messages: []
+              messages: [],
             };
 
             try {
@@ -274,7 +260,7 @@ describe('Property 15: Graceful Degradation', () => {
           // Verify state consistency
           let stateConsistent = true;
           if (allSuccessful) {
-            players.forEach(player => {
+            players.forEach((player) => {
               const expected = expectedResources.get(player.id) || 0;
               if (player.resources !== expected) {
                 stateConsistent = false;
@@ -284,14 +270,14 @@ describe('Property 15: Graceful Degradation', () => {
 
           // Assert: all events should succeed
           expect(allSuccessful).toBe(true);
-          
+
           // Assert: state should be consistent
           expect(stateConsistent).toBe(true);
 
           return allSuccessful && stateConsistent;
-        }
+        },
       ),
-      { numRuns: 100 }
+      { numRuns: 100 },
     );
   });
 
@@ -303,7 +289,7 @@ describe('Property 15: Graceful Degradation', () => {
         (numClients, numEvents) => {
           // Create room with SWU game
           const room = new Room('Test Room', '', GameType.StarWarsUnlimited, numClients);
-          
+
           // Add players
           const players: Player[] = [];
           for (let i = 0; i < numClients; i++) {
@@ -321,12 +307,12 @@ describe('Property 15: Graceful Degradation', () => {
           try {
             for (let i = 0; i < numEvents; i++) {
               const callingPlayer = players[i % numClients];
-              
+
               const gameEvent: IGameEvent = {
                 callingPlayer: callingPlayer,
                 event: GameEvent.ModifyResources,
                 payload: { amount: 1 },
-                messages: []
+                messages: [],
               };
 
               room.game.event(gameEvent, room);
@@ -338,14 +324,14 @@ describe('Property 15: Graceful Degradation', () => {
 
           // Assert: should not crash
           expect(crashed).toBe(false);
-          
+
           // Assert: should process all events
           expect(successCount).toBe(numEvents);
 
           return !crashed && successCount === numEvents;
-        }
+        },
       ),
-      { numRuns: 100 }
+      { numRuns: 100 },
     );
   });
 
@@ -357,10 +343,10 @@ describe('Property 15: Graceful Degradation', () => {
         (numClients, numDisconnects) => {
           // Ensure we don't disconnect more players than we have
           const actualDisconnects = Math.min(numDisconnects, numClients - 1);
-          
+
           // Create room with SWU game
           const room = new Room('Test Room', '', GameType.StarWarsUnlimited, numClients);
-          
+
           // Add players
           const players: Player[] = [];
           for (let i = 0; i < numClients; i++) {
@@ -373,7 +359,7 @@ describe('Property 15: Graceful Degradation', () => {
 
           // Simulate stress + disconnections
           simulateHighCPU(10);
-          
+
           // Remove some players (simulate disconnection)
           for (let i = 0; i < actualDisconnects; i++) {
             room.players.pop();
@@ -381,16 +367,16 @@ describe('Property 15: Graceful Degradation', () => {
 
           // Remaining players should still be able to play
           const remainingPlayers = room.players;
-          
+
           let crashed = false;
           let result;
-          
+
           if (remainingPlayers.length > 0) {
             const gameEvent: IGameEvent = {
               callingPlayer: remainingPlayers[0],
               event: GameEvent.ModifyResources,
               payload: { amount: 2 },
-              messages: []
+              messages: [],
             };
 
             try {
@@ -402,16 +388,16 @@ describe('Property 15: Graceful Degradation', () => {
 
           // Assert: should not crash
           expect(crashed).toBe(false);
-          
+
           // Assert: should return a result if there are remaining players
           if (remainingPlayers.length > 0) {
             expect(result).toBeDefined();
           }
 
           return !crashed;
-        }
+        },
       ),
-      { numRuns: 100 }
+      { numRuns: 100 },
     );
   });
 
@@ -425,16 +411,16 @@ describe('Property 15: Graceful Degradation', () => {
               GameEvent.SetLeader,
               GameEvent.SetBase,
               GameEvent.ModifyResources,
-              GameEvent.ToggleInitiative
+              GameEvent.ToggleInitiative,
             ),
-            stressType: fc.constantFrom('cpu', 'memory', 'none')
+            stressType: fc.constantFrom('cpu', 'memory', 'none'),
           }),
-          { minLength: 5, maxLength: 15 }
+          { minLength: 5, maxLength: 15 },
         ),
         (numClients, eventSequence) => {
           // Create room with SWU game
           const room = new Room('Test Room', '', GameType.StarWarsUnlimited, numClients);
-          
+
           // Add players
           const players: Player[] = [];
           for (let i = 0; i < numClients; i++) {
@@ -458,7 +444,7 @@ describe('Property 15: Graceful Degradation', () => {
               }
 
               const callingPlayer = players[index % numClients];
-              
+
               // Prepare event payload
               let payload: any = {};
               if (eventConfig.eventType === GameEvent.SetLeader) {
@@ -473,7 +459,7 @@ describe('Property 15: Graceful Degradation', () => {
                 callingPlayer: callingPlayer,
                 event: eventConfig.eventType,
                 payload: payload,
-                messages: []
+                messages: [],
               };
 
               try {
@@ -484,16 +470,16 @@ describe('Property 15: Graceful Degradation', () => {
             });
           } finally {
             // Cleanup all memory pressures
-            memoryPressures.forEach(mp => mp.cleanup());
+            memoryPressures.forEach((mp) => mp.cleanup());
           }
 
           // Assert: all events should succeed despite stress
           expect(allSuccessful).toBe(true);
 
           return allSuccessful;
-        }
+        },
       ),
-      { numRuns: 100 }
+      { numRuns: 100 },
     );
   });
 
@@ -512,7 +498,7 @@ describe('Property 15: Graceful Degradation', () => {
           try {
             // Create room with SWU game
             const room = new Room('Test Room', '', GameType.StarWarsUnlimited, numClients);
-            
+
             // Add players
             const players: Player[] = [];
             for (let i = 0; i < numClients; i++) {
@@ -528,7 +514,7 @@ describe('Property 15: Graceful Degradation', () => {
               callingPlayer: players[0],
               event: 999 as GameEvent, // Invalid event type
               payload: {},
-              messages: []
+              messages: [],
             };
 
             let errorHandled = false;
@@ -552,9 +538,9 @@ describe('Property 15: Graceful Degradation', () => {
               memoryPressure.cleanup();
             }
           }
-        }
+        },
       ),
-      { numRuns: 100 }
+      { numRuns: 100 },
     );
   });
 });

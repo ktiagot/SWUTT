@@ -1,75 +1,73 @@
-import { GameError, GameErrorSeverity, GameErrorType } from "../domain/interfaces/IGame";
+import { GameError, GameErrorSeverity, GameErrorType } from '../domain/interfaces/IGame';
 import { plainToInstance } from 'class-transformer';
-import {lockRoomAndGetState, getRoomUnsafe, deleteRoomAndUnlock} from '../infrastructure/redis/redis';
-import { ICreateRoomParams } from "../domain/interfaces/ICreateRoomParams";
-import { addRoom, deleteRoom } from "../infrastructure/mongo/mongo-repository";
-import { Room } from "../domain/rooms/room";
+import { lockRoomAndGetState, getRoomUnsafe, deleteRoomAndUnlock } from '../infrastructure/redis/redis';
+import { ICreateRoomParams } from '../domain/interfaces/ICreateRoomParams';
+import { addRoom, deleteRoom } from '../infrastructure/mongo/mongo-repository';
+import { Room } from '../domain/rooms/room';
 import { getUserIdFromToken } from '../domain/users/services/user-service';
-import {
-  RegExpMatcher,
-  englishDataset,
-  englishRecommendedTransformers,
-} from 'obscenity';
+import { RegExpMatcher, englishDataset, englishRecommendedTransformers } from 'obscenity';
 import { logger } from '../infrastructure/logger';
-
 
 //getOrCreateRoom can move all the if statements to the Room obj
 //update redis.ts so it returns a Room or null, not a string + a lock
 //move parseroom to redis.ts
 
 class RoomManager {
-
-  async getOrCreateRoom(params:ICreateRoomParams):Promise<Room> {
+  async getOrCreateRoom(params: ICreateRoomParams): Promise<Room> {
     const redisResult = await lockRoomAndGetState(params.roomId);
     let room: Room;
-    if(!redisResult.room){
-      if(!params.roomName){
-        throw new GameError(GameErrorType.GameNotStarted, "Room name required", GameErrorSeverity.Error);
+    if (!redisResult.room) {
+      if (!params.roomName) {
+        throw new GameError(GameErrorType.GameNotStarted, 'Room name required', GameErrorSeverity.Error);
       }
 
-      if(params.public){
+      if (params.public) {
         //validate user is logged in
-        const creatorUserId:string | null  = await getUserIdFromToken(params.creatorJwtToken);
-        if(!creatorUserId){
-          throw new GameError(GameErrorType.InvalidAction, "You must be logged in to create public games", GameErrorSeverity.Error);
+        const creatorUserId: string | null = await getUserIdFromToken(params.creatorJwtToken);
+        if (!creatorUserId) {
+          throw new GameError(
+            GameErrorType.InvalidAction,
+            'You must be logged in to create public games',
+            GameErrorSeverity.Error,
+          );
         }
 
         //validate room name is not vulgar
-        if(!this.validRoomName(params.roomName)){
-          throw new GameError(GameErrorType.InvalidAction, "Inappropriate Room Name", GameErrorSeverity.Error);
+        if (!this.validRoomName(params.roomName)) {
+          throw new GameError(GameErrorType.InvalidAction, 'Inappropriate Room Name', GameErrorSeverity.Error);
         }
       }
 
       //create new room
       room = new Room(params.roomName, params.password, params.gameType, params.maxPlayers);
       //manually assign these as they arent common
-      if(params.scheduledRoom){
+      if (params.scheduledRoom) {
         room.scheduledRoom = params.scheduledRoom;
       }
-      if(params.initialScheduleTTLInSeconds > 0){
+      if (params.initialScheduleTTLInSeconds > 0) {
         room.initialScheduleTTLInSeconds = params.initialScheduleTTLInSeconds;
       }
       //auto create password if the room is private and no password was given
-      if(params.private && !params.password){
+      if (params.private && !params.password) {
         room.password = room.generateRandomPassword(10);
       }
-      if(params.reactionsEnabled == false){
+      if (params.reactionsEnabled == false) {
         room.reactionsEnabled = false;
       }
-      if(params.allowPlayerKicking == false){
+      if (params.allowPlayerKicking == false) {
         room.allowPlayerKicking = false;
       }
-      if(params.public != undefined && params.public != null){
+      if (params.public != undefined && params.public != null) {
         room.public = params.public;
       }
-      if(!params.public && params.allowSpectators != undefined && params.allowSpectators != null){
+      if (!params.public && params.allowSpectators != undefined && params.allowSpectators != null) {
         room.allowSpectators = params.allowSpectators;
       }
 
       //track in mongo
       await addRoom(room);
-    }else{
-      room = this.parseRoom(redisResult.room);  
+    } else {
+      room = this.parseRoom(redisResult.room);
     }
 
     room.redisLock = redisResult.lock;
@@ -77,47 +75,47 @@ class RoomManager {
     return room;
   }
 
-  async getRoom(roomId:string):Promise<Room> {
+  async getRoom(roomId: string): Promise<Room> {
     const redisResult = await lockRoomAndGetState(roomId);
     const rawRoom = redisResult.room;
-    if(!rawRoom){
+    if (!rawRoom) {
       return null;
     }
 
-    const room:Room = this.parseRoom(rawRoom);
+    const room: Room = this.parseRoom(rawRoom);
     room.redisLock = redisResult.lock;
 
     return room;
   }
 
-  async getRoomUnsafe(roomId:string):Promise<Room> {
+  async getRoomUnsafe(roomId: string): Promise<Room> {
     const redisResult = await getRoomUnsafe(roomId);
     const rawRoom = redisResult.room;
-    if(!rawRoom){
+    if (!rawRoom) {
       return null;
     }
 
-    const room:Room = this.parseRoom(rawRoom);
+    const room: Room = this.parseRoom(rawRoom);
     return room;
   }
 
-  parseRoom(roomString:string):Room{
+  parseRoom(roomString: string): Room {
     const rawJSON = JSON.parse(roomString);
 
     const game = Room.createGame(rawJSON.game.gameType);
 
-    Object.assign(game,rawJSON.game);
-    const room:Room = plainToInstance(Room, JSON.parse(roomString));
+    Object.assign(game, rawJSON.game);
+    const room: Room = plainToInstance(Room, JSON.parse(roomString));
     room.game = game;
 
     return room;
   }
 
-  async deleteRoom(room:Room) {
-    try{
+  async deleteRoom(room: Room) {
+    try {
       await deleteRoomAndUnlock(room);
-    }catch(error){
-      logger.info("catching delete room: ", error);
+    } catch (error) {
+      logger.info('catching delete room: ', error);
     }
 
     await deleteRoom(room);
@@ -132,8 +130,7 @@ class RoomManager {
       return false;
     }
     return true;
-  }
-
+  };
 }
 
-export default new RoomManager()
+export default new RoomManager();
