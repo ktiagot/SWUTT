@@ -55,6 +55,9 @@ export class Game {
   /** Hook for game types to set per-player defaults (base game: none). */
   setPlayerDefaults(_player: Player, _room: Room) {}
 
+  /** Hook called after the game was loaded from storage (JSON), to rebuild non-JSON state. */
+  hydrate(): void {}
+
   startGame(room: Room): Room {
     //if(this.active){return null;}
 

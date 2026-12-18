@@ -69,14 +69,19 @@ export class Room {
 
   saveAndClose = async (setScheduledTTL: boolean = false) => {
     try {
-      saveRoomAndUnlock(this, setScheduledTTL);
+      // awaited: an un-awaited rejection here used to crash the whole server
+      await saveRoomAndUnlock(this, setScheduledTTL);
     } catch (error) {
-      logger.info('catching save and close: ', error);
+      logger.error('Failed to save room: ', error);
     }
   };
 
   close = async () => {
-    unlockRoom(this.redisLock);
+    try {
+      await unlockRoom(this.redisLock);
+    } catch (error) {
+      logger.error('Failed to unlock room: ', error);
+    }
   };
 
   static createGame(gameType: GameType) {

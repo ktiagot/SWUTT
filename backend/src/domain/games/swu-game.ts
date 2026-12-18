@@ -4,6 +4,17 @@ import { Player } from '../users/player';
 import { Room } from '../rooms/room';
 import { ISWUCard } from '../interfaces/ISWUCard';
 
+/** A Map from a Map, a plain object (as stored in JSON) or nothing. */
+function toMap<T>(value: unknown): Map<string, T> {
+  if (value instanceof Map) {
+    return value as Map<string, T>;
+  }
+  if (value && typeof value === 'object') {
+    return new Map(Object.entries(value as Record<string, T>));
+  }
+  return new Map();
+}
+
 /**
  * Star Wars Unlimited Game Implementation
  * Extends the base Game class with SWU-specific functionality
@@ -23,6 +34,27 @@ export class SWUGame extends Game {
     this.leaders = new Map();
     this.initiatives = new Map();
     this.startingLifeTotal = 0; // SWU: damage starts at 0 and goes up
+  }
+
+  /**
+   * Rooms are stored in Redis with JSON.stringify, which turns a Map into {}.
+   * Write the maps as plain objects so their content survives the round trip.
+   */
+  toJSON(): object {
+    return {
+      ...this,
+      bases: Object.fromEntries(this.bases),
+      leaders: Object.fromEntries(this.leaders),
+      initiatives: Object.fromEntries(this.initiatives),
+    };
+  }
+
+  /** Rebuild the maps after the room was loaded from Redis (see RoomManager.parseRoom). */
+  hydrate(): void {
+    super.hydrate();
+    this.bases = toMap<ISWUCard>(this.bases);
+    this.leaders = toMap<ISWUCard>(this.leaders);
+    this.initiatives = toMap<boolean>(this.initiatives);
   }
 
   /**

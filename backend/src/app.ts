@@ -243,6 +243,11 @@ io.on('connection', (socket: any) => {
   );
 });
 
+// Log instead of crashing on a stray rejected promise (one bad room must not stop every game).
+process.on('unhandledRejection', (reason) => {
+  logger.error('Unhandled promise rejection: ', reason);
+});
+
 server.listen(PORT, () => {
   logger.info(`Server is running on port ${PORT}`);
 });

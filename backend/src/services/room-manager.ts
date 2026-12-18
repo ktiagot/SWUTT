@@ -105,6 +105,7 @@ class RoomManager {
     const game = Room.createGame(rawJSON.game.gameType);
 
     Object.assign(game, rawJSON.game);
+    game.hydrate();
     const room: Room = plainToInstance(Room, JSON.parse(roomString));
     room.game = game;
 
