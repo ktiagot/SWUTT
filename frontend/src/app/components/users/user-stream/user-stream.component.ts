@@ -109,7 +109,7 @@ export class UserStreamComponent implements OnDestroy, AfterViewInit {
     this.subscriptions.add(
       this.webRTC.kickedPlayerEvent$.subscribe((event) => {
         if (this.imKicked(event.response)) {
-          this.router.navigate(['/join']);
+          this.router.navigate(['/']);
         }
       }),
     );

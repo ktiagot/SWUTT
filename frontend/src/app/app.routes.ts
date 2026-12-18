@@ -1,7 +1,6 @@
 import { Routes } from '@angular/router';
 import { HomeComponent } from './components/pages/home/home.component';
 import { GameComponent } from './components/pages/game/game.component';
-import { IndexComponent } from './components/pages/index/index.component';
 import { AiTestComponent } from './components/pages/ai-test/ai-test.component';
 import { DashboardComponent } from './components/pages/dashboard/dashboard.component';
 import { dashboardGuard } from './guard/dashboard.guard';
@@ -13,11 +12,13 @@ import { UserEditComponent } from './components/pages/user-edit/user-edit.compon
 export const routes: Routes = [
   {
     path: '',
-    component: IndexComponent,
+    component: HomeComponent,
   },
   {
+    // Old links (/join?roomId=...) keep working; query params survive the redirect
     path: 'join',
-    component: HomeComponent,
+    redirectTo: '',
+    pathMatch: 'full',
   },
   {
     path: 'game',

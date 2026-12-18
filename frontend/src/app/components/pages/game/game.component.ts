@@ -84,12 +84,12 @@ export class GameComponent implements OnInit, OnDestroy {
 
     if (!this.localStorageService.playerName || !hasSetSpectator || (previousRoomId && this.roomId != previousRoomId)) {
       if (this.roomId) {
-        this.router.navigate(['/join'], {
+        this.router.navigate(['/'], {
           queryParams: { id: this.roomId },
           queryParamsHandling: 'merge',
         });
       } else {
-        this.router.navigate(['/join']);
+        this.router.navigate(['/']);
       }
 
       return;
@@ -362,7 +362,7 @@ export class GameComponent implements OnInit, OnDestroy {
   }
 
   goBack() {
-    this.router.navigate(['/join']);
+    this.router.navigate(['/']);
   }
 
   flipCoins = (coinsToFlip: number) => {

@@ -457,10 +457,10 @@ export class WebRTCService {
             } else if (error.type === GameErrorType.RoomFull) {
               this.alertService.addAlert('error', 'alerts.roomFull', 5);
             } else if (error.type === GameErrorType.EnteringBannedRoom) {
-              this.router.navigate(['/join']);
+              this.router.navigate(['/']);
               this.alertService.addAlert('error', 'alerts.enteringBannedRoom', 5);
             } else if (error.type === GameErrorType.InvalidAction) {
-              this.router.navigate(['/join']);
+              this.router.navigate(['/']);
               this.alertService.addAlert('error', 'alerts.invalidAction');
             }
             return;
