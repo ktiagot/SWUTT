@@ -1,0 +1,49 @@
+# ---- Secrets (use .env.example as template) ----
+.env
+.env.*
+!.env.example
+
+# ---- Dependencies / builds / caches ----
+node_modules/
+dist/
+coverage/
+.angular/
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.hypothesis/
+*.tsbuildinfo
+*.log
+
+# ---- Editors / OS ----
+/.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# ---- ml-service: large or generated data (rebuild with the scripts) ----
+# Card images (~2.5 GB): python scripts/update_card_index.py
+ml-service/data/card_images/
+# CLIP indexes: python scripts/update_card_index.py --rebuild
+ml-service/data/*.npy
+ml-service/data/card_index.json
+ml-service/data/card_catalog.json
+ml-service/data/*.bak
+# Per-click debug dumps (webcam frames)
+ml-service/data/debug/
+ml-service/data/benchmark/
+# Model weights (FastSAM-s.pt, yolov5s.pt): see ml-service/README.md
+*.pt
+*.pth
+*.onnx
+
+# ---- ml-training: datasets and run outputs ----
+ml-training/data/swu/
+ml-training/runs/
+
+# ---- Scratch files ----
+/_*.jpg
+/_*.txt
+ml-service/_probe*.py
