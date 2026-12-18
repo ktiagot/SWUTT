@@ -13,7 +13,8 @@ COPY requirements.txt .
 # CPU-only PyTorch by default (the default Linux wheel bundles CUDA, several GB).
 # GPU image: --build-arg TORCH_INDEX_URL=https://download.pytorch.org/whl/cu121
 ARG TORCH_INDEX_URL=https://download.pytorch.org/whl/cpu
-RUN pip install --no-cache-dir torch torchvision --index-url ${TORCH_INDEX_URL} \
+RUN pip install --no-cache-dir --upgrade pip \
+    && pip install --no-cache-dir torch torchvision --index-url ${TORCH_INDEX_URL} \
     && pip install --no-cache-dir -r requirements.txt
 COPY --chown=appuser:appuser . .
 # .cache keeps the CLIP weights downloaded on first start (mount a volume there)
