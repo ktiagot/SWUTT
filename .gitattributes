@@ -1,0 +1,13 @@
+# Normalise line endings in the repo; shell scripts must stay LF (Linux/Docker).
+* text=auto
+*.sh text eol=lf
+Dockerfile text eol=lf
+Procfile text eol=lf
+*.bat text eol=crlf
+
+# Binaries
+*.png binary
+*.jpg binary
+*.ico binary
+*.pt binary
+*.npy binary
