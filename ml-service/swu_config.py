@@ -29,8 +29,6 @@ VERIFY_CANDIDATES = int(os.environ.get("VERIFY_CANDIDATES", "40"))
 CONFIDENCE_THRESHOLD = float(os.environ.get("CONFIDENCE_THRESHOLD", "0.75"))
 MAX_CARDS_PER_FRAME = int(os.environ.get("MAX_CARDS_PER_FRAME", "10"))
 TOP_N_MATCHES = int(os.environ.get("TOP_N_MATCHES", "5"))
-YOLO_CONFIDENCE = float(os.environ.get("YOLO_CONFIDENCE", "0.25"))
-IOU_THRESHOLD = float(os.environ.get("IOU_THRESHOLD", "0.45"))
 
 # --- Table (top-down camera) recognition ---
 # Compare each crop in all 4 orientations (cards can face any direction on the mat).

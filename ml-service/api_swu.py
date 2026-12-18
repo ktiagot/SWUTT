@@ -30,7 +30,6 @@ from swu_config import (
     DEBUG_DUMP_DIR,
     DEVICE,
     EMBEDDINGS_PATH,
-    IOU_THRESHOLD,
     LOG_LEVEL,
     MAX_CARDS_PER_FRAME,
     MULTI_SCALE_RATIOS,
@@ -43,7 +42,6 @@ from swu_config import (
     SWUAPI_TIMEOUT,
     TOP_N_MATCHES,
     VERIFY_ENABLED,
-    YOLO_CONFIDENCE,
     get_config,
 )
 
@@ -109,16 +107,8 @@ async def startup_event():
         logger.error("Failed to load classifier: %s", e)
         classifier = None
 
-    # Load detector (COCO YOLOv5s)
-    try:
-        detector = SWUCardDetector(
-            conf_thres=YOLO_CONFIDENCE,
-            iou_thres=IOU_THRESHOLD,
-            device=DEVICE,
-        )
-    except Exception as e:
-        logger.error("Failed to load detector: %s", e)
-        detector = None
+    # Contour-based card outlines (no model to load)
+    detector = SWUCardDetector()
 
     # Card segmenter (click anywhere on a card -> its outline)
     segmenter = load_segmenter() if SEGMENTER_ENABLED else None

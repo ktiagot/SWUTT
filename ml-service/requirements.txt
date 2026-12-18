@@ -1,38 +1,26 @@
-# ML Service - Inference Dependencies
-# Usage: pip install -r requirements.txt
+# ml-service runtime dependencies
+# Usage: pip install -r requirements.txt   (tests/linters: requirements-dev.txt)
 
-# API Framework ---------------------------------------------------------------
+# API
 fastapi>=0.104.0
 uvicorn>=0.24.0
 python-multipart>=0.0.6
 
-# Deep Learning ---------------------------------------------------------------
+# Deep learning: CLIP embeddings and FastSAM segmentation
 torch>=1.8.0
 torchvision>=0.9.0
-
-# CLIP Model ------------------------------------------------------------------
 open_clip_torch==2.24.0
 ftfy==6.3.1
 regex==2024.11.6
-
-# Image Processing ------------------------------------------------------------
-numpy>=1.23.5
-opencv-python>=4.1.1
-pillow>=10.3.0
-
-# OCR Engine ------------------------------------------------------------------
-easyocr==1.7.2
-
-# YOLOv5 Runtime Dependencies -------------------------------------------------
-PyYAML>=5.3.1
-requests>=2.32.2
-pandas>=1.1.4
-psutil
 ultralytics>=8.2.34
 
-# Testing ---------------------------------------------------------------------
-pytest>=7.4.0
-pytest-cov>=4.1.0
-pytest-mock>=3.11.1
-hypothesis>=6.82.0
-httpx>=0.24.1
+# Image processing (SIFT needs OpenCV >= 4.4)
+numpy>=1.23.5
+opencv-python>=4.4.0
+pillow>=10.3.0
+
+# OCR (optional title reading, OCR_ENABLED=true)
+easyocr==1.7.2
+
+# Card data download (scripts/)
+requests>=2.32.2

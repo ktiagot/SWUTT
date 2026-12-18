@@ -187,9 +187,7 @@ def main(argv=None):
     card_paths = [p for p in sorted(Path(IMAGES_DIR).glob("*.jpg")) if p.stem in indexed]
     print(f"index: {store.num_cards} cards, catalog: {len(catalog.cards)}, images: {len(card_paths)}")
 
-    detector = object.__new__(SWUCardDetector)  # contour detection only (no YOLO download)
-    detector.detect = lambda image, max_det=10: []
-    api_swu.detector = detector
+    api_swu.detector = SWUCardDetector()
     api_swu.classifier = classifier
     api_swu.segmenter = None
     if not args.no_segmenter:

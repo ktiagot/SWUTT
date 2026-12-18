@@ -3,32 +3,20 @@
 from unittest.mock import MagicMock
 
 import numpy as np
-import pandas as pd
 import pytest
 
 from detect_swu import SWUCardDetector
 
-YOLO_COLUMNS = ["xmin", "ymin", "xmax", "ymax", "confidence", "name"]
-
 
 @pytest.fixture
 def detector():
-    """Detector without loading YOLO weights."""
-    det = object.__new__(SWUCardDetector)
-    det.model = MagicMock()
-    return det
+    return SWUCardDetector()
 
 
 def _frame_with_rect(x1, y1, x2, y2, h=400, w=320):
     img = np.zeros((h, w, 3), dtype=np.uint8)
     img[y1:y2, x1:x2] = 200
     return img
-
-
-def _yolo_returns(detector, rows):
-    results = MagicMock()
-    results.pandas.return_value.xyxy = [pd.DataFrame(rows, columns=YOLO_COLUMNS)]
-    detector.model.return_value = results
 
 
 class TestDetectByContour:
@@ -67,21 +55,12 @@ class TestDetectByContour:
         assert detector.detect_by_contour(image) == []
 
 
-class TestDetectFallback:
-    def test_falls_back_to_contour_when_yolo_finds_nothing(self, detector):
-        _yolo_returns(detector, [])
+class TestDetect:
+    def test_detect_returns_contour_outlines(self, detector):
         dets = detector.detect(_frame_with_rect(40, 40, 270, 360))
         assert [d["class_name"] for d in dets] == ["card_contour"]
 
-    def test_yolo_result_takes_precedence(self, detector):
-        _yolo_returns(detector, [[50, 50, 150, 190, 0.8, "book"]])
-        detector.detect_by_contour = MagicMock()
-        dets = detector.detect(_frame_with_rect(40, 40, 270, 360))
-        assert [d["class_name"] for d in dets] == ["card"]
-        detector.detect_by_contour.assert_not_called()
-
     def test_max_det_is_respected(self, detector):
-        _yolo_returns(detector, [])
         detector.detect_by_contour = MagicMock(
             return_value=[{"bbox": [0, 0, 1, 1], "confidence": 0.1, "class_name": "card_contour"}] * 5
         )
