@@ -6,7 +6,7 @@
             <p class="flex items-center justify-center">{{totalString}}<ng-icon *ngIf="iconClass" [ngClass]="iconColor" class="mr-1 text-md" name="{{iconClass}}"></ng-icon>{{total}}</p>
         </div>
         <ul *ngIf="editable" tabindex="0" class="dropdown-content menu popupColors rounded-box z-[1] w-52 p-2 shadow ">
-            <li (click)="modifyCallback(-total)"><a>{{ 'components.propertyCounter.setToZero' | translate }}</a></li>
+            <li role="button" tabindex="0" (keydown.enter)="modifyCallback(-total)" (keydown.space)="$event.preventDefault(); modifyCallback(-total)" (click)="modifyCallback(-total)"><a>{{ 'components.propertyCounter.setToZero' | translate }}</a></li>
         </ul>
     </div>
     <button *ngIf="editable" type="button" class=" button text-white p-1 join-item" (click)="modifyCallback(1)" [ngClass]="buttonClass">+1</button>

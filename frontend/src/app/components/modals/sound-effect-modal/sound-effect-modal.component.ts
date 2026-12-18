@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { Component, Input, OnDestroy } from '@angular/core';
 import { ISound } from '../../../interfaces/IEffects';
 import { NgFor } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -18,7 +18,7 @@ import { SettingsService } from '../../../services/settings/settings.service';
   templateUrl: './sound-effect-modal.component.html',
   styleUrl: './sound-effect-modal.component.css'
 })
-export class SoundEffectModalComponent {
+export class SoundEffectModalComponent implements OnDestroy {
   @Input() localPlayer!: IPlayer;
 
   private subscriptions: Subscription = new Subscription();

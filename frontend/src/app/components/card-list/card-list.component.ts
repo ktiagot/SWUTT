@@ -1,10 +1,9 @@
 import { NgFor, NgIf } from '@angular/common';
-import { Component, ElementRef, EventEmitter, HostListener, Output, ViewChild } from '@angular/core';
+import { Component, ElementRef, EventEmitter, HostListener, Output, ViewChild, OnInit, OnDestroy } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { BehaviorSubject, catchError, debounceTime, EMPTY, filter, Subscription, switchMap, tap } from 'rxjs';
 import { GameEvent, LocalGameEvent } from '../../interfaces/IGame';
 import { UserInputAction } from '../../interfaces/inputs';
-import { IPlayingCard } from '../../interfaces/IPlayingCard';
 import { GameService } from '../../services/game/game.service';
 import { InputService } from '../../services/input/input.service';
 import { LoggerService } from '../../services/logger/logger.service';
@@ -20,7 +19,7 @@ import { TranslatePipe } from '@ngx-translate/core';
   templateUrl: './card-list.component.html',
   styleUrl: './card-list.component.css',
 })
-export class CardListComponent {
+export class CardListComponent implements OnInit, OnDestroy {
 
   @ViewChild('cardInput', { static: false }) cardInput!: ElementRef<HTMLInputElement>;
   @Output() cardSelected = new EventEmitter<any>();
@@ -41,7 +40,7 @@ export class CardListComponent {
   }
 
   @HostListener('document:keydown.escape', ['$event'])
-  onEscape(event: KeyboardEvent) {
+  onEscape(_event: KeyboardEvent) {
     const modal = document.getElementById('searchModal') as HTMLDialogElement;
     if (modal && modal.open) {
       if (this.cardInput?.nativeElement) {

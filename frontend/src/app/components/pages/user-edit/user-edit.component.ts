@@ -1,10 +1,10 @@
-import { Component } from '@angular/core';
+import { Component, OnInit, OnDestroy } from '@angular/core';
 import { FormBuilder, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
 import { UserService } from '../../../services/user/user.service';
 import { NgIf } from '@angular/common';
 import { InputErrorComponent } from '../../forms/input-error/input-error.component';
 import { InputService } from '../../../services/input/input.service';
-import { Subscription, take } from 'rxjs';
+import { Subscription } from 'rxjs';
 import { EditProfileIconComponent } from '../../users/edit-profile-icon/edit-profile-icon.component';
 import { RouterLink } from '@angular/router';
 
@@ -15,7 +15,7 @@ import { RouterLink } from '@angular/router';
   templateUrl: './user-edit.component.html',
   styleUrl: './user-edit.component.css'
 })
-export class UserEditComponent {
+export class UserEditComponent implements OnInit, OnDestroy {
   private subscriptions: Subscription = new Subscription();
 
   updateForm!: FormGroup;

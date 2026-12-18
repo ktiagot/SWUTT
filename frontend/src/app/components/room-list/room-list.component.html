@@ -1,24 +1,24 @@
 <div class="text-white ">
   <!-- header row -->
   <div class="flex flex-row items-center p-4 font-semibold bg-base-100 bg-opacity-90">
-    <div class="cursor-pointer w-20 text-center  " (click)="toggleSort('passwordProtected')">
+    <div class="cursor-pointer w-20 text-center  " role="button" tabindex="0" (keydown.enter)="toggleSort('passwordProtected')" (keydown.space)="$event.preventDefault(); toggleSort('passwordProtected')" (click)="toggleSort('passwordProtected')">
       <ng-icon name="bootstrapUnlock"></ng-icon> 
       <span *ngIf="sortField === 'passwordProtected'">({{ sortDirectionSymbol }})</span>
     </div>
-    <div class="cursor-pointer w-44 text-left" (click)="toggleSort('name')">
+    <div class="cursor-pointer w-44 text-left" role="button" tabindex="0" (keydown.enter)="toggleSort('name')" (keydown.space)="$event.preventDefault(); toggleSort('name')" (click)="toggleSort('name')">
       {{ 'components.roomList.name' | translate }}
       <span *ngIf="sortField === 'name'">({{ sortDirectionSymbol }})</span>
     </div>
-    <div class="cursor-pointer  w-40 text-left" (click)="toggleSort('gameType')">
+    <div class="cursor-pointer  w-40 text-left" role="button" tabindex="0" (keydown.enter)="toggleSort('gameType')" (keydown.space)="$event.preventDefault(); toggleSort('gameType')" (click)="toggleSort('gameType')">
       {{ 'components.roomList.gameType' | translate }}
       <span *ngIf="sortField === 'gameType'">({{ sortDirectionSymbol }})</span>
     </div>
     
-    <div class="cursor-pointer  w-44 text-center" (click)="toggleSort('reactionsEnabled')">
+    <div class="cursor-pointer  w-44 text-center" role="button" tabindex="0" (keydown.enter)="toggleSort('reactionsEnabled')" (keydown.space)="$event.preventDefault(); toggleSort('reactionsEnabled')" (click)="toggleSort('reactionsEnabled')">
       {{ 'components.roomList.reactionsEnabled' | translate }}
       <span *ngIf="sortField === 'reactionsEnabled'">({{ sortDirectionSymbol }})</span>
     </div>
-    <div class="cursor-pointer  w-40 text-center" (click)="toggleSort('currentPlayers')">
+    <div class="cursor-pointer  w-40 text-center" role="button" tabindex="0" (keydown.enter)="toggleSort('currentPlayers')" (keydown.space)="$event.preventDefault(); toggleSort('currentPlayers')" (click)="toggleSort('currentPlayers')">
       {{ 'components.roomList.players' | translate }}
       <span *ngIf="sortField === 'currentPlayers'">({{ sortDirectionSymbol }})</span>
     </div>
@@ -36,7 +36,7 @@
   <ng-container *ngIf="sortedRooms.length; else noRooms">
     <div class="relative">
       <div class="flex flex-col gap-x-4">
-        <div *ngFor="let room of sortedRooms" (click)="roomClickedCallback(room)"
+        <div *ngFor="let room of sortedRooms" role="button" tabindex="0" (keydown.enter)="roomClickedCallback(room)" (keydown.space)="$event.preventDefault(); roomClickedCallback(room)" (click)="roomClickedCallback(room)"
           class="flex flex-row items-center p-2 py-4 bg-opacity-70 bg-base-100 hover:bg-base-200 text-white rounded-none cursor-pointer  rowListItem">
           <div class="w-20 text-center">
             <ng-icon *ngIf="room.passwordProtected" name="bootstrapLockFill"></ng-icon>

@@ -1,5 +1,5 @@
 import { NgClass, NgIf } from '@angular/common';
-import { Component, Input } from '@angular/core';
+import { Component, Input, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { GameService } from '../../../services/game/game.service';
 import { TranslatePipe } from '@ngx-translate/core';
@@ -11,7 +11,7 @@ import { TranslatePipe } from '@ngx-translate/core';
   templateUrl: './coin-flip.component.html',
   styleUrl: './coin-flip.component.css'
 })
-export class CoinFlipComponent {
+export class CoinFlipComponent implements OnInit {
   @Input() result!: string;
 
   isFlipping: boolean = false;

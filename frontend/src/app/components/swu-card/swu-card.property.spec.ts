@@ -126,11 +126,9 @@ describe('SwuCardComponent - Property-Based Tests', () => {
       ];
 
       // Test each card configuration
-      testCases.forEach((card, index) => {
+      testCases.forEach((card) => {
         component.card = card;
         fixture.detectChanges();
-
-        const compiled = fixture.nativeElement as HTMLElement;
 
         // Verify type is displayed
         expect(component.card.type).toBeDefined();

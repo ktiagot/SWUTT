@@ -44,27 +44,27 @@
         <div class="dropdown dropdown-end" [ngClass]="{'dropdown-bottom' : !isBottomRow, 'dropdown-top' : isBottomRow}">
             <div tabindex="0" role="button" class="btn btn-xs bg-white"><ng-icon name="bootstrapGearFill" class="text-gray-800"></ng-icon></div>
             <ul tabindex="0" class="dropdown-content menu popupColors rounded-box z-[1] w-60 p-2 shadow bg-white ">
-                <li (click)="toggleFlip()" class="text-base-200"><a>{{ 'game.stream.flipVideo' | translate }}</a></li>
-                <li *ngIf="!localStream && gameService.room.allowPlayerKicking" (click)="kickPlayer(player.id)" class="text-base-200"><a>{{ 'game.stream.kick' | translate }} ({{player.name}})</a></li>
-                <li *ngIf="!localStream && !player.admin" (click)="makeAdmin(player)" class="text-base-200">
+                <li role="button" tabindex="0" (keydown.enter)="toggleFlip()" (keydown.space)="$event.preventDefault(); toggleFlip()" (click)="toggleFlip()" class="text-base-200"><a>{{ 'game.stream.flipVideo' | translate }}</a></li>
+                <li *ngIf="!localStream && gameService.room.allowPlayerKicking" role="button" tabindex="0" (keydown.enter)="kickPlayer(player.id)" (keydown.space)="$event.preventDefault(); kickPlayer(player.id)" (click)="kickPlayer(player.id)" class="text-base-200"><a>{{ 'game.stream.kick' | translate }} ({{player.name}})</a></li>
+                <li *ngIf="!localStream && !player.admin" role="button" tabindex="0" (keydown.enter)="makeAdmin(player)" (keydown.space)="$event.preventDefault(); makeAdmin(player)" (click)="makeAdmin(player)" class="text-base-200">
                     <a>{{ 'game.stream.makeAdmin' | translate }}</a>
                 </li>
                 <!-- Local Stream Controls -->
                 <ng-container *ngIf="localStream">
-                    <li (click)="toggleMuteSelf()" class="text-base-200">
+                    <li role="button" tabindex="0" (keydown.enter)="toggleMuteSelf()" (keydown.space)="$event.preventDefault(); toggleMuteSelf()" (click)="toggleMuteSelf()" class="text-base-200">
                         <a>{{ isMutedSelf ? ('game.stream.unmuteMic' | translate) : ('game.stream.muteMic' | translate) }}</a>
                     </li>
       
-                    <li (click)="toggleVideo()" class="text-base-200">
+                    <li role="button" tabindex="0" (keydown.enter)="toggleVideo()" (keydown.space)="$event.preventDefault(); toggleVideo()" (click)="toggleVideo()" class="text-base-200">
                         <a>{{ isVideoOff ? ('game.stream.turnOnVideo' | translate) : ('game.stream.turnOffVideo' | translate) }}</a>
                     </li>
-                    <li (click)="toggleImageSharing()" class="text-base-200 ">
+                    <li role="button" tabindex="0" (keydown.enter)="toggleImageSharing()" (keydown.space)="$event.preventDefault(); toggleImageSharing()" (click)="toggleImageSharing()" class="text-base-200 ">
                         <a [appTooltip]="'tooltips.imageSharing' | translate" [tooltipDirection]="'left'" class="text-left">{{ player.isSharingImages ? ('game.stream.improvingDetection' | translate) : ('game.stream.notImprovingDetection' | translate) }}</a>
                     </li>
                     <li class="text-base-200">
                         <div>
-                            <label class="block text-sm font-medium mb-1">{{ 'game.stream.videoDevice' | translate }}</label>
-                            <select (change)="onVideoDeviceChange($event)"
+                            <label [attr.for]="'user-stream-field-66-' + player.id" class="block text-sm font-medium mb-1">{{ 'game.stream.videoDevice' | translate }}</label>
+                            <select [id]="'user-stream-field-66-' + player.id" (change)="onVideoDeviceChange($event)"
                                 class="select select-bordered w-full max-w-xs bg-white">
                                 <option *ngFor="let device of videoInputDevices" [value]="device.deviceId"
                                     [selected]="device.deviceId === selectedVideoDeviceId">
@@ -75,8 +75,8 @@
                     </li>
                     <li class="text-base-200">
                         <div>
-                          <label class="block text-sm font-medium mb-1">{{ 'game.stream.videoQuality' | translate }}</label>
-                          <select (change)="onVideoQualityChange($event)"
+                          <label [attr.for]="'user-stream-field-78-' + player.id" class="block text-sm font-medium mb-1">{{ 'game.stream.videoQuality' | translate }}</label>
+                          <select [id]="'user-stream-field-78-' + player.id" (change)="onVideoQualityChange($event)"
                               class="select select-bordered w-full max-w-xs bg-white">
                             <option value="max" [selected]="videoQuality === 'max'">{{ 'game.stream.bestQuality' | translate }}</option>
                             <!-- For 16:9 -->
@@ -94,8 +94,8 @@
                     </li>
                     <li class="text-base-200 text-red-600">
                         <div>
-                            <label class="block text-sm font-medium mb-1">{{ 'game.stream.audioDevice' | translate }}</label>
-                            <select (change)="onAudioDeviceChange($event)"
+                            <label [attr.for]="'user-stream-field-97-' + player.id" class="block text-sm font-medium mb-1">{{ 'game.stream.audioDevice' | translate }}</label>
+                            <select [id]="'user-stream-field-97-' + player.id" (change)="onAudioDeviceChange($event)"
                                 class="select select-bordered w-full max-w-xs bg-white">
                                 <option *ngFor="let device of audioInputDevices" [value]="device.deviceId"
                                     [selected]="device.deviceId === selectedAudioDeviceId">
@@ -109,22 +109,22 @@
 
                 <!-- Remote Stream Controls -->
                 <ng-container *ngIf="!localStream">
-                    <li *ngIf="!muted" (click)="muteRemoteUser()" class="text-base-200">
+                    <li *ngIf="!muted" role="button" tabindex="0" (keydown.enter)="muteRemoteUser()" (keydown.space)="$event.preventDefault(); muteRemoteUser()" (click)="muteRemoteUser()" class="text-base-200">
                         <a>{{ 'game.stream.mutePlayer' | translate }}</a>
                     </li>
-                    <li *ngIf="muted" (click)="unmuteRemoteUser()" class="text-base-200">
+                    <li *ngIf="muted" role="button" tabindex="0" (keydown.enter)="unmuteRemoteUser()" (keydown.space)="$event.preventDefault(); unmuteRemoteUser()" (click)="unmuteRemoteUser()" class="text-base-200">
                         <a>{{ 'game.stream.unmutePlayer' | translate }}</a>
                     </li>
-                    <li *ngIf="!player.reactionsMuted" (click)="player.reactionsMuted = true;" class="text-base-200">
+                    <li *ngIf="!player.reactionsMuted" role="button" tabindex="0" (keydown.enter)="player.reactionsMuted = true" (keydown.space)="$event.preventDefault(); player.reactionsMuted = true" (click)="player.reactionsMuted = true;" class="text-base-200">
                         <a>{{ 'game.stream.muteReactions' | translate }}</a>
                     </li>
-                    <li *ngIf="player.reactionsMuted" (click)="player.reactionsMuted = false;" class="text-base-200">
+                    <li *ngIf="player.reactionsMuted" role="button" tabindex="0" (keydown.enter)="player.reactionsMuted = false" (keydown.space)="$event.preventDefault(); player.reactionsMuted = false" (click)="player.reactionsMuted = false;" class="text-base-200">
                         <a>{{ 'game.stream.unmuteReactions' | translate }}</a>
                     </li>
                     <li class="text-base-200">
                         <div class="flex items-center">
-                            <label class="block text-sm font-medium mb-1 mr-2">{{ 'game.stream.micVolume' | translate }}</label>
-                            <input type="range" min="0" max="1" step="0.01" [value]="volume"
+                            <label [attr.for]="'user-stream-field-126-' + player.id" class="block text-sm font-medium mb-1 mr-2">{{ 'game.stream.micVolume' | translate }}</label>
+                            <input [id]="'user-stream-field-126-' + player.id" type="range" min="0" max="1" step="0.01" [value]="volume"
                                 (input)="onVolumeChange($event)" class="range range-primary flex-grow" />
                         </div>
                     </li>

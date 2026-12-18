@@ -39,7 +39,7 @@ export class ReportModalComponent {
   submitIssue() {
     this.loading = true;
     this.http.post(environment.socketUrl + '/report-issue', this.report).subscribe(
-      (response) => {
+      (_response) => {
         this.alertService.addAlert("success","alerts.issueSubmitted");
         //close modal
         const closeModalButton = document.getElementById('closeReportModal');

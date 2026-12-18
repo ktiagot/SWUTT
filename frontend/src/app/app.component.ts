@@ -14,6 +14,4 @@ import { LanguageToggleComponent } from './components/language-toggle/language-t
 export class AppComponent {
   title = 'Cantina SWU';
 
-  ngOnInit(): void {
-  }
 }

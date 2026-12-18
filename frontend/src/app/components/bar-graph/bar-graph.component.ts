@@ -1,4 +1,4 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, Input, AfterViewInit } from '@angular/core';
 import ApexCharts from 'apexcharts'
 
 @Component({
@@ -8,7 +8,7 @@ import ApexCharts from 'apexcharts'
   templateUrl: './bar-graph.component.html',
   styleUrl: './bar-graph.component.css'
 })
-export class BarGraphComponent {
+export class BarGraphComponent implements AfterViewInit {
   chart: any;
 
   @Input() seriesName: string = "";
@@ -19,7 +19,7 @@ export class BarGraphComponent {
   constructor(){}
 
   ngAfterViewInit(){
-    let chartConfig = {
+    const chartConfig = {
       series: [
         {
           name: this.seriesName,

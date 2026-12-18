@@ -3,7 +3,7 @@ import { WebRTCService } from '../../../services/webRTC/web-rtc.service';
 import { NgFor, NgIf } from '@angular/common';
 import { TranslatePipe } from '@ngx-translate/core';
 import { GameService } from '../../../services/game/game.service';
-import { IPlayer, UserType } from '../../../interfaces/IPlayer';
+import { IPlayer } from '../../../interfaces/IPlayer';
 import { GameEvent } from '../../../interfaces/IGame';
 
 @Component({
@@ -21,8 +21,6 @@ export class PlayerTurnOrderModalComponent {
   constructor(private webRTC:WebRTCService, public gameService:GameService){
   }
 
-  ngOnDestroy(): void {
-  }
 
   open() {
     const dialogCheckbox = document.getElementById('playerTurnOrderToggleModal');

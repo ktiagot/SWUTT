@@ -1,5 +1,5 @@
 import { AsyncPipe, NgIf } from '@angular/common';
-import { Component, EventEmitter, Output } from '@angular/core';
+import { Component, EventEmitter, Output, OnDestroy } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { TranslatePipe } from '@ngx-translate/core';
 import { of } from 'rxjs';
@@ -12,7 +12,7 @@ import { WebRTCService } from '../../../services/webRTC/web-rtc.service';
   templateUrl: './password-modal.component.html',
   styleUrl: './password-modal.component.css'
 })
-export class PasswordModalComponent {
+export class PasswordModalComponent implements OnDestroy {
   
   @Output() joinGame: EventEmitter<any> = new EventEmitter<any>();
   @Output() goBackEvent: EventEmitter<any> = new EventEmitter<any>();

@@ -3,8 +3,8 @@
   
     <form [formGroup]="updateForm" (ngSubmit)="onSubmit()" class="space-y-4">
       <div>
-        <label class="block text-sm font-medium text-white text-left">Name</label>
-        <input
+        <label for="user-edit-name-6" class="block text-sm font-medium text-white text-left">Name</label>
+        <input id="user-edit-name-6"
           type="text"
           formControlName="name"
           class="mt-1 p-2 w-full border rounded-md shadow-sm popupColors"
@@ -13,8 +13,8 @@
       </div>
 
       <div>
-        <label class="block text-sm font-medium text-white text-left">Email</label>
-        <input
+        <label for="user-edit-email-16" class="block text-sm font-medium text-white text-left">Email</label>
+        <input id="user-edit-email-16"
           type="text"
           formControlName="email"
           class="mt-1 p-2 w-full border rounded-md shadow-sm popupColors disabled:bg-gray-400 disabled:cursor-not-allowed"

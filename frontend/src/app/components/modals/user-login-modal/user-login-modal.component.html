@@ -27,11 +27,11 @@
             <!-- Tabs -->
             <ul class="tabs mb-4">
                 <li class="tab tab-bordered text-white rounded flex-1 text-center"
-                    [ngClass]="{ 'tab-active': authMode === 'login' }" (click)="setMode('login')">
+                    [ngClass]="{ 'tab-active': authMode === 'login' }" role="button" tabindex="0" (keydown.enter)="setMode('login')" (keydown.space)="$event.preventDefault(); setMode('login')" (click)="setMode('login')">
                     {{ 'modals.login.tabs.login' | translate }}
                 </li>
                 <li class="tab tab-bordered text-white rounded flex-1 text-center"
-                    [ngClass]="{ 'tab-active': authMode === 'signup' }" (click)="setMode('signup')">
+                    [ngClass]="{ 'tab-active': authMode === 'signup' }" role="button" tabindex="0" (keydown.enter)="setMode('signup')" (keydown.space)="$event.preventDefault(); setMode('signup')" (click)="setMode('signup')">
                     {{ 'modals.login.tabs.signup' | translate }}
                 </li>
             </ul>
@@ -39,14 +39,14 @@
             <!-- Login Form -->
             <form *ngIf="authMode === 'login'" (ngSubmit)="onLogin()" class="space-y-4" [formGroup]="loginForm">
                 <div>
-                    <label class="block text-sm font-medium text-white text-left">{{ 'modals.login.loginForm.email' | translate }}</label>
-                    <input type="email" formControlName="email"
+                    <label for="user-login-modal-email-42" class="block text-sm font-medium text-white text-left">{{ 'modals.login.loginForm.email' | translate }}</label>
+                    <input id="user-login-modal-email-42" type="email" formControlName="email"
                         class="mt-1 p-2 w-full border rounded-md shadow-sm popupColors" />
                     <app-input-error [inputForm]="loginForm" [inputKey]="'email'"></app-input-error>
                 </div>
                 <div>
-                    <label class="block text-sm font-medium text-white text-left">{{ 'modals.login.loginForm.password' | translate }}</label>
-                    <input type="password" formControlName="password"
+                    <label for="user-login-modal-password-48" class="block text-sm font-medium text-white text-left">{{ 'modals.login.loginForm.password' | translate }}</label>
+                    <input id="user-login-modal-password-48" type="password" formControlName="password"
                         class="mt-1 p-2 w-full border rounded-md shadow-sm popupColors" />
                     <app-input-error [inputForm]="loginForm" [inputKey]="'password'"></app-input-error>
                 </div>
@@ -63,20 +63,20 @@
             <!-- Signup Form -->
             <form *ngIf="authMode === 'signup'" (ngSubmit)="onSignup()" class="space-y-4" [formGroup]="signupForm">
                 <div>
-                    <label class="block text-sm font-medium text-white text-left">{{ 'modals.login.signupForm.name' | translate }}</label>
-                    <input type="text" formControlName="name"
+                    <label for="user-login-modal-name-66" class="block text-sm font-medium text-white text-left">{{ 'modals.login.signupForm.name' | translate }}</label>
+                    <input id="user-login-modal-name-66" type="text" formControlName="name"
                         class="mt-1 p-2 w-full border rounded-md shadow-sm popupColors" />
                     <app-input-error [inputForm]="signupForm" [inputKey]="'name'"></app-input-error>
                 </div>
                 <div>
-                    <label class="block text-sm font-medium text-white text-left">{{ 'modals.login.signupForm.email' | translate }}</label>
-                    <input type="email" formControlName="email"
+                    <label for="user-login-modal-email-72" class="block text-sm font-medium text-white text-left">{{ 'modals.login.signupForm.email' | translate }}</label>
+                    <input id="user-login-modal-email-72" type="email" formControlName="email"
                         class="mt-1 p-2 w-full border rounded-md shadow-sm popupColors" />
                     <app-input-error [inputForm]="signupForm" [inputKey]="'email'"></app-input-error>
                 </div>
                 <div>
-                    <label class="block text-sm font-medium text-white text-left">{{ 'modals.login.signupForm.password' | translate }}</label>
-                    <input type="password" formControlName="password"
+                    <label for="user-login-modal-password-78" class="block text-sm font-medium text-white text-left">{{ 'modals.login.signupForm.password' | translate }}</label>
+                    <input id="user-login-modal-password-78" type="password" formControlName="password"
                         class="mt-1 p-2 w-full border rounded-md shadow-sm popupColors" />
                     <app-input-error [inputForm]="signupForm" [inputKey]="'password'"></app-input-error>
                 </div>

@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { FormGroup, FormBuilder, Validators, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { TranslatePipe } from '@ngx-translate/core';
 import { IReportUserPayload } from '../../../interfaces/IUser';
@@ -16,7 +16,7 @@ import { GameEvent } from '../../../interfaces/IGame';
   templateUrl: './report-user-modal.component.html',
   styleUrl: './report-user-modal.component.css'
 })
-export class ReportUserModalComponent {
+export class ReportUserModalComponent implements OnInit {
   reportingUser:boolean  = false;
   reportForm!: FormGroup;
   submitting: boolean = false;

@@ -1,5 +1,5 @@
 import { HttpClient } from '@angular/common/http';
-import { Injectable } from '@angular/core';
+import { Injectable, OnDestroy } from '@angular/core';
 import { BehaviorSubject, fromEvent, Observable, Subscription, tap } from 'rxjs';
 import { environment } from '../../../environments/environment';
 import { ILoginPayload, IReportUserPayload, ISignupPayload, IUpdateUserPayload, IUser } from '../../interfaces/IUser';
@@ -10,7 +10,7 @@ import { LocalStorageService } from '../local-storage/local-storage.service';
 @Injectable({
   providedIn: 'root'
 })
-export class UserService {
+export class UserService implements OnDestroy {
 
   private tokenKey = 'authToken';
   private userKey = 'user';

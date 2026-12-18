@@ -328,7 +328,7 @@ describe('E2E: Complete Card Detection and Sync Flow (Task 15.4)', () => {
 
       const mockImageBlob = new Blob(['fake-image-data'], { type: 'image/jpeg' });
       
-      service1.detectAndFetchMetadata(mockImageBlob, 0.5, 0.5, true).subscribe(result => {
+      service1.detectAndFetchMetadata(mockImageBlob, 0.5, 0.5, true).subscribe(_result => {
         setTimeout(() => {
           const sentEvent = webRTCService1.sendGameEvent.calls.mostRecent().args[0];
           

@@ -1,6 +1,5 @@
 import { NgSwitch, NgSwitchCase } from '@angular/common';
-import { HttpClient } from '@angular/common/http';
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { UserService } from '../../../services/user/user.service';
 
@@ -11,7 +10,7 @@ import { UserService } from '../../../services/user/user.service';
   templateUrl: './verify-email.component.html',
   styleUrl: './verify-email.component.css'
 })
-export class VerifyEmailComponent {
+export class VerifyEmailComponent implements OnInit {
   status: 'pending' | 'success' | 'error' = 'pending';
 
   constructor(

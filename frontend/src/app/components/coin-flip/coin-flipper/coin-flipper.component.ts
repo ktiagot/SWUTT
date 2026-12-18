@@ -1,10 +1,9 @@
-import { Component, Input, Output } from '@angular/core';
+import { Component, Input, OnInit, OnDestroy } from '@angular/core';
 import { CoinFlipComponent } from '../coin-flip/coin-flip.component';
 import { NgFor, NgIf } from '@angular/common';
 import { WebRTCService } from '../../../services/webRTC/web-rtc.service';
 import { GameEvent, ICoinFlipResults, IGameEvent, LocalGameEvent } from '../../../interfaces/IGame';
 import { Subscription } from 'rxjs';
-import { SoundEffectModalComponent } from '../../modals/sound-effect-modal/sound-effect-modal.component';
 import { SoundService } from '../../../services/sounds/sound.service';
 
 @Component({
@@ -14,7 +13,7 @@ import { SoundService } from '../../../services/sounds/sound.service';
   templateUrl: './coin-flipper.component.html',
   styleUrl: './coin-flipper.component.css'
 })
-export class CoinFlipperComponent {
+export class CoinFlipperComponent implements OnInit, OnDestroy {
 
   @Input() playerId!: string;
 

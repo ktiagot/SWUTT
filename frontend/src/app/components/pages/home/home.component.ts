@@ -1,5 +1,5 @@
 import { NgClass, NgFor, NgIf } from '@angular/common';
-import { Component, ViewChild } from '@angular/core';
+import { Component, ViewChild, OnInit, OnDestroy } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { GAME_TYPES } from '../../../constants/game-types.constants';
@@ -34,7 +34,7 @@ import { TranslatePipe } from '@ngx-translate/core';
   templateUrl: './home.component.html',
   styleUrl: './home.component.css',
 })
-export class HomeComponent {
+export class HomeComponent implements OnInit, OnDestroy {
   @ViewChild(IpAddressWarningModalComponent)
   ipAddressModal!: IpAddressWarningModalComponent;
 
@@ -89,7 +89,7 @@ export class HomeComponent {
     //also update any form configs
     this.subscriptions.add(
       this.userService.user$
-        .subscribe(user => {
+        .subscribe(_user => {
           this.loadInitialValues();
 
           if(!this.userService.isLoggedIn){

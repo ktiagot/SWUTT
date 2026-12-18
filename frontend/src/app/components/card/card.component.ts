@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, Output, SimpleChanges } from '@angular/core';
+import { Component, EventEmitter, Input, Output, SimpleChanges, OnChanges } from '@angular/core';
 import { IPlayingCard } from '../../interfaces/IPlayingCard';
 import { DecimalPipe, NgClass, NgIf, NgStyle } from '@angular/common';
 import { environment } from '../../../environments/environment';
@@ -11,7 +11,7 @@ import { TranslatePipe } from '@ngx-translate/core';
   templateUrl: './card.component.html',
   styleUrl: './card.component.css'
 })
-export class CardComponent {
+export class CardComponent implements OnChanges {
   @Input() card!:IPlayingCard | null;
   @Input() showPopup:boolean = true;
   @Input() showPurchaseInfo:boolean = true;
@@ -131,7 +131,7 @@ export class CardComponent {
       return decodedUrl
         ? `${environment.tcgPlayerAffiliateLink}?u=${encodeURIComponent(decodedUrl)}`
         : '';
-    } catch (e) {
+    } catch {
       return '';
     }
   }

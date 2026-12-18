@@ -2,8 +2,8 @@
 
   <div class="flex justify-center z-10" *ngIf="player.hasInitiative">
     <div *ngIf="player.hasInitiative" [appTooltip]="'tooltips.takeInitiative' | translate" [tooltipDirection]="'right'">
-      <img src="initiative.png" class="w-16 animate__animated animate__bounceIn cursor-pointer"
-        (click)="toggleInitiative()">
+      <img src="initiative.png" alt="Initiative" class="w-16 animate__animated animate__bounceIn cursor-pointer"
+        role="button" tabindex="0" (keydown.enter)="toggleInitiative()" (keydown.space)="$event.preventDefault(); toggleInitiative()" (click)="toggleInitiative()">
     </div>
   </div>
 
@@ -48,7 +48,7 @@
                     </li>
                   </ul>
                 </li>
-                <li (click)="toggleTopBar()"><a><ng-icon class="mr-1 text-lg text-secondary" name="gameEyeTarget"></ng-icon> {{showTopBar ? ('components.lifeTotal.hidePanel' | translate) : ('components.lifeTotal.showPanel' | translate)}}</a></li>
+                <li role="button" tabindex="0" (keydown.enter)="toggleTopBar()" (keydown.space)="$event.preventDefault(); toggleTopBar()" (click)="toggleTopBar()"><a><ng-icon class="mr-1 text-lg text-secondary" name="gameEyeTarget"></ng-icon> {{showTopBar ? ('components.lifeTotal.hidePanel' | translate) : ('components.lifeTotal.showPanel' | translate)}}</a></li>
               </ul>
             </div>
 

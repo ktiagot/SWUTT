@@ -2,7 +2,7 @@ import { Injectable } from '@angular/core';
 import { BehaviorSubject, filter, Observable, Subject } from 'rxjs';
 import io, { Socket } from 'socket.io-client';
 import { environment } from '../../../environments/environment';
-import { GameErrorSeverity, GameErrorType, GameEvent, IGameError, IGameEvent, LocalGameEvent } from '../../interfaces/IGame';
+import { GameErrorSeverity, GameErrorType, GameEvent, IGameError, IGameEvent } from '../../interfaces/IGame';
 import { IMessage } from '../../interfaces/IMessage';
 import { IUser, UserType } from '../../interfaces/IPlayer';
 import { IRoom, IRoomHistoryEvent } from '../../interfaces/IRoom';
@@ -11,7 +11,6 @@ import { LoggerService } from '../logger/logger.service';
 import { IVideoQualify } from '../../interfaces/IVideoQualify';
 import { LocalStorageService } from '../local-storage/local-storage.service';
 import { Router } from '@angular/router';
-import { TwilioService } from '../twilio/twilio.service';
 import { UserService } from '../user/user.service';
 import { GameService } from '../game/game.service';
 
@@ -253,7 +252,7 @@ export class WebRTCService {
       }
       // Set max bitrate to 4 Mbps for high quality video
       params.encodings[0].maxBitrate = 4000000;
-      videoSender.setParameters(params).catch(err => {
+      videoSender.setParameters(params).catch(_err => {
         // Silently fail — some browsers don't support this
       });
     }
@@ -416,7 +415,7 @@ export class WebRTCService {
     this.socket.on('gameEvent', this.handleGameEvent);
     this.socket.on('errorResponse', this.handleErrorResponse);
     this.socket.on('historyEvent', (historyEvent:IRoomHistoryEvent)=>{
-      console.log("HISTORY: ", historyEvent)
+      this.logger.log("History event: ", historyEvent)
       //handle history adding, probably should live somewhere else
       if(this.gameService.room && this.gameService.room.history && historyEvent){
         this.gameService.room.history.push(historyEvent);
@@ -476,7 +475,7 @@ export class WebRTCService {
           }
 
           this.socket?.on('disconnect', (reason:string) => {
-            console.log("Reason, ", reason)
+            this.logger.log("Socket disconnected: ", reason)
             // this is when the user disconnects on purpose
             if(reason && reason == 'io client disconnect'){return;}
             
@@ -484,7 +483,7 @@ export class WebRTCService {
             console.warn('Socket disconnected. Attempting to reconnect...');
 
             this.socket?.once('connect', () => {
-              console.log('Reconnected to server. Rejoining room...');
+              this.logger.log('Reconnected to server. Rejoining room...');
               this.alertService.addAlert("warning", "alerts.reconnected", 5);
               this.socket?.emit('joinRoom', {
                 playerId: this.localStorageService.playerId,
@@ -498,7 +497,7 @@ export class WebRTCService {
                 reactionsEnabled: reactionsEnabled,
                 joinerJwtToken: jwt,
               },
-              (newPlayer: IUser, room: IRoom, error: IGameError) => {
+              (_newPlayer: IUser, _room: IRoom, _error: IGameError) => {
                 this.alertService.addAlert("success", "alerts.rejoinedRoom", 5);
               });
             });
@@ -655,7 +654,7 @@ export class WebRTCService {
       if (!this.amISpectator) {
         //try to add our tracks to the connection
         try{
-          let localS = await this.initLocalStream()
+          const localS = await this.initLocalStream()
           localS!.getTracks().forEach((track:MediaStreamTrack) => {
             this.logger.log("adding tracks for: ", socketId);
             this.logger.log("track: ", track)
@@ -672,7 +671,7 @@ export class WebRTCService {
 
           // Set higher video bitrate for better quality (important for card recognition)
           this.setHighBitrate(peerConnection);
-        }catch(error){
+        }catch{
           //if we cant, offer to receive (no permission, no camera, etc)
           if (peerConnection.signalingState === 'stable' || peerConnection.signalingState === 'have-local-offer') {
             // Create an offer to receive remote tracks

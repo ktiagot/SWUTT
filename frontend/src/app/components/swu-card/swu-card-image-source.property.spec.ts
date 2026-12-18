@@ -77,7 +77,7 @@ describe('SwuCardComponent - Property 8: Card Image Source Validation', () => {
         }
       ];
 
-      testCases.forEach((card, index) => {
+      testCases.forEach((card) => {
         component.card = card;
         fixture.detectChanges();
 
@@ -91,7 +91,7 @@ describe('SwuCardComponent - Property 8: Card Image Source Validation', () => {
         try {
           const url = new URL(imageUrl);
           expect(url.hostname).toBe(swuApiDomain);
-        } catch (e) {
+        } catch {
           fail(`Invalid image URL: ${imageUrl}`);
         }
       });

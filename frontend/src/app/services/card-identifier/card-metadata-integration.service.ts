@@ -127,8 +127,6 @@ export class CardMetadataIntegrationService implements OnDestroy {
       event: GameEvent.ShareCard,
       payload: card
     });
-
-    console.log('Card detection synced to other players:', card.name);
   }
 
   /**

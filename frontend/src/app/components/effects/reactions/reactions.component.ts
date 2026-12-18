@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { Component, Input, OnInit, OnDestroy } from '@angular/core';
 import { IAnimoji } from '../../../interfaces/IEffects';
 import { Subscription } from 'rxjs';
 import { IGameEvent, LocalGameEvent } from '../../../interfaces/IGame';
@@ -13,7 +13,7 @@ import { NgIf } from '@angular/common';
   templateUrl: './reactions.component.html',
   styleUrl: './reactions.component.css'
 })
-export class ReactionsComponent {
+export class ReactionsComponent implements OnInit, OnDestroy {
   @Input() player!: IPlayer;
   
   animojis: { [key: string]: IAnimoji } = {

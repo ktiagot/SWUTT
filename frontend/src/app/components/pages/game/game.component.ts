@@ -1,5 +1,5 @@
 import { NgClass, NgFor, NgIf, NgStyle } from '@angular/common';
-import { Component, ViewChild } from '@angular/core';
+import { Component, ViewChild, OnInit, OnDestroy } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
 import { Subscription } from 'rxjs';
@@ -43,7 +43,7 @@ import { CardHistoryPanelComponent } from '../../card-history-panel/card-history
   templateUrl: './game.component.html',
   styleUrl: './game.component.css',
 })
-export class GameComponent {
+export class GameComponent implements OnInit, OnDestroy {
   @ViewChild(PasswordModalComponent) passwordModal!: PasswordModalComponent;
 
   @ViewChild(ReportUserModalComponent) reportUserModal!: ReportUserModalComponent;
@@ -78,8 +78,8 @@ export class GameComponent {
 
   ngOnInit() {
     this.roomId = this.route.snapshot.queryParamMap.get('id')!;
-    let previousRoomId = this.localStorageService.roomId;
-    let hasSetSpectator = this.localStorageService.hasSetSpectator;
+    const previousRoomId = this.localStorageService.roomId;
+    const hasSetSpectator = this.localStorageService.hasSetSpectator;
     
     if (!this.localStorageService.playerName || !hasSetSpectator || (previousRoomId && this.roomId != previousRoomId)) {
       if (this.roomId) {
@@ -114,7 +114,7 @@ export class GameComponent {
   
   subscribeToPassTurn(){
     this.subscriptions.add(
-      this.inputService.subscribe(({ action, payload }: { action: UserInputAction; payload?: any }) => {
+      this.inputService.subscribe(({ action }: { action: UserInputAction; payload?: any }) => {
         if (action == UserInputAction.PassTurn) {
           this.webRTC.sendGameEvent({ event: GameEvent.EndCurrentTurn });
         }
@@ -187,7 +187,7 @@ export class GameComponent {
     this.subscriptions.unsubscribe();
   }
 
-  userJoined = ({ id, user }: { id: string; user: IUser }) => {
+  userJoined = ({ user }: { id: string; user: IUser }) => {
     if (user.type === UserType.Player) {
       this.addPlayer(user as IPlayer);
     }
@@ -230,7 +230,7 @@ export class GameComponent {
       case GameEvent.ShareCard:
         this.receiveSharedCard(event);
         break;
-      case GameEvent.KickPlayer:
+      case GameEvent.KickPlayer: {
         const kickedResponse:IKickPlayerResponse = event.response
 
         //remove player
@@ -239,6 +239,7 @@ export class GameComponent {
         //update players (turn order)
         this.updatePlayers(kickedResponse.players);
         break;
+      }
     }
   };
 
@@ -287,7 +288,7 @@ export class GameComponent {
         local.shared = true;
         local.sharing = false;
       } else if (replay) {
-        const { sharedBy, sharedById, ...own } = shared;
+        const { _sharedBy, _sharedById, ...own } = shared;
         this.cardHistory.push({ ...own, shared: true });
       }
       return;
@@ -302,7 +303,7 @@ export class GameComponent {
   }
 
   addPlayer = (newPlayer: IPlayer) => {
-    let foundPlayer = this.getPlayer(newPlayer.id);
+    const foundPlayer = this.getPlayer(newPlayer.id);
 
     if (!foundPlayer) {
       this.gameService.room.players.push(newPlayer);

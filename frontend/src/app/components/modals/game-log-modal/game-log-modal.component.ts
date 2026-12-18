@@ -17,8 +17,6 @@ export class GameLogModalComponent {
   constructor(public gameService: GameService) {
   }
 
-  ngOnDestroy(): void {
-  }
 
   open() {
     const dialogCheckbox = document.getElementById('gameLogToggle');
@@ -59,9 +57,10 @@ export class GameLogModalComponent {
         return `[${time}] ${item.player.name} flipped ${item.value.length} coin(s): ${item.value.join(', ')}.`;
       case 'KickPlayer':
         return `[${time}] ${item.value.name} was kicked from the game.`;
-      case 'ModifyPlayerProperty':
+      case 'ModifyPlayerProperty': {
         const sign = item.value > 0 ? '+' : '';
         return `[${time}] ${item.player.name} changed ${item.property} by ${sign}${item.value}.`;
+        }
       case 'PlayerAdded':
         return `[${time}] ${item.value.name} joined the game.`;
       case 'PlayerRemoved':
@@ -92,7 +91,6 @@ export class GameLogModalComponent {
 
     navigator.clipboard.writeText(historyText)
       .then(() => {
-        console.log('Copied to clipboard!');
       })
       .catch(err => {
         console.error('Failed to copy: ', err);

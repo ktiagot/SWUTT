@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { Component, Input, OnInit, OnDestroy } from '@angular/core';
 import { IRoom } from '../../interfaces/IRoom';
 import { Subscription } from 'rxjs';
 import { RoomListService } from '../../services/room/room-list.service';
@@ -22,7 +22,7 @@ import { TranslatePipe } from '@ngx-translate/core';
   styleUrl: './room-list.component.css',
   viewProviders: [provideIcons({ gameCombinationLock, bootstrapUnlock, bootstrapLock, bootstrapLockFill })]
 })
-export class RoomListComponent {
+export class RoomListComponent implements OnInit, OnDestroy {
   @Input() roomClickedCallback!: (room: IRoom) => void;
   @Input() createGameClickedCallback!: () => void;
 

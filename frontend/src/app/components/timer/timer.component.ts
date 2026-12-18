@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, ChangeDetectorRef, Component, Input, NgZone } from '@angular/core';
+import { ChangeDetectorRef, Component, Input, NgZone, OnDestroy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 
 @Component({
@@ -8,7 +8,7 @@ import { CommonModule } from '@angular/common';
   templateUrl: './timer.component.html',
   styleUrl: './timer.component.css',
 })
-export class TimerComponent {
+export class TimerComponent implements OnDestroy {
   @Input() date:any;
   @Input() countDown: boolean = false;
 

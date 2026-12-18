@@ -20,7 +20,7 @@
                     (click)="selectCard(card)"
                     (keydown.enter)="$event.preventDefault();selectCard(card)"
                     class="flex items-center gap-2 p-2 rounded-lg cursor-pointer hover:bg-base-300/80 transition-colors border border-transparent hover:border-steel/20">
-                    <img *ngIf="card.image_uris?.normal" [src]="card.image_uris.normal" class="w-10 h-14 object-cover rounded">
+                    <img *ngIf="card.image_uris?.normal" [src]="card.image_uris.normal" [alt]="card.name" class="w-10 h-14 object-cover rounded">
                     <div class="flex-1 min-w-0">
                         <p class="text-sm font-medium truncate">{{ card.name }}</p>
                         <p class="text-xs text-base-content/50">{{ card.set }} · {{ card.type }}</p>

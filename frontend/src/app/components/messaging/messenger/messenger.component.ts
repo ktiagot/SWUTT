@@ -5,7 +5,7 @@ import {
   Input,
   Output,
   SimpleChanges,
-  ViewChild,
+  ViewChild, OnInit, OnChanges,
 } from '@angular/core';
 import { IMessage } from '../../../interfaces/IMessage';
 import { FormsModule } from '@angular/forms';
@@ -21,7 +21,7 @@ import { TranslatePipe } from '@ngx-translate/core';
   templateUrl: './messenger.component.html',
   styleUrl: './messenger.component.css',
 })
-export class MessengerComponent {
+export class MessengerComponent implements OnInit, OnChanges {
   messages: Array<IMessage> = [];
   newMessage: string = '';
   unreadMessageCount: number = 0;

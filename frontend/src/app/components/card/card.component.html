@@ -1,6 +1,6 @@
 <div class="relative group inline-block">
   <!-- Card content (e.g., card name, image, etc.) -->
-  <div class="cursor-pointer" (click)="flipImage()" (mouseenter)="onMouseEnter($event)">
+  <div class="cursor-pointer" role="button" tabindex="0" (keydown.enter)="flipImage()" (keydown.space)="$event.preventDefault(); flipImage()" (click)="flipImage()" (mouseenter)="onMouseEnter($event)">
     <div class="">
       <!-- <h2 class="card-title">{{card?.name}}</h2> -->
       <div *ngIf="loadingCard" class="cardLoad">

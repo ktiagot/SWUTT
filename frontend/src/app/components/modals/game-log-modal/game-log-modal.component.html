@@ -84,7 +84,7 @@
                     <p>
                         <span class="font-bold text-blue-400">{{ item.player.name }}</span> {{ 'modals.gameLog.toggled' | translate }}
                         <span class="font-semibold text-purple-400">{{ 'modals.gameLog.initiative' | translate }}</span>
-                        <span class="font-bold" [ngClass]="item.value == true ? 'text-green-400' : 'text-red-400'">{{ item.value }}</span>.
+                        <span class="font-bold" [ngClass]="item.value === true ? 'text-green-400' : 'text-red-400'">{{ item.value }}</span>.
                     </p>
                     }
                     @default {

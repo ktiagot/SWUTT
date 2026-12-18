@@ -157,7 +157,7 @@ describe('SwuCardComponent - Property 14: UI Rendering Performance', () => {
         }
       ];
 
-      testCases.forEach((card, index) => {
+      testCases.forEach((card) => {
         const startTime = performance.now();
         component.card = card as ISWUCard;
         fixture.detectChanges();

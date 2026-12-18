@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
-import { IKickPlayerResponse, IRoom, PasswordCheckResponse } from '../../interfaces/IRoom';
+import { IRoom, PasswordCheckResponse } from '../../interfaces/IRoom';
 import { IPlayer } from '../../interfaces/IPlayer';
-import { GameType, IGameEvent } from '../../interfaces/IGame';
+import { GameType } from '../../interfaces/IGame';
 import { Game } from '../../classes/game/game';
 import { HttpClient } from '@angular/common/http';
 import { environment } from '../../../environments/environment';
@@ -19,7 +19,7 @@ export class GameService {
 
   public setRoom(room:IRoom){
     if(room.game?.gameType){
-      let newGame = GameService.createGame(room.game?.gameType);
+      const newGame = GameService.createGame(room.game?.gameType);
       room.game = Object.assign(newGame,room.game);
     }
 
@@ -66,11 +66,12 @@ export class GameService {
 
   static createGame(gameType: GameType) : Game {
     switch (gameType) {
-      case GameType.StarWarsUnlimited:
+      case GameType.StarWarsUnlimited: {
         const game = new Game();
         game.classifierActive = true;
         game.startingLifeTotal = 0; // SWU: damage starts at 0 and goes up
         return game;
+      }
       default:
         return new Game();
     }

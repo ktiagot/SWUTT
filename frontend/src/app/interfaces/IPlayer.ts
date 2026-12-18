@@ -29,9 +29,7 @@ export interface IPlayer extends IUser{
     base?: ISWUCard;
 }
 
-export interface ISpectator extends IUser{
-
-}
+export type ISpectator = IUser;
 
 export enum UserType{
     Player,

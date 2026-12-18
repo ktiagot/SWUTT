@@ -7,6 +7,7 @@
 
   @if (photoPreview) {
     <p class="text-sm text-base-content/70 mb-2">{{ 'aiTest.hint' | translate }}</p>
+    <!-- eslint-disable-next-line @angular-eslint/template/click-events-have-key-events, @angular-eslint/template/interactive-supports-focus -- the click position is the input -->
     <img [src]="photoPreview" alt="" (click)="onImageClick($event)" (load)="onImageLoad($event)"
       class="cursor-crosshair max-w-full border border-base-300 rounded mb-6" />
   }

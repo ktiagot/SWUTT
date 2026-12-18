@@ -1,10 +1,10 @@
-import { Directive, ElementRef, HostListener, Input, OnChanges, Renderer2, SimpleChanges } from '@angular/core';
+import { Directive, ElementRef, HostListener, Input, OnChanges, Renderer2, SimpleChanges, OnInit } from '@angular/core';
 
 @Directive({
   selector: '[appTooltip]',
   standalone: true
 })
-export class TooltipDirective implements OnChanges {
+export class TooltipDirective implements OnChanges, OnInit {
 
   @Input('appTooltip') tooltipText!: string;
   @Input() tooltipDirection: 'top' | 'bottom' | 'left' | 'right' = 'top'; // Default to 'top'

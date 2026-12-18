@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, OnInit, OnDestroy } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { AnalyticsService } from '../../../services/analytics/analytics.service';
 import { Router } from '@angular/router';
@@ -12,7 +12,7 @@ import { LocalStorageService } from '../../../services/local-storage/local-stora
   templateUrl: './check-password.component.html',
   styleUrl: './check-password.component.css'
 })
-export class CheckPasswordComponent  {
+export class CheckPasswordComponent implements OnInit, OnDestroy  {
 
   password!: string;
   subscriptions: Subscription = new Subscription();
@@ -26,7 +26,7 @@ export class CheckPasswordComponent  {
 
   submitPassword(): void {
     this.subscriptions.add(this.analyticsService.getAnalytic(this.password).subscribe({
-      next: (response) => {
+      next: (_response) => {
         this.localStorageService.setDevPassword(this.password);
         this.router.navigate(['/dev-dashboard']);
       },

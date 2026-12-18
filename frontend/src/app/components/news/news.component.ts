@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, OnInit, OnDestroy } from '@angular/core';
 import { NewsService } from '../../services/news/news.service';
 import { IMaintenanceAlert, INews } from '../../interfaces/IApp';
 import { LoggerService } from '../../services/logger/logger.service';
@@ -14,7 +14,7 @@ import { NgIcon, provideIcons } from '@ng-icons/core';
   styleUrl: './news.component.css',
   viewProviders: [provideIcons({ bootstrapXLg })]
 })
-export class NewsComponent {
+export class NewsComponent implements OnInit, OnDestroy {
 
   activeMaintenanceAlert!: IMaintenanceAlert | null;
   seenAlerts: any = {};
@@ -51,9 +51,9 @@ export class NewsComponent {
   }
 
   addServiceMaintenanceAlert = (incomingServerMaintenance: IMaintenanceAlert) => {
-    let startTime = new Date(incomingServerMaintenance.startTime);
-    let endTime = new Date(incomingServerMaintenance.endTime);
-    let now = new Date();
+    const startTime = new Date(incomingServerMaintenance.startTime);
+    const endTime = new Date(incomingServerMaintenance.endTime);
+    const now = new Date();
 
     //dont need to show the alert if the maintenance is over
     if (endTime <= now) {

@@ -1,6 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { ActivatedRoute, Router } from '@angular/router';
-import { Component, Input, Output, EventEmitter, NO_ERRORS_SCHEMA } from '@angular/core';
+import { Component, Input, Output, EventEmitter } from '@angular/core';
 import { of, Subject } from 'rxjs';
 import { provideTranslateService } from '@ngx-translate/core';
 import { provideHttpClient } from '@angular/common/http';
@@ -35,7 +35,7 @@ class PasswordModalStubComponent {
 
 @Component({ selector: 'app-report-user-modal', standalone: true, template: '' })
 class ReportUserModalStubComponent {
-  open(offenderId: string, roomId: string) {}
+  open(_offenderId: string, _roomId: string) {}
 }
 
 @Component({ selector: 'app-card-list', standalone: true, template: '' })
@@ -115,7 +115,7 @@ describe('GameComponent — Removed Components & Essential Controls', () => {
   const mockActivatedRoute = {
     snapshot: {
       queryParamMap: {
-        get: (key: string) => 'room-123',
+        get: (_key: string) => 'room-123',
       },
     },
   };

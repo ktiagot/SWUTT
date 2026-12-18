@@ -14,8 +14,8 @@
                     <p class="mb-0 mr-2">{{player.turnOrder + 1}}.</p>
                     <p class="mb-0 grow">{{player.name}}</p>
                     <div class="flex flex-row">
-                        <button type="button" class="text-xl btn btn-sm btn-outline p-1 rounded-none text-white btn-action" (click)="movePlayerDown(player)" [disabled]="player.turnOrder == (temporaryPlayers.length -1)">˅</button>
-                        <button type="button" class="text-xl btn btn-sm btn-outline p-1 rounded-none text-white btn-action" (click)="movePlayerUp(player)" [disabled]="player.turnOrder == 0">˄</button>
+                        <button type="button" class="text-xl btn btn-sm btn-outline p-1 rounded-none text-white btn-action" (click)="movePlayerDown(player)" [disabled]="player.turnOrder === temporaryPlayers.length - 1">˅</button>
+                        <button type="button" class="text-xl btn btn-sm btn-outline p-1 rounded-none text-white btn-action" (click)="movePlayerUp(player)" [disabled]="player.turnOrder === 0">˄</button>
                     </div>
                 </div>
             </div>

@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component } from '@angular/core';
+import { Component, OnInit, OnDestroy } from '@angular/core';
 import { Validators, FormBuilder, FormsModule, ReactiveFormsModule, FormGroup } from '@angular/forms';
 import { TranslatePipe } from '@ngx-translate/core';
 import { UserService } from '../../../services/user/user.service';
@@ -24,7 +24,7 @@ import { ProfileIconComponent } from '../../users/profile-icon/profile-icon.comp
     bootstrapPersonCircle,
    })]
 })
-export class UserLoginModalComponent {
+export class UserLoginModalComponent implements OnInit, OnDestroy {
   authMode: 'login' | 'signup' = 'login';
 
   loginForm!: FormGroup;
@@ -45,7 +45,7 @@ export class UserLoginModalComponent {
 
   ngOnInit(): void {
     this.subscriptions.add(
-      this.inputService.subscribe(({ action, payload }: { action: UserInputAction; payload?: any }) => {
+      this.inputService.subscribe(({ action }: { action: UserInputAction; payload?: any }) => {
         if (action == UserInputAction.OpenUserLogin) {
           this.open();
         }
@@ -98,7 +98,7 @@ export class UserLoginModalComponent {
     this.inputService.clearServerErrors(this.loginForm);
 
     this.userService.login(this.loginForm.value).subscribe({
-      next: res => {
+      next: _res => {
         this.localStorageService.setUserEmail(this.loginForm.value.email);
         this.close();
       },
@@ -118,7 +118,7 @@ export class UserLoginModalComponent {
     this.inputService.clearServerErrors(this.signupForm);
 
     this.userService.signup(this.signupForm.value).subscribe({
-      next: res => {
+      next: _res => {
         this.alertService.addAlert("success", "alerts.accountCreated")
         this.showEmailVerificationMessage = true;
       },

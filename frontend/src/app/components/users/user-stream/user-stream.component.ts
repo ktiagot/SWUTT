@@ -1,4 +1,4 @@
-import { Component, ElementRef, EventEmitter, Input, NgZone, Output, ViewChild } from '@angular/core';
+import { Component, ElementRef, EventEmitter, Input, NgZone, Output, ViewChild, OnDestroy, AfterViewInit } from '@angular/core';
 import { WebRTCService } from '../../../services/webRTC/web-rtc.service';
 import { NgIconComponent, provideIcons } from '@ng-icons/core';
 import { bootstrapGearFill } from '@ng-icons/bootstrap-icons';
@@ -11,14 +11,12 @@ import { TooltipDirective } from '../../../directives/tooltip.directive';
 import { CardIdentifierService } from '../../../services/card-identifier/card-identifier.service';
 import { CardMetadataIntegrationService } from '../../../services/card-identifier/card-metadata-integration.service';
 import { SWUCardService } from '../../../services/swu-card.service';
-import { ISWUCard } from '../../../interfaces/swu-card.interface';
 import { LoggerService } from '../../../services/logger/logger.service';
 import { AlertsService } from '../../../services/alerts/alerts.service';
 import { environment } from '../../../../environments/environment';
 import { CoinFlipperComponent } from '../../coin-flip/coin-flipper/coin-flipper.component';
 import { ReactionsComponent } from '../../effects/reactions/reactions.component';
 import { TimerComponent } from '../../timer/timer.component';
-import { IPlayingCard } from '../../../interfaces/IPlayingCard';
 import { BoundingBoxComponent } from '../../bounding-box/bounding-box.component';
 import { LocalStorageService } from '../../../services/local-storage/local-storage.service';
 import { Router } from '@angular/router';
@@ -53,7 +51,7 @@ import { elementToFrame, readVideoLayout } from '../../../utils/video-coords';
     gamePowerLightning
   })],
 })
-export class UserStreamComponent {
+export class UserStreamComponent implements OnDestroy, AfterViewInit {
   @Input() player!: IPlayer;
   @Input() localStream: boolean = false;
   @Input() focusedLayout: boolean = false;
@@ -214,7 +212,7 @@ export class UserStreamComponent {
         this.initLocalStream();
       })
       .catch((err) => {
-        console.log(err);
+        this.logger.error('Could not play the video stream', err);
       });
   }
 
@@ -280,7 +278,7 @@ export class UserStreamComponent {
   }
 
   modifyLifeTotal = (amount: number) => {
-    let payload: IModifyPlayerProperty = {
+    const payload: IModifyPlayerProperty = {
       amountToModify: amount,
       property: PlayerProperties.lifeTotal,
     };
@@ -292,7 +290,7 @@ export class UserStreamComponent {
 
   // SWU-specific methods
   modifyResources = (amount: number) => {
-    let payload: IModifyPlayerProperty = {
+    const payload: IModifyPlayerProperty = {
       amountToModify: amount,
       property: PlayerProperties.resources,
     };
@@ -331,7 +329,7 @@ export class UserStreamComponent {
     this.setFlip();
   }
 
-  kickPlayer(playerId: string) {
+  kickPlayer(_playerId: string) {
     // this.webRTC.sendGameEvent({
     //   event: GameEvent.KickPlayer,
     //   payload: {
@@ -343,8 +341,8 @@ export class UserStreamComponent {
 
   toggleImageSharing = async()=>{
     this.localStorageService.setIsSharingImages(!this.player.isSharingImages + "");
-    let payload:IModifyPlayerProperty = {value: !this.player.isSharingImages, property: PlayerProperties.sharingImages}
-    let response = await this.webRTC.sendPrivateGameEvent({
+    const payload:IModifyPlayerProperty = {value: !this.player.isSharingImages, property: PlayerProperties.sharingImages}
+    await this.webRTC.sendPrivateGameEvent({
       event: GameEvent.ModifyPlayerProperty,
       payload:payload
     })

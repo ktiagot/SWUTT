@@ -1,5 +1,5 @@
 import { NgClass, NgIf, TitleCasePipe } from '@angular/common';
-import { Component, Input } from '@angular/core';
+import { Component, Input, AfterViewInit, OnDestroy } from '@angular/core';
 import { bootstrapChevronDoubleDown, bootstrapChevronDoubleUp } from '@ng-icons/bootstrap-icons';
 import { NgIcon, provideIcons } from '@ng-icons/core';
 import { TranslatePipe } from '@ngx-translate/core';
@@ -27,7 +27,7 @@ import { FormsModule } from '@angular/forms';
     gameEyeTarget
   })]
 })
-export class LifeTotalComponent {
+export class LifeTotalComponent implements AfterViewInit, OnDestroy {
   @Input() player!: IPlayer;
   @Input() modifyCallback!: (amount: number) => void;
   @Input() editable!: boolean;
@@ -45,7 +45,7 @@ export class LifeTotalComponent {
 
   ngAfterViewInit() {
     if (this.editable) {
-      this.inputSubscription = this.inputService.subscribe(({ action, payload }: { action: UserInputAction; payload?: any }) => {
+      this.inputSubscription = this.inputService.subscribe(({ action }: { action: UserInputAction; payload?: any }) => {
         if (action == UserInputAction.ModifyHealth1) {
           this.modifyCallback(1);
         } else if (action == UserInputAction.ModifyHealthMinus1) {
@@ -66,7 +66,7 @@ export class LifeTotalComponent {
   }
 
   setLifeTotal = ()=>{
-    let difference:number = this.setLifeTotalAmount - this.player.lifeTotal;
+    const difference:number = this.setLifeTotalAmount - this.player.lifeTotal;
     this.modifyCallback(difference);
   }
 

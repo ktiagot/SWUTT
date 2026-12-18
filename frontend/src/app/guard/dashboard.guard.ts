@@ -3,7 +3,7 @@ import { Router } from '@angular/router';
 import { inject } from '@angular/core';
 import { AnalyticsService } from '../services/analytics/analytics.service';
 
-export const dashboardGuard: CanActivateFn = (route, state) => {
+export const dashboardGuard: CanActivateFn = (_route, _state) => {
   const router = inject(Router);
   const analyticService = inject(AnalyticsService);
   

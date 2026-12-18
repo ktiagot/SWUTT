@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { UserService } from '../../../services/user/user.service';
@@ -12,7 +12,7 @@ import { InputErrorComponent } from '../../forms/input-error/input-error.compone
   templateUrl: './reset-password.component.html',
   styleUrl: './reset-password.component.css'
 })
-export class ResetPasswordComponent {
+export class ResetPasswordComponent implements OnInit {
   token: string | null = null;
   requestingReset:boolean = true;
   success = false;

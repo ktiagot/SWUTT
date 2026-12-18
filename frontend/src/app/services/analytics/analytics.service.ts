@@ -53,7 +53,7 @@ export class AnalyticsService {
   get timeFrames$(): Observable<string[]> {
     return this.adminAnalytic$.pipe(
       map((analytic) => {
-        let timeframes: string[] = [];
+        const timeframes: string[] = [];
         analytic?.mongoAnalytic.mongoAnalyticsByDate.forEach((ma) => {
           const startDate = ma.startDate.toLocaleDateString('en-US', {
             year: 'numeric',
@@ -76,7 +76,7 @@ export class AnalyticsService {
   get roomDurationMinutes$(): Observable<number[]> {
     return this.adminAnalytic$.pipe(
       map((analytic) => {
-        let roomDurationInMinutes: number[] = [];
+        const roomDurationInMinutes: number[] = [];
         analytic?.mongoAnalytic.mongoAnalyticsByDate.forEach((ma) => {
           const formattedDuration = parseFloat(
             ma.averageRoomDurationInMinutes.toFixed()
@@ -91,7 +91,7 @@ export class AnalyticsService {
   get numberOfPlayers$(): Observable<number[]> {
     return this.adminAnalytic$.pipe(
       map((analytic) => {
-        let numberOfPlayers: number[] = [];
+        const numberOfPlayers: number[] = [];
         analytic?.mongoAnalytic.mongoAnalyticsByDate.forEach((ma) =>
           numberOfPlayers.push(ma.totalPlayers)
         );
@@ -103,7 +103,7 @@ export class AnalyticsService {
   get numberOfRooms$() {
     return this.adminAnalytic$.pipe(
       map((analytic) => {
-        let numberOfRooms: number[] = [];
+        const numberOfRooms: number[] = [];
         analytic?.mongoAnalytic.mongoAnalyticsByDate.forEach((ma) =>
           numberOfRooms.push(ma.roomCount)
         );
