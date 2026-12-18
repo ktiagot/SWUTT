@@ -107,7 +107,7 @@
           <p class="text-white text-base mt-4 text-left">{{ 'home.terms.agreement' | translate }} <strong class="cursor-pointer text-primary"
               (click)="privacyPolicyModal.open()">{{ 'home.terms.termsLink' | translate }}</strong></p>
 
-          <p class="text-white text-base mt-4 text-left">{{ 'home.terms.feedback' | translate }}</p>
+          <p *ngIf="contactEmail" class="text-white text-base mt-4 text-left">{{ 'home.terms.feedback' | translate: { email: contactEmail } }}</p>
         </div>
 
       </div>
@@ -124,15 +124,6 @@
     </div>
 
   </div>
-</div>
-
-<div class="hidden sm:block">
-  <app-recent-donation-list></app-recent-donation-list>
-</div>
-
-<app-donation-modal></app-donation-modal>
-<div class="fixed bottom-2 right-2 sm:absolute sm:top-8 sm:right-8 sm:bottom-auto">
-  <app-donation-button [clickCallback]="openDonationModel"></app-donation-button>
 </div>
 
 <app-ip-address-warning-modal (agreeClicked)="onAgreeClicked()"></app-ip-address-warning-modal>

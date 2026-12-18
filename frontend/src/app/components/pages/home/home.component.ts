@@ -9,10 +9,8 @@ import { IpAddressWarningModalComponent } from '../../modals/ip-address-warning-
 import { PrivacyPolicyModalComponent } from '../../modals/privacy-policy-modal/privacy-policy-modal.component';
 import { LocalStorageService } from '../../../services/local-storage/local-storage.service';
 import { MainLogoComponent } from "../../main-logo/main-logo.component";
-import { RecentDonationListComponent } from "../../donations/recent-donation-list/recent-donation-list.component";
-import { DonationButtonComponent } from '../../donations/donation-button/donation-button.component';
-import { DonationModalComponent } from '../../modals/donation-modal/donation-modal.component';
 import { Subscription } from 'rxjs';
+import { environment } from '../../../../environments/environment';
 import { UserService } from '../../../services/user/user.service';
 import { IRoom } from '../../../interfaces/IRoom';
 import { RoomListComponent } from '../../room-list/room-list.component';
@@ -29,10 +27,6 @@ import { TranslatePipe } from '@ngx-translate/core';
     IpAddressWarningModalComponent,
     PrivacyPolicyModalComponent,
     MainLogoComponent,
-    MainLogoComponent,
-    RecentDonationListComponent,
-    DonationButtonComponent,
-    DonationModalComponent,
     RoomListComponent,
     TooltipDirective,
     TranslatePipe
@@ -47,7 +41,8 @@ export class HomeComponent {
   @ViewChild(PrivacyPolicyModalComponent)
   privacyPolicyModal!: PrivacyPolicyModalComponent;
 
-  @ViewChild(DonationModalComponent) donationModal!: DonationModalComponent;
+  /** Configured contact e-mail (runtime config); empty hides the feedback line. */
+  readonly contactEmail = environment.contactEmail;
 
   private subscriptions: Subscription = new Subscription();
 
@@ -205,12 +200,6 @@ export class HomeComponent {
 
     return "playing-board"
   }
-
-  openDonationModel = () => {
-    this.donationModal.open();
-  }
-
-
 
   get showTermsOfService(): boolean{
     return !this.showRoomList || this.activeTab == 'create'

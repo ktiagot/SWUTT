@@ -19,7 +19,7 @@
         <div *ngIf="acceptedKnownBugs">
           <h3 class="text-lg font-bold">{{ 'modals.report.title' | translate }}</h3>
         
-          <p class="text-sm">{{ 'modals.report.emailAlternative' | translate }}</p>
+          <p *ngIf="contactEmail" class="text-sm">{{ 'modals.report.emailAlternative' | translate: { email: contactEmail } }}</p>
 
           <form #reportForm="ngForm" (ngSubmit)="submitIssue()" class="mt-4">
             <div class="mb-4">

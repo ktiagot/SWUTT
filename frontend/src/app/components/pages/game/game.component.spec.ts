@@ -267,17 +267,6 @@ describe('GameComponent — Removed Components & Essential Controls', () => {
       expect(passwordModal).not.toBeNull();
     });
 
-    it('should NOT render a donation button (SWU cleanup)', () => {
-      const donationButton = nativeElement.querySelector('app-donation-button');
-
-      expect(donationButton).toBeNull();
-    });
-
-    it('should NOT render a donation modal (SWU cleanup)', () => {
-      const donationModal = nativeElement.querySelector('app-donation-modal');
-
-      expect(donationModal).toBeNull();
-    });
   });
 
   describe('Card sharing through the history', () => {

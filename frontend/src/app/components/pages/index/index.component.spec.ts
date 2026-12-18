@@ -63,6 +63,12 @@ describe('IndexComponent', () => {
     expect(pageText).toContain('index.hero.ctaButton');
     expect(pageText).toContain('index.hero.explanation');
     expect(pageText).toContain('index.howItWorks.title');
-    expect(pageText).toContain('index.buttons.joinDiscord');
+    expect(pageText).toContain('index.buttons.buyCards');
+  });
+
+  it('shows the community link only when configured', () => {
+    const compiled = fixture.nativeElement as HTMLElement;
+    expect(component.discordUrl).toBe('');
+    expect(compiled.textContent).not.toContain('index.buttons.joinDiscord');
   });
 });

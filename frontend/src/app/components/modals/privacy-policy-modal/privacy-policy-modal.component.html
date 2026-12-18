@@ -75,9 +75,9 @@
                 <strong>{{ 'modals.privacyPolicy.section8Title' | translate }}</strong><br>
                 {{ 'modals.privacyPolicy.section8Text' | translate }}
             </p>
-            <p class="mb-4">
+            <p *ngIf="contactEmail" class="mb-4">
                 <strong>{{ 'modals.privacyPolicy.section9Title' | translate }}</strong><br>
-                {{ 'modals.privacyPolicy.section9Text' | translate }}
+                {{ 'modals.privacyPolicy.section9Text' | translate: { email: contactEmail } }}
             </p>
                 
             <div class="text-right mt-2">

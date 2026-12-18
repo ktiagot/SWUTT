@@ -49,7 +49,7 @@ class SWUCardService {
         timeout: this.config.timeout,
         headers: {
           'Accept': 'application/json',
-          'User-Agent': 'TableStream-SWU/1.0'
+          'User-Agent': 'CantinaSWU/1.0'
         }
       });
     }

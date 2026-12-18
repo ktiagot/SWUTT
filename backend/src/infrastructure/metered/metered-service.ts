@@ -16,43 +16,35 @@ const backupIceServers = [
   { urls: 'stun:stun.sipgate.net:10000' }
 ];
 
+/**
+ * ICE servers for WebRTC: public STUN servers, plus TURN credentials from
+ * Metered (https://www.metered.ca) when METERED_DOMAIN (e.g. "myapp.metered.live")
+ * and METERED_API_KEY are set. TURN is only needed when players are behind
+ * restrictive NATs; without it, STUN-only is used.
+ */
 export const getIceServerList = async (): Promise<any[]> => {
-  if (!process.env.METERED_API_KEY) { return backupIceServers }
+  const domain = process.env.METERED_DOMAIN;
+  const secret = process.env.METERED_API_KEY;
+  if (!domain || !secret) { return backupIceServers; }
 
-  let servers = backupIceServers;
-
-  try{
-    const channelPath = 'TableStream'; // replace with your Xirsys channel/app name
-    const username = 'table-stream-admin';
-    const secret = process.env.METERED_API_KEY;
-  
-    const auth = Buffer.from(`${username}:${secret}`).toString('base64');
-  
+  try {
     const authResponse = await axios.post(
-      `https://tablestream.metered.live/api/v1/turn/credential?secretKey=${secret}`,
-      {
-        "expiryInSeconds": 14400,
-        // "label": "user-1"
-      },
-      {
-        headers: {
-          'Content-Type': 'application/json'
-        }
-      }
+      `https://${domain}/api/v1/turn/credential?secretKey=${encodeURIComponent(secret)}`,
+      { expiryInSeconds: 14400 },
+      { headers: { 'Content-Type': 'application/json' }, timeout: 8000 }
     );
 
-    const serverResponse = await axios.get(`https://tablestream.metered.live/api/v1/turn/credentials?apiKey=${authResponse.data.apiKey}`);
-  
-    if(serverResponse && serverResponse.data){
-      servers = servers.concat(serverResponse.data)
+    const serverResponse = await axios.get(
+      `https://${domain}/api/v1/turn/credentials?apiKey=${encodeURIComponent(authResponse.data.apiKey)}`,
+      { timeout: 8000 }
+    );
+
+    if (serverResponse?.data) {
+      return backupIceServers.concat(serverResponse.data);
     }
-  }catch(error){
-    console.error("Error getting metered ICE servers: ", error)
-    return backupIceServers;
+  } catch (error) {
+    console.error("Error getting metered ICE servers: ", error);
   }
 
-  
-
-  return servers;
+  return backupIceServers;
 }
-

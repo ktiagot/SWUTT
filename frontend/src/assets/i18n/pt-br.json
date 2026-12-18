@@ -48,8 +48,7 @@
       "createOrJoin": "Criar ou Entrar em um Jogo",
       "visitReddit": "Visite o Subreddit",
       "joinDiscord": "Entre no Discord",
-      "buyCards": "Comprar Cartas",
-      "donate": "Doar"
+      "buyCards": "Comprar Cartas"
     }
   },
   "home": {
@@ -80,7 +79,7 @@
     "terms": {
       "agreement": "Ao acessar e usar a Cantina SWU, você reconhece que leu, entendeu e concorda com estes",
       "termsLink": "Termos de Serviço e Política de Privacidade.",
-      "feedback": "Problemas e Feedback: Envie qualquer problema ou feedback para admin@table-stream.com"
+      "feedback": "Problemas e Feedback: Envie qualquer problema ou feedback para {{email}}"
     }
   },
   "game": {
@@ -152,10 +151,6 @@
     }
   },
   "modals": {
-    "donation": {
-      "title": "Apoie a Cantina SWU",
-      "close": "✕"
-    },
     "password": {
       "title": "Digite a Senha",
       "label": "Senha:",
@@ -193,7 +188,7 @@
       "knownBug2": "Clicar para buscar uma carta na transmissão está em fase alfa e tem uma taxa de sucesso baixa. Tente aproximar a carta da câmera para melhores resultados.",
       "differentIssue": "Tenho um problema diferente",
       "title": "Reportar Problema",
-      "emailAlternative": "Alternativamente, você pode enviar um email para admin@table-stream.com com qualquer problema ou feedback.",
+      "emailAlternative": "Alternativamente, você pode enviar um email para {{email}} com qualquer problema ou feedback.",
       "issueTitle": "Título do Problema:",
       "responseEmail": "Email para Resposta (opcional):",
       "responseEmailHint": "Se deseja receber uma resposta sobre seu problema",
@@ -250,7 +245,7 @@
       "section8Title": "8. Isenção de Responsabilidade e Limitação de Responsabilidade",
       "section8Text": "Serviço Fornecido \"Como Está\": O Serviço é fornecido sem garantias de qualquer tipo, sejam expressas ou implícitas. Limitação de Responsabilidade: Em nenhum caso seremos responsáveis por quaisquer danos indiretos, incidentais, especiais ou consequenciais decorrentes de ou relacionados ao seu uso do Serviço.",
       "section9Title": "9. Informações de Contato",
-      "section9Text": "Para quaisquer perguntas, preocupações ou solicitações referentes a este Acordo, entre em contato conosco em: Email: admin@table-stream.com",
+      "section9Text": "Para quaisquer perguntas, preocupações ou solicitações referentes a este Acordo, entre em contato conosco em: Email: {{email}}",
       "close": "Fechar"
     },
     "ipWarning": {

@@ -73,7 +73,6 @@ describe('i18n Completeness', () => {
       '✕',
       '0s',
       'Star Wars Unlimited',
-      'admin@table-stream.com',
       'Premier',
       'base',
     ]);

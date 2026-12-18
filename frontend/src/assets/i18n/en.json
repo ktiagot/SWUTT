@@ -48,8 +48,7 @@
       "createOrJoin": "Create or Join a Game",
       "visitReddit": "Visit the Subreddit",
       "joinDiscord": "Join Discord",
-      "buyCards": "Buy Cards",
-      "donate": "Donate"
+      "buyCards": "Buy Cards"
     }
   },
   "home": {
@@ -80,7 +79,7 @@
     "terms": {
       "agreement": "By accessing and using Cantina SWU, you acknowledge that you have read, understood, and agree to these",
       "termsLink": "Terms of Service and Privacy Policy.",
-      "feedback": "Issues and Feedback: Send any issues or feedback to admin@table-stream.com"
+      "feedback": "Issues and Feedback: Send any issues or feedback to {{email}}"
     }
   },
   "game": {
@@ -152,10 +151,6 @@
     }
   },
   "modals": {
-    "donation": {
-      "title": "Support Cantina SWU",
-      "close": "✕"
-    },
     "password": {
       "title": "Enter Password",
       "label": "Password:",
@@ -193,7 +188,7 @@
       "knownBug2": "Clicking to search for a card on a stream is in alpha and has a low success rate. Try bringing the card closer to the camera for better results.",
       "differentIssue": "I have a different issue",
       "title": "Report Issue",
-      "emailAlternative": "Alternatively you can email admin@table-stream.com with any issues or feedback.",
+      "emailAlternative": "Alternatively you can email {{email}} with any issues or feedback.",
       "issueTitle": "Issue Title:",
       "responseEmail": "Response Email (optional):",
       "responseEmailHint": "If you wish to get a response about your issue",
@@ -250,7 +245,7 @@
       "section8Title": "8. Disclaimer and Limitation of Liability",
       "section8Text": "Service Provided \"As Is\": The Service is provided without warranties of any kind, whether express or implied. Limitation of Liability: In no event shall we be liable for any indirect, incidental, special, or consequential damages arising out of or in connection with your use of the Service.",
       "section9Title": "9. Contact Information",
-      "section9Text": "For any questions, concerns, or requests regarding this Agreement, please contact us at: Email: admin@table-stream.com",
+      "section9Text": "For any questions, concerns, or requests regarding this Agreement, please contact us at: Email: {{email}}",
       "close": "Close"
     },
     "ipWarning": {

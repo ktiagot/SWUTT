@@ -42,16 +42,11 @@
 
 <footer class="border-t border-base-300 py-6">
     <div class="max-w-5xl mx-auto px-6 flex flex-wrap items-center gap-6 text-sm">
-        <a href="https://discord.gg/JrjWCwZ3kb" target="_blank" rel="noopener" class="text-base-content/70 hover:text-primary">
+        <a *ngIf="discordUrl" [href]="discordUrl" target="_blank" rel="noopener" class="text-base-content/70 hover:text-primary">
             {{ 'index.buttons.joinDiscord' | translate }}
         </a>
         <a [href]="tcgAffiliateLink" target="_blank" rel="noopener" class="text-base-content/70 hover:text-primary">
             {{ 'index.buttons.buyCards' | translate }}
         </a>
-        <button type="button" class="text-base-content/70 hover:text-primary" (click)="openDonationModel()">
-            {{ 'index.buttons.donate' | translate }}
-        </button>
     </div>
 </footer>
-
-<app-donation-modal></app-donation-modal>

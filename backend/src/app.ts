@@ -19,9 +19,9 @@ const options = {
   definition: {
     openapi: '3.0.0',
     info: {
-      title: 'TableStream',
+      title: 'Cantina SWU',
       version: '1.0.0',
-      description: 'API documentation for your Node.js application',
+      description: 'Rooms, signalling and SWU card data for Cantina SWU',
     },
   },
   apis: ['src/presentation/router/router.ts'], // Path to the API routes

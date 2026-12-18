@@ -12,7 +12,6 @@ import { IMongoLog } from "../../infrastructure/mongo/models/log-model";
 import { checkBearerToken } from "./bearer-token-check";
 import { getAdminAnalytic, getHomeAnalytic } from "../../services/analytics-service";
 import { getIceServerList } from "../../infrastructure/metered/metered-service";
-import { getDonations } from "../../infrastructure/mongo/services/donation-service";
 
 router.get('/', (req: any, res: any) => {
   res.status(200).send('Beating...');
@@ -72,11 +71,17 @@ router.get('/news', async(req: any, res: any) => {
   }
 });
 
+// Opens a GitHub issue from the in-app "report a problem" form.
+// Needs REPORT_GITHUB_REPO ("owner/repo") and REPORT_GITHUB_CODE (token with issues:write).
 router.post('/report-issue', async (req: any, res: any) => {
   const { title, body, email } = req.body;
+  const repo = process.env.REPORT_GITHUB_REPO;
+  if (!repo || !process.env.REPORT_GITHUB_CODE) {
+    return res.status(503).json({ message: 'Issue reporting is not configured' });
+  }
   try {
     const response = await axios.post(
-      'https://api.github.com/repos/louiebloo/TableStreamUI/issues',
+      `https://api.github.com/repos/${repo}/issues`,
       {
         title: title,
         body: "User Email: " + email + "\n" + body,
@@ -93,7 +98,7 @@ router.post('/report-issue', async (req: any, res: any) => {
     res.status(200).json({ message: 'Issue created successfully!', data: response.data });
   } catch (error) {
     console.error('Error creating issue:', error);
-    res.status(500).json({ message: 'Failed to create issue', error: error.response.data });
+    res.status(500).json({ message: 'Failed to create issue', error: error?.response?.data });
   }
 });
 
@@ -255,25 +260,5 @@ router.get('/turn-id', async(req: any, res: any) => {
     res.status(500).json({ message: 'Failed to get turn id'});
   }
 });
-
-
-router.get('/donations', async (req: any, res: any) => {
-  try {
-    if(!process.env.MONGODB_URI){
-      return res.status(200).json({donations: []});
-    }
-
-    const donations = await getDonations({sort: {createdAt: 'desc'}, isPublic: true, limit: 30}, true);
-
-    res.status(200).json({ donations });
-  } catch (error) {
-    console.error("Error getting donations:", error);
-    res.status(500).json({ message: 'Failed to get donations' });
-  }
-});
-
-
-
-
 
 export default router;

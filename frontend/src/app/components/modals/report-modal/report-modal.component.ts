@@ -24,6 +24,8 @@ export class ReportModalComponent {
 
   loading:boolean = false;
   acceptedKnownBugs:boolean = false;
+  /** Configured contact e-mail (runtime config); empty hides the hint. */
+  readonly contactEmail = environment.contactEmail;
 
   constructor(private http:HttpClient, private alertService:AlertsService, private logger: LoggerService){}
 
