@@ -1,0 +1,408 @@
+import { Game } from "../games/game";
+import { GameError, GameErrorSeverity, GameErrorType, GameEvent, GameType, IGameEvent, PlayerProperties } from "../interfaces/IGame";
+import { IMessage } from "../interfaces/IMessaging";
+import { Player } from "../users/player";
+import { Spectator } from "../users/spectator";
+import { saveRoomAndUnlock, unlockRoom } from "../../infrastructure/redis/redis";
+import { Type } from "class-transformer";
+import { updateRoom } from "../../infrastructure/mongo/mongo-repository";
+import { getIceServerList } from "../../infrastructure/metered/metered-service";
+import { IAddPlayerParams } from "../interfaces/IPlayer";
+import { getUserIdFromToken } from "../users/services/user-service";
+import User, { IMongoUser } from '../../infrastructure/mongo/models/user-model';
+import { IRoomEvent, IRoomHistoryEvent, RoomEvent } from "../interfaces/IRoom";
+import { scheduleRoomSave } from "../../infrastructure/mongo/services/room-update-scheduler";
+
+const { v4: uuidv4 } = require('uuid');
+
+export class Room {
+  @Type(() => Player)
+  players: Player[];
+
+  @Type(() => Spectator)
+  spectators: Spectator[];
+
+  @Type(() => Game)
+  game: Game;
+
+  maxPlayers:number = 4;
+  playerSockets: string[] = [];
+  spectatorSockets: string[] = [];
+  bannedPlayerIpAddresses: string[] = [];
+  bannedUserIds: string[] = [];
+  redisLock: any;
+  id: string;
+  password:string;
+  scheduledRoom:boolean = false;
+  public:boolean = false;
+  allowPlayerKicking:boolean = true;
+  allowSpectators:boolean = false;
+  initialScheduleTTLInSeconds: number = 3600;// games waiting to be played will be destroyed after this time
+  inactivityTimeUntilDestroyedInSeconds:number = 3600 // 1 hour default
+  reactionsEnabled:boolean = true;
+  name: string;
+  messages: IMessage[];
+
+  iceServerList: any[];
+
+  history: IRoomHistoryEvent[] = [];
+
+  constructor(roomName: string,password:string, gameType: GameType, maxPlayers:number) {
+    this.id = uuidv4();
+    this.name = roomName;
+    this.messages = [];
+    this.players = [];
+    this.spectators = [];
+    this.password = password;
+    this.maxPlayers = maxPlayers;
+    this.game = Room.createGame(gameType);
+  }
+
+  saveAndClose = async (setScheduledTTL:boolean = false) => {
+    try{
+      saveRoomAndUnlock(this,setScheduledTTL);
+    }catch(error){
+      console.log("catching save and close: ", error)
+    }
+  }
+
+  close = async () => {
+    unlockRoom(this.redisLock);
+  }
+
+  static createGame(gameType: GameType) {
+    if (typeof gameType === 'string') {
+      gameType = Number(gameType);
+    }
+    switch (gameType) {
+      case GameType.StarWarsUnlimited:
+        const { SWUGame } = require('../games/swu-game');
+        return new SWUGame();
+      default:
+        return new Game();
+    }
+  }
+
+  static gameTypeMapping(gameType: string) {
+    switch (gameType) {
+      case "StarWarsUnlimited":
+        return GameType.StarWarsUnlimited;
+      case "Game":
+        return GameType.Game;
+    }
+
+    return null;
+  }
+
+  public verifyPassword(password:string): boolean{
+    return this.password === password;
+  }
+
+  public canAddPlayer(playerId:string, socketId:string):boolean{
+    //if a player is rejoining we let them in
+    if(playerId){
+      let savedPlayer = this.players.find(e => e.id === playerId);
+      if(savedPlayer){
+        return true;
+      }
+    }
+    
+    //if not a new player make sure we have room
+    return this.players.length < this.maxPlayers;
+  }
+
+  public async addPlayer(playerParams:IAddPlayerParams): Promise<Player> {
+
+    if(this.bannedPlayerIpAddresses.includes(playerParams.ipAddress)){
+      throw new GameError(GameErrorType.EnteringBannedRoom, "You have been banned from this room.", GameErrorSeverity.Error);
+    }
+
+    const userId:string | null = await getUserIdFromToken(playerParams.jwtToken);
+
+    if(userId && this.bannedUserIds.includes(userId)){
+      throw new GameError(GameErrorType.EnteringBannedRoom, "You have been banned from this room.", GameErrorSeverity.Error);
+    }
+
+    if(this.public && !userId){
+      throw new GameError(GameErrorType.InvalidAction, "You must be logged in to join a public room.", GameErrorSeverity.Error);
+    }
+ 
+    let player = this.players.find(e => e.id === playerParams.playerId);
+
+    if (!player) {
+      //we only check password on new players
+      if(this.password && !this.verifyPassword(playerParams.password)){
+        throw new GameError(GameErrorType.InvalidPassword, "Invalid Password",GameErrorSeverity.Error);
+      }
+
+      //if logged in user, force name to be the one saved in mongo
+      let name:string = playerParams.playerName;
+
+      if(this.public && userId){
+        const mongoUser:IMongoUser = await User.findById(userId);
+        name = mongoUser.name;
+      }
+
+      await this.setIceServerList()
+
+      player = new Player(name, playerParams.socketId, this.players.length, this.game.startingLifeTotal);
+      player.ipAddress = playerParams.ipAddress;
+      player.isSharingImages = playerParams.isSharingImages == false ? false: true;
+      player.mongoUserId = userId;
+      
+      if (this.players.length == 0) {
+        player.admin = true;
+      }
+
+      this.game.setPlayerDefaults(player, this);
+
+      this.players.push(player)
+
+      //send changes to mongo
+      updateRoom(this);
+    } else {
+      player.socketId = playerParams.socketId;
+    }
+
+    return player;
+  }
+
+  public async addSpectator(playerId: string, spectatorName: string, socketId: string, password:string): Promise<Spectator> {
+    if(!this.allowSpectators){
+      throw new GameError(GameErrorType.InvalidAction, "No spectators allowed",GameErrorSeverity.Error);
+    }
+
+    let spectator = this.spectators.find(e => e.id === playerId);
+
+    if (!spectator) {
+      //we only check password on new spectators
+      if(this.password && !this.verifyPassword(password)){
+        throw new GameError(GameErrorType.InvalidPassword, "Invalid Password",GameErrorSeverity.Error);
+      }
+
+      await this.setIceServerList()
+
+      spectator = new Spectator(spectatorName, socketId);
+      this.spectators.push(spectator)
+    } else {
+      spectator.socketId = socketId;
+    }
+
+    return spectator;
+  }
+
+  public userDisconnected(socketId: string, playerId: string | null): IRoomHistoryEvent {
+    console.log(socketId + " " + playerId)
+    const disconnectingPlayer:Player = this.players.find(p => p.socketId == socketId);
+    this.playerSockets = this.playerSockets.filter((id: any) => id !== socketId);
+    this.spectatorSockets = this.spectatorSockets.filter((id: any) => id !== socketId);
+
+    if(playerId)
+      this.players = this.players.filter(p => p.id != playerId)
+
+    if(disconnectingPlayer){
+      return this.logRoomEvent({
+        event: RoomEvent.PlayerRemoved,
+        value: {
+          id: disconnectingPlayer.id,
+          name: disconnectingPlayer.name
+        }
+      })
+    }
+  }
+
+
+  public kickPlayer(gameEvent: IGameEvent): Player {
+    if(!gameEvent.callingPlayer.admin || !this.allowPlayerKicking){
+      throw new GameError(GameErrorType.InvalidAction, "You cant make that action", GameErrorSeverity.Error);
+    }
+
+    const playerToKick:Player = this.players.find(p => p.id === gameEvent.payload.playerId);
+    
+    if (!playerToKick) {
+      throw new GameError(GameErrorType.InvalidAction, "Player not found", GameErrorSeverity.Error);
+    }
+
+    this.bannedPlayerIpAddresses.push(playerToKick.ipAddress);
+
+    if(playerToKick.mongoUserId){
+      this.bannedUserIds.push(playerToKick.mongoUserId);
+    }
+
+    this.userDisconnected(playerToKick.socketId, playerToKick.id);
+
+    //send changes to mongo
+    updateRoom(this);
+
+    return playerToKick;
+  }
+
+  public getAllSocketIds(): string[] {
+    return this.playerSockets.concat(this.spectatorSockets);
+  }
+
+  public addMessage(socketId: string, message: string): IMessage | null {
+    const targetPlayer: Player = this.getPlayer(socketId);
+
+    if (targetPlayer) {
+      let newMessage = {
+        text: message,
+        player: { name: targetPlayer.name, id: targetPlayer.id },
+        date: new Date()
+      }
+      this.messages.push(newMessage)
+      return newMessage;
+    } else {
+      return null;
+    }
+  }
+
+  setNewAdmin(id: string, callingPlayer: Player): Player{
+
+    if(!callingPlayer.admin){
+      throw new GameError(GameErrorType.InvalidAction, "Calling player is not admin", GameErrorSeverity.Error);
+    }
+    
+    const newAdmin = this.players.find(p => p.id === id)
+
+    if(!newAdmin)
+      throw new GameError(GameErrorType.GenericWarning, "Could not find player", GameErrorSeverity.Error)
+
+    newAdmin.setAdmin(true);
+    callingPlayer.setAdmin(false);
+    return newAdmin;
+  }
+
+  getPlayer(socketId: string) {
+    return this.players.find(p => p.socketId === socketId);
+  }
+
+  gameEvent(socketId: string, gameEvent: IGameEvent): any {
+    gameEvent.callingPlayer = this.getPlayer(socketId);
+    gameEvent.messages = [];
+    if (gameEvent.callingPlayer) {
+      return this.game.event(gameEvent, this);
+    } else {
+      throw new GameError(GameErrorType.InvalidAction, "You cant make that action",GameErrorSeverity.Error);
+    }
+  }
+
+  generateRandomPassword(length: number = 10): string {
+    const characters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!@#$%^&*()_+~';
+    let password = '';
+  
+    for (let i = 0; i < length; i++) {
+      const randomIndex = Math.floor(Math.random() * characters.length);
+      password += characters[randomIndex];
+    }
+  
+    return password;
+  }
+
+  setIceServerList = async() => {
+    if(this.iceServerList){return;}
+    this.iceServerList = await getIceServerList();
+  }
+
+  private logHistory = (event: IRoomHistoryEvent)=>{
+    if(!event){return;}
+
+    event.createdAt = new Date();
+    this.history.push(event);
+
+    scheduleRoomSave(this.id);
+
+    return event;
+  }
+
+  logRoomEvent = (event: IRoomEvent) : IRoomHistoryEvent =>{
+    if(!event){return;}
+
+    let historyEvent:IRoomHistoryEvent = {
+      type: RoomEvent[event.event],
+      player: event.callingPlayer
+    }
+
+    switch(event.event){
+      case RoomEvent.PlayerAdded:
+        historyEvent.value = event.value;
+        break;
+      case RoomEvent.PlayerRemoved:
+        historyEvent.value = event.value;
+        break;
+    }
+
+    return this.logHistory(historyEvent);
+  }
+
+  logGameEvent = (event: IGameEvent) : IRoomHistoryEvent=>{
+    if(!event){return;}
+
+    try{
+      let historyEvent:IRoomHistoryEvent = {
+        player: {
+          id: event.callingPlayer.id,
+          name: event.callingPlayer.name
+        },
+        type: GameEvent[event.event]
+      }
+
+      let skipHistory:boolean = false;
+
+      switch (event.event) {
+        case GameEvent.KickPlayer:
+          historyEvent.value = {
+            id: event.response.kickedPlayer.id,
+            name: event.response.kickedPlayer.name
+          }
+          break;
+        case GameEvent.RandomizePlayerOrder:
+        case GameEvent.SetPlayerTurnOrders:
+          historyEvent.value = this.players.sort((a, b) => a.turnOrder - b.turnOrder).map(player => player.name).join(', ');
+          break;
+        case GameEvent.ModifyPlayerProperty:
+          historyEvent.property = PlayerProperties[event.payload.property];
+          historyEvent.value = event.payload.amountToModify;
+          // @ts-ignore
+          historyEvent.currentValue = event.callingPlayer[PlayerProperties[event.payload.property]] ;
+          break;
+        case GameEvent.ResetGame:
+          break;
+        case GameEvent.FlipCoins:
+          historyEvent.property = event.payload.coinsToFlip + " coin flip"
+          historyEvent.value = event.response.results;
+          break;
+        case GameEvent.RollDice:
+          historyEvent.property = event.payload.sidedDice;
+          historyEvent.value = event.response.results;
+          break;
+        case GameEvent.StartGame:
+          break;
+        case GameEvent.ToggleInitiative:
+          historyEvent.value = event.callingPlayer.hasInitiative;
+          break;
+        case GameEvent.SetLeader:
+          historyEvent.value = event.payload.card.name;
+          break;
+        case GameEvent.SetBase:
+          historyEvent.value = event.payload.card.name;
+          break;
+        case GameEvent.ModifyResources:
+          historyEvent.value = event.payload.amount;
+          historyEvent.currentValue = event.callingPlayer.resources;
+          break;
+        default:
+          skipHistory = true;
+      }
+
+      if(skipHistory){
+        return null;
+      }
+
+      return this.logHistory(historyEvent);
+    }catch(e){
+      console.error("Error logging game event: ", e);
+    }
+    
+  }
+}
