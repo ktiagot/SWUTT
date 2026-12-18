@@ -1,0 +1,108 @@
+# Cantina SWU - production (single VPS behind the host's nginx + certbot)
+#
+#   docker compose -f docker-compose.prod.yml --env-file .env up -d --build
+#
+# Every port is bound to 127.0.0.1: only the host nginx (deploy/nginx/) is
+# reachable from the internet. Redis has no published port at all.
+# Public URLs: https://DOMAIN (site), https://api.DOMAIN (backend + socket.io),
+# https://ml.DOMAIN (card recognition).
+x-logging: &logging
+  driver: json-file
+  options:
+    max-size: 10m
+    max-file: "3"
+
+services:
+  redis:
+    image: redis:7-alpine
+    container_name: cantina-redis
+    restart: unless-stopped
+    command: redis-server --appendonly yes --requirepass "${REDIS_PASSWORD:?set REDIS_PASSWORD in .env}"
+    volumes:
+      - redis-data:/data
+    healthcheck:
+      test: ["CMD-SHELL", "redis-cli -a \"$$REDIS_PASSWORD\" --no-auth-warning ping | grep -q PONG"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+    environment:
+      - REDIS_PASSWORD=${REDIS_PASSWORD}
+    mem_limit: 256m
+    logging: *logging
+    networks: [cantina]
+
+  backend:
+    build: ./backend
+    container_name: cantina-backend
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${BACKEND_HOST_PORT:-3101}:3001"
+    environment:
+      - PORT=3001
+      - NODE_ENV=production
+      - NODE_OPTIONS=--max-old-space-size=384
+      - APP_URL=https://${DOMAIN:?set DOMAIN in .env}
+      - JWT_SECRET=${JWT_SECRET:?set JWT_SECRET in .env}
+      - REDIS_HOST=redis
+      - REDIS_PORT=6379
+      - REDIS_PASSWORD=${REDIS_PASSWORD}
+      - MONGODB_URI=${MONGODB_URI:-}
+      - SAVE_LOGS=${SAVE_LOGS:-false}
+      - METERED_DOMAIN=${METERED_DOMAIN:-}
+      - METERED_API_KEY=${METERED_API_KEY:-}
+      - REPORT_GITHUB_REPO=${REPORT_GITHUB_REPO:-}
+      - REPORT_GITHUB_CODE=${REPORT_GITHUB_CODE:-}
+    depends_on:
+      redis:
+        condition: service_healthy
+    mem_limit: 512m
+    logging: *logging
+    networks: [cantina]
+
+  ml-service:
+    build: ./ml-service
+    container_name: cantina-ml-service
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${ML_HOST_PORT:-5051}:5050"
+    environment:
+      - API_PORT=5050
+      - DEVICE=cpu
+      - CORS_ORIGINS=https://${DOMAIN},https://www.${DOMAIN}
+      - SEGMENTER_ENABLED=${SEGMENTER_ENABLED:-true}
+      - VERIFY_ENABLED=${VERIFY_ENABLED:-true}
+    volumes:
+      # Card index and weights copied from the dev machine (see deploy/README.md)
+      - ./ml-service/data:/app/data:ro
+      - ./ml-service/models:/app/models:ro
+      - ml-cache:/home/appuser/.cache
+    mem_limit: 2500m
+    logging: *logging
+    networks: [cantina]
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        NG_CONFIGURATION: production
+    container_name: cantina-frontend
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${FRONTEND_HOST_PORT:-8081}:80"
+    environment:
+      - SOCKET_URL=https://api.${DOMAIN}
+      - CARD_IDENTIFIER_URL=https://ml.${DOMAIN}
+      - CONTACT_EMAIL=${FRONTEND_CONTACT_EMAIL:-}
+      - DISCORD_URL=${FRONTEND_DISCORD_URL:-}
+    depends_on:
+      - backend
+    mem_limit: 128m
+    logging: *logging
+    networks: [cantina]
+
+volumes:
+  redis-data:
+  ml-cache:
+
+networks:
+  cantina:
