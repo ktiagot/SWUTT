@@ -103,7 +103,7 @@ The tests use environment variables for service URLs:
 
 ```bash
 export SIGNALLER_URL=http://localhost:3001
-export CARD_IDENTIFIER_URL=http://localhost:5000
+export CARD_IDENTIFIER_URL=http://localhost:5050
 ```
 
 Default values are used if environment variables are not set.

@@ -37,7 +37,7 @@ echo "Checking prerequisites..."
 echo ""
 
 SIGNALLER_URL=${SIGNALLER_URL:-http://localhost:3001}
-CARD_IDENTIFIER_URL=${CARD_IDENTIFIER_URL:-http://localhost:5000}
+CARD_IDENTIFIER_URL=${CARD_IDENTIFIER_URL:-http://localhost:5050}
 
 SERVICES_OK=true
 

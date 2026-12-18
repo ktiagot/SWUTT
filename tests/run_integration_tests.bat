@@ -10,7 +10,7 @@ echo.
 
 REM Set default URLs if not already set
 if not defined SIGNALLER_URL set SIGNALLER_URL=http://localhost:3001
-if not defined CARD_IDENTIFIER_URL set CARD_IDENTIFIER_URL=http://localhost:5000
+if not defined CARD_IDENTIFIER_URL set CARD_IDENTIFIER_URL=http://localhost:5050
 
 echo Checking prerequisites...
 echo.

@@ -10,6 +10,7 @@ the file content should not contain references to "Magic", "MTG", "Pokémon",
 """
 
 import os
+import re
 import sys
 from pathlib import Path
 from typing import List, Tuple
@@ -30,7 +31,8 @@ LEGACY_TERMS = [
 SOURCE_EXTENSIONS = ['.ts', '.js', '.html', '.css', '.json', '.yaml', '.yml', '.md', '.py']
 
 # Directories to exclude from search
-EXCLUDED_DIRS = ['node_modules', '.git', 'dist', 'build', '.platform', '__pycache__', 'venv', 'env', '.kiro']
+EXCLUDED_DIRS = ['node_modules', '.git', 'dist', 'build', '.platform', '__pycache__', 'venv', 'env', '.kiro',
+                 '.angular', 'coverage', 'data', 'ml-training', '.pytest_cache', '.hypothesis']
 
 # Files to exclude from search
 EXCLUDED_FILES = [
@@ -43,6 +45,8 @@ EXCLUDED_FILES = [
     'TASK_1.1_SUMMARY.md',
     'test_legacy_code_removal.py',  # The test file itself
     'legacy-code-removal.test.ts',  # The test file itself
+    'bug-condition-exploration.test.ts',  # asserts MTG features are absent
+    'swu-preservation.test.ts',  # describes the MTG removal it guards
     'legacy-code-check-standalone.ts',  # The test file itself
     'README.zh-CN.md'  # YOLOv5 Chinese README (Neural Magic references)
 ]
@@ -96,13 +100,27 @@ def find_legacy_references(file_path: Path) -> List[Tuple[str, int, str]]:
                 continue
             
             for term in LEGACY_TERMS:
-                if term in lower_line:
+                if re.search(rf"\b{re.escape(term)}\b", lower_line):  # whole words: not MagicMock
                     references.append((term, line_num, line.strip()))
     
     except Exception as e:
         print(f"Error reading file {file_path}: {e}", file=sys.stderr)
     
     return references
+
+
+def collect_legacy_references(project_root: Path) -> list:
+    found = []
+    for file_path in get_all_source_files(project_root):
+        for term, line_num, line_content in find_legacy_references(file_path):
+            found.append((file_path.relative_to(project_root), term, line_num, line_content))
+    return found
+
+
+def test_no_legacy_game_references():
+    """No MTG/Pokemon/Yu-Gi-Oh/One Piece leftovers anywhere in the repository."""
+    refs = collect_legacy_references(Path(__file__).parent.parent)
+    assert not refs, "\n".join(f"{f}:{n} [{t}] {line}" for f, t, n, line in refs)
 
 
 def main():
