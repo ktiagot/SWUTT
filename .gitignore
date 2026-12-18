@@ -39,9 +39,8 @@ ml-service/data/benchmark/
 *.pth
 *.onnx
 
-# ---- ml-training: datasets and run outputs ----
-ml-training/data/swu/
-ml-training/runs/
+# ---- Legacy YOLO/classifier training (not used by the ml-service) ----
+/ml-training/
 
 # ---- Scratch files ----
 /_*.jpg
