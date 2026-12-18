@@ -41,10 +41,15 @@ Configuração por variáveis de ambiente: copie `.env.example` para `.env`.
 ## Testes e qualidade
 
 ```bash
-cd backend    && npm test && npm run lint
-cd frontend   && npm test -- --watch=false && npm run lint
-cd ml-service && python -m pytest && ruff check .
+cd backend    && npm run lint && npm run format:check && npm test          # Redis no ar
+cd frontend   && npm run lint && npm run format:check && npm test -- --watch=false
+cd ml-service && ruff check . && ruff format --check . && python -m pytest
+
+# integração: com backend (e opcionalmente ml-service) rodando
+pip install -r tests/requirements.txt && python -m pytest tests -o asyncio_mode=auto
 ```
+
+O CI (`.github/workflows/ci.yml`) roda tudo isso a cada push/PR, mais o build das imagens Docker. O número de avisos de `any` no TypeScript é travado (`--max-warnings`) e só pode diminuir.
 
 ## Licença
 
