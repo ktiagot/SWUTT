@@ -1,9 +1,18 @@
-<div class="text-left flex flex-col items-start px-6" [ngClass]="animationClass">
-  <h1
-    class="font-heading font-bold text-base-content uppercase leading-none"
-    [ngClass]="size === 'small' ? 'text-3xl md:text-4xl mb-1' : 'text-5xl md:text-6xl lg:text-8xl mb-2'"
-  >
-    CANTINA SWU
-  </h1>
-  <p class="label-mono" [ngClass]="size === 'small' ? '' : 'md:text-sm'">Star Wars Unlimited</p>
+<div class="flex flex-row items-center gap-4 px-6" [ngClass]="animationClass">
+  <img
+    src="logo-cantina.png"
+    alt="Cantina SWU"
+    class="w-auto shrink-0 select-none"
+    [ngClass]="size === 'small' ? 'h-12 md:h-14' : 'h-20 md:h-24 lg:h-32'"
+    draggable="false"
+  />
+  <div class="text-left flex flex-col items-start">
+    <h1
+      class="font-heading font-bold text-base-content uppercase leading-none"
+      [ngClass]="size === 'small' ? 'text-3xl md:text-4xl mb-1' : 'text-5xl md:text-6xl lg:text-8xl mb-2'"
+    >
+      CANTINA SWU
+    </h1>
+    <p class="label-mono" [ngClass]="size === 'small' ? '' : 'md:text-sm'">Star Wars Unlimited</p>
+  </div>
 </div>
