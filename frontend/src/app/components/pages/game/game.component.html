@@ -21,6 +21,21 @@
   </div>
 </div>
 
+<!-- Tab on the history panel's edge: hide it / pull it back -->
+<button
+  type="button"
+  class="history-tab fixed top-1/2 -translate-y-1/2 z-40 h-16 w-5 flex items-center justify-center rounded-l border border-r-0 border-base-300 bg-base-200 text-base-content/70 hover:text-primary transition-[right]"
+  [class.right-52]="showCardHistory"
+  [class.right-0]="!showCardHistory"
+  [attr.aria-label]="(showCardHistory ? 'game.toolbar.hideHistory' : 'game.toolbar.showHistory') | translate"
+  [attr.aria-expanded]="showCardHistory"
+  [appTooltip]="(showCardHistory ? 'game.toolbar.hideHistory' : 'game.toolbar.showHistory') | translate"
+  [tooltipDirection]="'left'"
+  (click)="toggleCardHistory()"
+>
+  {{ showCardHistory ? '›' : '‹' }}
+</button>
+
 <app-card-history-panel
   [cards]="cardHistory"
   [visible]="showCardHistory"

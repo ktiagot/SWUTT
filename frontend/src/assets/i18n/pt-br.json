@@ -39,7 +39,9 @@
       "cardSearch": "Buscar Cartas",
       "shareLink": "Compartilhar Link",
       "cardHistory": "Histórico",
-      "cardSearchHint": "Procure qualquer carta pelo nome para ver e compartilhar (Ctrl+Q)"
+      "cardSearchHint": "Procure qualquer carta pelo nome para ver e compartilhar (Ctrl+Q)",
+      "hideHistory": "Ocultar histórico",
+      "showHistory": "Mostrar histórico"
     },
     "sidebar": {
       "game": "Jogo",
@@ -332,7 +334,11 @@
       },
       "remove": "Remover",
       "searching": "Buscando...",
-      "noResults": "Nenhuma carta encontrada"
+      "noResults": "Nenhuma carta encontrada",
+      "change": {
+        "leader": "Trocar líder...",
+        "base": "Trocar base..."
+      }
     },
     "propertyCounter": {
       "setToZero": "Zerar"

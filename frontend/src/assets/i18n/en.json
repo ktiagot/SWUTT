@@ -39,7 +39,9 @@
       "cardSearch": "Card Search",
       "shareLink": "Share Link",
       "cardHistory": "History",
-      "cardSearchHint": "Look up any card by name to view and share it (Ctrl+Q)"
+      "cardSearchHint": "Look up any card by name to view and share it (Ctrl+Q)",
+      "hideHistory": "Hide history",
+      "showHistory": "Show history"
     },
     "sidebar": {
       "game": "Game",
@@ -332,7 +334,11 @@
       },
       "remove": "Remove",
       "searching": "Searching...",
-      "noResults": "No cards found"
+      "noResults": "No cards found",
+      "change": {
+        "leader": "Change leader...",
+        "base": "Change base..."
+      }
     },
     "propertyCounter": {
       "setToZero": "Set to 0"

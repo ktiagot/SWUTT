@@ -51,21 +51,30 @@
       </button>
       <div class="text-xs italic truncate text-base-content/80">
         <ng-container *ngIf="leader || base; else noTableCards">
-          <span
+          <!-- Hover shows the card; on your own header a click opens the edit panel -->
+          <button
             *ngIf="leader"
-            class="cursor-help hover:text-primary"
+            type="button"
+            class="inline italic hover:text-primary"
+            [ngClass]="editable ? 'cursor-pointer' : 'cursor-default'"
             (mouseenter)="showPreview(leader, $event)"
             (mouseleave)="hidePreview()"
-            >{{ label(leader) }}</span
+            (click)="hidePreview(); togglePanel()"
           >
+            {{ label(leader) }}
+          </button>
           <span *ngIf="leader && base" class="text-base-content/40"> / </span>
-          <span
+          <button
             *ngIf="base"
-            class="cursor-help hover:text-primary"
+            type="button"
+            class="inline italic hover:text-primary"
+            [ngClass]="editable ? 'cursor-pointer' : 'cursor-default'"
             (mouseenter)="showPreview(base, $event)"
             (mouseleave)="hidePreview()"
-            >{{ label(base) }}</span
+            (click)="hidePreview(); togglePanel()"
           >
+            {{ label(base) }}
+          </button>
         </ng-container>
         <ng-template #noTableCards>
           <button
@@ -101,22 +110,27 @@
       <div *ngFor="let kind of kinds" class="relative min-w-0">
         <p class="label-mono mb-1">{{ 'components.lifeTotal.' + kind | translate }}</p>
 
+        <!-- Current card (✕ removes it); the search below replaces it -->
         <button
-          *ngIf="card(kind) as current; else picker"
+          *ngIf="card(kind) as current"
           type="button"
-          class="w-full flex items-center gap-2 rounded border border-primary/60 bg-primary/15 px-2 py-1.5 text-left text-sm hover:bg-primary/25"
+          class="w-full flex items-center gap-2 rounded border border-primary/60 bg-primary/15 px-2 py-1.5 mb-1.5 text-left text-sm hover:bg-primary/25"
           [attr.aria-label]="('components.lifeTotal.remove' | translate) + ' ' + label(current)"
+          [appTooltip]="'components.lifeTotal.remove' | translate"
+          [tooltipDirection]="'top'"
           (click)="clear(kind)"
         >
           <span class="text-base-content/70">✕</span>
           <span class="truncate">{{ label(current) }}</span>
         </button>
 
-        <ng-template #picker>
+        <div class="relative">
           <input
             type="text"
             class="w-full rounded border border-white/15 bg-base-100 px-2 py-1.5 text-sm placeholder:text-base-content/40 focus:outline-none focus:border-primary"
-            [placeholder]="'components.lifeTotal.add.' + kind | translate"
+            [placeholder]="
+              (card(kind) ? 'components.lifeTotal.change.' : 'components.lifeTotal.add.') + kind | translate
+            "
             [ngModel]="pickers[kind].query"
             (ngModelChange)="onQuery(kind, $event)"
             autocomplete="off"
@@ -149,7 +163,7 @@
               </span>
             </button>
           </div>
-        </ng-template>
+        </div>
       </div>
     </div>
   </div>
