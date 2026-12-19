@@ -51,14 +51,15 @@
     <app-reactions [player]="player"></app-reactions>
   </div>
 
-  <div class="absolute right-3.5 top-2">
-    <div class="dropdown dropdown-end" [ngClass]="{ 'dropdown-bottom': !isBottomRow, 'dropdown-top': isBottomRow }">
+  <!-- Top-left: the card history panel covers the right edge of the screen -->
+  <div class="absolute left-2 top-2 z-30">
+    <div class="dropdown" [ngClass]="{ 'dropdown-bottom': !isBottomRow, 'dropdown-top': isBottomRow }">
       <div
         tabindex="0"
         role="button"
-        class="btn btn-xs bg-black/60 hover:bg-black/80 border border-steel text-base-content"
+        class="btn btn-sm bg-black/60 hover:bg-black/80 border border-steel text-base-content"
         [appTooltip]="'game.stream.settings' | translate"
-        [tooltipDirection]="'left'"
+        [tooltipDirection]="'right'"
       >
         <ng-icon name="bootstrapGearFill" class="text-base"></ng-icon>
       </div>
