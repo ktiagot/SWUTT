@@ -4,6 +4,7 @@ import { TranslatePipe } from '@ngx-translate/core';
 import { Subscription } from 'rxjs';
 import { KeywordEntry, KeywordService } from '../../services/keywords/keyword.service';
 import { KeywordGuideModalComponent } from '../modals/keyword-guide-modal/keyword-guide-modal.component';
+import { TooltipDirective } from '../../directives/tooltip.directive';
 
 /**
  * History of cards read by the camera (newest first), plus cards shared by
@@ -13,7 +14,7 @@ import { KeywordGuideModalComponent } from '../modals/keyword-guide-modal/keywor
 @Component({
   selector: 'app-card-history-panel',
   standalone: true,
-  imports: [NgFor, NgIf, TranslatePipe, KeywordGuideModalComponent],
+  imports: [NgFor, NgIf, TranslatePipe, KeywordGuideModalComponent, TooltipDirective],
   templateUrl: './card-history-panel.component.html',
   styleUrl: './card-history-panel.component.css',
 })
@@ -21,6 +22,8 @@ export class CardHistoryPanelComponent implements OnDestroy {
   @Input() cards: any[] = [];
   @Input() visible: boolean = false;
   @Output() share = new EventEmitter<any>();
+  /** "Search cards" at the top of the panel (opens the card search modal). */
+  @Output() search = new EventEmitter<void>();
 
   /** Open keyword guide (null = closed). */
   guide: { cardName: string; keywords: KeywordEntry[] } | null = null;

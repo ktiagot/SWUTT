@@ -37,9 +37,9 @@
   "game": {
     "toolbar": {
       "cardSearch": "Card Search",
-      "coinFlip": "Flip Coin",
       "shareLink": "Share Link",
-      "cardHistory": "History"
+      "cardHistory": "History",
+      "cardSearchHint": "Look up any card by name to view and share it (Ctrl+Q)"
     },
     "sidebar": {
       "game": "Game",

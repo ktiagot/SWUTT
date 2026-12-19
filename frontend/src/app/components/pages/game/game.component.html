@@ -1,4 +1,5 @@
-<div class="w-full h-screen flex flex-col overflow-hidden">
+<!-- With the history open the videos leave room for it (w-52) instead of sitting under it -->
+<div class="h-screen flex flex-col overflow-hidden transition-[padding]" [class.pr-52]="showCardHistory">
   <div class="flex flex-row flex-grow min-h-0">
     <div id="userStreams" class="flex flex-wrap h-full w-full overflow-hidden">
       <div
@@ -24,32 +25,13 @@
   [cards]="cardHistory"
   [visible]="showCardHistory"
   (share)="shareFromHistory($event)"
+  (search)="openCardSearch()"
 ></app-card-history-panel>
 
 <!-- Floating Toolbar (bottom-center) -->
 <div
   class="fixed bottom-4 left-1/2 -translate-x-1/2 z-40 flex items-center gap-2 px-3 py-2 bg-base-200 rounded border border-base-300"
 >
-  <!-- Card Search -->
-  <button
-    class="btn btn-sm btn-plain"
-    (click)="openCardSearch()"
-    [appTooltip]="'game.toolbar.cardSearch' | translate"
-    [tooltipDirection]="'top'"
-  >
-    <span>{{ 'game.toolbar.cardSearch' | translate }}</span>
-  </button>
-
-  <!-- Coin Flip -->
-  <button
-    class="btn btn-sm btn-plain"
-    (click)="flipCoins(1)"
-    [appTooltip]="'game.toolbar.coinFlip' | translate"
-    [tooltipDirection]="'top'"
-  >
-    <span>{{ 'game.toolbar.coinFlip' | translate }}</span>
-  </button>
-
   <!-- Share Link -->
   <button
     class="btn btn-sm btn-plain"

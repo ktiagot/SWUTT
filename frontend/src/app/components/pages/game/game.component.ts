@@ -385,14 +385,6 @@ export class GameComponent implements OnInit, OnDestroy {
     this.router.navigate(['/join']);
   }
 
-  flipCoins = (coinsToFlip: number) => {
-    this.webRTC.sendLocalGameEvent({
-      event: LocalGameEvent.FlipCoins,
-      callingPlayer: this.localPlayer!,
-      payload: { coinsToFlip: coinsToFlip },
-    });
-  };
-
   toggleCardHistory = () => {
     this.showCardHistory = !this.showCardHistory;
   };

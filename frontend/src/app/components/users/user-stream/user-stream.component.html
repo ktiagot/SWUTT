@@ -40,241 +40,243 @@
     <app-reactions [player]="player"></app-reactions>
   </div>
 
-  <!-- Top-left: the card history panel covers the right edge of the screen -->
-  <div class="absolute left-2 top-2 z-30 flex flex-row items-start gap-1">
-    <div class="dropdown" [ngClass]="{ 'dropdown-bottom': !isBottomRow, 'dropdown-top': isBottomRow }">
-      <div
-        tabindex="0"
-        role="button"
-        class="btn btn-sm btn-square p-0 flex items-center justify-center bg-black/60 hover:bg-black/80 border border-steel text-base-content"
-        [appTooltip]="'game.stream.settings' | translate"
-        [tooltipDirection]="'right'"
-      >
-        <ng-icon name="bootstrapGearFill" size="16" class="block leading-none"></ng-icon>
-      </div>
-      <ul tabindex="0" class="dropdown-content menu popupColors rounded-box z-[1] w-60 p-2 shadow">
-        <li
-          role="button"
-          tabindex="0"
-          (keydown.enter)="toggleFlip()"
-          (keydown.space)="$event.preventDefault(); toggleFlip()"
-          (click)="toggleFlip()"
-        >
-          <a>{{ 'game.stream.flipVideo' | translate }}</a>
-        </li>
-        <li
-          role="button"
-          tabindex="0"
-          (keydown.enter)="toggleRotate()"
-          (keydown.space)="$event.preventDefault(); toggleRotate()"
-          (click)="toggleRotate()"
-        >
-          <a [class.active]="cameraRotated">{{ 'game.stream.rotateVideo' | translate }}</a>
-        </li>
-        <li
-          *ngIf="!localStream && gameService.room.allowPlayerKicking"
-          role="button"
-          tabindex="0"
-          (keydown.enter)="kickPlayer(player.id)"
-          (keydown.space)="$event.preventDefault(); kickPlayer(player.id)"
-          (click)="kickPlayer(player.id)"
-        >
-          <a>{{ 'game.stream.kick' | translate }} ({{ player.name }})</a>
-        </li>
-        <li
-          *ngIf="!localStream && !player.admin"
-          role="button"
-          tabindex="0"
-          (keydown.enter)="makeAdmin(player)"
-          (keydown.space)="$event.preventDefault(); makeAdmin(player)"
-          (click)="makeAdmin(player)"
-        >
-          <a>{{ 'game.stream.makeAdmin' | translate }}</a>
-        </li>
-        <!-- Local Stream Controls -->
-        <ng-container *ngIf="localStream">
-          <li>
-            <div>
-              <label [attr.for]="'user-stream-field-66-' + player.id" class="block text-sm font-medium mb-1">{{
-                'game.stream.videoDevice' | translate
-              }}</label>
-              <select
-                [id]="'user-stream-field-66-' + player.id"
-                (change)="onVideoDeviceChange($event)"
-                class="select select-bordered w-full max-w-xs bg-base-100"
-              >
-                <option
-                  *ngFor="let device of videoInputDevices"
-                  [value]="device.deviceId"
-                  [selected]="device.deviceId === selectedVideoDeviceId"
-                >
-                  {{ device.label || 'Camera ' + device.deviceId }}
-                </option>
-              </select>
-            </div>
-          </li>
-          <li>
-            <div>
-              <label [attr.for]="'user-stream-field-78-' + player.id" class="block text-sm font-medium mb-1">{{
-                'game.stream.videoQuality' | translate
-              }}</label>
-              <select
-                [id]="'user-stream-field-78-' + player.id"
-                (change)="onVideoQualityChange($event)"
-                class="select select-bordered w-full max-w-xs bg-base-100"
-              >
-                <option value="max" [selected]="videoQuality === 'max'">
-                  {{ 'game.stream.bestQuality' | translate }}
-                </option>
-                <!-- For 16:9 -->
-                <option value="16/9-720" [selected]="videoQuality === '16/9-720'">16:9 - 720p</option>
-                <option value="16/9-1080" [selected]="videoQuality === '16/9-1080'">16:9 - 1080p</option>
-                <option value="16/9-2k" [selected]="videoQuality === '16/9-2k'">16:9 - 2K</option>
-                <!-- For 4:3 -->
-                <option value="4/3-720" [selected]="videoQuality === '4/3-720'">4:3 - 720p</option>
-                <option value="4/3-960" [selected]="videoQuality === '4/3-960'">4:3 - 960p</option>
-                <option value="4/3-2k" [selected]="videoQuality === '4/3-2k'">4:3 - 2K</option>
-              </select>
-            </div>
-            <p *ngIf="currentResolution" class="text-xs mt-1 text-gray-600">
-              {{ 'game.stream.currentResolution' | translate }}: {{ currentResolution }}
-            </p>
-            <p *ngIf="isFirefox()" class="text-xs text-center text-red-500">
-              {{ 'game.stream.firefoxWarning' | translate }}
-            </p>
-          </li>
-          <li class="text-error">
-            <div>
-              <label [attr.for]="'user-stream-field-97-' + player.id" class="block text-sm font-medium mb-1">{{
-                'game.stream.audioDevice' | translate
-              }}</label>
-              <select
-                [id]="'user-stream-field-97-' + player.id"
-                (change)="onAudioDeviceChange($event)"
-                class="select select-bordered w-full max-w-xs bg-base-100"
-              >
-                <option
-                  *ngFor="let device of audioInputDevices"
-                  [value]="device.deviceId"
-                  [selected]="device.deviceId === selectedAudioDeviceId"
-                >
-                  {{ device.label || 'Microphone ' + device.deviceId }}
-                </option>
-              </select>
-            </div>
-          </li>
-        </ng-container>
-
-        <!-- Remote Stream Controls -->
-        <ng-container *ngIf="!localStream">
-          <li
-            *ngIf="!muted"
-            role="button"
-            tabindex="0"
-            (keydown.enter)="muteRemoteUser()"
-            (keydown.space)="$event.preventDefault(); muteRemoteUser()"
-            (click)="muteRemoteUser()"
-          >
-            <a>{{ 'game.stream.mutePlayer' | translate }}</a>
-          </li>
-          <li
-            *ngIf="muted"
-            role="button"
-            tabindex="0"
-            (keydown.enter)="unmuteRemoteUser()"
-            (keydown.space)="$event.preventDefault(); unmuteRemoteUser()"
-            (click)="unmuteRemoteUser()"
-          >
-            <a>{{ 'game.stream.unmutePlayer' | translate }}</a>
-          </li>
-          <li
-            *ngIf="!player.reactionsMuted"
-            role="button"
-            tabindex="0"
-            (keydown.enter)="player.reactionsMuted = true"
-            (keydown.space)="$event.preventDefault(); player.reactionsMuted = true"
-            (click)="player.reactionsMuted = true"
-          >
-            <a>{{ 'game.stream.muteReactions' | translate }}</a>
-          </li>
-          <li
-            *ngIf="player.reactionsMuted"
-            role="button"
-            tabindex="0"
-            (keydown.enter)="player.reactionsMuted = false"
-            (keydown.space)="$event.preventDefault(); player.reactionsMuted = false"
-            (click)="player.reactionsMuted = false"
-          >
-            <a>{{ 'game.stream.unmuteReactions' | translate }}</a>
-          </li>
-          <li>
-            <div class="flex items-center">
-              <label [attr.for]="'user-stream-field-126-' + player.id" class="block text-sm font-medium mb-1 mr-2">{{
-                'game.stream.micVolume' | translate
-              }}</label>
-              <input
-                [id]="'user-stream-field-126-' + player.id"
-                type="range"
-                min="0"
-                max="1"
-                step="0.01"
-                [value]="volume"
-                (input)="onVolumeChange($event)"
-                class="range range-primary flex-grow"
-              />
-            </div>
-          </li>
-        </ng-container>
-      </ul>
-    </div>
-
-    <!-- Own microphone and camera (red = off) -->
-    <ng-container *ngIf="localStream">
-      <button
-        type="button"
-        class="btn btn-sm btn-square p-0 flex items-center justify-center border border-steel"
-        [ngClass]="
-          isMutedSelf ? 'bg-error/80 hover:bg-error text-white' : 'bg-black/60 hover:bg-black/80 text-base-content'
-        "
-        [attr.aria-pressed]="isMutedSelf"
-        [attr.aria-label]="(isMutedSelf ? 'game.stream.unmuteMic' : 'game.stream.muteMic') | translate"
-        [appTooltip]="(isMutedSelf ? 'game.stream.unmuteMic' : 'game.stream.muteMic') | translate"
-        [tooltipDirection]="'bottom'"
-        (click)="toggleMuteSelf()"
-      >
-        <ng-icon
-          [name]="isMutedSelf ? 'bootstrapMicMuteFill' : 'bootstrapMicFill'"
-          size="16"
-          class="block leading-none"
-        ></ng-icon>
-      </button>
-      <button
-        type="button"
-        class="btn btn-sm btn-square p-0 flex items-center justify-center border border-steel"
-        [ngClass]="
-          isVideoOff ? 'bg-error/80 hover:bg-error text-white' : 'bg-black/60 hover:bg-black/80 text-base-content'
-        "
-        [attr.aria-pressed]="isVideoOff"
-        [attr.aria-label]="(isVideoOff ? 'game.stream.turnOnVideo' : 'game.stream.turnOffVideo') | translate"
-        [appTooltip]="(isVideoOff ? 'game.stream.turnOnVideo' : 'game.stream.turnOffVideo') | translate"
-        [tooltipDirection]="'bottom'"
-        (click)="toggleVideo()"
-      >
-        <ng-icon
-          [name]="isVideoOff ? 'bootstrapCameraVideoOffFill' : 'bootstrapCameraVideoFill'"
-          size="16"
-          class="block leading-none"
-        ></ng-icon>
-      </button>
-    </ng-container>
-
+  <!-- Top row: header (damage, name, leader / base) on the left; settings, mic and camera on the right -->
+  <div class="absolute left-2 right-2 top-2 z-30 flex flex-row items-center justify-between gap-2 pointer-events-none">
     <!-- Base damage, name, leader / base (SpellTable-like header) -->
     <app-life-total
       id="lifeTotal"
-      class="min-w-0"
+      class="min-w-0 pointer-events-auto"
       [player]="player"
       [modifyCallback]="modifyLifeTotal"
       [editable]="localStream"
     ></app-life-total>
+
+    <div class="flex flex-row items-center gap-1 shrink-0 pointer-events-auto">
+      <div class="dropdown dropdown-end" [ngClass]="{ 'dropdown-bottom': !isBottomRow, 'dropdown-top': isBottomRow }">
+        <div
+          tabindex="0"
+          role="button"
+          class="btn btn-sm btn-square p-0 flex items-center justify-center bg-black/60 hover:bg-black/80 border border-steel text-base-content"
+          [appTooltip]="'game.stream.settings' | translate"
+          [tooltipDirection]="'bottom'"
+        >
+          <ng-icon name="bootstrapGearFill" size="16" class="block leading-none"></ng-icon>
+        </div>
+        <ul tabindex="0" class="dropdown-content menu popupColors rounded-box z-[1] w-60 p-2 shadow">
+          <li
+            role="button"
+            tabindex="0"
+            (keydown.enter)="toggleFlip()"
+            (keydown.space)="$event.preventDefault(); toggleFlip()"
+            (click)="toggleFlip()"
+          >
+            <a>{{ 'game.stream.flipVideo' | translate }}</a>
+          </li>
+          <li
+            role="button"
+            tabindex="0"
+            (keydown.enter)="toggleRotate()"
+            (keydown.space)="$event.preventDefault(); toggleRotate()"
+            (click)="toggleRotate()"
+          >
+            <a [class.active]="cameraRotated">{{ 'game.stream.rotateVideo' | translate }}</a>
+          </li>
+          <li
+            *ngIf="!localStream && gameService.room.allowPlayerKicking"
+            role="button"
+            tabindex="0"
+            (keydown.enter)="kickPlayer(player.id)"
+            (keydown.space)="$event.preventDefault(); kickPlayer(player.id)"
+            (click)="kickPlayer(player.id)"
+          >
+            <a>{{ 'game.stream.kick' | translate }} ({{ player.name }})</a>
+          </li>
+          <li
+            *ngIf="!localStream && !player.admin"
+            role="button"
+            tabindex="0"
+            (keydown.enter)="makeAdmin(player)"
+            (keydown.space)="$event.preventDefault(); makeAdmin(player)"
+            (click)="makeAdmin(player)"
+          >
+            <a>{{ 'game.stream.makeAdmin' | translate }}</a>
+          </li>
+          <!-- Local Stream Controls -->
+          <ng-container *ngIf="localStream">
+            <li>
+              <div>
+                <label [attr.for]="'user-stream-field-66-' + player.id" class="block text-sm font-medium mb-1">{{
+                  'game.stream.videoDevice' | translate
+                }}</label>
+                <select
+                  [id]="'user-stream-field-66-' + player.id"
+                  (change)="onVideoDeviceChange($event)"
+                  class="select select-bordered w-full max-w-xs bg-base-100"
+                >
+                  <option
+                    *ngFor="let device of videoInputDevices"
+                    [value]="device.deviceId"
+                    [selected]="device.deviceId === selectedVideoDeviceId"
+                  >
+                    {{ device.label || 'Camera ' + device.deviceId }}
+                  </option>
+                </select>
+              </div>
+            </li>
+            <li>
+              <div>
+                <label [attr.for]="'user-stream-field-78-' + player.id" class="block text-sm font-medium mb-1">{{
+                  'game.stream.videoQuality' | translate
+                }}</label>
+                <select
+                  [id]="'user-stream-field-78-' + player.id"
+                  (change)="onVideoQualityChange($event)"
+                  class="select select-bordered w-full max-w-xs bg-base-100"
+                >
+                  <option value="max" [selected]="videoQuality === 'max'">
+                    {{ 'game.stream.bestQuality' | translate }}
+                  </option>
+                  <!-- For 16:9 -->
+                  <option value="16/9-720" [selected]="videoQuality === '16/9-720'">16:9 - 720p</option>
+                  <option value="16/9-1080" [selected]="videoQuality === '16/9-1080'">16:9 - 1080p</option>
+                  <option value="16/9-2k" [selected]="videoQuality === '16/9-2k'">16:9 - 2K</option>
+                  <!-- For 4:3 -->
+                  <option value="4/3-720" [selected]="videoQuality === '4/3-720'">4:3 - 720p</option>
+                  <option value="4/3-960" [selected]="videoQuality === '4/3-960'">4:3 - 960p</option>
+                  <option value="4/3-2k" [selected]="videoQuality === '4/3-2k'">4:3 - 2K</option>
+                </select>
+              </div>
+              <p *ngIf="currentResolution" class="text-xs mt-1 text-gray-600">
+                {{ 'game.stream.currentResolution' | translate }}: {{ currentResolution }}
+              </p>
+              <p *ngIf="isFirefox()" class="text-xs text-center text-red-500">
+                {{ 'game.stream.firefoxWarning' | translate }}
+              </p>
+            </li>
+            <li class="text-error">
+              <div>
+                <label [attr.for]="'user-stream-field-97-' + player.id" class="block text-sm font-medium mb-1">{{
+                  'game.stream.audioDevice' | translate
+                }}</label>
+                <select
+                  [id]="'user-stream-field-97-' + player.id"
+                  (change)="onAudioDeviceChange($event)"
+                  class="select select-bordered w-full max-w-xs bg-base-100"
+                >
+                  <option
+                    *ngFor="let device of audioInputDevices"
+                    [value]="device.deviceId"
+                    [selected]="device.deviceId === selectedAudioDeviceId"
+                  >
+                    {{ device.label || 'Microphone ' + device.deviceId }}
+                  </option>
+                </select>
+              </div>
+            </li>
+          </ng-container>
+
+          <!-- Remote Stream Controls -->
+          <ng-container *ngIf="!localStream">
+            <li
+              *ngIf="!muted"
+              role="button"
+              tabindex="0"
+              (keydown.enter)="muteRemoteUser()"
+              (keydown.space)="$event.preventDefault(); muteRemoteUser()"
+              (click)="muteRemoteUser()"
+            >
+              <a>{{ 'game.stream.mutePlayer' | translate }}</a>
+            </li>
+            <li
+              *ngIf="muted"
+              role="button"
+              tabindex="0"
+              (keydown.enter)="unmuteRemoteUser()"
+              (keydown.space)="$event.preventDefault(); unmuteRemoteUser()"
+              (click)="unmuteRemoteUser()"
+            >
+              <a>{{ 'game.stream.unmutePlayer' | translate }}</a>
+            </li>
+            <li
+              *ngIf="!player.reactionsMuted"
+              role="button"
+              tabindex="0"
+              (keydown.enter)="player.reactionsMuted = true"
+              (keydown.space)="$event.preventDefault(); player.reactionsMuted = true"
+              (click)="player.reactionsMuted = true"
+            >
+              <a>{{ 'game.stream.muteReactions' | translate }}</a>
+            </li>
+            <li
+              *ngIf="player.reactionsMuted"
+              role="button"
+              tabindex="0"
+              (keydown.enter)="player.reactionsMuted = false"
+              (keydown.space)="$event.preventDefault(); player.reactionsMuted = false"
+              (click)="player.reactionsMuted = false"
+            >
+              <a>{{ 'game.stream.unmuteReactions' | translate }}</a>
+            </li>
+            <li>
+              <div class="flex items-center">
+                <label [attr.for]="'user-stream-field-126-' + player.id" class="block text-sm font-medium mb-1 mr-2">{{
+                  'game.stream.micVolume' | translate
+                }}</label>
+                <input
+                  [id]="'user-stream-field-126-' + player.id"
+                  type="range"
+                  min="0"
+                  max="1"
+                  step="0.01"
+                  [value]="volume"
+                  (input)="onVolumeChange($event)"
+                  class="range range-primary flex-grow"
+                />
+              </div>
+            </li>
+          </ng-container>
+        </ul>
+      </div>
+
+      <!-- Own microphone and camera (red = off) -->
+      <ng-container *ngIf="localStream">
+        <button
+          type="button"
+          class="btn btn-sm btn-square p-0 flex items-center justify-center border border-steel"
+          [ngClass]="
+            isMutedSelf ? 'bg-error/80 hover:bg-error text-white' : 'bg-black/60 hover:bg-black/80 text-base-content'
+          "
+          [attr.aria-pressed]="isMutedSelf"
+          [attr.aria-label]="(isMutedSelf ? 'game.stream.unmuteMic' : 'game.stream.muteMic') | translate"
+          [appTooltip]="(isMutedSelf ? 'game.stream.unmuteMic' : 'game.stream.muteMic') | translate"
+          [tooltipDirection]="'bottom'"
+          (click)="toggleMuteSelf()"
+        >
+          <ng-icon
+            [name]="isMutedSelf ? 'bootstrapMicMuteFill' : 'bootstrapMicFill'"
+            size="16"
+            class="block leading-none"
+          ></ng-icon>
+        </button>
+        <button
+          type="button"
+          class="btn btn-sm btn-square p-0 flex items-center justify-center border border-steel"
+          [ngClass]="
+            isVideoOff ? 'bg-error/80 hover:bg-error text-white' : 'bg-black/60 hover:bg-black/80 text-base-content'
+          "
+          [attr.aria-pressed]="isVideoOff"
+          [attr.aria-label]="(isVideoOff ? 'game.stream.turnOnVideo' : 'game.stream.turnOffVideo') | translate"
+          [appTooltip]="(isVideoOff ? 'game.stream.turnOnVideo' : 'game.stream.turnOffVideo') | translate"
+          [tooltipDirection]="'bottom'"
+          (click)="toggleVideo()"
+        >
+          <ng-icon
+            [name]="isVideoOff ? 'bootstrapCameraVideoOffFill' : 'bootstrapCameraVideoFill'"
+            size="16"
+            class="block leading-none"
+          ></ng-icon>
+        </button>
+      </ng-container>
+    </div>
   </div>
 </div>
