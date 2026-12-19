@@ -53,6 +53,9 @@ VERIFY_EXTENDED_BUDGET_S = float(os.environ.get("VERIFY_EXTENDED_BUDGET_S", "3.0
 # again (measured on webcam-like crops: unconfirmed answers in 0.70-0.80 were
 # wrong 39 times out of 40). 0 = always report CLIP's best guess.
 UNVERIFIED_MIN_CONFIDENCE = float(os.environ.get("UNVERIFIED_MIN_CONFIDENCE", "0.85"))
+# When nothing is confirmed, rank again with the crop's contrast stretched
+# (washed-out exposure, foil glare) and verify that ranking too.
+EXPOSURE_RETRY = _env_bool("EXPOSURE_RETRY", "true")
 
 # --- Finding the card ---
 # FastSAM segmentation of the card under the click.
@@ -102,6 +105,7 @@ def get_config() -> dict:
         "verify_extended": VERIFY_EXTENDED,
         "verify_extended_budget_s": VERIFY_EXTENDED_BUDGET_S,
         "unverified_min_confidence": UNVERIFIED_MIN_CONFIDENCE,
+        "exposure_retry": EXPOSURE_RETRY,
         "segmenter_enabled": SEGMENTER_ENABLED,
         "fastsam_imgsz": FASTSAM_IMGSZ,
         "card_aspect_ratio_min": CARD_ASPECT_RATIO_MIN,

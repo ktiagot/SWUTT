@@ -9,12 +9,14 @@ extractor and cosine similarity against pre-computed embeddings identifies cards
 import json
 import logging
 import time
+from collections.abc import Callable
 
 import numpy as np
 import open_clip
 import torch
 from PIL import Image
 
+from preprocess import stretch_contrast
 from swu_config import (
     ART_EMBEDDINGS_PATH,
     ART_WEIGHT,
@@ -24,6 +26,7 @@ from swu_config import (
     CLIP_PRETRAINED,
     CONFIDENCE_THRESHOLD,
     EMBEDDING_DIM,
+    EXPOSURE_RETRY,
     LOWRES_EMBEDDINGS_PATH,
     USE_LOWRES_INDEX,
     VERIFY_CANDIDATES,
@@ -210,6 +213,18 @@ class CardCatalog:
     def canonical_id(self, card_id: str) -> str:
         """All printings of a card share the id of the base printing."""
         return self.cards.get(card_id, {}).get("canonical_id") or card_id
+
+
+def _interleave(a: list, b: list, per_b: int = 2) -> list:
+    """``per_b`` items of a, then one of b, repeated; then the rest of the longer list."""
+    out, i, j = [], 0, 0
+    while i < len(a) or j < len(b):
+        out.extend(a[i : i + per_b])
+        i += per_b
+        if j < len(b):
+            out.append(b[j])
+            j += 1
+    return out
 
 
 class SWUCardClassifier:
@@ -403,51 +418,68 @@ class SWUCardClassifier:
             return np.stack([self.compute_embedding(view, bgr=True) for view in views])
         return self.embed_batch(views, bgr=True)
 
-    def _verify(self, image: np.ndarray, similarities: np.ndarray, order: np.ndarray):
+    def _verify(
+        self,
+        image: np.ndarray,
+        similarities: np.ndarray,
+        order: np.ndarray,
+        extra_order: Callable[[], np.ndarray | None] | None = None,
+    ):
         """Re-rank the top CLIP candidates by geometric verification.
 
-        For each of the top VERIFY_CANDIDATES cards, its best-scoring printing
-        and its base printing are matched (printings can have different art).
-        A clear winner (enough inliers, well ahead of the runner-up card) is
-        moved to the top. Returns (order, {index: inliers} of the winner).
+        For each candidate card, its best-scoring printing and its base
+        printing are matched (printings can have different art). A clear
+        winner (enough inliers, well ahead of the runner-up card) is moved to
+        the top. Returns (order, {index: inliers} of the winner).
+
+        Stage 1: CLIP's top VERIFY_CANDIDATES. Stage 2, only when stage 1
+        confirms nothing and under VERIFY_EXTENDED_BUDGET_S: the rest of CLIP's
+        top VERIFY_EXTENDED (a blurry crop pushes the right card down while
+        SIFT still recognises it), interleaved with ``extra_order()`` - CLIP's
+        ranking of the contrast-stretched crop (washed-out / foil crops).
         """
         index_of = getattr(self, "_index_of", None)
         if index_of is None:
             index_of = self._index_of = {cid: i for i, cid in enumerate(self.store.card_ids)}
 
-        # Stage 1: CLIP's top cards. Stage 2 (only when stage 1 confirms
-        # nothing): further down CLIP's ranking, where a blurry crop can push
-        # the right card while SIFT still recognises it.
-        stages = [VERIFY_CANDIDATES]
-        if VERIFY_EXTENDED > VERIFY_CANDIDATES:
-            stages.append(VERIFY_EXTENDED)
-        candidates = self._verify_candidates(order, stages[-1], index_of)
+        candidates = self._verify_candidates(order, max(VERIFY_CANDIDATES, VERIFY_EXTENDED), index_of)
+        stage1 = [cid for cid, card_rank in candidates if card_rank <= VERIFY_CANDIDATES]
         scores: list[tuple[str, int]] = []
-        done = 0
         started = time.monotonic()
-        for stage, limit in enumerate(stages):
-            batch = [cid for cid, card_rank in candidates[done:] if card_rank <= limit]
-            done += len(batch)
-            # Stage 2 runs in chunks under a time budget: on a small CPU with a
-            # cold reference cache, 250 cards can take many seconds.
-            chunks = [batch] if stage == 0 else [batch[i : i + 32] for i in range(0, len(batch), 32)]
-            for chunk in chunks:
-                if stage > 0 and time.monotonic() - started > VERIFY_EXTENDED_BUDGET_S:
+
+        def check(chunk: list[str]):
+            nonlocal scores
+            scores += self.verifier.verify(image, chunk)
+            winner = self._verified_winner(scores)
+            if winner is None:
+                return None
+            cid, inliers, runner_up = winner
+            win = index_of[cid]
+            logger.info("Verified %s with %d inliers (runner-up %d, checked %d)", cid, inliers, runner_up, len(scores))
+            return np.concatenate([[win], order[order != win]]), {win: inliers}
+
+        try:
+            found = check(stage1)
+            if found is not None:
+                return found
+            rest = [cid for cid, card_rank in candidates if card_rank > VERIFY_CANDIDATES]
+            alt = extra_order() if extra_order is not None else None
+            if alt is not None:
+                alt_ids = [cid for cid, _ in self._verify_candidates(alt, VERIFY_EXTENDED, index_of)]
+                rest = _interleave(alt_ids, rest)
+            checked = set(stage1)
+            rest = [cid for cid in rest if not (cid in checked or checked.add(cid))]
+            # In chunks under a time budget: on a small CPU with a cold
+            # reference cache, a few hundred cards can take many seconds.
+            for i in range(0, len(rest), 32):
+                if time.monotonic() - started > VERIFY_EXTENDED_BUDGET_S:
                     logger.info("Extended verification stopped by time budget after %d candidates", len(scores))
-                    return order, {}
-                try:
-                    scores += self.verifier.verify(image, chunk)
-                except Exception as e:  # pragma: no cover - defensive
-                    logger.warning("Verification failed: %s", e)
-                    return order, {}
-                winner = self._verified_winner(scores)
-                if winner is not None:
-                    cid, inliers, runner_up = winner
-                    win = index_of[cid]
-                    logger.info(
-                        "Verified %s with %d inliers (runner-up %d, checked %d)", cid, inliers, runner_up, len(scores)
-                    )
-                    return np.concatenate([[win], order[order != win]]), {win: inliers}
+                    break
+                found = check(rest[i : i + 32])
+                if found is not None:
+                    return found
+        except Exception as e:  # pragma: no cover - defensive
+            logger.warning("Verification failed: %s", e)
         return order, {}
 
     def _verify_candidates(self, order: np.ndarray, limit: int, index_of: dict) -> list[tuple[str, int]]:
@@ -499,6 +531,30 @@ class SWUCardClassifier:
         """
         return [np.ascontiguousarray(np.rot90(image, k)) for k in range(4)]
 
+    def _similarities(self, image: np.ndarray, use_rotations: bool) -> np.ndarray:
+        """Best cosine similarity of the crop (over its orientations) with every indexed card. (N,)"""
+        views = (
+            self._rotations(image) if use_rotations and isinstance(image, np.ndarray) and image.ndim >= 2 else [image]
+        )
+        queries = self._embed_views(views)  # (R, D)
+
+        # Cosine similarity per orientation, best orientation per card
+        similarities = (self.store.embeddings @ queries.T).max(axis=1)  # (N,)
+        lowres = getattr(self, "lowres_embeddings", None)
+        if lowres is not None:
+            # Also compare against references degraded like a webcam frame.
+            similarities = np.maximum(similarities, (lowres @ queries.T).max(axis=1))
+        art = getattr(self, "art_embeddings", None)
+        if art is not None and len(views) > 0 and isinstance(views[0], np.ndarray):
+            # Artwork window of each orientation vs the references' artwork:
+            # separates cards that share the same frame.
+            from card_regions import art_region
+
+            art_queries = self._embed_views([art_region(v) for v in views])
+            art_sims = (art @ art_queries.T).max(axis=1)
+            similarities = (1.0 - ART_WEIGHT) * similarities + ART_WEIGHT * art_sims
+        return similarities
+
     def classify(
         self,
         image: np.ndarray,
@@ -529,31 +585,20 @@ class SWUCardClassifier:
             return []
 
         use_rotations = CLASSIFY_ROTATIONS if rotations is None else rotations
-        views = (
-            self._rotations(image) if use_rotations and isinstance(image, np.ndarray) and image.ndim >= 2 else [image]
-        )
-        queries = self._embed_views(views)  # (R, D)
-
-        # Cosine similarity per orientation, best orientation per card
-        similarities = (self.store.embeddings @ queries.T).max(axis=1)  # (N,)
-        lowres = getattr(self, "lowres_embeddings", None)
-        if lowres is not None:
-            # Also compare against references degraded like a webcam frame.
-            similarities = np.maximum(similarities, (lowres @ queries.T).max(axis=1))
-        art = getattr(self, "art_embeddings", None)
-        if art is not None and len(views) > 0 and isinstance(views[0], np.ndarray):
-            # Artwork window of each orientation vs the references' artwork:
-            # separates cards that share the same frame.
-            from card_regions import art_region
-
-            art_queries = self._embed_views([art_region(v) for v in views])
-            art_sims = (art @ art_queries.T).max(axis=1)
-            similarities = (1.0 - ART_WEIGHT) * similarities + ART_WEIGHT * art_sims
+        similarities = self._similarities(image, use_rotations)
 
         order = np.argsort(similarities)[::-1]
         verified = {}
         if getattr(self, "verifier", None) is not None and isinstance(image, np.ndarray):
-            order, verified = self._verify(image, similarities, order)
+            # Washed-out / foil crops push the right card far down CLIP's
+            # ranking; the contrast-stretched ranking is computed only when
+            # CLIP's top cards confirm nothing, so normal clicks pay nothing.
+            def stretched_order() -> np.ndarray | None:
+                if not EXPOSURE_RETRY or image.ndim != 3:
+                    return None
+                return np.argsort(self._similarities(stretch_contrast(image), use_rotations))[::-1]
+
+            order, verified = self._verify(image, similarities, order, extra_order=stretched_order)
 
         results: list[dict] = []
         seen = set()

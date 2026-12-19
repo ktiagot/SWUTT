@@ -127,6 +127,21 @@ def warp_detected_quad(image: np.ndarray, points) -> np.ndarray:
     return warp_card(image, _order_quad_points(np.asarray(points, dtype=np.float32)))
 
 
+def stretch_contrast(image: np.ndarray, low_pct: float = 2.0, high_pct: float = 98.0) -> np.ndarray:
+    """Stretch each colour channel between its low/high percentiles to 0..255.
+
+    Undoes washed-out webcam exposure and foil glare before CLIP: on real
+    clicks of a Hyperspace Foil card it moved the right card from ~500th to
+    ~20-90th in CLIP's ranking.
+    """
+    out = np.empty_like(image)
+    for ch in range(image.shape[2]):
+        channel = image[..., ch].astype(np.float32)
+        lo, hi = np.percentile(channel, (low_pct, high_pct))
+        out[..., ch] = np.clip((channel - lo) * 255.0 / max(hi - lo, 1.0), 0, 255).astype(np.uint8)
+    return out
+
+
 def normalize_card_crop(crop: np.ndarray) -> np.ndarray:
     """Normalize a raw card crop into a flat, deskewed card image.
 
