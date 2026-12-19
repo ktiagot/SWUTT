@@ -101,7 +101,7 @@
       "bestQuality": "Máxima disponível",
       "currentResolution": "Resolução atual",
       "identifyingCard": "Identificando carta...",
-      "settings": "Configura??es da c?mera (espelhar, girar 180?, qualidade)"
+      "settings": "Configurações da câmera (espelhar, girar 180°, qualidade)"
     },
     "joinError": "Erro ao entrar na partida: {{error}}"
   },
@@ -410,12 +410,12 @@
   "aiTest": {
     "title": "Teste do Identificador de Cartas",
     "upload": "Enviar uma foto",
-    "hint": "Clique em uma carta na imagem para identific?-la",
+    "hint": "Clique em uma carta na imagem para identificá-la",
     "identifying": "Identificando...",
-    "failed": "N?o foi poss?vel identificar uma carta nessa posi??o",
+    "failed": "Não foi possível identificar uma carta nessa posição",
     "card": "Carta",
-    "method": "M?todo",
-    "confidence": "Confian?a",
+    "method": "Método",
+    "confidence": "Confiança",
     "time": "Tempo de processamento",
     "otherMatches": "Outras possibilidades",
     "methods": {

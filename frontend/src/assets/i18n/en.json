@@ -101,7 +101,7 @@
       "bestQuality": "Best available",
       "currentResolution": "Current resolution",
       "identifyingCard": "Identifying card...",
-      "settings": "Camera settings (mirror, rotate 180?, quality)"
+      "settings": "Camera settings (mirror, rotate 180°, quality)"
     },
     "joinError": "Error joining game: {{error}}"
   },
