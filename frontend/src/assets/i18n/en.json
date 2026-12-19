@@ -533,25 +533,25 @@
   "landing": {
     "cta": "Go to rooms",
     "ctaBig": "Create or join a room",
-    "tagline": "Play Star Wars Unlimited remotely, with your own cards.",
-    "description": "Each player points a webcam at the table and plays with their physical deck. Cantina handles the rest: video between players, card reading through the camera and the match scoreboard, all in the browser, with nothing to install and no account needed.",
+    "tagline": "Play Star Wars Unlimited remotely via webcam.",
+    "description": "Grab your deck, gather your friends and come into the Cantina: you'll find every tool you need to play your matches in a practical and dynamic way.",
     "featuresTitle": "What Cantina offers",
     "features": {
       "video": {
         "title": "Video and audio",
-        "text": "Camera and microphone straight between players, in the browser. Toggle them with one click."
+        "text": "Camera and microphone straight between players, in the browser."
       },
       "recognition": {
         "title": "Card reading",
-        "text": "Click a card in the video to see its image and text, even your opponent's."
+        "text": "Click a card in the video to recognize it and see the card's image digitally."
       },
       "history": {
         "title": "Card history",
-        "text": "Cards you read stay in a side panel, and you can share one with the whole table."
+        "text": "Cards you read stay in a side panel, and you can share one of your reads with the whole table."
       },
       "keywords": {
         "title": "Keyword guide",
-        "text": "Sentinel, Ambush, Smuggle and the rest: the rules of each keyword on the card, one click away."
+        "text": "Shielded, Ambush, Restore and the rest: the rules of each keyword on the card, as additional information."
       },
       "header": {
         "title": "Leader, base and damage",
@@ -566,8 +566,8 @@
         "text": "Premier and Eternal for 2 players, Twin Suns for up to 4."
       },
       "camera": {
-        "title": "Your camera, your way",
-        "text": "Rotate the video 180° to see cards upright, mirror it and change camera and quality."
+        "title": "Camera settings",
+        "text": "Rotate the video 180° to see cards upright, mirror the image or change your webcam's available settings."
       }
     },
     "howTitle": "How to play",

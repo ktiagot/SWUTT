@@ -533,25 +533,25 @@
   "landing": {
     "cta": "Ir para as salas",
     "ctaBig": "Criar ou entrar numa sala",
-    "tagline": "Jogue Star Wars Unlimited à distância, com as suas próprias cartas.",
-    "description": "Cada jogador aponta a webcam para a mesa e joga com o próprio deck físico. A Cantina cuida do resto: vídeo entre os jogadores, leitura das cartas pela câmera e o placar da partida, tudo no navegador, sem instalar nada e sem precisar de conta.",
+    "tagline": "Jogue Star Wars Unlimited remotamente via webcam.",
+    "description": "Pegue seu deck, junte seus amigos e entre na Cantina, lá você encontra todas ferramentas necessárias pra jogar suas partidas de maneira prática e dinâmica.",
     "featuresTitle": "O que tem na Cantina",
     "features": {
       "video": {
         "title": "Vídeo e áudio",
-        "text": "Câmera e microfone direto entre os jogadores, no navegador. Ligue e desligue com um clique."
+        "text": "Câmera e microfone direto entre os jogadores, no navegador."
       },
       "recognition": {
         "title": "Leitura de cartas",
-        "text": "Clique numa carta no vídeo para ver a imagem e o texto dela, até as do oponente."
+        "text": "Clique numa carta no vídeo para reconhecer e ver a imagem da carta digitalmente."
       },
       "history": {
         "title": "Histórico de cartas",
-        "text": "As cartas lidas ficam num painel lateral, e você pode compartilhar uma com a mesa toda."
+        "text": "As cartas lidas ficam num painel lateral, e você pode compartilhar uma leitura sua com a mesa toda."
       },
       "keywords": {
         "title": "Guia de keywords",
-        "text": "Sentinel, Ambush, Smuggle e as outras: as regras de cada keyword da carta, a um clique."
+        "text": "Shielded, Ambush, Restore e as outras: as regras de cada keyword da carta com informações adicionais."
       },
       "header": {
         "title": "Líder, base e dano",
@@ -566,8 +566,8 @@
         "text": "Premier e Eternal para 2 jogadores, Twin Suns para até 4."
       },
       "camera": {
-        "title": "Câmera do seu jeito",
-        "text": "Gire o vídeo 180° para ver as cartas de pé, espelhe a imagem e troque câmera e qualidade."
+        "title": "Ajustes de Câmera",
+        "text": "Gire o vídeo 180° para ver as cartas de pé, espelhe a imagem ou mude os parâmetros disponíveis da sua webcam."
       }
     },
     "howTitle": "Como jogar",
