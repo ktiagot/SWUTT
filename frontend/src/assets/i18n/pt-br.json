@@ -303,7 +303,7 @@
     "welcomeUser": "Bem-vindo, {{name}}!",
     "adminGiven": "Admin concedido a {{name}}",
     "cardDetectionFailed": "Detecção de carta falhou",
-    "cardNotRecognized": "Carta não reconhecida. Clique em cima da carta.",
+    "cardNotRecognized": "Carta não reconhecida. Clique no meio da carta; se a imagem estiver borrada ou escura, ajuste foco ou luz e tente de novo.",
     "urlCopied": "URL copiada para a área de transferência!",
     "accountCreated": "Conta criada com sucesso!",
     "reportSubmitted": "Denúncia enviada com sucesso.",

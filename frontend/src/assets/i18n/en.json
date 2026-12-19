@@ -303,7 +303,7 @@
     "welcomeUser": "Welcome, {{name}}!",
     "adminGiven": "Admin granted to {{name}}",
     "cardDetectionFailed": "Card detection failed",
-    "cardNotRecognized": "Card not recognized. Click on the card.",
+    "cardNotRecognized": "Card not recognized. Click the middle of the card; if the image is blurry or dark, adjust focus or lighting and try again.",
     "urlCopied": "URL copied to clipboard!",
     "accountCreated": "Account created successfully!",
     "reportSubmitted": "Report submitted successfully.",
