@@ -32,7 +32,6 @@ export enum GameEvent {
   EndCurrentTurn = 4,
   ShareCard = 5,
   FlipCoins = 9,
-  PlayEffect = 10,
   SetPlayerTurnOrders = 11,
   RollDice = 15,
   KickPlayer = 16,

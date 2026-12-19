@@ -31,7 +31,6 @@ import { LoggerService } from '../../../services/logger/logger.service';
 import { AlertsService } from '../../../services/alerts/alerts.service';
 import { environment } from '../../../../environments/environment';
 import { CoinFlipperComponent } from '../../coin-flip/coin-flipper/coin-flipper.component';
-import { ReactionsComponent } from '../../effects/reactions/reactions.component';
 import { TimerComponent } from '../../timer/timer.component';
 import { BoundingBoxComponent } from '../../bounding-box/bounding-box.component';
 import { LocalStorageService } from '../../../services/local-storage/local-storage.service';
@@ -54,7 +53,6 @@ import { elementToFrame, readVideoLayout } from '../../../utils/video-coords';
     CommonModule,
     TooltipDirective,
     CoinFlipperComponent,
-    ReactionsComponent,
     TimerComponent,
     BoundingBoxComponent,
     PropertyCounterComponent,

@@ -8,5 +8,4 @@ export interface IRoom {
   passwordProtected?: boolean;
   maxPlayers?: number;
   currentPlayers?: number;
-  reactionsEnabled?: boolean;
 }

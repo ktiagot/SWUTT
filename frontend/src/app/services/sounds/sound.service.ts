@@ -1,7 +1,11 @@
 import { Injectable } from '@angular/core';
 import { Howl } from 'howler';
-import { ISound } from '../../interfaces/IEffects';
 import { SettingsService } from '../settings/settings.service';
+
+export interface ISound {
+  name: string;
+  url: string;
+}
 
 @Injectable({
   providedIn: 'root',

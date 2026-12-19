@@ -403,8 +403,6 @@ export class WebRTCService {
     const playerName = this.localStorageService.playerName;
     const roomName = this.localStorageService.roomName;
     const maxPlayers: number = parseInt(this.localStorageService.maxPlayers || '4');
-    const reactionsEnabled: boolean =
-      this.localStorageService.reactionsEnabled && this.localStorageService.reactionsEnabled == 'false' ? false : true;
     const isPublic: boolean = this.localStorageService.publicGame;
     const jwt: string | null = this.userService.isLoggedIn ? this.userService.jwtToken : null;
     const allowSpectators: boolean = this.localStorageService.allowSpectators;
@@ -444,7 +442,6 @@ export class WebRTCService {
           password: password && password != 'null' ? password : null,
           userType: userType,
           maxPlayers: maxPlayers || 4,
-          reactionsEnabled: reactionsEnabled,
           isPublic: isPublic,
           joinerJwtToken: jwt,
           allowSpectators: allowSpectators,
@@ -509,7 +506,6 @@ export class WebRTCService {
                   password: password && password != 'null' ? password : null,
                   userType: userType,
                   maxPlayers: maxPlayers || 4,
-                  reactionsEnabled: reactionsEnabled,
                   joinerJwtToken: jwt,
                 },
                 (_newPlayer: IUser, _room: IRoom, _error: IGameError) => {

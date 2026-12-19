@@ -12,7 +12,6 @@ export interface IMongoRoom extends Document {
   scheduledRoom: boolean;
   initialScheduleTTLInSeconds: number;
   inactivityTimeUntilDestroyedInSeconds: number;
-  reactionsEnabled?: boolean;
   public?: boolean;
   allowPlayerKicking?: boolean;
   allowSpectators?: boolean;
@@ -39,7 +38,6 @@ const RoomSchema: Schema = new Schema(
     scheduledRoom: { type: Boolean, required: false },
     initialScheduleTTLInSeconds: { type: Number, required: false },
     inactivityTimeUntilDestroyedInSeconds: { type: Number, required: false },
-    reactionsEnabled: { type: Boolean, required: false },
     public: { type: Boolean, required: false },
     allowPlayerKicking: { type: Boolean, required: false },
     allowSpectators: { type: Boolean, required: false },

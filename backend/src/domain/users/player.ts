@@ -14,9 +14,6 @@ export class Player extends User {
   currentTurnStartTime: Date;
   totalTurnTime: number;
 
-  @Type(() => Date)
-  lastEffectTime: Date;
-
   isSharingImages: boolean = true;
   hasInitiative: boolean = false;
 

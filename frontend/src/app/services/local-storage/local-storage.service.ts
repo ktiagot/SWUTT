@@ -17,7 +17,6 @@ export class LocalStorageService {
   private readonly FORMAT = 'format';
   private readonly ROOM_NAME = 'roomName';
   private readonly MAX_PLAYERS = 'maxPlayers';
-  private readonly REACTIONS_ENABLED = 'reactionsEnabled';
   private readonly VIDEO_QUALITY = 'videoQuality';
   private readonly MIC_MUTED = 'micMuted';
   private readonly IS_SHARING_IMAGES = 'isSharingImages';
@@ -104,10 +103,6 @@ export class LocalStorageService {
 
   get maxPlayers() {
     return this.getItem(this.MAX_PLAYERS);
-  }
-
-  get reactionsEnabled() {
-    return this.getItem(this.REACTIONS_ENABLED);
   }
 
   get isMicMuted() {
@@ -198,10 +193,6 @@ export class LocalStorageService {
     this.setItem(this.MAX_PLAYERS, maxPlayers);
   }
 
-  setReactionsEnabled(reactionsEnabled: string) {
-    this.setItem(this.REACTIONS_ENABLED, reactionsEnabled);
-  }
-
   setUserInteractedWithSite = (userInteractedWithSite: boolean) => {
     this.userInteractedWithSite = userInteractedWithSite;
   };
@@ -221,7 +212,6 @@ export class LocalStorageService {
     this.setItem(this.FORMAT, player.format || 'premier');
     this.setMaxPlayers(player.maxPlayers.toString());
     this.setIsSpectator('false');
-    this.setReactionsEnabled(player.reactionsEnabled + '');
     this.setPublicGame(player.public);
     this.setAllowSpectators(player.allowSpectators);
 
@@ -236,7 +226,6 @@ export class LocalStorageService {
     this.removeItem(this.IS_SPECTATOR);
     this.removeItem(this.PASSWORD);
     this.removeItem(this.ROOM_ID);
-    this.removeItem(this.REACTIONS_ENABLED);
     this.removeItem(this.PUBLIC_GAME);
     this.removeItem(this.ALLOW_SPECTATORS);
   }

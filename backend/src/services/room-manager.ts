@@ -43,9 +43,6 @@ class RoomManager {
       if (params.private && !params.password) {
         room.password = room.generateRandomPassword(10);
       }
-      if (params.reactionsEnabled == false) {
-        room.reactionsEnabled = false;
-      }
       if (params.allowPlayerKicking == false) {
         room.allowPlayerKicking = false;
       }

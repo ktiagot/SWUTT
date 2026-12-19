@@ -50,7 +50,6 @@ export class Room {
   allowSpectators: boolean = false;
   initialScheduleTTLInSeconds: number = 3600; // games waiting to be played will be destroyed after this time
   inactivityTimeUntilDestroyedInSeconds: number = 3600; // 1 hour default
-  reactionsEnabled: boolean = true;
   name: string;
   messages: IMessage[];
 

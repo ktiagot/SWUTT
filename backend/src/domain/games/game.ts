@@ -43,8 +43,6 @@ export class Game {
         return this.flipCoins(gameEvent);
       case GameEvent.RollDice:
         return this.rollDice(gameEvent);
-      case GameEvent.PlayEffect:
-        return this.playEffect(gameEvent, room);
       case GameEvent.SetPlayerTurnOrders:
         return this.setPlayerTurnOrders(gameEvent, room);
       case GameEvent.KickPlayer:
@@ -298,38 +296,6 @@ export class Game {
     return {
       results: diceRolls,
     };
-  };
-
-  playEffect = (gameEvent: IGameEvent, room: Room): any => {
-    if (!room.reactionsEnabled) {
-      throw new GameError(
-        GameErrorType.GenericWarning,
-        `Reactions are not enabled for this game`,
-        GameErrorSeverity.Warning,
-      );
-    }
-
-    const now = new Date();
-
-    // make sure the user isnt spamming reactions
-    if (gameEvent.callingPlayer.lastEffectTime) {
-      const timeDifference = now.getTime() - gameEvent.callingPlayer.lastEffectTime.getTime();
-
-      const waitTimeInSeconds = 8; // required wait time in seconds
-      const remainingTime = waitTimeInSeconds - Math.floor(timeDifference / 1000);
-
-      if (timeDifference < waitTimeInSeconds * 1000) {
-        throw new GameError(
-          GameErrorType.GenericWarning,
-          `You must wait ${remainingTime} seconds before another reaction`,
-          GameErrorSeverity.Warning,
-        );
-      }
-    }
-
-    gameEvent.callingPlayer.lastEffectTime = now;
-
-    return gameEvent.payload;
   };
 
   private sendMessage(

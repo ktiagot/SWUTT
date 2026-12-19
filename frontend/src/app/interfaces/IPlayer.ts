@@ -21,8 +21,6 @@ export interface IPlayer extends IUser {
   isSharingImages?: boolean;
   hasInitiative?: boolean;
 
-  reactionsMuted: boolean;
-
   // SWU-specific properties
   resources?: number;
   leader?: ISWUCard;

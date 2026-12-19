@@ -73,7 +73,6 @@ export class CoinFlipperComponent implements OnInit, OnDestroy {
     this.soundService.playSound({
       name: 'Coin Flip',
       url: '/assets/sounds/coinFlip.mp3',
-      animojiId: '',
     });
   }
 

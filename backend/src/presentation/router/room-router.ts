@@ -18,7 +18,6 @@ router.get('/', async (req: any, res: any) => {
       passwordProtected: room.password ? true : false,
       maxPlayers: room.maxPlayers,
       currentPlayers: room.players.length,
-      reactionsEnabled: room.reactionsEnabled,
     };
   });
 

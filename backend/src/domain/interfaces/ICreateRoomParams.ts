@@ -11,7 +11,6 @@ export interface ICreateRoomParams {
   maxPlayers?: number;
   scheduledRoom?: boolean;
   initialScheduleTTLInSeconds?: number;
-  reactionsEnabled?: boolean;
   allowPlayerKicking?: boolean;
   allowSpectators?: boolean;
   public?: boolean;

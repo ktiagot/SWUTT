@@ -54,7 +54,6 @@ def _join_payload(room_id, room_name, player_name):
         "playerName": player_name,
         "userType": USER_TYPE_PLAYER,
         "maxPlayers": 2,
-        "reactionsEnabled": True,
         "isSharingImages": False,
         "isPublic": False,
         "joinerJwtToken": None,

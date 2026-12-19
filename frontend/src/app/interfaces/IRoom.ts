@@ -15,7 +15,6 @@ export interface IRoom {
   /** SWU format: premier, eternal or twinsuns. */
   format?: string;
   currentPlayers?: number;
-  reactionsEnabled?: boolean;
   allowPlayerKicking?: boolean;
   iceServerList?: any[];
   history?: IRoomHistoryEvent[];

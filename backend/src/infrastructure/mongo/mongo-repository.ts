@@ -104,7 +104,6 @@ const mapTableStreamRoomToMongoRoom = (room: Room): Partial<IMongoRoom> => {
     scheduledRoom: room.scheduledRoom,
     initialScheduleTTLInSeconds: room.initialScheduleTTLInSeconds,
     inactivityTimeUntilDestroyedInSeconds: room.inactivityTimeUntilDestroyedInSeconds,
-    reactionsEnabled: room.reactionsEnabled,
     allowPlayerKicking: room.allowPlayerKicking,
     allowSpectators: room.allowSpectators,
     bannedUserIds: room.bannedUserIds.map((userId: string) => {

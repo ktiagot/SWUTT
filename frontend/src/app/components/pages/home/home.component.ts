@@ -62,7 +62,6 @@ export class HomeComponent implements OnInit, OnDestroy {
     gameType: GameType.StarWarsUnlimited,
     format: 'premier',
     maxPlayers: 2,
-    reactionsEnabled: true,
     allowSpectators: false,
   };
 
