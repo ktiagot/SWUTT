@@ -11,7 +11,7 @@
       "public": "Public:",
       "publicTooltip": "Game will appear in the public list",
       "allowSpectators": "Allow Spectators:",
-      "spectatorsTooltip": "Spectators allowed only in private games",
+      "spectatorsTooltip": "Other people can join just to watch the game",
       "reactionsEnabled": "Reactions Enabled:",
       "submit": "Create Game"
     },

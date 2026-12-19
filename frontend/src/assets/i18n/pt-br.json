@@ -11,7 +11,7 @@
       "public": "Público:",
       "publicTooltip": "Jogo aparecerá na lista pública",
       "allowSpectators": "Permitir Espectadores:",
-      "spectatorsTooltip": "Espectadores permitidos apenas em jogos privados",
+      "spectatorsTooltip": "Outras pessoas podem entrar só para assistir à partida",
       "reactionsEnabled": "Reações Habilitadas:",
       "submit": "Criar Jogo"
     },
