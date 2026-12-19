@@ -189,14 +189,6 @@ export class HomeComponent implements OnInit, OnDestroy {
     });
   }
 
-  get backgroundImage(): string {
-    if (this.player.gameType == GameType.StarWarsUnlimited) {
-      return 'playing-board';
-    }
-
-    return 'playing-board';
-  }
-
   get showTermsOfService(): boolean {
     return !this.showRoomList || this.activeTab == 'create';
   }

@@ -1,4 +1,5 @@
-<app-language-toggle></app-language-toggle>
+<!-- Floats over the page (outside the layout, so full-height pages don't scroll) -->
+<app-language-toggle *ngIf="showLanguageToggle" class="fixed left-3 top-3 z-50"></app-language-toggle>
 <router-outlet />
 <app-alerts></app-alerts>
 <app-news></app-news>
