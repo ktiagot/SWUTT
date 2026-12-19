@@ -1,8 +1,0 @@
-#modalbox {
-  max-width: 600px;
-}
-
-.custom-range {
-  --range-shdw: oklch(0.16 0.02 265.02);
-  background-color: #2a2e36;
-}
