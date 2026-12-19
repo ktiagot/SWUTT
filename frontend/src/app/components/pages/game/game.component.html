@@ -67,6 +67,18 @@
     <span>{{ 'game.toolbar.cardHistory' | translate }}</span>
   </button>
 
+  <!-- Keyboard / mouse shortcuts -->
+  <button
+    type="button"
+    class="btn btn-sm btn-plain gap-1"
+    aria-haspopup="dialog"
+    [attr.aria-expanded]="showShortcuts"
+    (click)="showShortcuts = true"
+  >
+    <ng-icon name="bootstrapKeyboard" size="16" class="block leading-none"></ng-icon>
+    <span>{{ 'components.shortcuts.button' | translate }}</span>
+  </button>
+
   <!-- Language Toggle (inline) -->
   <app-language-toggle></app-language-toggle>
 </div>
@@ -75,6 +87,7 @@
 
 <app-password-modal (joinGame)="loadIntoGame($event)" (goBackEvent)="goBack()"></app-password-modal>
 <app-report-user-modal></app-report-user-modal>
+<app-shortcuts-modal *ngIf="showShortcuts" (closed)="showShortcuts = false"></app-shortcuts-modal>
 
 <div
   *ngIf="!localStorageService.hasUserInteractedWithSite"

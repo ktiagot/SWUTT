@@ -21,6 +21,9 @@ import { UserStreamComponent } from '../../users/user-stream/user-stream.compone
 import { ReportUserModalComponent } from '../../modals/report-user-modal/report-user-modal.component';
 import { LanguageToggleComponent } from '../../language-toggle/language-toggle.component';
 import { CardHistoryPanelComponent } from '../../card-history-panel/card-history-panel.component';
+import { ShortcutsModalComponent } from '../../modals/shortcuts-modal/shortcuts-modal.component';
+import { NgIconComponent, provideIcons } from '@ng-icons/core';
+import { bootstrapKeyboard } from '@ng-icons/bootstrap-icons';
 
 @Component({
   selector: 'app-game',
@@ -39,9 +42,12 @@ import { CardHistoryPanelComponent } from '../../card-history-panel/card-history
     TranslatePipe,
     LanguageToggleComponent,
     CardHistoryPanelComponent,
+    ShortcutsModalComponent,
+    NgIconComponent,
   ],
   templateUrl: './game.component.html',
   styleUrl: './game.component.css',
+  viewProviders: [provideIcons({ bootstrapKeyboard })],
 })
 export class GameComponent implements OnInit, OnDestroy {
   @ViewChild(PasswordModalComponent) passwordModal!: PasswordModalComponent;
@@ -55,6 +61,7 @@ export class GameComponent implements OnInit, OnDestroy {
   initialLoad: boolean = true;
   cardHistory: any[] = [];
   showCardHistory: boolean = true;
+  showShortcuts: boolean = false;
 
   get localPlayer() {
     return this.gameService.getPlayerById(this.localPlayerId) ?? null;

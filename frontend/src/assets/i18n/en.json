@@ -12,7 +12,6 @@
       "publicTooltip": "Game will appear in the public list",
       "allowSpectators": "Allow Spectators:",
       "spectatorsTooltip": "Other people can join just to watch the game",
-      "reactionsEnabled": "Reactions Enabled:",
       "submit": "Create Game"
     },
     "joinGame": {
@@ -57,17 +56,7 @@
       "showChat": "Show Chat",
       "hideChat": "Hide Chat",
       "flipCoin": "Flip Coin",
-      "rollDice": "Roll Dice",
-      "reactions": "Reactions"
-    },
-    "hotkeys": {
-      "passTurn": "(Space Bar) - pass turn",
-      "addHealth": "(Up Arrow) - add 1 damage to the base",
-      "removeHealth": "(Down Arrow) - remove 1 damage from the base",
-      "searchCards": "(Ctrl + q) - search cards",
-      "searchCardsAlt": "(alt + q) - search cards",
-      "autoSearch": "Typing also searches cards automatically",
-      "voiceSearch": "(r) - voice to search cards"
+      "rollDice": "Roll Dice"
     },
     "drawer": {
       "startGame": "Start Game",
@@ -94,8 +83,6 @@
       "audioDevice": "Audio Device:",
       "mutePlayer": "Mute Player",
       "unmutePlayer": "Unmute Player",
-      "muteReactions": "Mute Reactions",
-      "unmuteReactions": "Unmute Reactions",
       "micVolume": "Mic Volume:",
       "firefoxWarning": "Firefox may not support aspect ratio changing",
       "bestQuality": "Best available",
@@ -158,37 +145,6 @@
       "describeHint": "Please be as detailed as possible and include any reproduction steps.",
       "submit": "Submit Issue",
       "submitFailed": "Failed to submit issue."
-    },
-    "soundEffect": {
-      "title": "Play Sounds",
-      "description": "Play sounds for all to hear! 15s cooldown.",
-      "volumeTitle": "Global Effect Volume",
-      "groups": {
-        "Aww": "Aww",
-        "Boo": "Boo",
-        "Clapping": "Clapping",
-        "Laugh": "Laugh",
-        "Misc": "Misc"
-      },
-      "sounds": {
-        "aww1": "Cute Aww",
-        "ahow": "Awohl",
-        "awwYeah": "Aww Yeah",
-        "boo": "Crowd Boo",
-        "boo1": "Big Crowd Boo",
-        "boo2": "Boooooo",
-        "clapping2": "Crowd Clapping",
-        "clapping1": "Woo Hoo",
-        "maleLaugh": "Male Laugh",
-        "femaleLaugh": "Female Laugh",
-        "dorkLaugh": "Evil Laugh",
-        "tickTock": "Tick Tock",
-        "charge1": "Charge!",
-        "toast": "Cheers",
-        "oops1": "Oops",
-        "thatsRightBaby": "Right Baby",
-        "yeahThatsRight": "Thats Right"
-      }
     },
     "turnOrder": {
       "title": "Modify Turn Order",
@@ -407,6 +363,31 @@
       "title": "Card keywords",
       "close": "Close",
       "source": "Source: Star Wars: Unlimited Comprehensive Rules v9.0 (Keywords)."
+    },
+    "shortcuts": {
+      "button": "Shortcuts",
+      "title": "Shortcuts",
+      "close": "Close",
+      "keyboard": "Keyboard",
+      "mouse": "With the mouse",
+      "or": "or",
+      "note": "Keyboard shortcuts don't work while you are typing in a text field.",
+      "keys": {
+        "space": "Space",
+        "anyLetter": "Any letter",
+        "wheel": "Mouse wheel",
+        "click": "Click"
+      },
+      "actions": {
+        "passTurn": "Pass the turn",
+        "addDamage": "Add 1 damage to your base",
+        "removeDamage": "Remove 1 damage from your base",
+        "searchCards": "Search cards",
+        "typeToSearch": "Start searching for a card with that letter",
+        "close": "Close windows and panels",
+        "wheelDamage": "Over the base damage: up adds 1, down removes 1",
+        "shiftClick": "On the damage − and + buttons: changes 5 at a time"
+      }
     }
   },
   "tooltips": {
@@ -520,8 +501,6 @@
     "gameNotStarted": "The game has not started yet. Please start the game.",
     "onlyAdminsTurnOrder": "Only admins can change player order!",
     "cardSharedRecently": "Card shared recently",
-    "reactionsDisabled": "Reactions are not enabled for this game",
-    "reactionCooldown": "You must wait {{seconds}} seconds before another reaction",
     "banned": "You have been banned from this room.",
     "invalidPassword": "Invalid Password",
     "noSpectators": "No spectators allowed",

@@ -1,0 +1,67 @@
+<div class="fixed inset-0 z-[70] flex items-center justify-center p-4">
+  <!-- Backdrop: clicking outside the box closes the list -->
+  <button
+    type="button"
+    class="absolute inset-0 w-full h-full bg-black/70 cursor-default"
+    tabindex="-1"
+    [attr.aria-label]="'components.shortcuts.close' | translate"
+    (click)="close()"
+  ></button>
+
+  <div
+    class="relative w-full max-w-lg max-h-[85vh] flex flex-col rounded border border-base-300 bg-base-200 text-base-content shadow-xl"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="shortcuts-title"
+  >
+    <div class="flex items-center gap-3 p-4 border-b border-base-300">
+      <h2 id="shortcuts-title" class="grow font-heading text-2xl text-base-content leading-tight">
+        {{ 'components.shortcuts.title' | translate }}
+      </h2>
+      <button
+        type="button"
+        class="btn btn-sm btn-circle btn-ghost"
+        [attr.aria-label]="'components.shortcuts.close' | translate"
+        (click)="close()"
+      >
+        ✕
+      </button>
+    </div>
+
+    <div class="overflow-y-auto p-4 space-y-5">
+      <section>
+        <h3 class="label-mono mb-2">{{ 'components.shortcuts.keyboard' | translate }}</h3>
+        <ng-container *ngTemplateOutlet="list; context: { $implicit: keyboard }"></ng-container>
+      </section>
+      <section>
+        <h3 class="label-mono mb-2">{{ 'components.shortcuts.mouse' | translate }}</h3>
+        <ng-container *ngTemplateOutlet="list; context: { $implicit: mouse }"></ng-container>
+      </section>
+    </div>
+
+    <p class="px-4 py-2 border-t border-base-300 text-[11px] text-base-content/50">
+      {{ 'components.shortcuts.note' | translate }}
+    </p>
+  </div>
+</div>
+
+<ng-template #list let-items>
+  <dl class="space-y-2">
+    <div *ngFor="let item of items" class="flex items-start gap-3">
+      <dt class="w-44 shrink-0 flex flex-wrap items-center gap-1">
+        <ng-container *ngFor="let key of item.keys; let last = last">
+          <kbd class="kbd kbd-sm">{{ key | translate }}</kbd>
+          <span *ngIf="!last" class="text-base-content/50">+</span>
+        </ng-container>
+        <ng-container *ngIf="item.altKeys">
+          <span class="text-base-content/50 text-xs">{{ 'components.shortcuts.or' | translate }}</span>
+          <ng-container *ngFor="let key of item.altKeys; let last = last">
+            <kbd class="kbd kbd-sm">{{ key | translate }}</kbd>
+            <span *ngIf="!last" class="text-base-content/50">+</span>
+          </ng-container>
+        </ng-container>
+      </dt>
+      <dd class="leading-relaxed text-sm">{{ item.action | translate }}</dd>
+    </div>
+  </dl>
+</ng-template>

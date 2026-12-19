@@ -12,7 +12,6 @@
       "publicTooltip": "Jogo aparecerá na lista pública",
       "allowSpectators": "Permitir Espectadores:",
       "spectatorsTooltip": "Outras pessoas podem entrar só para assistir à partida",
-      "reactionsEnabled": "Reações Habilitadas:",
       "submit": "Criar Jogo"
     },
     "joinGame": {
@@ -57,17 +56,7 @@
       "showChat": "Mostrar Chat",
       "hideChat": "Ocultar Chat",
       "flipCoin": "Jogar Moeda",
-      "rollDice": "Jogar Dados",
-      "reactions": "Reações"
-    },
-    "hotkeys": {
-      "passTurn": "(Barra de Espaço) - passar turno",
-      "addHealth": "(Seta para Cima) - adicionar 1 de dano à base",
-      "removeHealth": "(Seta para Baixo) - remover 1 de dano da base",
-      "searchCards": "(Ctrl + q) - buscar cartas",
-      "searchCardsAlt": "(alt + q) - buscar cartas",
-      "autoSearch": "Digitar também busca cartas automaticamente",
-      "voiceSearch": "(r) - voz para buscar cartas"
+      "rollDice": "Jogar Dados"
     },
     "drawer": {
       "startGame": "Iniciar Jogo",
@@ -94,8 +83,6 @@
       "audioDevice": "Dispositivo de Áudio:",
       "mutePlayer": "Silenciar Jogador",
       "unmutePlayer": "Ativar Áudio do Jogador",
-      "muteReactions": "Silenciar Reações",
-      "unmuteReactions": "Ativar Reações",
       "micVolume": "Volume do Microfone:",
       "firefoxWarning": "Firefox pode não suportar mudança de proporção",
       "bestQuality": "Máxima disponível",
@@ -158,37 +145,6 @@
       "describeHint": "Por favor, seja o mais detalhado possível e inclua passos para reprodução.",
       "submit": "Enviar Problema",
       "submitFailed": "Não foi possível enviar o relato."
-    },
-    "soundEffect": {
-      "title": "Tocar Sons",
-      "description": "Toque sons para todos ouvirem! 15s de espera.",
-      "volumeTitle": "Volume Global de Efeitos",
-      "groups": {
-        "Aww": "Ownn",
-        "Boo": "Vaias",
-        "Clapping": "Aplausos",
-        "Laugh": "Risadas",
-        "Misc": "Outros"
-      },
-      "sounds": {
-        "aww1": "Ownn fofo",
-        "ahow": "Aaah",
-        "awwYeah": "Aí sim",
-        "boo": "Vaia",
-        "boo1": "Vaia da torcida",
-        "boo2": "Buuuuu",
-        "clapping2": "Aplausos",
-        "clapping1": "Uhuu",
-        "maleLaugh": "Risada (homem)",
-        "femaleLaugh": "Risada (mulher)",
-        "dorkLaugh": "Risada maligna",
-        "tickTock": "Tique-taque",
-        "charge1": "Ao ataque!",
-        "toast": "Saúde!",
-        "oops1": "Ops",
-        "thatsRightBaby": "É isso aí, bebê",
-        "yeahThatsRight": "Isso mesmo"
-      }
     },
     "turnOrder": {
       "title": "Alterar Ordem de Turno",
@@ -407,6 +363,31 @@
       "title": "Keywords da carta",
       "close": "Fechar",
       "source": "Fonte: Star Wars: Unlimited Comprehensive Rules v9.0 (Keywords). Tradução não oficial; o texto em inglês das regras prevalece."
+    },
+    "shortcuts": {
+      "button": "Atalhos",
+      "title": "Atalhos",
+      "close": "Fechar",
+      "keyboard": "No teclado",
+      "mouse": "Com o mouse",
+      "or": "ou",
+      "note": "Os atalhos de teclado não funcionam enquanto você digita em um campo de texto.",
+      "keys": {
+        "space": "Espaço",
+        "anyLetter": "Qualquer letra",
+        "wheel": "Roda do mouse",
+        "click": "Clique"
+      },
+      "actions": {
+        "passTurn": "Passar o turno",
+        "addDamage": "Adicionar 1 de dano à sua base",
+        "removeDamage": "Remover 1 de dano da sua base",
+        "searchCards": "Buscar cartas",
+        "typeToSearch": "Começar a buscar uma carta já com essa letra",
+        "close": "Fechar janelas e painéis",
+        "wheelDamage": "Sobre o dano da base: para cima adiciona 1, para baixo remove 1",
+        "shiftClick": "Nos botões − e + do dano: muda 5 de uma vez"
+      }
     }
   },
   "tooltips": {
@@ -520,8 +501,6 @@
     "gameNotStarted": "A partida ainda não começou. Inicie a partida.",
     "onlyAdminsTurnOrder": "Só o admin pode mudar a ordem dos jogadores.",
     "cardSharedRecently": "Essa carta foi compartilhada há pouco.",
-    "reactionsDisabled": "As reações estão desativadas nesta partida.",
-    "reactionCooldown": "Espere {{seconds}} segundos para outra reação.",
     "banned": "Você foi banido desta sala.",
     "invalidPassword": "Senha incorreta.",
     "noSpectators": "Esta sala não aceita espectadores.",

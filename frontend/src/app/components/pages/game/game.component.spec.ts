@@ -16,6 +16,7 @@ import { AlertsService } from '../../../services/alerts/alerts.service';
 import { LoggerService } from '../../../services/logger/logger.service';
 import { LocalStorageService } from '../../../services/local-storage/local-storage.service';
 import { TooltipDirective } from '../../../directives/tooltip.directive';
+import { NgIconComponent } from '@ng-icons/core';
 
 // Stub components to avoid resolving deep dependency trees
 @Component({ selector: 'app-user-stream', standalone: true, template: '' })
@@ -152,6 +153,7 @@ describe('GameComponent — Removed Components & Essential Controls', () => {
             CardListStubComponent,
             LanguageToggleStubComponent,
             CardHistoryPanelStubComponent,
+            NgIconComponent,
           ],
         },
       })
