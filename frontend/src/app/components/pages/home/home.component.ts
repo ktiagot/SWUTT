@@ -1,7 +1,7 @@
 import { NgClass, NgFor, NgIf } from '@angular/common';
 import { Component, ViewChild, OnInit, OnDestroy } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { ActivatedRoute, Router } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { GAME_TYPES } from '../../../constants/game-types.constants';
 import { GameType } from '../../../interfaces/IGame';
 import { WebRTCService } from '../../../services/webRTC/web-rtc.service';
@@ -30,6 +30,7 @@ import { TranslatePipe } from '@ngx-translate/core';
     RoomListComponent,
     TooltipDirective,
     TranslatePipe,
+    RouterLink,
   ],
   templateUrl: './home.component.html',
   styleUrl: './home.component.css',

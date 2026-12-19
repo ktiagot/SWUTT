@@ -3,7 +3,9 @@
   <div class="bg-opacity-60 background"></div>
   <div class="text-white flex-col justify-center">
     <div class="max-w-lg mx-auto pt-10 pb-6">
-      <app-main-logo [size]="'small'" [animationClass]="'swu-fade-in'"></app-main-logo>
+      <a routerLink="/" class="block" [attr.aria-label]="'landing.backHome' | translate">
+        <app-main-logo [size]="'small'" [animationClass]="'swu-fade-in'"></app-main-logo>
+      </a>
     </div>
     <div class="">
       <div

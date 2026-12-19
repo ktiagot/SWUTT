@@ -529,5 +529,53 @@
     "premier": "Premier",
     "eternal": "Eternal",
     "twinsuns": "Twin Suns"
+  },
+  "landing": {
+    "cta": "Go to rooms",
+    "ctaBig": "Create or join a room",
+    "tagline": "Play Star Wars Unlimited remotely, with your own cards.",
+    "description": "Each player points a webcam at the table and plays with their physical deck. Cantina handles the rest: video between players, card reading through the camera and the match scoreboard, all in the browser, with nothing to install and no account needed.",
+    "featuresTitle": "What Cantina offers",
+    "features": {
+      "video": {
+        "title": "Video and audio",
+        "text": "Camera and microphone straight between players, in the browser. Toggle them with one click."
+      },
+      "recognition": {
+        "title": "Card reading",
+        "text": "Click a card in the video to see its image and text, even your opponent's."
+      },
+      "history": {
+        "title": "Card history",
+        "text": "Cards you read stay in a side panel, and you can share one with the whole table."
+      },
+      "keywords": {
+        "title": "Keyword guide",
+        "text": "Sentinel, Ambush, Smuggle and the rest: the rules of each keyword on the card, one click away."
+      },
+      "header": {
+        "title": "Leader, base and damage",
+        "text": "Every player shows their leader and base, and base damage is visible to everyone."
+      },
+      "rooms": {
+        "title": "Rooms",
+        "text": "Public or private with a password, with an invite link and spectators if you want."
+      },
+      "formats": {
+        "title": "Formats",
+        "text": "Premier and Eternal for 2 players, Twin Suns for up to 4."
+      },
+      "camera": {
+        "title": "Your camera, your way",
+        "text": "Rotate the video 180° to see cards upright, mirror it and change camera and quality."
+      }
+    },
+    "howTitle": "How to play",
+    "how": {
+      "1": "Create a room, pick the format and enter your name.",
+      "2": "Share the room link with your opponent.",
+      "3": "Point your webcam at the table, set your leader and base, and have a good game."
+    },
+    "backHome": "Back to the home page"
   }
 }
