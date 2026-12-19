@@ -1,0 +1,6 @@
+# /etc/cron.d/cantina-debug-cleanup
+# Beta debug dumps of card clicks (ml-service DEBUG_DUMP_DIR): one folder per
+# click, ~1.6 MB each. Deleted after 14 days, as stated in the privacy policy.
+SHELL=/bin/sh
+PATH=/usr/sbin:/usr/bin:/sbin:/bin
+30 4 * * * root find /var/www/cantinaswu/ml-service/debug -mindepth 1 -maxdepth 1 -type d -mtime +13 -exec rm -rf {} +

@@ -123,19 +123,6 @@
           >
             <a>{{ isVideoOff ? ('game.stream.turnOnVideo' | translate) : ('game.stream.turnOffVideo' | translate) }}</a>
           </li>
-          <li
-            role="button"
-            tabindex="0"
-            (keydown.enter)="toggleImageSharing()"
-            (keydown.space)="$event.preventDefault(); toggleImageSharing()"
-            (click)="toggleImageSharing()"
-          >
-            <a [appTooltip]="'tooltips.imageSharing' | translate" [tooltipDirection]="'left'" class="text-left">{{
-              player.isSharingImages
-                ? ('game.stream.improvingDetection' | translate)
-                : ('game.stream.notImprovingDetection' | translate)
-            }}</a>
-          </li>
           <li>
             <div>
               <label [attr.for]="'user-stream-field-66-' + player.id" class="block text-sm font-medium mb-1">{{

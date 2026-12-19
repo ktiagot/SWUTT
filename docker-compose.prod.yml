@@ -71,10 +71,14 @@ services:
       - CORS_ORIGINS=https://${DOMAIN},https://www.${DOMAIN}
       - SEGMENTER_ENABLED=${SEGMENTER_ENABLED:-true}
       - VERIFY_ENABLED=${VERIFY_ENABLED:-true}
+      # Beta: save frame/crops/scores of every click (empty = off). Use /app/debug;
+      # deploy/cron/cantina-debug-cleanup deletes clicks older than 14 days.
+      - DEBUG_DUMP_DIR=${DEBUG_DUMP_DIR:-}
     volumes:
       # Card index and weights copied from the dev machine (see deploy/README.md)
       - ./ml-service/data:/app/data:ro
       - ./ml-service/models:/app/models:ro
+      - ./ml-service/debug:/app/debug
       - ml-cache:/home/appuser/.cache
     mem_limit: 2500m
     logging: *logging

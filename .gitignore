@@ -33,6 +33,7 @@ ml-service/data/card_catalog.json
 ml-service/data/*.bak
 # Per-click debug dumps (webcam frames)
 ml-service/data/debug/
+ml-service/debug/
 ml-service/data/benchmark/
 # Model weights (FastSAM-s.pt, yolov5s.pt): see ml-service/README.md
 *.pt

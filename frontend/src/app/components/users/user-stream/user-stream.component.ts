@@ -366,18 +366,6 @@ export class UserStreamComponent implements OnDestroy, AfterViewInit {
     this.reportPlayerEvent.emit(this.player.id);
   }
 
-  toggleImageSharing = async () => {
-    this.localStorageService.setIsSharingImages(!this.player.isSharingImages + '');
-    const payload: IModifyPlayerProperty = {
-      value: !this.player.isSharingImages,
-      property: PlayerProperties.sharingImages,
-    };
-    await this.webRTC.sendPrivateGameEvent({
-      event: GameEvent.ModifyPlayerProperty,
-      payload: payload,
-    });
-  };
-
   getKeys(object: any): string[] {
     return Object.keys(object);
   }
