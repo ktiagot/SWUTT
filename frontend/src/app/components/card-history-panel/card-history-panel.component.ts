@@ -1,6 +1,9 @@
-import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { Component, EventEmitter, Input, OnDestroy, Output } from '@angular/core';
 import { NgFor, NgIf } from '@angular/common';
 import { TranslatePipe } from '@ngx-translate/core';
+import { Subscription } from 'rxjs';
+import { KeywordEntry, KeywordService } from '../../services/keywords/keyword.service';
+import { KeywordGuideModalComponent } from '../modals/keyword-guide-modal/keyword-guide-modal.component';
 
 /**
  * History of cards read by the camera (newest first), plus cards shared by
@@ -10,14 +13,36 @@ import { TranslatePipe } from '@ngx-translate/core';
 @Component({
   selector: 'app-card-history-panel',
   standalone: true,
-  imports: [NgFor, NgIf, TranslatePipe],
+  imports: [NgFor, NgIf, TranslatePipe, KeywordGuideModalComponent],
   templateUrl: './card-history-panel.component.html',
   styleUrl: './card-history-panel.component.css',
 })
-export class CardHistoryPanelComponent {
+export class CardHistoryPanelComponent implements OnDestroy {
   @Input() cards: any[] = [];
   @Input() visible: boolean = false;
   @Output() share = new EventEmitter<any>();
+
+  /** Open keyword guide (null = closed). */
+  guide: { cardName: string; keywords: KeywordEntry[] } | null = null;
+  private guideSub?: Subscription;
+
+  constructor(private keywordService: KeywordService) {}
+
+  /** The cards API listed keywords for this card. */
+  hasKeywords(card: { keywords?: unknown } | null | undefined): boolean {
+    return Array.isArray(card?.keywords) && card.keywords.length > 0;
+  }
+
+  openKeywordGuide(card: { keywords?: string[]; name?: string; title?: string }): void {
+    this.guideSub?.unsubscribe();
+    this.guideSub = this.keywordService.forCard(card).subscribe((keywords) => {
+      this.guide = keywords.length ? { cardName: this.getCardName(card), keywords } : null;
+    });
+  }
+
+  ngOnDestroy(): void {
+    this.guideSub?.unsubscribe();
+  }
 
   getImageUrl(card: any): string {
     if (!card) return '';

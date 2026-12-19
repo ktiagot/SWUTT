@@ -130,6 +130,7 @@ router.get('/swu-cards', async (req: any, res: any) => {
         rarity: card.rarity || '',
         text: card.text || card.front_text || '',
         traits: card.traits || [],
+        keywords: card.keywords || [],
         arena: card.arena || '',
         image_uris: {
           small: frontUrl,
@@ -173,6 +174,8 @@ router.get('/swu-cards/:id', async (req: any, res: any) => {
       rarity: card.rarity || '',
       text: card.text || card.front_text || '',
       traits: card.traits || [],
+      // Keyword names as listed by swuapi (e.g. "Sentinel", "Raid"); the frontend shows their rules
+      keywords: card.keywords || [],
       arena: card.arena || '',
       image_uris: {
         small: frontUrl,

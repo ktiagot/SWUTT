@@ -362,7 +362,8 @@
       "shared": "Shared",
       "sharedBy": "from {{name}}",
       "lowConfidence": "Low confidence",
-      "unitSide": "unit side"
+      "unitSide": "unit side",
+      "additionalInfo": "Additional information"
     },
     "swuCard": {
       "loadingImage": "Loading image...",
@@ -387,6 +388,11 @@
       "loginRequired": "You must have an account to play public games,",
       "loginNow": "Login now!",
       "privateNoAccount": "Private games require no account."
+    },
+    "keywordGuide": {
+      "title": "Card keywords",
+      "close": "Close",
+      "source": "Source: Star Wars: Unlimited Comprehensive Rules v9.0 (Keywords)."
     }
   },
   "tooltips": {

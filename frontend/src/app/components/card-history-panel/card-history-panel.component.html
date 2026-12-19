@@ -16,6 +16,14 @@
     >
       <img *ngIf="getImageUrl(card)" [src]="getImageUrl(card)" [alt]="getCardName(card)" class="w-full rounded-sm" />
       <p class="text-xs text-center text-base-content/80 mt-1 truncate">{{ getCardName(card) }}</p>
+      <button
+        *ngIf="hasKeywords(card)"
+        type="button"
+        class="keyword-guide-btn block w-full text-[10px] text-center text-primary hover:underline"
+        (click)="openKeywordGuide(card)"
+      >
+        {{ 'components.cardHistory.additionalInfo' | translate }}
+      </button>
       <p *ngIf="card.scannedSide === 'back'" class="text-[10px] text-center text-base-content/50">
         {{ 'components.cardHistory.unitSide' | translate }}
       </p>
@@ -42,3 +50,10 @@
     </div>
   </div>
 </div>
+
+<app-keyword-guide-modal
+  *ngIf="guide"
+  [cardName]="guide.cardName"
+  [keywords]="guide.keywords"
+  (closed)="guide = null"
+></app-keyword-guide-modal>

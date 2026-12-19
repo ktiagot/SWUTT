@@ -13,6 +13,7 @@ export interface ISWUCard {
   // Card text
   traits?: string[]; // e.g., ["Vehicle", "Transport"]
   abilities?: string[]; // Card abilities text
+  keywords?: string[]; // e.g., ["Sentinel", "Raid"] (rules in assets/data/keywords.json)
 
   // Set information
   set: string; // Set code (e.g., "SOR" for Spark of Rebellion)
