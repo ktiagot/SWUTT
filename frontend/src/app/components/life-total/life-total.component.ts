@@ -180,7 +180,8 @@ export class LifeTotalComponent implements AfterViewInit, OnDestroy {
   showPreview(card: ITableCard | undefined, event: MouseEvent): void {
     if (!card?.frontImageUrl) return;
     const rect = (event.target as HTMLElement).getBoundingClientRect();
-    const width = card.backImageUrl ? 640 : 340;
+    // Landscape front (leader/base, up to 420px) + portrait back (up to 300px)
+    const width = card.backImageUrl ? 730 : 430;
     const left = Math.max(8, Math.min(rect.left, window.innerWidth - width - 8));
     this.previewStyle = { left: `${left}px`, top: `${rect.bottom + 8}px` };
     this.preview = card;

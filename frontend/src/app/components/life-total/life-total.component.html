@@ -155,17 +155,18 @@
   </div>
 
   <!-- Card preview on hover -->
-  <div *ngIf="preview" class="fixed z-[80] pointer-events-none flex gap-2" [ngStyle]="previewStyle">
+  <!-- items-start: a flex row would stretch the landscape side to the portrait side's height -->
+  <div *ngIf="preview" class="fixed z-[80] pointer-events-none flex items-start gap-2" [ngStyle]="previewStyle">
     <img
       [src]="preview.frontImageUrl"
       [alt]="label(preview)"
-      class="max-h-[60vh] w-auto max-w-[320px] rounded-lg shadow-2xl border border-black/50"
+      class="block h-auto w-auto max-h-[55vh] max-w-[420px] object-contain rounded-lg shadow-2xl border border-black/50"
     />
     <img
       *ngIf="preview.backImageUrl"
       [src]="preview.backImageUrl"
       alt=""
-      class="max-h-[60vh] w-auto max-w-[320px] rounded-lg shadow-2xl border border-black/50"
+      class="block h-auto w-auto max-h-[55vh] max-w-[300px] object-contain rounded-lg shadow-2xl border border-black/50"
     />
   </div>
 </div>
