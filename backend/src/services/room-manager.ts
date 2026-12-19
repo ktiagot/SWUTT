@@ -11,6 +11,9 @@ import { logger } from '../infrastructure/logger';
 //update redis.ts so it returns a Room or null, not a string + a lock
 //move parseroom to redis.ts
 
+/** Formats a room can be created with (anything else keeps the default, premier). */
+const ROOM_FORMATS = ['premier', 'eternal', 'twinsuns'];
+
 class RoomManager {
   async getOrCreateRoom(params: ICreateRoomParams): Promise<Room> {
     const redisResult = await lockRoomAndGetState(params.roomId);
@@ -48,6 +51,9 @@ class RoomManager {
       }
       if (params.public != undefined && params.public != null) {
         room.public = params.public;
+      }
+      if (params.format && ROOM_FORMATS.includes(params.format)) {
+        room.format = params.format;
       }
       // Spectators are the creator's choice, for public and private rooms alike.
       if (params.allowSpectators != undefined && params.allowSpectators != null) {

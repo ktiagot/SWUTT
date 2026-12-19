@@ -35,6 +35,8 @@ export class Room {
   game: Game;
 
   maxPlayers: number = 4;
+  /** SWU format: premier, eternal or twinsuns. */
+  format: string = 'premier';
   playerSockets: string[] = [];
   spectatorSockets: string[] = [];
   bannedPlayerIpAddresses: string[] = [];

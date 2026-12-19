@@ -3,7 +3,6 @@ import { IRoom } from '../../interfaces/IRoom';
 import { Subscription } from 'rxjs';
 import { RoomListService } from '../../services/room/room-list.service';
 import { NgFor, NgIf } from '@angular/common';
-import { GameType } from '../../interfaces/IGame';
 import { NgIcon, provideIcons } from '@ng-icons/core';
 import { gameCombinationLock } from '@ng-icons/game-icons';
 import { bootstrapUnlock, bootstrapLock, bootstrapLockFill } from '@ng-icons/bootstrap-icons';
@@ -128,14 +127,6 @@ export class RoomListComponent implements OnInit, OnDestroy {
 
   get sortDirectionSymbol(): string {
     return this.sortDirection == 'desc' ? '⇩' : '⇧';
-  }
-
-  gameTypeDisplay(gameType: any): string {
-    return this.splitCamelCase(GameType[gameType] + '');
-  }
-
-  splitCamelCase(str: string) {
-    return str.replace(/([a-z0-9])([A-Z])/g, '$1 $2').replace(/([A-Z])([A-Z][a-z])/g, '$1 $2');
   }
 
   openUserLogin() {

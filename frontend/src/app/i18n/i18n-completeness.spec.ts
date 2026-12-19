@@ -74,6 +74,9 @@ describe('i18n Completeness', () => {
       '0s',
       'Star Wars Unlimited',
       'Premier',
+      // Official SWU format names (not translated in PT-BR)
+      'Eternal',
+      'Twin Suns',
       'base',
     ]);
 

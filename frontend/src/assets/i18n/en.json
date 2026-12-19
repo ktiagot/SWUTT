@@ -6,7 +6,7 @@
       "playerName": "Your Name:",
       "roomName": "Room Name:",
       "password": "Password (optional):",
-      "gameType": "Game Type:",
+      "gameType": "Format:",
       "maxPlayers": "Max Players:",
       "public": "Public:",
       "publicTooltip": "Game will appear in the public list",
@@ -310,7 +310,7 @@
   "components": {
     "sidebar": {
       "roomName": "Room Name",
-      "gameType": "Game Type",
+      "gameType": "Format",
       "gameTime": "Game Time",
       "userOptions": "User Options"
     },
@@ -378,7 +378,7 @@
     "roomList": {
       "passwordProtected": "Protected",
       "name": "Name",
-      "gameType": "Game Type",
+      "gameType": "Format",
       "players": "Players",
       "refresh": "Refresh:",
       "createGame": "Create Game",
@@ -395,7 +395,7 @@
     "accountRequired": "Account required for public games",
     "spectatorsPrivateOnly": "Spectators allowed only in private games",
     "roomName": "Room Name",
-    "gameType": "Game Type",
+    "gameType": "Format",
     "gameTime": "Game Time",
     "userOptions": "User Options",
     "clickOptions": "Click to see more options",
@@ -510,5 +510,10 @@
     "notAdmin": "Only the admin can do that",
     "roomNameRequired": "Room name required",
     "inappropriateRoomName": "Inappropriate Room Name"
+  },
+  "formats": {
+    "premier": "Premier",
+    "eternal": "Eternal",
+    "twinsuns": "Twin Suns"
   }
 }

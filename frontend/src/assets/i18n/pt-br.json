@@ -6,7 +6,7 @@
       "playerName": "Seu Nome:",
       "roomName": "Nome da Sala:",
       "password": "Senha (opcional):",
-      "gameType": "Tipo de Jogo:",
+      "gameType": "Formato:",
       "maxPlayers": "Máx. Jogadores:",
       "public": "Público:",
       "publicTooltip": "Jogo aparecerá na lista pública",
@@ -310,7 +310,7 @@
   "components": {
     "sidebar": {
       "roomName": "Nome da Sala",
-      "gameType": "Tipo de Jogo",
+      "gameType": "Formato",
       "gameTime": "Tempo de Jogo",
       "userOptions": "Opções do Usuário"
     },
@@ -378,7 +378,7 @@
     "roomList": {
       "passwordProtected": "Protegido",
       "name": "Nome",
-      "gameType": "Tipo de Jogo",
+      "gameType": "Formato",
       "players": "Jogadores",
       "refresh": "Atualizar:",
       "createGame": "Criar Jogo",
@@ -395,7 +395,7 @@
     "accountRequired": "Conta necessária para jogos públicos",
     "spectatorsPrivateOnly": "Espectadores permitidos apenas em jogos privados",
     "roomName": "Nome da Sala",
-    "gameType": "Tipo de Jogo",
+    "gameType": "Formato",
     "gameTime": "Tempo de Jogo",
     "userOptions": "Opções do Usuário",
     "clickOptions": "Clique para ver mais opções",
@@ -510,5 +510,10 @@
     "notAdmin": "Só o admin pode fazer isso.",
     "roomNameRequired": "Informe o nome da sala.",
     "inappropriateRoomName": "Nome de sala impróprio."
+  },
+  "formats": {
+    "premier": "Premier",
+    "eternal": "Eternal",
+    "twinsuns": "Twin Suns"
   }
 }

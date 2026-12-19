@@ -14,6 +14,7 @@ router.get('/', async (req: any, res: any) => {
       id: room.id,
       name: room.name,
       gameType: room.game?.gameType,
+      format: room.format || 'premier',
       passwordProtected: room.password ? true : false,
       maxPlayers: room.maxPlayers,
       currentPlayers: room.players.length,

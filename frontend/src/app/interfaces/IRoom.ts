@@ -12,6 +12,8 @@ export interface IRoom {
   game?: Game;
   passwordProtected?: boolean;
   maxPlayers?: number;
+  /** SWU format: premier, eternal or twinsuns. */
+  format?: string;
   currentPlayers?: number;
   reactionsEnabled?: boolean;
   allowPlayerKicking?: boolean;

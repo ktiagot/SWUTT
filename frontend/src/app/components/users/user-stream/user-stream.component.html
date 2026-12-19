@@ -52,7 +52,7 @@
   </div>
 
   <!-- Top-left: the card history panel covers the right edge of the screen -->
-  <div class="absolute left-2 top-2 z-30">
+  <div class="absolute left-2 top-2 z-30 flex flex-row items-start gap-1">
     <div class="dropdown" [ngClass]="{ 'dropdown-bottom': !isBottomRow, 'dropdown-top': isBottomRow }">
       <div
         tabindex="0"
@@ -104,25 +104,6 @@
         </li>
         <!-- Local Stream Controls -->
         <ng-container *ngIf="localStream">
-          <li
-            role="button"
-            tabindex="0"
-            (keydown.enter)="toggleMuteSelf()"
-            (keydown.space)="$event.preventDefault(); toggleMuteSelf()"
-            (click)="toggleMuteSelf()"
-          >
-            <a>{{ isMutedSelf ? ('game.stream.unmuteMic' | translate) : ('game.stream.muteMic' | translate) }}</a>
-          </li>
-
-          <li
-            role="button"
-            tabindex="0"
-            (keydown.enter)="toggleVideo()"
-            (keydown.space)="$event.preventDefault(); toggleVideo()"
-            (click)="toggleVideo()"
-          >
-            <a>{{ isVideoOff ? ('game.stream.turnOnVideo' | translate) : ('game.stream.turnOffVideo' | translate) }}</a>
-          </li>
           <li>
             <div>
               <label [attr.for]="'user-stream-field-66-' + player.id" class="block text-sm font-medium mb-1">{{
@@ -257,5 +238,45 @@
         </ng-container>
       </ul>
     </div>
+
+    <!-- Own microphone and camera (red = off) -->
+    <ng-container *ngIf="localStream">
+      <button
+        type="button"
+        class="btn btn-sm btn-square p-0 flex items-center justify-center border border-steel"
+        [ngClass]="
+          isMutedSelf ? 'bg-error/80 hover:bg-error text-white' : 'bg-black/60 hover:bg-black/80 text-base-content'
+        "
+        [attr.aria-pressed]="isMutedSelf"
+        [attr.aria-label]="(isMutedSelf ? 'game.stream.unmuteMic' : 'game.stream.muteMic') | translate"
+        [appTooltip]="(isMutedSelf ? 'game.stream.unmuteMic' : 'game.stream.muteMic') | translate"
+        [tooltipDirection]="'bottom'"
+        (click)="toggleMuteSelf()"
+      >
+        <ng-icon
+          [name]="isMutedSelf ? 'bootstrapMicMuteFill' : 'bootstrapMicFill'"
+          size="16"
+          class="block leading-none"
+        ></ng-icon>
+      </button>
+      <button
+        type="button"
+        class="btn btn-sm btn-square p-0 flex items-center justify-center border border-steel"
+        [ngClass]="
+          isVideoOff ? 'bg-error/80 hover:bg-error text-white' : 'bg-black/60 hover:bg-black/80 text-base-content'
+        "
+        [attr.aria-pressed]="isVideoOff"
+        [attr.aria-label]="(isVideoOff ? 'game.stream.turnOnVideo' : 'game.stream.turnOffVideo') | translate"
+        [appTooltip]="(isVideoOff ? 'game.stream.turnOnVideo' : 'game.stream.turnOffVideo') | translate"
+        [tooltipDirection]="'bottom'"
+        (click)="toggleVideo()"
+      >
+        <ng-icon
+          [name]="isVideoOff ? 'bootstrapCameraVideoOffFill' : 'bootstrapCameraVideoFill'"
+          size="16"
+          class="block leading-none"
+        ></ng-icon>
+      </button>
+    </ng-container>
   </div>
 </div>

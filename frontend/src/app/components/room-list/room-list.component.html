@@ -27,12 +27,12 @@
       class="cursor-pointer w-40 text-left"
       role="button"
       tabindex="0"
-      (keydown.enter)="toggleSort('gameType')"
-      (keydown.space)="$event.preventDefault(); toggleSort('gameType')"
-      (click)="toggleSort('gameType')"
+      (keydown.enter)="toggleSort('format')"
+      (keydown.space)="$event.preventDefault(); toggleSort('format')"
+      (click)="toggleSort('format')"
     >
       {{ 'components.roomList.gameType' | translate }}
-      <span *ngIf="sortField === 'gameType'">({{ sortDirectionSymbol }})</span>
+      <span *ngIf="sortField === 'format'">({{ sortDirectionSymbol }})</span>
     </div>
 
     <div
@@ -79,7 +79,7 @@
             <ng-icon *ngIf="room.passwordProtected" name="bootstrapLockFill"></ng-icon>
           </div>
           <div class="text-left w-44 mr-2">{{ room.name }}</div>
-          <div class="text-left w-40">{{ gameTypeDisplay(room.gameType) }}</div>
+          <div class="text-left w-40">{{ 'formats.' + (room.format || 'premier') | translate }}</div>
           <div class="text-center w-40">{{ room.currentPlayers + '/' + room.maxPlayers }}</div>
         </div>
       </div>

@@ -399,6 +399,7 @@ export class WebRTCService {
     const playerId = this.localStorageService.playerId;
     const userType = this.localStorageService.amISpectator ? UserType.Spectator : UserType.Player;
     const gameType = this.localStorageService.gameType;
+    const format = this.localStorageService.format;
     const playerName = this.localStorageService.playerName;
     const roomName = this.localStorageService.roomName;
     const maxPlayers: number = parseInt(this.localStorageService.maxPlayers || '4');
@@ -437,6 +438,7 @@ export class WebRTCService {
           playerId: playerId,
           roomId: roomId,
           gameType: gameType,
+          format: format,
           roomName: roomName,
           playerName: playerName,
           password: password && password != 'null' ? password : null,
@@ -501,6 +503,7 @@ export class WebRTCService {
                   playerId: this.localStorageService.playerId,
                   roomId: room.id,
                   gameType: gameType,
+                  format: format,
                   roomName: roomName,
                   playerName: playerName,
                   password: password && password != 'null' ? password : null,

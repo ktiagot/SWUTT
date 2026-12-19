@@ -59,6 +59,7 @@ export class HomeComponent implements OnInit, OnDestroy {
     roomId: '',
     password: null,
     gameType: GameType.StarWarsUnlimited,
+    format: 'premier',
     maxPlayers: 2,
     reactionsEnabled: true,
     allowSpectators: false,
@@ -170,6 +171,7 @@ export class HomeComponent implements OnInit, OnDestroy {
     const format = GAME_TYPES[index];
     if (format) {
       this.player.gameType = format.value;
+      this.player.format = format.format;
       this.player.maxPlayers = format.defaultMaxPlayers;
     }
   }

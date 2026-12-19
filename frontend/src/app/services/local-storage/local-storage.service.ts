@@ -14,6 +14,7 @@ export class LocalStorageService {
   private readonly ROOM_ID = 'roomId';
   private readonly IS_SPECTATOR = 'isSpectator';
   private readonly GAME_TYPE = 'gameType';
+  private readonly FORMAT = 'format';
   private readonly ROOM_NAME = 'roomName';
   private readonly MAX_PLAYERS = 'maxPlayers';
   private readonly REACTIONS_ENABLED = 'reactionsEnabled';
@@ -90,6 +91,11 @@ export class LocalStorageService {
 
   get gameType() {
     return this.getItem(this.GAME_TYPE);
+  }
+
+  /** SWU format of the room being created (premier, eternal, twinsuns). */
+  get format() {
+    return this.getItem(this.FORMAT);
   }
 
   get roomName() {
@@ -212,6 +218,7 @@ export class LocalStorageService {
     this.setPlayerName(player.name);
     this.setRoomName(player.roomName);
     this.setGameType(player.gameType.toString());
+    this.setItem(this.FORMAT, player.format || 'premier');
     this.setMaxPlayers(player.maxPlayers.toString());
     this.setIsSpectator('false');
     this.setReactionsEnabled(player.reactionsEnabled + '');
@@ -224,6 +231,7 @@ export class LocalStorageService {
   removeStorageOnHomeLoad() {
     this.removeItem(this.ROOM_NAME);
     this.removeItem(this.GAME_TYPE);
+    this.removeItem(this.FORMAT);
     this.removeItem(this.MAX_PLAYERS);
     this.removeItem(this.IS_SPECTATOR);
     this.removeItem(this.PASSWORD);

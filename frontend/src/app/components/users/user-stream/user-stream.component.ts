@@ -11,7 +11,13 @@ import {
 } from '@angular/core';
 import { WebRTCService } from '../../../services/webRTC/web-rtc.service';
 import { NgIconComponent, provideIcons } from '@ng-icons/core';
-import { bootstrapGearFill } from '@ng-icons/bootstrap-icons';
+import {
+  bootstrapCameraVideoFill,
+  bootstrapCameraVideoOffFill,
+  bootstrapGearFill,
+  bootstrapMicFill,
+  bootstrapMicMuteFill,
+} from '@ng-icons/bootstrap-icons';
 import { IPlayer, IUser, PlayerProperties } from '../../../interfaces/IPlayer';
 import { GameEvent, IGameEvent, IModifyPlayerProperty, LocalGameEvent, GameType } from '../../../interfaces/IGame';
 import { LifeTotalComponent } from '../../life-total/life-total.component';
@@ -59,6 +65,10 @@ import { elementToFrame, readVideoLayout } from '../../../utils/video-coords';
   viewProviders: [
     provideIcons({
       bootstrapGearFill,
+      bootstrapMicFill,
+      bootstrapMicMuteFill,
+      bootstrapCameraVideoFill,
+      bootstrapCameraVideoOffFill,
       gamePowerLightning,
     }),
   ],
