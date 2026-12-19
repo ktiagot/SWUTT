@@ -46,6 +46,8 @@ VERIFY_CANDIDATES = int(os.environ.get("VERIFY_CANDIDATES", "40"))
 # ranking up to this many cards. A blurry webcam crop can push the right card
 # far down CLIP's list while SIFT still recognises it. 0 = off.
 VERIFY_EXTENDED = int(os.environ.get("VERIFY_EXTENDED", "250"))
+# Time budget (seconds, whole verification) after which the extended stage stops.
+VERIFY_EXTENDED_BUDGET_S = float(os.environ.get("VERIFY_EXTENDED_BUDGET_S", "3.0"))
 # A click whose best match SIFT did not confirm is reported only above this
 # CLIP confidence; below it the card is "not recognised" and the player clicks
 # again (measured on webcam-like crops: unconfirmed answers in 0.70-0.80 were
@@ -98,6 +100,7 @@ def get_config() -> dict:
         "verify_enabled": VERIFY_ENABLED,
         "verify_candidates": VERIFY_CANDIDATES,
         "verify_extended": VERIFY_EXTENDED,
+        "verify_extended_budget_s": VERIFY_EXTENDED_BUDGET_S,
         "unverified_min_confidence": UNVERIFIED_MIN_CONFIDENCE,
         "segmenter_enabled": SEGMENTER_ENABLED,
         "fastsam_imgsz": FASTSAM_IMGSZ,

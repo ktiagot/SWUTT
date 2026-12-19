@@ -8,6 +8,7 @@ extractor and cosine similarity against pre-computed embeddings identifies cards
 
 import json
 import logging
+import time
 
 import numpy as np
 import open_clip
@@ -27,6 +28,7 @@ from swu_config import (
     USE_LOWRES_INDEX,
     VERIFY_CANDIDATES,
     VERIFY_EXTENDED,
+    VERIFY_EXTENDED_BUDGET_S,
 )
 
 logger = logging.getLogger(__name__)
@@ -422,22 +424,30 @@ class SWUCardClassifier:
         candidates = self._verify_candidates(order, stages[-1], index_of)
         scores: list[tuple[str, int]] = []
         done = 0
-        for limit in stages:
+        started = time.monotonic()
+        for stage, limit in enumerate(stages):
             batch = [cid for cid, card_rank in candidates[done:] if card_rank <= limit]
             done += len(batch)
-            try:
-                scores += self.verifier.verify(image, batch)
-            except Exception as e:  # pragma: no cover - defensive
-                logger.warning("Verification failed: %s", e)
-                return order, {}
-            winner = self._verified_winner(scores)
-            if winner is not None:
-                cid, inliers, runner_up = winner
-                win = index_of[cid]
-                logger.info(
-                    "Verified %s with %d inliers (runner-up %d, checked %d)", cid, inliers, runner_up, len(scores)
-                )
-                return np.concatenate([[win], order[order != win]]), {win: inliers}
+            # Stage 2 runs in chunks under a time budget: on a small CPU with a
+            # cold reference cache, 250 cards can take many seconds.
+            chunks = [batch] if stage == 0 else [batch[i : i + 32] for i in range(0, len(batch), 32)]
+            for chunk in chunks:
+                if stage > 0 and time.monotonic() - started > VERIFY_EXTENDED_BUDGET_S:
+                    logger.info("Extended verification stopped by time budget after %d candidates", len(scores))
+                    return order, {}
+                try:
+                    scores += self.verifier.verify(image, chunk)
+                except Exception as e:  # pragma: no cover - defensive
+                    logger.warning("Verification failed: %s", e)
+                    return order, {}
+                winner = self._verified_winner(scores)
+                if winner is not None:
+                    cid, inliers, runner_up = winner
+                    win = index_of[cid]
+                    logger.info(
+                        "Verified %s with %d inliers (runner-up %d, checked %d)", cid, inliers, runner_up, len(scores)
+                    )
+                    return np.concatenate([[win], order[order != win]]), {win: inliers}
         return order, {}
 
     def _verify_candidates(self, order: np.ndarray, limit: int, index_of: dict) -> list[tuple[str, int]]:
