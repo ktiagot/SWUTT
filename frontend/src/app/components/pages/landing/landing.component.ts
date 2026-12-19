@@ -28,6 +28,6 @@ export class LandingComponent implements OnInit {
       this.router.navigate(['/join'], { queryParams: { id: roomId }, replaceUrl: true });
       return;
     }
-    this.title.setTitle('Cantina SWU - Jogue Star Wars Unlimited Online com Cartas Reais');
+    this.title.setTitle('Cantina SWU - Jogue Star Wars Unlimited remotamente');
   }
 }

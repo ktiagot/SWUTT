@@ -1,7 +1,7 @@
 {
     "name": "Cantina SWU",
     "short_name": "Cantina SWU",
-    "description": "Jogue Star Wars Unlimited online com cartas reais na Cantina SWU. Sem necessidade de conta.",
+    "description": "Jogue Star Wars Unlimited remotamente na Cantina SWU. Sem necessidade de conta.",
     "start_url": "/",
     "display": "standalone",
     "background_color": "#141311",
