@@ -318,13 +318,21 @@
       "default": "0s"
     },
     "lifeTotal": {
-      "damage": "Damage",
-      "modifyLife": "Change base damage",
+      "damage": "Base damage",
       "takeInitiative": "Take Initiative",
-      "showPanel": "Show Panel",
-      "hidePanel": "Hide Panel",
-      "clickForOptions": "Click to see more options",
-      "initiative": "Initiative"
+      "damageHelp": "Base damage: − / + (Shift = 5), mouse wheel or ↑ ↓ keys",
+      "addDamage": "Add damage",
+      "removeDamage": "Remove damage",
+      "addTableCards": "Click to add leader and base",
+      "leader": "Leader",
+      "base": "Base",
+      "add": {
+        "leader": "+ Add leader",
+        "base": "+ Add base"
+      },
+      "remove": "Remove",
+      "searching": "Searching...",
+      "noResults": "No cards found"
     },
     "propertyCounter": {
       "setToZero": "Set to 0"

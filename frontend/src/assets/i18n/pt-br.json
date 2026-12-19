@@ -318,13 +318,21 @@
       "default": "0s"
     },
     "lifeTotal": {
-      "damage": "Dano",
-      "modifyLife": "Alterar dano da base",
+      "damage": "Dano na base",
       "takeInitiative": "Tomar Iniciativa",
-      "showPanel": "Mostrar Painel",
-      "hidePanel": "Ocultar Painel",
-      "clickForOptions": "Clique para ver mais opções",
-      "initiative": "Iniciativa"
+      "damageHelp": "Dano na base: − / + (Shift = 5), roda do mouse ou setas ↑ ↓",
+      "addDamage": "Adicionar dano",
+      "removeDamage": "Remover dano",
+      "addTableCards": "Clique para adicionar líder e base",
+      "leader": "Líder",
+      "base": "Base",
+      "add": {
+        "leader": "+ Adicionar líder",
+        "base": "+ Adicionar base"
+      },
+      "remove": "Remover",
+      "searching": "Buscando...",
+      "noResults": "Nenhuma carta encontrada"
     },
     "propertyCounter": {
       "setToZero": "Zerar"

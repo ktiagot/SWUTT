@@ -1,5 +1,6 @@
 import { IPlayingCard } from '../../interfaces/IPlayingCard';
 import { GameType } from '../../interfaces/IGame';
+import { ITableCard } from '../../interfaces/ITableCard';
 
 export class Game {
   startingLifeTotal = 20;
@@ -12,4 +13,7 @@ export class Game {
   classifierActive: boolean = false;
   transcribeActive: boolean = true;
   startedAt!: Date;
+  /** SWU: each player's leader and base (keyed by player id), as sent by the server. */
+  leaders?: Record<string, ITableCard>;
+  bases?: Record<string, ITableCard>;
 }

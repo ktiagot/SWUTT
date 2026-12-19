@@ -317,26 +317,6 @@ export class UserStreamComponent implements OnDestroy, AfterViewInit {
     });
   };
 
-  setLeader = (leader: any) => {
-    this.webRTC.sendGameEvent({
-      event: GameEvent.SetLeader,
-      payload: {
-        playerId: this.player.id,
-        leader: leader,
-      },
-    });
-  };
-
-  setBase = (base: any) => {
-    this.webRTC.sendGameEvent({
-      event: GameEvent.SetBase,
-      payload: {
-        playerId: this.player.id,
-        base: base,
-      },
-    });
-  };
-
   /**
    * Display orientation of this stream (local to this viewer). Mirror and 180°
    * rotation combine into one scale(sx, sy); captureScale() applies the same to

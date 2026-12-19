@@ -196,17 +196,14 @@ export class GameComponent implements OnInit, OnDestroy {
         this.updatePlayers(event.response);
         break;
       case GameEvent.StartGame:
-        this.updatePlayers(event.response.players);
-        if (this.gameService.room.game) {
-          this.gameService.room.game.startedAt = event.response.game.startedAt;
-          this.gameService.room.game.active = event.response.game.active;
-        }
-        break;
       case GameEvent.ResetGame:
         this.updatePlayers(event.response.players);
         if (this.gameService.room.game) {
           this.gameService.room.game.startedAt = event.response.game.startedAt;
           this.gameService.room.game.active = event.response.game.active;
+          // SWU clears leaders/bases on a new game
+          this.gameService.room.game.leaders = event.response.game.leaders || {};
+          this.gameService.room.game.bases = event.response.game.bases || {};
         }
         break;
       case GameEvent.EndCurrentTurn:
@@ -214,6 +211,12 @@ export class GameComponent implements OnInit, OnDestroy {
         break;
       case GameEvent.ToggleInitiative:
         this.updatePlayers(event.response);
+        break;
+      case GameEvent.SetLeader:
+        this.setTableCard('leaders', event);
+        break;
+      case GameEvent.SetBase:
+        this.setTableCard('bases', event);
         break;
       case GameEvent.SetPlayerTurnOrders:
         this.updatePlayers(event.response);
@@ -314,6 +317,23 @@ export class GameComponent implements OnInit, OnDestroy {
 
     return foundPlayer;
   };
+
+  /** A player's leader or base changed (response = the card, or null when removed). */
+  private setTableCard(field: 'leaders' | 'bases', event: IGameEvent): void {
+    const game = this.gameService.room?.game;
+    const playerId = event.callingPlayer?.id;
+    if (!game || !playerId) {
+      return;
+    }
+    // New object so components reading it (OnPush-safe) see the change
+    const cards = { ...(game[field] || {}) };
+    if (event.response) {
+      cards[playerId] = event.response;
+    } else {
+      delete cards[playerId];
+    }
+    game[field] = cards;
+  }
 
   updatePlayers(newPlayers: IPlayer[]): void {
     if (!newPlayers) {

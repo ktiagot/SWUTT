@@ -1,5 +1,13 @@
 import { Game } from './game';
-import { GameType, IGameEvent, GameEvent } from '../interfaces/IGame';
+import {
+  GameError,
+  GameErrorSeverity,
+  GameErrorType,
+  GameEvent,
+  GameType,
+  IGameEvent,
+  PlayerProperties,
+} from '../interfaces/IGame';
 import { Player } from '../users/player';
 import { Room } from '../rooms/room';
 import { ISWUCard } from '../interfaces/ISWUCard';
@@ -93,31 +101,59 @@ export class SWUGame extends Game {
   }
 
   /**
-   * Set a player's leader card
+   * SWU has no "start the game" step: the table is live as soon as players
+   * join, so base damage can be tracked right away (the base Game refuses
+   * player changes until StartGame, which the SWU client never sends).
    */
-  setLeader(gameEvent: IGameEvent): ISWUCard {
-    const playerId = gameEvent.callingPlayer.id;
-    const leader: ISWUCard = gameEvent.payload.card;
+  modifyPlayerPropertySecurityCheck = (_gameEvent: IGameEvent): void => {};
 
-    this.leaders.set(playerId, leader);
-
-    this.addGameMessage(`set their leader to ${leader.name}`, gameEvent, 'setLeader', { name: leader.name });
-
-    return leader;
+  /** Base damage: a player is defeated when the damage reaches their base's HP (if a base is set). */
+  modifyPlayerProperty(gameEvent: IGameEvent, room: Room): Player[] {
+    const updated = super.modifyPlayerProperty(gameEvent, room);
+    if (gameEvent.payload?.property === PlayerProperties.lifeTotal) {
+      const player = gameEvent.callingPlayer;
+      // Cards come from the frontend search ("hp"); ISWUCard names it hitPoints
+      const base = this.bases.get(player.id) as (ISWUCard & { hp?: number }) | undefined;
+      const baseHp = Number(base?.hp ?? base?.hitPoints) || 0;
+      player.isDead = baseHp > 0 && player.lifeTotal >= baseHp;
+    }
+    return updated;
   }
 
   /**
-   * Set a player's base card
+   * Set (payload.card) or clear (payload.card = null) a player's leader card
    */
-  setBase(gameEvent: IGameEvent): ISWUCard {
+  setLeader(gameEvent: IGameEvent): ISWUCard | null {
+    return this.setTableCard(gameEvent, this.leaders, 'leader', 'setLeader');
+  }
+
+  /**
+   * Set (payload.card) or clear (payload.card = null) a player's base card
+   */
+  setBase(gameEvent: IGameEvent): ISWUCard | null {
+    return this.setTableCard(gameEvent, this.bases, 'base', 'setBase');
+  }
+
+  private setTableCard(
+    gameEvent: IGameEvent,
+    cards: Map<string, ISWUCard>,
+    label: string,
+    messageKey: string,
+  ): ISWUCard | null {
     const playerId = gameEvent.callingPlayer.id;
-    const base: ISWUCard = gameEvent.payload.card;
+    const card: ISWUCard | null = gameEvent.payload?.card ?? null;
 
-    this.bases.set(playerId, base);
+    if (card === null) {
+      cards.delete(playerId);
+      return null;
+    }
+    if (!card.name) {
+      throw new GameError(GameErrorType.GenericWarning, `Invalid ${label} card`, GameErrorSeverity.Warning);
+    }
 
-    this.addGameMessage(`set their base to ${base.name}`, gameEvent, 'setBase', { name: base.name });
-
-    return base;
+    cards.set(playerId, card);
+    this.addGameMessage(`set their ${label} to ${card.name}`, gameEvent, messageKey, { name: card.name });
+    return card;
   }
 
   /**

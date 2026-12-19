@@ -78,6 +78,7 @@ describe('i18n Completeness', () => {
       'Eternal',
       'Twin Suns',
       'base',
+      'Base',
     ]);
 
     // Patterns that should be allowed (regex-based)

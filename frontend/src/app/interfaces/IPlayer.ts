@@ -27,6 +27,8 @@ export interface IPlayer extends IUser {
   resources?: number;
   leader?: ISWUCard;
   base?: ISWUCard;
+  /** SWU: base damage reached the base's HP (set by the server). */
+  isDead?: boolean;
 }
 
 export type ISpectator = IUser;

@@ -106,8 +106,11 @@ router.get('/swu-cards', async (req: any, res: any) => {
   if (!name || name.length < 2) {
     return res.json([]);
   }
+  // Optional card type (leader/base pickers); anything else is ignored
+  const type = ['Leader', 'Base'].includes(req.query.type) ? req.query.type : '';
   try {
-    const response = await axios.get(`https://www.swuapi.com/cards?name=${encodeURIComponent(name)}&limit=20`, {
+    const query = `name=${encodeURIComponent(name)}&limit=${type ? 50 : 20}${type ? `&type=${type}` : ''}`;
+    const response = await axios.get(`https://www.swuapi.com/cards?${query}`, {
       timeout: 8000,
     });
     const data = response.data;
@@ -132,12 +135,14 @@ router.get('/swu-cards', async (req: any, res: any) => {
         traits: card.traits || [],
         keywords: card.keywords || [],
         arena: card.arena || '',
+        variant: card.variant_type || '',
         image_uris: {
           small: frontUrl,
           normal: frontUrl,
           large: frontUrl,
         },
         frontImageUrl: frontUrl,
+        backImageUrl: card.back_image_url || '',
       };
     });
     res.json(normalized);

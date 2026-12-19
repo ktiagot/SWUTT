@@ -1,150 +1,171 @@
-<div class="flex flex-col pt-1 items-center">
-  <div class="flex justify-center z-10" *ngIf="player.hasInitiative">
-    <div *ngIf="player.hasInitiative" [appTooltip]="'tooltips.takeInitiative' | translate" [tooltipDirection]="'right'">
-      <img
-        src="initiative.png"
-        [alt]="'components.lifeTotal.initiative' | translate"
-        class="w-16 animate__animated animate__bounceIn cursor-pointer"
-        role="button"
-        tabindex="0"
-        (keydown.enter)="toggleInitiative()"
-        (keydown.space)="$event.preventDefault(); toggleInitiative()"
-        (click)="toggleInitiative()"
-      />
-    </div>
-  </div>
-
+<div class="relative">
+  <!-- Header: base damage | name / leader · base -->
   <div
-    class="relative transition-all duration-300 ease-in-out z-10"
-    (transitionend)="onTransitionEnd()"
-    [ngClass]="{
-      'h-0 opacity-0 pointer-events-none': topBarPanelHidden,
-      'h-auto': !topBarPanelHidden,
-      'opacity-0': !showTopBar,
-      'opacity-100': showTopBar,
-    }"
+    class="flex items-stretch rounded border border-white/10 bg-black/60 backdrop-blur-sm text-base-content shadow"
+    [class.border-error]="defeated"
   >
     <div
-      class="transition-transform duration-300 ease-in-out"
-      [ngClass]="{
-        'translate-y-0 h-full': showTopBar,
-        '-translate-y-full': !showTopBar,
-      }"
+      class="flex items-center px-1"
+      [appTooltip]="(editable ? 'components.lifeTotal.damageHelp' : 'components.lifeTotal.damage') | translate"
+      [tooltipDirection]="'bottom'"
+      (wheel)="onWheel($event)"
     >
-      <div *ngIf="player" class="flex flex-row flex-wrap w-full justify-center">
-        <div class="ml-1 mr-1">
-          <div class="join bg-black bg-opacity-50 text-sm">
-            <button
-              *ngIf="editable"
-              type="button"
-              class="button text-steel p-1 join-item btn-plain"
-              (click)="modifyCallback(-10)"
-            >
-              -10
-            </button>
-            <button
-              *ngIf="editable"
-              type="button"
-              class="button text-steel p-1 join-item btn-plain"
-              (click)="modifyCallback(-1)"
-            >
-              -1
-            </button>
+      <button
+        *ngIf="editable"
+        type="button"
+        class="damage-btn w-6 h-8 text-xl leading-none text-base-content/70 hover:text-base-content disabled:opacity-30"
+        [attr.aria-label]="'components.lifeTotal.removeDamage' | translate"
+        [disabled]="player.lifeTotal <= 0"
+        (click)="change(-1, $event)"
+      >
+        −
+      </button>
+      <div class="flex flex-col items-center justify-center min-w-[2.75rem] px-0.5 leading-none">
+        <span
+          class="font-heading text-3xl font-bold tabular-nums"
+          [ngClass]="defeated ? 'text-error' : 'text-base-content'"
+          >{{ player.lifeTotal }}</span
+        >
+        <span *ngIf="baseHp" class="text-[10px] text-base-content/50 tabular-nums">/ {{ baseHp }}</span>
+      </div>
+      <button
+        *ngIf="editable"
+        type="button"
+        class="damage-btn w-6 h-8 text-xl leading-none text-base-content/70 hover:text-base-content"
+        [attr.aria-label]="'components.lifeTotal.addDamage' | translate"
+        (click)="change(1, $event)"
+      >
+        +
+      </button>
+    </div>
 
-            <div
-              class="dropdown join-item button text-white pl-4 pr-4"
-              [appTooltip]="'components.lifeTotal.clickForOptions' | translate"
-              [tooltipDirection]="'bottom'"
-              [tooltipStartOpen]="editable"
-            >
-              <div tabindex="0" role="button" class="flex flex-col h-full justify-center">
-                <p class="text-center">{{ player.name | titlecase }}</p>
-                <p class="text-center text-primary font-semibold">
-                  {{ 'components.lifeTotal.damage' | translate }}: {{ player.lifeTotal }}
-                </p>
-              </div>
-              <ul *ngIf="editable" tabindex="0" class="dropdown-content menu popupColors rounded-box z-[1] w-52 shadow">
-                <li class="relative group" *ngIf="editable">
-                  <a
-                    ><ng-icon class="mr-1 text-lg text-error" name="gameCrackedShield"></ng-icon>
-                    {{ 'components.lifeTotal.modifyLife' | translate }}</a
-                  >
-                  <ul
-                    class="absolute subMenuLeft top-0 hidden group-hover:block menu popupColors rounded-box w-56 shadow z-10"
-                  >
-                    <li class="flex flex-row items-center">
-                      <input
-                        type="number"
-                        [(ngModel)]="setLifeTotalAmount"
-                        class="w-36 mr-2 text-center text-lg border border-gray-300 rounded px-0 py-2"
-                      />
-                      <div class="flex flex-col" style="gap: 1px !important">
-                        <button
-                          (click)="modifyCallback(setLifeTotalAmount); setLifeTotalAmount = 0"
-                          class="text-xl text-primary-content bg-primary hover:brightness-110 w-6 h-6 p-0 m-0 btn-action"
-                          style="line-height: inherit"
-                        >
-                          +
-                        </button>
-                        <button
-                          (click)="modifyCallback(-setLifeTotalAmount); setLifeTotalAmount = 0"
-                          class="text-xl text-primary-content bg-primary hover:brightness-110 w-6 h-6 p-0 m-0 btn-action"
-                          style="line-height: inherit"
-                        >
-                          -
-                        </button>
-                      </div>
-                    </li>
-                  </ul>
-                </li>
-                <li
-                  role="button"
-                  tabindex="0"
-                  (keydown.enter)="toggleTopBar()"
-                  (keydown.space)="$event.preventDefault(); toggleTopBar()"
-                  (click)="toggleTopBar()"
-                >
-                  <a
-                    ><ng-icon class="mr-1 text-lg text-secondary" name="gameEyeTarget"></ng-icon>
-                    {{
-                      showTopBar
-                        ? ('components.lifeTotal.hidePanel' | translate)
-                        : ('components.lifeTotal.showPanel' | translate)
-                    }}</a
-                  >
-                </li>
-              </ul>
-            </div>
-
-            <button
-              *ngIf="editable"
-              type="button"
-              class="button text-steel p-1 join-item btn-plain"
-              (click)="modifyCallback(1)"
-            >
-              +1
-            </button>
-            <button
-              *ngIf="editable"
-              type="button"
-              class="button text-steel p-1 join-item btn-plain"
-              (click)="modifyCallback(10)"
-            >
-              +10
-            </button>
-          </div>
-        </div>
+    <div class="flex flex-col justify-center min-w-0 max-w-[24rem] border-l border-white/10 pl-2 pr-3 py-1">
+      <button
+        type="button"
+        class="text-sm font-semibold text-left truncate"
+        [ngClass]="editable ? 'hover:text-primary cursor-pointer' : 'cursor-default'"
+        [attr.aria-expanded]="editable ? panelOpen : null"
+        (click)="togglePanel()"
+      >
+        {{ player.name }}
+      </button>
+      <div class="text-xs italic truncate text-base-content/80">
+        <ng-container *ngIf="leader || base; else noTableCards">
+          <span
+            *ngIf="leader"
+            class="cursor-help hover:text-primary"
+            (mouseenter)="showPreview(leader, $event)"
+            (mouseleave)="hidePreview()"
+            >{{ label(leader) }}</span
+          >
+          <span *ngIf="leader && base" class="text-base-content/40"> / </span>
+          <span
+            *ngIf="base"
+            class="cursor-help hover:text-primary"
+            (mouseenter)="showPreview(base, $event)"
+            (mouseleave)="hidePreview()"
+            >{{ label(base) }}</span
+          >
+        </ng-container>
+        <ng-template #noTableCards>
+          <button
+            *ngIf="editable"
+            type="button"
+            class="italic text-base-content/60 hover:text-primary"
+            (click)="togglePanel()"
+          >
+            {{ 'components.lifeTotal.addTableCards' | translate }}
+          </button>
+        </ng-template>
       </div>
     </div>
   </div>
-  <button
-    type="button"
-    (click)="toggleTopBar()"
-    class="topBarContainer text-md text-white hover:text-yellow-400"
-    [ngClass]="{ topBarContainerOpen: showTopBar }"
+
+  <!-- Edit panel (own header only) -->
+  <div
+    *ngIf="editable && panelOpen"
+    class="absolute left-0 top-full mt-1 z-40 w-[34rem] max-w-[90vw] rounded border border-base-300 bg-base-200 p-3 shadow-xl"
   >
-    <div *ngIf="!showTopBar" class="flex items-center">
-      <ng-icon class="text-md" name="bootstrapChevronDoubleDown"></ng-icon>
+    <div class="flex items-center mb-2">
+      <p class="grow font-heading text-lg">{{ player.name }}</p>
+      <button
+        type="button"
+        class="btn btn-xs btn-circle btn-ghost"
+        [attr.aria-label]="'components.keywordGuide.close' | translate"
+        (click)="panelOpen = false"
+      >
+        ✕
+      </button>
     </div>
-  </button>
+    <div class="grid grid-cols-2 gap-3">
+      <div *ngFor="let kind of kinds" class="relative min-w-0">
+        <p class="label-mono mb-1">{{ 'components.lifeTotal.' + kind | translate }}</p>
+
+        <button
+          *ngIf="card(kind) as current; else picker"
+          type="button"
+          class="w-full flex items-center gap-2 rounded border border-primary/60 bg-primary/15 px-2 py-1.5 text-left text-sm hover:bg-primary/25"
+          [attr.aria-label]="('components.lifeTotal.remove' | translate) + ' ' + label(current)"
+          (click)="clear(kind)"
+        >
+          <span class="text-base-content/70">✕</span>
+          <span class="truncate">{{ label(current) }}</span>
+        </button>
+
+        <ng-template #picker>
+          <input
+            type="text"
+            class="w-full rounded border border-white/15 bg-base-100 px-2 py-1.5 text-sm placeholder:text-base-content/40 focus:outline-none focus:border-primary"
+            [placeholder]="'components.lifeTotal.add.' + kind | translate"
+            [ngModel]="pickers[kind].query"
+            (ngModelChange)="onQuery(kind, $event)"
+            autocomplete="off"
+          />
+          <div
+            *ngIf="pickers[kind].query.trim().length >= 2"
+            class="absolute left-0 right-0 top-full mt-1 z-50 max-h-72 overflow-y-auto rounded border border-base-300 bg-base-100 shadow-xl"
+          >
+            <p *ngIf="pickers[kind].searching" class="px-2 py-2 text-xs text-base-content/60">
+              {{ 'components.lifeTotal.searching' | translate }}
+            </p>
+            <p
+              *ngIf="!pickers[kind].searching && pickers[kind].results.length === 0"
+              class="px-2 py-2 text-xs text-base-content/60"
+            >
+              {{ 'components.lifeTotal.noResults' | translate }}
+            </p>
+            <button
+              *ngFor="let result of pickers[kind].results"
+              type="button"
+              class="w-full flex items-center gap-2 px-2 py-1.5 text-left hover:bg-base-300"
+              (click)="select(kind, result)"
+            >
+              <img [src]="result.frontImageUrl" alt="" class="h-9 w-auto rounded-sm shrink-0" loading="lazy" />
+              <span class="min-w-0">
+                <span class="block truncate text-sm">{{ result.name }}</span>
+                <span class="block truncate text-[11px] text-base-content/60"
+                  >{{ result.subtitle || '' }}{{ result.subtitle && result.set ? ' · ' : '' }}{{ result.set }}</span
+                >
+              </span>
+            </button>
+          </div>
+        </ng-template>
+      </div>
+    </div>
+  </div>
+
+  <!-- Card preview on hover -->
+  <div *ngIf="preview" class="fixed z-[80] pointer-events-none flex gap-2" [ngStyle]="previewStyle">
+    <img
+      [src]="preview.frontImageUrl"
+      [alt]="label(preview)"
+      class="max-h-[60vh] w-auto max-w-[320px] rounded-lg shadow-2xl border border-black/50"
+    />
+    <img
+      *ngIf="preview.backImageUrl"
+      [src]="preview.backImageUrl"
+      alt=""
+      class="max-h-[60vh] w-auto max-w-[320px] rounded-lg shadow-2xl border border-black/50"
+    />
+  </div>
 </div>

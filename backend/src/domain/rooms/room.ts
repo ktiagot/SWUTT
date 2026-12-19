@@ -416,9 +416,12 @@ export class Room {
           historyEvent.value = event.callingPlayer.hasInitiative;
           break;
         case GameEvent.SetLeader:
-          historyEvent.value = event.payload.card.name;
-          break;
         case GameEvent.SetBase:
+          // Clearing the leader/base (card = null) is not logged
+          if (!event.payload?.card?.name) {
+            skipHistory = true;
+            break;
+          }
           historyEvent.value = event.payload.card.name;
           break;
         case GameEvent.ModifyResources:

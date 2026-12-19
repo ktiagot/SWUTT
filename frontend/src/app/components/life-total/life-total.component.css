@@ -1,38 +1,8 @@
-.dropZone {
-  min-height: 50px;
-  min-width: 200px;
-  /* display: flex;
-    justify-content: center;
-    align-items: center; */
-  transition: background-color 0.2s;
+:host {
+  display: block;
 }
 
-.dropZoneBorder {
-  border: 1px dashed var(--line-strong);
-  border-radius: 8px;
-}
-
-.dropZone.cdk-drop-list-dragging {
-  background-color: rgba(91, 149, 220, 0.12);
-}
-
-.subMenuLeft {
-  left: 90%;
-}
-
-.topBarContainer {
-  transition: opacity 0.2s ease-in-out;
-  transition: color 0.2s ease-in-out;
-}
-
-.topBarContainer:hover {
-  opacity: 1;
-}
-
-.topBarContainerOpen {
-  opacity: 0;
-}
-
-.topBarContainerOpen:hover {
-  opacity: 1;
+.damage-btn {
+  cursor: pointer;
+  user-select: none;
 }
