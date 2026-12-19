@@ -78,6 +78,11 @@ class CardRecognizer:
     segmenter: Any = None
     top_n: int = 5
     multi_scale_ratios: Sequence[float] = field(default_factory=lambda: (0.12, 0.18, 0.25, 0.35, 0.5, 0.7))
+    # With SIFT verification on, a best match that SIFT did not confirm is
+    # reported only when CLIP alone is at least this sure; below it the click
+    # is "not recognised" (on webcam crops such guesses are almost always a
+    # different card). 0 = always report CLIP's best guess.
+    unverified_min_confidence: float = 0.0
 
     def _outlines_at(self, image: np.ndarray, x: int, y: int) -> tuple[list[Detection], bool]:
         """Card outlines around the click, and whether the segmenter found one."""
@@ -186,6 +191,16 @@ class CardRecognizer:
                 best = (matches, det)
             if det.get("quad") and matches[0]["confidence"] >= OUTLINE_ACCEPT:
                 break
+        if best is not None and self.unverified_min_confidence > 0:
+            top = best[0][0]
+            if not top.get("verified") and top["confidence"] < self.unverified_min_confidence:
+                logger.info(
+                    "Rejected unconfirmed match %s (confidence %.3f < %.2f)",
+                    top.get("card_id"),
+                    top["confidence"],
+                    self.unverified_min_confidence,
+                )
+                return None
         return best
 
 

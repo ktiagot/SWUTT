@@ -26,6 +26,7 @@ from swu_config import (
     LOWRES_EMBEDDINGS_PATH,
     USE_LOWRES_INDEX,
     VERIFY_CANDIDATES,
+    VERIFY_EXTENDED,
 )
 
 logger = logging.getLogger(__name__)
@@ -408,11 +409,42 @@ class SWUCardClassifier:
         A clear winner (enough inliers, well ahead of the runner-up card) is
         moved to the top. Returns (order, {index: inliers} of the winner).
         """
-        from card_verifier import MIN_INLIERS
-
         index_of = getattr(self, "_index_of", None)
         if index_of is None:
             index_of = self._index_of = {cid: i for i, cid in enumerate(self.store.card_ids)}
+
+        # Stage 1: CLIP's top cards. Stage 2 (only when stage 1 confirms
+        # nothing): further down CLIP's ranking, where a blurry crop can push
+        # the right card while SIFT still recognises it.
+        stages = [VERIFY_CANDIDATES]
+        if VERIFY_EXTENDED > VERIFY_CANDIDATES:
+            stages.append(VERIFY_EXTENDED)
+        candidates = self._verify_candidates(order, stages[-1], index_of)
+        scores: list[tuple[str, int]] = []
+        done = 0
+        for limit in stages:
+            batch = [cid for cid, card_rank in candidates[done:] if card_rank <= limit]
+            done += len(batch)
+            try:
+                scores += self.verifier.verify(image, batch)
+            except Exception as e:  # pragma: no cover - defensive
+                logger.warning("Verification failed: %s", e)
+                return order, {}
+            winner = self._verified_winner(scores)
+            if winner is not None:
+                cid, inliers, runner_up = winner
+                win = index_of[cid]
+                logger.info(
+                    "Verified %s with %d inliers (runner-up %d, checked %d)", cid, inliers, runner_up, len(scores)
+                )
+                return np.concatenate([[win], order[order != win]]), {win: inliers}
+        return order, {}
+
+    def _verify_candidates(self, order: np.ndarray, limit: int, index_of: dict) -> list[tuple[str, int]]:
+        """(image id, card rank) for the best printing of CLIP's top ``limit`` cards.
+
+        Each card's base printing is added too (printings can have different art).
+        """
         candidates, seen = [], set()
         for idx in order:
             cid = self.store.card_ids[idx]
@@ -420,31 +452,32 @@ class SWUCardClassifier:
             if canonical in seen:
                 continue
             seen.add(canonical)
-            candidates.append(cid)
+            candidates.append((cid, len(seen)))
             if canonical != cid and canonical in index_of:
-                candidates.append(canonical)
-            if len(seen) >= VERIFY_CANDIDATES:
+                candidates.append((canonical, len(seen)))
+            if len(seen) >= limit:
                 break
-        try:
-            scores = self.verifier.verify(image, candidates)
-        except Exception as e:  # pragma: no cover - defensive
-            logger.warning("Verification failed: %s", e)
-            return order, {}
-        best_per_card = {}
+        return candidates
+
+    def _verified_winner(self, scores: list[tuple[str, int]]) -> tuple[str, int, int] | None:
+        """(image id, inliers, runner-up inliers) of a clear winner, or None.
+
+        Clear = at least MIN_INLIERS and 1.5x the best other card.
+        """
+        from card_verifier import MIN_INLIERS
+
+        best_per_card: dict[str, tuple[str, int]] = {}
         for cid, n in scores:
             canonical = self.catalog.canonical_id(cid)
             if n > best_per_card.get(canonical, (None, -1))[1]:
                 best_per_card[canonical] = (cid, n)
         ranked = sorted(best_per_card.values(), key=lambda t: -t[1])
         if not ranked or ranked[0][1] < MIN_INLIERS:
-            return order, {}
+            return None
         runner_up = ranked[1][1] if len(ranked) > 1 else 0
         if ranked[0][1] < 1.5 * runner_up:
-            return order, {}
-        win = index_of[ranked[0][0]]
-        logger.info("Verified %s with %d inliers (runner-up %d)", ranked[0][0], ranked[0][1], runner_up)
-        new_order = np.concatenate([[win], order[order != win]])
-        return new_order, {win: ranked[0][1]}
+            return None
+        return ranked[0][0], ranked[0][1], runner_up
 
     @staticmethod
     def _rotations(image: np.ndarray) -> list[np.ndarray]:

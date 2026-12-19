@@ -42,6 +42,15 @@ CLASSIFY_ROTATIONS = _env_bool("CLASSIFY_ROTATIONS", "true")
 # Geometric verification (SIFT + homography) of the top CLIP candidates.
 VERIFY_ENABLED = _env_bool("VERIFY_ENABLED", "true")
 VERIFY_CANDIDATES = int(os.environ.get("VERIFY_CANDIDATES", "40"))
+# When none of the top VERIFY_CANDIDATES is confirmed, keep checking CLIP's
+# ranking up to this many cards. A blurry webcam crop can push the right card
+# far down CLIP's list while SIFT still recognises it. 0 = off.
+VERIFY_EXTENDED = int(os.environ.get("VERIFY_EXTENDED", "250"))
+# A click whose best match SIFT did not confirm is reported only above this
+# CLIP confidence; below it the card is "not recognised" and the player clicks
+# again (measured on webcam-like crops: unconfirmed answers in 0.70-0.80 were
+# wrong 39 times out of 40). 0 = always report CLIP's best guess.
+UNVERIFIED_MIN_CONFIDENCE = float(os.environ.get("UNVERIFIED_MIN_CONFIDENCE", "0.85"))
 
 # --- Finding the card ---
 # FastSAM segmentation of the card under the click.
@@ -88,6 +97,8 @@ def get_config() -> dict:
         "classify_rotations": CLASSIFY_ROTATIONS,
         "verify_enabled": VERIFY_ENABLED,
         "verify_candidates": VERIFY_CANDIDATES,
+        "verify_extended": VERIFY_EXTENDED,
+        "unverified_min_confidence": UNVERIFIED_MIN_CONFIDENCE,
         "segmenter_enabled": SEGMENTER_ENABLED,
         "fastsam_imgsz": FASTSAM_IMGSZ,
         "card_aspect_ratio_min": CARD_ASPECT_RATIO_MIN,

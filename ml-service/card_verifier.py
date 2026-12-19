@@ -65,13 +65,24 @@ class CardVerifier:
         t = self._tools()
         return t.sift.detectAndCompute(t.clahe.apply(g), None)
 
+    @staticmethod
+    def _compact(feats):
+        """(points N x 2 float32, descriptors uint8) - about 4x smaller to cache.
+
+        OpenCV's SIFT descriptors are float32 holding integers in 0..255, so
+        uint8 storage is lossless.
+        """
+        kps, desc = feats
+        pts = np.float32([k.pt for k in kps]).reshape(-1, 2)
+        return pts, (None if desc is None else np.clip(desc, 0, 255).astype(np.uint8))
+
     def _reference(self, card_id: str):
         with self._lock:
             if card_id in self._cache:
                 self._cache.move_to_end(card_id)
                 return self._cache[card_id]
         img = cv2.imread(str(self._path(card_id)), cv2.IMREAD_COLOR)
-        feats = self._features(img) if img is not None else ([], None)
+        feats = self._compact(self._features(img)) if img is not None else (np.zeros((0, 2), np.float32), None)
         with self._lock:
             self._cache[card_id] = feats
             if len(self._cache) > self._cache_size:
@@ -79,19 +90,21 @@ class CardVerifier:
         return feats
 
     def inliers(self, query, card_id: str) -> int:
+        """Matches between ``query`` (from _features) and a reference consistent with one homography."""
         kq, dq = query
-        kr, dr = self._reference(card_id)
-        if dq is None or dr is None or len(kq) < 8 or len(kr) < 8:
+        pq = kq if isinstance(kq, np.ndarray) else np.float32([k.pt for k in kq]).reshape(-1, 2)
+        pr, dr = self._reference(card_id)
+        if dq is None or dr is None or len(pq) < 8 or len(pr) < 8:
             return 0
         good = [
             p[0]
-            for p in self._tools().matcher.knnMatch(dq, dr, k=2)
+            for p in self._tools().matcher.knnMatch(np.float32(dq), np.float32(dr), k=2)
             if len(p) == 2 and p[0].distance < RATIO * p[1].distance
         ]
         if len(good) < 8:
             return 0
-        src = np.float32([kq[m.queryIdx].pt for m in good])
-        dst = np.float32([kr[m.trainIdx].pt for m in good])
+        src = pq[[m.queryIdx for m in good]]
+        dst = pr[[m.trainIdx for m in good]]
         _, mask = cv2.findHomography(src, dst, cv2.RANSAC, RANSAC_PX)
         return int(mask.sum()) if mask is not None else 0
 
@@ -103,7 +116,7 @@ class CardVerifier:
         """
         if crop is None or crop.size == 0 or min(crop.shape[:2]) < 32:
             return []
-        query = self._features(crop)
+        query = self._compact(self._features(crop))
         out = []
         for start in range(0, len(card_ids), BATCH):
             batch = card_ids[start : start + BATCH]

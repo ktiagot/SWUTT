@@ -15,6 +15,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 
 from card_segmenter import load_segmenter
+from card_verifier import CardVerifier
 from classify_swu import EmbeddingStore, SWUCardClassifier
 from debug_dump import dump_click
 from detect_swu import SWUCardDetector
@@ -35,6 +36,7 @@ from swu_config import (
     MULTI_SCALE_RATIOS,
     SEGMENTER_ENABLED,
     TOP_N_MATCHES,
+    UNVERIFIED_MIN_CONFIDENCE,
     VERIFY_ENABLED,
     get_config,
 )
@@ -171,6 +173,10 @@ async def classify(
         segmenter=segmenter,
         top_n=TOP_N_MATCHES,
         multi_scale_ratios=MULTI_SCALE_RATIOS,
+        # Only meaningful when SIFT verification is actually loaded.
+        unverified_min_confidence=(
+            UNVERIFIED_MIN_CONFIDENCE if isinstance(getattr(classifier, "verifier", None), CardVerifier) else 0.0
+        ),
     )
     trace = [] if DEBUG_DUMP_DIR else None
     best = recognizer.identify(image, abs_x, abs_y, detections=detections, trace=trace)
