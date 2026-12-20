@@ -13,7 +13,7 @@
       <span *ngIf="sortField === 'passwordProtected'">({{ sortDirectionSymbol }})</span>
     </div>
     <div
-      class="cursor-pointer w-44 text-left"
+      class="cursor-pointer w-60 text-left"
       role="button"
       tabindex="0"
       (keydown.enter)="toggleSort('name')"
@@ -24,7 +24,7 @@
       <span *ngIf="sortField === 'name'">({{ sortDirectionSymbol }})</span>
     </div>
     <div
-      class="cursor-pointer w-40 text-left"
+      class="cursor-pointer w-48 text-left"
       role="button"
       tabindex="0"
       (keydown.enter)="toggleSort('format')"
@@ -46,16 +46,19 @@
       {{ 'components.roomList.players' | translate }}
       <span *ngIf="sortField === 'currentPlayers'">({{ sortDirectionSymbol }})</span>
     </div>
-    <div class="flex flex-row gap-x-2">
-      <button (click)="startListUpdater()" class="text-white p-2 hover:bg-base-200 w-28 btn-action">
-        <span
-          >{{ 'components.roomList.refresh' | translate }}
-          <app-timer [date]="countDownTimerDate" [countDown]="true"></app-timer
-        ></span>
+    <!-- nowrap: each button stays on one line in both languages -->
+    <div class="flex flex-row gap-x-2 shrink-0">
+      <button
+        type="button"
+        (click)="startListUpdater()"
+        class="text-white text-sm whitespace-nowrap px-3 py-2 hover:bg-base-200 btn-action"
+      >
+        <span>↻ {{ 'components.roomList.refresh' | translate }}</span>
       </button>
       <button
+        type="button"
         (click)="createGameClickedCallback()"
-        class="text-white p-2 buttonOutlineBorderMuted hover:bg-base-200 btn-action"
+        class="text-white text-sm whitespace-nowrap px-3 py-2 buttonOutlineBorderMuted hover:bg-base-200 btn-action"
       >
         <span>{{ 'components.roomList.createGame' | translate }}</span>
       </button>
@@ -78,8 +81,8 @@
           <div class="w-20 text-center">
             <ng-icon *ngIf="room.passwordProtected" name="bootstrapLockFill"></ng-icon>
           </div>
-          <div class="text-left w-44 mr-2">{{ room.name }}</div>
-          <div class="text-left w-40">{{ 'formats.' + (room.format || 'premier') | translate }}</div>
+          <div class="text-left w-60 mr-2 truncate">{{ room.name }}</div>
+          <div class="text-left w-48">{{ 'formats.' + (room.format || 'premier') | translate }}</div>
           <div class="text-center w-40">{{ room.currentPlayers + '/' + room.maxPlayers }}</div>
         </div>
       </div>

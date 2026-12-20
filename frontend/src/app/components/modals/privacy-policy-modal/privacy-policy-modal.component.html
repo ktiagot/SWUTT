@@ -89,7 +89,8 @@
       </p>
       <p *ngIf="contactEmail" class="mb-4">
         <strong>{{ 'modals.privacyPolicy.section9Title' | translate }}</strong><br />
-        {{ 'modals.privacyPolicy.section9Text' | translate: { email: contactEmail } }}
+        {{ 'modals.privacyPolicy.section9Text' | translate }}
+        <a class="link link-hover text-primary" [href]="'mailto:' + contactEmail">{{ contactEmail }}</a>
       </p>
 
       <div class="text-right mt-2">

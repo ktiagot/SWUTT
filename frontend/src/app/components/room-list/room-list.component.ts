@@ -6,7 +6,6 @@ import { NgFor, NgIf } from '@angular/common';
 import { NgIcon, provideIcons } from '@ng-icons/core';
 import { gameCombinationLock } from '@ng-icons/game-icons';
 import { bootstrapUnlock, bootstrapLock, bootstrapLockFill } from '@ng-icons/bootstrap-icons';
-import { TimerComponent } from '../timer/timer.component';
 import { UserService } from '../../services/user/user.service';
 import { UserInputAction } from '../../interfaces/inputs';
 import { InputService } from '../../services/input/input.service';
@@ -16,7 +15,7 @@ import { TranslatePipe } from '@ngx-translate/core';
 @Component({
   selector: 'app-room-list',
   standalone: true,
-  imports: [NgIf, NgFor, NgIcon, TimerComponent, HomeAnalyticComponent, TranslatePipe],
+  imports: [NgIf, NgFor, NgIcon, HomeAnalyticComponent, TranslatePipe],
   templateUrl: './room-list.component.html',
   styleUrl: './room-list.component.css',
   viewProviders: [provideIcons({ gameCombinationLock, bootstrapUnlock, bootstrapLock, bootstrapLockFill })],
@@ -37,7 +36,6 @@ export class RoomListComponent implements OnInit, OnDestroy {
   private maxTimesUpdated: number = 15;
   private secondsBetweenUpdates: number = 15;
   private timerRef: any;
-  public updateTimerDate!: Date;
 
   constructor(
     private roomListService: RoomListService,
@@ -84,7 +82,6 @@ export class RoomListComponent implements OnInit, OnDestroy {
   updateList = () => {
     this.roomListService.getRooms();
     this.timesUpdated++;
-    this.updateTimerDate = new Date();
     if (this.timesUpdated >= this.maxTimesUpdated) {
       this.stopListUpdater();
     }
@@ -96,10 +93,6 @@ export class RoomListComponent implements OnInit, OnDestroy {
     }
     this.timerRef = null;
   };
-
-  get countDownTimerDate(): Date {
-    return new Date(this.updateTimerDate.getTime() + this.secondsBetweenUpdates * 1000);
-  }
 
   toggleSort(field: keyof IRoom) {
     if (this.sortField === field) {

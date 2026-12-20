@@ -10,12 +10,12 @@ import { PrivacyPolicyModalComponent } from '../../modals/privacy-policy-modal/p
 import { LocalStorageService } from '../../../services/local-storage/local-storage.service';
 import { MainLogoComponent } from '../../main-logo/main-logo.component';
 import { Subscription } from 'rxjs';
-import { environment } from '../../../../environments/environment';
 import { UserService } from '../../../services/user/user.service';
 import { IRoom } from '../../../interfaces/IRoom';
 import { RoomListComponent } from '../../room-list/room-list.component';
 import { TooltipDirective } from '../../../directives/tooltip.directive';
 import { TranslatePipe } from '@ngx-translate/core';
+import { SiteFooterComponent } from '../../site-footer/site-footer.component';
 @Component({
   selector: 'app-home',
   standalone: true,
@@ -31,6 +31,7 @@ import { TranslatePipe } from '@ngx-translate/core';
     TooltipDirective,
     TranslatePipe,
     RouterLink,
+    SiteFooterComponent,
   ],
   templateUrl: './home.component.html',
   styleUrl: './home.component.css',
@@ -41,9 +42,6 @@ export class HomeComponent implements OnInit, OnDestroy {
 
   @ViewChild(PrivacyPolicyModalComponent)
   privacyPolicyModal!: PrivacyPolicyModalComponent;
-
-  /** Configured contact e-mail (runtime config); empty hides the feedback line. */
-  readonly contactEmail = environment.contactEmail;
 
   private subscriptions: Subscription = new Subscription();
 
@@ -56,7 +54,7 @@ export class HomeComponent implements OnInit, OnDestroy {
     name: '',
     roomName: '',
     isSpectator: false,
-    public: false,
+    public: true,
     roomId: '',
     password: null,
     gameType: GameType.StarWarsUnlimited,

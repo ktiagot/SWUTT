@@ -8,10 +8,10 @@
       "password": "Password (optional):",
       "gameType": "Format:",
       "maxPlayers": "Max Players:",
-      "public": "Public:",
-      "publicTooltip": "Game will appear in the public list",
-      "allowSpectators": "Allow Spectators:",
-      "spectatorsTooltip": "Other people can join just to watch the game",
+      "public": "Public room",
+      "publicTooltip": "The room shows up in the room list and anyone can join. Unchecked, it stays off the list and only people with the link can join.",
+      "allowSpectators": "Allow spectators",
+      "spectatorsTooltip": "Other people can join just to watch the game, without playing.",
       "submit": "Create Game"
     },
     "joinGame": {
@@ -24,8 +24,7 @@
     },
     "terms": {
       "agreement": "By accessing and using Cantina SWU, you acknowledge that you have read, understood, and agree to these",
-      "termsLink": "Terms of Service and Privacy Policy.",
-      "feedback": "Issues and Feedback: Send any issues or feedback to {{email}}"
+      "termsLink": "Terms of Service and Privacy Policy."
     },
     "gameTypes": {
       "premier": "Premier (2 players)",
@@ -200,7 +199,7 @@
       "section8Title": "8. Disclaimer and Limitation of Liability",
       "section8Text": "Service provided \"as is\": the Service is free, in beta, and offered without warranties of continuous operation or of correct card recognition. To the fullest extent permitted by Brazilian law, and without prejudice to the rights granted by the Consumer Protection Code, we are not liable for indirect damages arising from the use of the Service.",
       "section9Title": "9. Contact Information",
-      "section9Text": "For questions or requests about your data or this Agreement, contact us by e-mail: {{email}}",
+      "section9Text": "For questions or requests about your data or this Agreement, contact us by e-mail:",
       "close": "Close"
     },
     "ipWarning": {
@@ -360,7 +359,7 @@
       "name": "Name",
       "gameType": "Format",
       "players": "Players",
-      "refresh": "Refresh:",
+      "refresh": "Refresh rooms",
       "createGame": "Create Game",
       "noPublicRooms": "No Public Rooms.",
       "createOneNow": "Create One Now!",
@@ -592,5 +591,9 @@
       "3": "Point your webcam at the table, set your leader and base, and have a good game."
     },
     "backHome": "Back to the home page"
+  },
+  "footer": {
+    "contact": "Contact:",
+    "fanProject": "Cantina SWU is a free, unofficial fan project, not affiliated with Lucasfilm Ltd., Disney or Fantasy Flight Games. Star Wars: Unlimited, the cards and their images belong to their respective owners."
   }
 }

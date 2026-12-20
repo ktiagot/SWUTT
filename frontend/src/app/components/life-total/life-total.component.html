@@ -61,26 +61,15 @@
     </div>
 
     <div class="flex flex-col justify-center min-w-0 max-w-[24rem] border-l border-white/10 pl-2 pr-3 py-1">
-      <div class="flex items-center gap-1.5 min-w-0">
-        <button
-          type="button"
-          class="text-sm font-semibold text-left truncate"
-          [ngClass]="editable ? 'hover:text-primary cursor-pointer' : 'cursor-default'"
-          [attr.aria-expanded]="editable ? panelOpen : null"
-          (click)="togglePanel()"
-        >
-          {{ player.name }}
-        </button>
-        <!-- Counters held by this player, visible to everyone -->
-        <img
-          *ngFor="let counter of heldCounters"
-          [src]="counterImage(counter)"
-          [alt]="'components.counters.holds.' + counter | translate"
-          [appTooltip]="'components.counters.holds.' + counter | translate"
-          [tooltipDirection]="'bottom'"
-          class="h-5 w-auto shrink-0"
-        />
-      </div>
+      <button
+        type="button"
+        class="text-sm font-semibold text-left truncate"
+        [ngClass]="editable ? 'hover:text-primary cursor-pointer' : 'cursor-default'"
+        [attr.aria-expanded]="editable ? panelOpen : null"
+        (click)="togglePanel()"
+      >
+        {{ player.name }}
+      </button>
       <div class="text-xs italic truncate text-base-content/80">
         <ng-container *ngIf="leader || base; else noTableCards">
           <!-- Hover shows the card; on your own header a click opens the edit panel -->
@@ -119,6 +108,18 @@
           </button>
         </ng-template>
       </div>
+    </div>
+
+    <!-- Counters held by this player (right edge of the header), visible to everyone -->
+    <div *ngIf="heldCounters.length" class="flex items-center gap-1 border-l border-white/10 px-1.5">
+      <img
+        *ngFor="let counter of heldCounters"
+        [src]="counterImage(counter)"
+        [alt]="'components.counters.holds.' + counter | translate"
+        [appTooltip]="'components.counters.holds.' + counter | translate"
+        [tooltipDirection]="'bottom'"
+        class="h-10 w-auto shrink-0"
+      />
     </div>
   </div>
 

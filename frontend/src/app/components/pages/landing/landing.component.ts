@@ -3,12 +3,13 @@ import { NgFor } from '@angular/common';
 import { Title } from '@angular/platform-browser';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
+import { SiteFooterComponent } from '../../site-footer/site-footer.component';
 
 /** Home: what Cantina SWU is, its features and the way into the rooms (/join). */
 @Component({
   selector: 'app-landing',
   standalone: true,
-  imports: [NgFor, RouterLink, TranslatePipe],
+  imports: [NgFor, RouterLink, TranslatePipe, SiteFooterComponent],
   templateUrl: './landing.component.html',
 })
 export class LandingComponent implements OnInit {
