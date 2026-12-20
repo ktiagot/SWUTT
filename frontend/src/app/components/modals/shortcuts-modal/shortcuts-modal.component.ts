@@ -24,7 +24,6 @@ export class ShortcutsModalComponent {
   @Output() closed = new EventEmitter<void>();
 
   readonly keyboard: Shortcut[] = [
-    { keys: ['components.shortcuts.keys.space'], action: 'components.shortcuts.actions.passTurn' },
     { keys: ['↑'], action: 'components.shortcuts.actions.addDamage' },
     { keys: ['↓'], action: 'components.shortcuts.actions.removeDamage' },
     { keys: ['Ctrl', 'Q'], altKeys: ['Alt', 'Q'], action: 'components.shortcuts.actions.searchCards' },

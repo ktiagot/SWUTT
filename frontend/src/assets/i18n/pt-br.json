@@ -384,13 +384,11 @@
       "or": "ou",
       "note": "Os atalhos de teclado não funcionam enquanto você digita em um campo de texto.",
       "keys": {
-        "space": "Espaço",
         "anyLetter": "Qualquer letra",
         "wheel": "Roda do mouse",
         "click": "Clique"
       },
       "actions": {
-        "passTurn": "Passar o turno",
         "addDamage": "Adicionar 1 de dano à sua base",
         "removeDamage": "Remover 1 de dano da sua base",
         "searchCards": "Buscar cartas",

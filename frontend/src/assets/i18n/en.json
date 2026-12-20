@@ -384,13 +384,11 @@
       "or": "or",
       "note": "Keyboard shortcuts don't work while you are typing in a text field.",
       "keys": {
-        "space": "Space",
         "anyLetter": "Any letter",
         "wheel": "Mouse wheel",
         "click": "Click"
       },
       "actions": {
-        "passTurn": "Pass the turn",
         "addDamage": "Add 1 damage to your base",
         "removeDamage": "Remove 1 damage from your base",
         "searchCards": "Search cards",

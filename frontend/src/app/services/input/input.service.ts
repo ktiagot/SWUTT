@@ -30,10 +30,6 @@ export class InputService {
 
     //console.log(event.key)
     switch (event.key) {
-      case ' ':
-        event.preventDefault();
-        this.inputEventSubject.next({ action: UserInputAction.PassTurn });
-        break;
       case 'ArrowUp':
         this.inputEventSubject.next({ action: UserInputAction.ModifyHealth1 });
         break;

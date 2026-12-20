@@ -5,7 +5,6 @@ import { TranslatePipe } from '@ngx-translate/core';
 import { Subscription } from 'rxjs';
 import { TooltipDirective } from '../../../directives/tooltip.directive';
 import { GameEvent, IGameEvent, LocalGameEvent } from '../../../interfaces/IGame';
-import { UserInputAction } from '../../../interfaces/inputs';
 import { IPlayer, IUser, UserType } from '../../../interfaces/IPlayer';
 import { IKickPlayerResponse, IRoom, PasswordCheckResponse } from '../../../interfaces/IRoom';
 import { AlertsService } from '../../../services/alerts/alerts.service';
@@ -102,7 +101,6 @@ export class GameComponent implements OnInit, OnDestroy {
       return;
     }
 
-    this.subscribeToPassTurn();
     this.subscribeToUserJoined();
     this.subscribeToGameEvent();
     this.checkPasswordProtection(this.roomId);
@@ -114,16 +112,6 @@ export class GameComponent implements OnInit, OnDestroy {
 
   subscribeToUserJoined() {
     this.subscriptions.add(this.webRTC.userJoined.subscribe((user) => this.userJoined(user)));
-  }
-
-  subscribeToPassTurn() {
-    this.subscriptions.add(
-      this.inputService.subscribe(({ action }: { action: UserInputAction; payload?: any }) => {
-        if (action == UserInputAction.PassTurn) {
-          this.webRTC.sendGameEvent({ event: GameEvent.EndCurrentTurn });
-        }
-      }),
-    );
   }
 
   checkPasswordProtection = async (roomId: string) => {
