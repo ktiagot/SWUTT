@@ -179,7 +179,8 @@ export class SWUGame extends Game {
   }
 
   /**
-   * The calling player takes a counter from whoever had it (one holder each).
+   * The calling player takes a counter from whoever had it (one holder each,
+   * and one counter per player: the one they held is released).
    * Taking the blast counter (Twin Suns) deals 1 damage to each opponent's base.
    * Taking a counter you already hold does nothing.
    */
@@ -201,7 +202,15 @@ export class SWUGame extends Game {
     if (this.counters[counter] === player.id) {
       return { counters: this.counters };
     }
-    this.counters = { ...this.counters, [counter]: player.id };
+    // One counter per player: taking a new one releases the one they had (it is left with no holder).
+    const counters: Partial<Record<TableCounter, string>> = {};
+    for (const [key, holder] of Object.entries(this.counters) as [TableCounter, string][]) {
+      if (holder !== player.id) {
+        counters[key] = holder;
+      }
+    }
+    counters[counter] = player.id;
+    this.counters = counters;
     this.addGameMessage(`took the ${counter} counter`, gameEvent, `took_${counter}`);
 
     if (counter !== 'blast') {

@@ -58,7 +58,7 @@
         >
           <ng-icon name="bootstrapGearFill" size="16" class="block leading-none"></ng-icon>
         </div>
-        <ul tabindex="0" class="dropdown-content menu popupColors rounded-box z-[1] w-60 p-2 shadow">
+        <ul tabindex="0" class="dropdown-content menu popupColors rounded-box z-[1] w-72 p-2 shadow">
           <li
             role="button"
             tabindex="0"
@@ -100,14 +100,14 @@
           <!-- Local Stream Controls -->
           <ng-container *ngIf="localStream">
             <li>
-              <div>
+              <div class="!flex !flex-col !items-stretch !gap-1 w-full">
                 <label [attr.for]="'user-stream-field-66-' + player.id" class="block text-sm font-medium mb-1">{{
                   'game.stream.videoDevice' | translate
                 }}</label>
                 <select
                   [id]="'user-stream-field-66-' + player.id"
                   (change)="onVideoDeviceChange($event)"
-                  class="select select-bordered w-full max-w-xs bg-base-100"
+                  class="select select-bordered select-sm w-full bg-base-100 text-sm"
                 >
                   <option
                     *ngFor="let device of videoInputDevices"
@@ -120,14 +120,14 @@
               </div>
             </li>
             <li>
-              <div>
+              <div class="!flex !flex-col !items-stretch !gap-1 w-full">
                 <label [attr.for]="'user-stream-field-78-' + player.id" class="block text-sm font-medium mb-1">{{
                   'game.stream.videoQuality' | translate
                 }}</label>
                 <select
                   [id]="'user-stream-field-78-' + player.id"
                   (change)="onVideoQualityChange($event)"
-                  class="select select-bordered w-full max-w-xs bg-base-100"
+                  class="select select-bordered select-sm w-full bg-base-100 text-sm"
                 >
                   <option value="max" [selected]="videoQuality === 'max'">
                     {{ 'game.stream.bestQuality' | translate }}
@@ -150,14 +150,14 @@
               </p>
             </li>
             <li class="text-error">
-              <div>
+              <div class="!flex !flex-col !items-stretch !gap-1 w-full">
                 <label [attr.for]="'user-stream-field-97-' + player.id" class="block text-sm font-medium mb-1">{{
                   'game.stream.audioDevice' | translate
                 }}</label>
                 <select
                   [id]="'user-stream-field-97-' + player.id"
                   (change)="onAudioDeviceChange($event)"
-                  class="select select-bordered w-full max-w-xs bg-base-100"
+                  class="select select-bordered select-sm w-full bg-base-100 text-sm"
                 >
                   <option
                     *ngFor="let device of audioInputDevices"
