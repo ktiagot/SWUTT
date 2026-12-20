@@ -99,6 +99,8 @@ class TestUnitNormalizationInvariant:
 
         **Validates: Requirements 2.4**
         """
+        # float64: with extreme float32 magnitudes the float32 norm drifts past 1e-4
+        matrix = matrix.astype(np.float64)
         row_norms = np.linalg.norm(matrix, axis=1)
         assume(np.all(row_norms > 0))
         normalized_matrix = matrix / row_norms[:, np.newaxis]

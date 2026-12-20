@@ -26,6 +26,7 @@ from swu_config import (
     CLIP_PRETRAINED,
     CONFIDENCE_THRESHOLD,
     EMBEDDING_DIM,
+    EXCLUDED_VARIANTS,
     EXPOSURE_RETRY,
     LOWRES_EMBEDDINGS_PATH,
     USE_LOWRES_INDEX,
@@ -553,7 +554,31 @@ class SWUCardClassifier:
             art_queries = self._embed_views([art_region(v) for v in views])
             art_sims = (art @ art_queries.T).max(axis=1)
             similarities = (1.0 - ART_WEIGHT) * similarities + ART_WEIGHT * art_sims
+        excluded = self._excluded_mask()
+        if excluded is not None:
+            similarities = np.where(excluded, -1.0, similarities)
         return similarities
+
+    def _excluded_mask(self) -> np.ndarray | None:
+        """Rows of printings in EXCLUDED_VARIANTS (e.g. Serialized Prestige), or None.
+
+        Serialized Prestige is the Standard Prestige art plus a "000/250" stamp,
+        so it scores the same and often wins; nobody plays with it, so it is
+        never returned. The card itself is still found through its other printings.
+        """
+        if not hasattr(self, "_excluded"):
+            self._excluded = None
+            if EXCLUDED_VARIANTS and self.store.card_ids:
+                mask = np.array(
+                    [
+                        self.catalog.get(cid.removesuffix("_back")).get("variant") in EXCLUDED_VARIANTS
+                        for cid in self.store.card_ids
+                    ]
+                )
+                if mask.any() and not mask.all():
+                    self._excluded = mask
+                    logger.info("Ignoring %d printings of variants %s", int(mask.sum()), sorted(EXCLUDED_VARIANTS))
+        return self._excluded
 
     def classify(
         self,

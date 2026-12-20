@@ -23,6 +23,12 @@ CATALOG_PATH = os.environ.get("CATALOG_PATH", str(DATA_DIR / "card_catalog.json"
 LOWRES_EMBEDDINGS_PATH = os.environ.get("LOWRES_EMBEDDINGS_PATH", str(DATA_DIR / "embeddings_lowres.npy"))
 USE_LOWRES_INDEX = _env_bool("USE_LOWRES_INDEX", "false")
 
+# Printings never returned (catalog "variant"), comma separated. Serialized
+# Prestige looks the same as Standard Prestige and kept winning over it.
+EXCLUDED_VARIANTS = frozenset(
+    v.strip() for v in os.environ.get("EXCLUDED_VARIANTS", "Serialized Prestige").split(",") if v.strip()
+)
+
 # Companion index of the artwork region only (scripts/build_art_index.py).
 # Score = (1 - ART_WEIGHT) * whole card + ART_WEIGHT * artwork. Off by default:
 # on real frames it helped some cards and hurt others; SIFT verification
