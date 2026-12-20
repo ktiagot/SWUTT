@@ -1,7 +1,7 @@
 import { Component, EventEmitter, HostListener, Input, Output } from '@angular/core';
 import { NgFor, NgIf } from '@angular/common';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
-import { KeywordEntry, KeywordText } from '../../../services/keywords/keyword.service';
+import { KeywordEntry, KeywordLang, KeywordText } from '../../../services/keywords/keyword.service';
 
 /**
  * Guide with the rules of a card's keywords (Comprehensive Rules v9.0).
@@ -23,10 +23,10 @@ export class KeywordGuideModalComponent {
 
   constructor(private translate: TranslateService) {}
 
-  /** Text in the site language (Portuguese translation or the original English). */
+  /** Text in the site language (a translation, or the original English when there is none). */
   text(entry: KeywordEntry): KeywordText {
-    const lang = this.translate.getCurrentLang() || 'pt-br';
-    return lang === 'en' ? entry.en : entry['pt-br'] || entry.en;
+    const lang = (this.translate.getCurrentLang() || 'pt-br') as KeywordLang;
+    return entry[lang] || entry.en;
   }
 
   @HostListener('document:keydown.escape')

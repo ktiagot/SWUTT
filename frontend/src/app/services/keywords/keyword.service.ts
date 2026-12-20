@@ -16,7 +16,11 @@ export interface KeywordEntry {
   item: number;
   en: KeywordText;
   'pt-br': KeywordText;
+  es?: KeywordText;
 }
+
+/** Languages a keyword entry can have (English is the original). */
+export type KeywordLang = 'en' | 'pt-br' | 'es';
 
 interface KeywordFile {
   source: string;

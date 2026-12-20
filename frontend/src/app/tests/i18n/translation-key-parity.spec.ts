@@ -9,6 +9,7 @@
 
 import ptBr from '../../../assets/i18n/pt-br.json';
 import en from '../../../assets/i18n/en.json';
+import es from '../../../assets/i18n/es.json';
 
 /**
  * Recursively extracts all dot-separated keys from a nested JSON object.
@@ -33,6 +34,11 @@ function extractKeys(obj: Record<string, unknown>, prefix: string = ''): string[
 describe('Property 1: Translation key parity between language files', () => {
   const ptBrKeys = extractKeys(ptBr as Record<string, unknown>).sort();
   const enKeys = extractKeys(en as Record<string, unknown>).sort();
+
+  it('es.json SHALL have the same keys as en.json', () => {
+    const esKeys = extractKeys(es as Record<string, unknown>).sort();
+    expect(esKeys).withContext('es.json and en.json keys differ').toEqual(enKeys);
+  });
 
   it('pt-br.json and en.json SHALL have identical sets of translation keys', () => {
     const ptBrSet = new Set(ptBrKeys);

@@ -1,0 +1,599 @@
+{
+  "home": {
+    "createGame": {
+      "title": "Crear partida",
+      "back": "Volver",
+      "playerName": "Tu nombre:",
+      "roomName": "Nombre de la sala:",
+      "password": "Contraseña (opcional):",
+      "gameType": "Formato:",
+      "maxPlayers": "Máx. jugadores:",
+      "public": "Sala pública",
+      "publicTooltip": "La sala aparece en la lista de salas y cualquiera puede entrar. Si no la marcas, no aparece en la lista y solo entra quien reciba el enlace.",
+      "allowSpectators": "Permitir espectadores",
+      "spectatorsTooltip": "Otras personas pueden entrar solo para ver la partida, sin jugar.",
+      "submit": "Crear partida"
+    },
+    "joinGame": {
+      "title": "Unirse a una partida",
+      "back": "Volver",
+      "playerName": "Tu nombre:",
+      "roomId": "ID de la sala:",
+      "spectator": "Entrar como espectador:",
+      "submit": "Unirse"
+    },
+    "terms": {
+      "agreement": "Al acceder y usar Cantina SWU, reconoces que has leído, entendido y aceptas estos",
+      "termsLink": "Términos de Servicio y Política de Privacidad."
+    },
+    "gameTypes": {
+      "premier": "Premier (2 jugadores)",
+      "eternal": "Eternal (2 jugadores)",
+      "twinSuns": "Twin Suns (4 jugadores)"
+    }
+  },
+  "game": {
+    "toolbar": {
+      "cardSearch": "Buscar cartas",
+      "shareLink": "Compartir enlace",
+      "cardHistory": "Historial",
+      "cardSearchHint": "Busca cualquier carta por su nombre para verla y compartirla (Ctrl+Q)",
+      "hideHistory": "Ocultar historial",
+      "showHistory": "Mostrar historial"
+    },
+    "sidebar": {
+      "game": "Partida",
+      "shareLink": "Compartir enlace",
+      "gameLog": "Registro de la partida",
+      "reportIssue": "Reportar un problema",
+      "layout": "Diseño",
+      "layoutDefault": "Predeterminado",
+      "layoutFocused": "Enfocado",
+      "showHotkeys": "Mostrar atajos",
+      "hideHotkeys": "Ocultar atajos",
+      "hideSidebar": "Ocultar barra lateral",
+      "showChat": "Mostrar chat",
+      "hideChat": "Ocultar chat",
+      "flipCoin": "Lanzar moneda",
+      "rollDice": "Tirar dados"
+    },
+    "drawer": {
+      "startGame": "Iniciar partida",
+      "resetGame": "Reiniciar partida",
+      "modifyTurnOrder": "Cambiar orden de turnos"
+    },
+    "splash": {
+      "rejoinGame": "Volver a la partida"
+    },
+    "loading": {
+      "text": "Cargando"
+    },
+    "stream": {
+      "flipVideo": "Reflejar video",
+      "rotateVideo": "Girar video 180° (cartas derechas)",
+      "kick": "Expulsar",
+      "makeAdmin": "Hacer admin",
+      "muteMic": "Silenciar micrófono",
+      "unmuteMic": "Activar micrófono",
+      "turnOnVideo": "Encender video",
+      "turnOffVideo": "Apagar video",
+      "videoDevice": "Dispositivo de video:",
+      "videoQuality": "Calidad de video:",
+      "audioDevice": "Dispositivo de audio:",
+      "mutePlayer": "Silenciar jugador",
+      "unmutePlayer": "Activar audio del jugador",
+      "micVolume": "Volumen del micrófono:",
+      "firefoxWarning": "Firefox puede no permitir cambiar la relación de aspecto",
+      "bestQuality": "La mejor disponible",
+      "currentResolution": "Resolución actual",
+      "identifyingCard": "Identificando carta...",
+      "settings": "Ajustes de la cámara (reflejar, girar 180°, calidad)"
+    },
+    "joinError": "Error al unirse a la partida: {{error}}"
+  },
+  "modals": {
+    "password": {
+      "title": "Ingresa la contraseña",
+      "label": "Contraseña:",
+      "invalidPassword": "¡Contraseña incorrecta!",
+      "joinGame": "Unirse",
+      "goBack": "Volver"
+    },
+    "gameLog": {
+      "title": "Registro de la partida",
+      "empty": "Todavía no hay historial.",
+      "flippedCoins": "lanzó {{count}} moneda(s):",
+      "kicked": "fue expulsado de la partida.",
+      "changedProperty": "cambió",
+      "by": "en",
+      "randomizedOrder": "sorteó el orden de los jugadores.",
+      "newOrder": "Nuevo orden:",
+      "resetGame": "reinició la partida.",
+      "rolled": "sacó un",
+      "joined": "entró a la partida.",
+      "left": "salió de la partida.",
+      "setLeader": "definió su",
+      "leader": "líder",
+      "setBase": "definió su",
+      "base": "base",
+      "to": "como",
+      "setPlayerOrder": "definió el orden de los jugadores.",
+      "startedGame": "inició la partida.",
+      "toggled": "cambió",
+      "initiative": "iniciativa",
+      "unhandled": "Tipo de evento no reconocido:",
+      "properties": {
+        "lifeTotal": "daño en la base",
+        "sharingImages": "compartir imágenes",
+        "initiative": "iniciativa",
+        "isAdmin": "admin",
+        "resources": "recursos"
+      }
+    },
+    "report": {
+      "knownBugsTitle": "Errores y problemas conocidos",
+      "knownBug1": "Si eres espectador, no tienes cámara o negaste el permiso de la cámara, puede que no veas las cámaras de los demás al recargar. Para solucionarlo, vuelve a la página de inicio y entra de nuevo.",
+      "knownBug2": "Hacer clic en una carta del video para buscarla está en fase alfa y no siempre acierta. Acerca la carta a la cámara para mejores resultados.",
+      "differentIssue": "Tengo otro problema",
+      "title": "Reportar un problema",
+      "emailAlternative": "También puedes escribir a {{email}} con cualquier problema o comentario.",
+      "issueTitle": "Título del problema:",
+      "responseEmail": "Correo para respuesta (opcional):",
+      "responseEmailHint": "Si quieres recibir una respuesta sobre tu problema",
+      "describeLabel": "Describe el problema:",
+      "describeHint": "Da todos los detalles que puedas, incluidos los pasos para reproducirlo.",
+      "submit": "Enviar",
+      "submitFailed": "No se pudo enviar el reporte."
+    },
+    "turnOrder": {
+      "title": "Cambiar orden de turnos",
+      "randomize": "Sortear",
+      "save": "Guardar"
+    },
+    "privacyPolicy": {
+      "title": "Términos de Servicio y Política de Privacidad",
+      "effectiveDate": "Fecha de vigencia: 08/09/2026",
+      "intro": "Al acceder o usar este sitio (\"Servicio\"), aceptas quedar vinculado por estos Términos de Servicio y Política de Privacidad (el \"Acuerdo\"). Si no estás de acuerdo con alguna parte de este Acuerdo, no uses el Servicio.",
+      "section1Title": "1. Descripción del Servicio",
+      "section1Text": "Cantina SWU es una plataforma para jugar Star Wars Unlimited por video con cartas físicas. Las cámaras de los jugadores se transmiten directamente entre los navegadores. Cuando haces clic en una carta del video, el fotograma de ese momento se envía a nuestro servidor para identificar la carta, usando:",
+      "section1Item1": "Un modelo que encuentra el contorno de la carta en el punto donde hiciste clic.",
+      "section1Item2": "Una comparación de la ilustración de la carta con las imágenes oficiales de las cartas.",
+      "section1Consent": "Al usar el Servicio, aceptas que esos fotogramas se procesen y, durante la versión beta, se guarden temporalmente como se describe a continuación.",
+      "section2Title": "2. Contenido aportado por el usuario, licencia y cómo evitarlo",
+      "section2Intro": "Al transmitir o interactuar con nuestro Servicio, aceptas que:",
+      "section2Item1": "Recolección de datos: solo se captura el fotograma del video en el momento en que haces clic en una carta para identificarla. El resto de la transmisión no se graba.",
+      "section2Item2": "Uso: durante la beta, esos fotogramas y los recortes de la carta se guardan hasta 14 días, solo para depurar y mejorar el reconocimiento de cartas. No se usan para entrenar modelos ni se comparten.",
+      "section2Item3": "Sin vínculo contigo: los fotogramas no se asocian a tu cuenta, correo o nombre de jugador. Aun así, la imagen de la cámara puede mostrarte a ti o a tu entorno, por eso tratamos esos fotogramas como datos personales según la LGPD.",
+      "section2Item4": "Cómo evitar la captura: si no quieres que se envíe ningún fotograma, no uses el clic para identificar cartas; el resto del juego funciona con normalidad.",
+      "section2Disclaimer": "Si no das tu consentimiento para el uso de tus imágenes como se describe, no uses el Servicio.",
+      "section3Title": "3. Almacenamiento y seguridad de los datos",
+      "section3Text": "Los datos se guardan en un servidor contratado a un proveedor de alojamiento, con acceso restringido y conexiones cifradas (HTTPS). Tomamos medidas técnicas y administrativas razonables para protegerlos, pero ningún sistema está totalmente libre de riesgos. Si ocurre un incidente de seguridad que pueda suponer un riesgo relevante para ti, avisaremos a los afectados y a la Autoridad Nacional de Protección de Datos de Brasil (ANPD), como exige la LGPD.",
+      "section4Title": "4. Política de Privacidad",
+      "section4aTitle": "a. Información que recolectamos",
+      "section4aItem1": "Fotogramas de video: solo el fotograma del momento en que haces clic en una carta, guardado hasta 14 días durante la beta.",
+      "section4aItem2": "Datos técnicos y de uso: tipo de navegador, sistema operativo y patrones de uso, para ayudar a mejorar el Servicio.",
+      "section4aItem3": "Nombre de jugador y registros de conexión: el nombre que escribes para entrar a la sala y registros de acceso (como dirección IP, fecha y hora), necesarios para que la partida funcione y para la seguridad del Servicio.",
+      "section4bTitle": "b. Uso de la información",
+      "section4bItem1": "Reconocimiento de cartas: los fotogramas se usan para identificar la carta en la que hiciste clic y, durante la beta, para investigar lecturas erróneas. No se usan para entrenar modelos.",
+      "section4bItem2": "Mejora del Servicio: los datos de uso no identificables pueden usarse para mejorar el funcionamiento general y la experiencia del usuario.",
+      "section4bItem3": "Bases legales (art. 7 de la LGPD): consentimiento, para los fotogramas guardados durante la beta; ejecución del servicio que pediste, para identificar la carta y conectar la partida; e interés legítimo, para los registros técnicos y de seguridad.",
+      "section4cTitle": "c. Compartición de datos",
+      "section4cItem1": "Terceros: no vendemos, intercambiamos ni compartimos tus imágenes ni ningún dato con terceros para fines de marketing.",
+      "section4cItem2": "Solicitudes legales: podemos divulgar datos si lo exige la ley o ante una solicitud legal válida, aunque las imágenes no están vinculadas a identificadores personales.",
+      "section4dTitle": "d. Conservación y eliminación",
+      "section4dItem1": "Los fotogramas guardados se borran automáticamente a los 14 días. Para pedir que se borren antes, usa el contacto de abajo. Los registros de acceso se guardan durante el plazo que exige la ley.",
+      "section4eTitle": "e. Tus derechos (LGPD)",
+      "section4eIntro": "Según el art. 18 de la Ley brasileña n.º 13.709/2018 (LGPD), puedes, en cualquier momento y sin costo:",
+      "section4eItem1": "Confirmar si tratamos tus datos y acceder a ellos.",
+      "section4eItem2": "Pedir la corrección de datos incompletos, inexactos o desactualizados.",
+      "section4eItem3": "Pedir la anonimización, el bloqueo o la eliminación de datos innecesarios o tratados en contra de la LGPD.",
+      "section4eItem4": "Retirar tu consentimiento y pedir la eliminación de los datos tratados con base en él.",
+      "section4eItem5": "Saber con quién compartimos tus datos.",
+      "section4eOutro": "Para ejercer estos derechos, usa el contacto de abajo. También puedes presentar una reclamación ante la Autoridad Nacional de Protección de Datos de Brasil (ANPD), en gov.br/anpd.",
+      "section5Title": "5. Consentimiento y aceptación",
+      "section5Text": "Al usar el Servicio, das tu consentimiento al tratamiento descrito en este Acuerdo. Puedes retirarlo en cualquier momento a través del contacto de abajo, sin afectar el tratamiento ya realizado.",
+      "section6Title": "6. Modificaciones",
+      "section6Text": "Podemos actualizar este Acuerdo. Los cambios relevantes se anunciarán en el propio sitio, con la nueva fecha de vigencia. Usar el Servicio después de la publicación significa que aceptas los nuevos términos.",
+      "section7Title": "7. Ley aplicable",
+      "section7Text": "Este Acuerdo se rige por las leyes de la República Federativa de Brasil, en particular la Ley General de Protección de Datos Personales (Ley n.º 13.709/2018), el Marco Civil de Internet (Ley n.º 12.965/2014) y, cuando corresponda, el Código de Defensa del Consumidor (Ley n.º 8.078/1990). Son competentes los tribunales del domicilio del usuario para resolver cuestiones relacionadas con este Acuerdo.",
+      "section8Title": "8. Exención y limitación de responsabilidad",
+      "section8Text": "Servicio ofrecido \"tal cual\": el Servicio es gratuito, está en versión beta y se ofrece sin garantías de funcionamiento continuo ni de acierto en el reconocimiento de cartas. En la mayor medida permitida por la ley brasileña, y sin perjuicio de los derechos que otorga el Código de Defensa del Consumidor, no respondemos por daños indirectos derivados del uso del Servicio.",
+      "section9Title": "9. Información de contacto",
+      "section9Text": "Para dudas o solicitudes sobre tus datos o sobre este Acuerdo, escríbenos al correo:",
+      "close": "Cerrar"
+    },
+    "ipWarning": {
+      "title": "Aviso importante",
+      "subtitle": "Tu dirección IP puede quedar expuesta",
+      "description": "Ten en cuenta que, al usar esta aplicación para transmitir video entre pares (P2P), tu dirección IP puede ser visible para otros usuarios. Es algo habitual en la tecnología P2P, porque permite conexiones directas entre usuarios para la transmisión.",
+      "protectPrivacy": "Para proteger tu privacidad:",
+      "tip1": "Considera usar una red privada virtual (VPN) para ocultar tu dirección IP.",
+      "tip2": "Ten cuidado al compartir información personal mientras usas esta aplicación.",
+      "acknowledgment": "Al seguir usando esta aplicación, reconoces que entiendes las posibles implicaciones de privacidad.",
+      "agree": "Estoy de acuerdo",
+      "goBack": "Volver"
+    },
+    "login": {
+      "signupLogin": "Registrarse / Iniciar sesión",
+      "tabs": {
+        "login": "Iniciar sesión",
+        "signup": "Registrarse"
+      },
+      "loginForm": {
+        "email": "Correo",
+        "password": "Contraseña",
+        "forgotPassword": "Olvidé mi contraseña",
+        "submit": "Entrar"
+      },
+      "signupForm": {
+        "name": "Nombre",
+        "email": "Correo",
+        "password": "Contraseña",
+        "submit": "Crear cuenta",
+        "verificationMessage": "Cuenta creada. Revisa tu correo para verificarla antes de iniciar sesión."
+      },
+      "loggedIn": {
+        "memberSince": "Miembro desde:",
+        "editProfile": "Editar perfil",
+        "logout": "Cerrar sesión"
+      }
+    },
+    "reportUser": {
+      "title": "Expulsar jugador",
+      "confirmation": "¿Seguro que quieres expulsar a este jugador?",
+      "reportCheckbox": "¿Reportar usuario?",
+      "reasonLabel": "Motivo:",
+      "reasonPlaceholder": "Elige un motivo",
+      "reasons": {
+        "griefing": "Sabotaje",
+        "cameraAbuse": "Abuso de la cámara",
+        "audioAbuse": "Abuso del audio",
+        "harassment": "Acoso",
+        "chatAbuse": "Abuso en el chat",
+        "other": "Otro"
+      },
+      "notesLabel": "Notas (opcional):",
+      "submit": "Expulsar jugador"
+    }
+  },
+  "alerts": {
+    "roomFull": "La sala está llena",
+    "enteringBannedRoom": "Fuiste vetado de esta sala",
+    "invalidAction": "Acción no válida",
+    "lostConnection": "Se perdió la conexión con el servidor. Reconectando...",
+    "reconnected": "Reconectado al servidor. Volviendo a la sala...",
+    "rejoinedRoom": "Sala reconectada",
+    "connectionError": "Puede haber un error de conexión con un jugador. Recargar la página puede solucionarlo",
+    "loggedOut": "Cerraste sesión",
+    "welcomeUser": "¡Bienvenido, {{name}}!",
+    "adminGiven": "{{name}} ahora es admin",
+    "cardDetectionFailed": "Falló la detección de la carta",
+    "cardNotRecognized": "No se reconoció la carta. Haz clic en el centro de la carta; si la imagen está borrosa u oscura, ajusta el foco o la luz e inténtalo de nuevo.",
+    "urlCopied": "¡Enlace copiado al portapapeles!",
+    "accountCreated": "¡Cuenta creada!",
+    "reportSubmitted": "Reporte enviado.",
+    "issueSubmitted": "Problema reportado. Gracias."
+  },
+  "components": {
+    "sidebar": {
+      "roomName": "Nombre de la sala",
+      "gameType": "Formato",
+      "gameTime": "Tiempo de partida",
+      "userOptions": "Opciones de usuario"
+    },
+    "timer": {
+      "default": "0s"
+    },
+    "lifeTotal": {
+      "damage": "Daño en la base",
+      "damageHelp": "Daño en la base: − / + (Shift = 5), rueda del ratón o flechas ↑ ↓",
+      "addDamage": "Añadir daño",
+      "removeDamage": "Quitar daño",
+      "addTableCards": "Haz clic para añadir líder y base",
+      "leader": "Líder",
+      "base": "Base",
+      "add": {
+        "leader": "+ Añadir líder",
+        "base": "+ Añadir base"
+      },
+      "remove": "Quitar",
+      "searching": "Buscando...",
+      "noResults": "No se encontraron cartas",
+      "change": {
+        "leader": "Cambiar líder...",
+        "base": "Cambiar base..."
+      }
+    },
+    "propertyCounter": {
+      "setToZero": "Poner en 0"
+    },
+    "coinFlip": {
+      "heads": "Cara",
+      "tails": "Cruz",
+      "result": "Resultado"
+    },
+    "messenger": {
+      "enterMessage": "Escribe un mensaje..."
+    },
+    "cardList": {
+      "searchCards": "Buscar cartas",
+      "cardSearch": "Búsqueda de cartas",
+      "selectToShare": "Selecciona para compartir",
+      "tip": "Consejo: si escribes durante la partida, se abre la búsqueda automáticamente",
+      "share": "Compartir",
+      "save": "Guardar",
+      "noCardsFound": "No se encontraron cartas",
+      "close": "cerrar",
+      "searchPlaceholder": "Escribe el nombre de la carta..."
+    },
+    "card": {
+      "loadingImage": "Cargando imagen...",
+      "flip": "Voltear",
+      "buy": "Comprar",
+      "match": "Coincidencia",
+      "imageAlt": "Imagen de la carta"
+    },
+    "cardHistory": {
+      "title": "Historial",
+      "empty": "No hay cartas leídas",
+      "share": "Compartir",
+      "shared": "Compartida",
+      "sharedBy": "de {{name}}",
+      "lowConfidence": "Baja confianza",
+      "unitSide": "lado de unidad",
+      "additionalInfo": "Información adicional"
+    },
+    "swuCard": {
+      "loadingImage": "Cargando imagen...",
+      "cost": "Coste",
+      "power": "Poder",
+      "hp": "PV",
+      "aspects": "Aspectos",
+      "traits": "Rasgos",
+      "abilities": "Habilidades",
+      "unique": "Única",
+      "match": "Coincidencia"
+    },
+    "roomList": {
+      "passwordProtected": "Protegida",
+      "name": "Nombre",
+      "gameType": "Formato",
+      "players": "Jugadores",
+      "refresh": "Actualizar salas",
+      "createGame": "Crear partida",
+      "noPublicRooms": "No hay salas públicas.",
+      "createOneNow": "¡Crea una ahora!",
+      "loginRequired": "Necesitas una cuenta para jugar partidas públicas,",
+      "loginNow": "¡Inicia sesión!",
+      "privateNoAccount": "Las partidas privadas no requieren cuenta."
+    },
+    "keywordGuide": {
+      "title": "Palabras clave de la carta",
+      "close": "Cerrar",
+      "sourceLabel": "Fuente:",
+      "sourceNote": "(Keywords). Traducción no oficial; prevalece el texto en inglés de las reglas."
+    },
+    "shortcuts": {
+      "button": "Atajos",
+      "title": "Atajos",
+      "close": "Cerrar",
+      "keyboard": "Con el teclado",
+      "mouse": "Con el ratón",
+      "or": "o",
+      "note": "Los atajos de teclado no funcionan mientras escribes en un campo de texto.",
+      "keys": {
+        "anyLetter": "Cualquier letra",
+        "wheel": "Rueda del ratón",
+        "click": "Clic"
+      },
+      "actions": {
+        "addDamage": "Añadir 1 de daño a tu base",
+        "removeDamage": "Quitar 1 de daño de tu base",
+        "searchCards": "Buscar cartas",
+        "typeToSearch": "Empezar a buscar una carta con esa letra",
+        "close": "Cerrar ventanas y paneles",
+        "wheelDamage": "Sobre el daño de la base: arriba añade 1, abajo quita 1",
+        "shiftClick": "En los botones − y + del daño: cambia de 5 en 5"
+      }
+    },
+    "counters": {
+      "take": {
+        "initiative": "Tomar iniciativa",
+        "plan": "Tomar Plan",
+        "blast": "Tomar Blast"
+      },
+      "short": {
+        "initiative": "Iniciativa",
+        "plan": "Plan",
+        "blast": "Blast"
+      },
+      "holds": {
+        "initiative": "Tiene la iniciativa",
+        "plan": "Tiene el marcador de plan",
+        "blast": "Tiene el marcador de blast"
+      },
+      "blastHint": "Tomar Blast: 1 de daño a la base de cada oponente"
+    }
+  },
+  "tooltips": {
+    "startGame": "Inicia la partida cuando estés listo",
+    "publicGame": "La partida aparecerá en la lista pública",
+    "accountRequired": "Se necesita una cuenta para partidas públicas",
+    "spectatorsPrivateOnly": "Espectadores solo en partidas privadas",
+    "roomName": "Nombre de la sala",
+    "gameType": "Formato",
+    "gameTime": "Tiempo de partida",
+    "userOptions": "Opciones de usuario",
+    "clickOptions": "Haz clic para ver más opciones",
+    "takeInitiative": "Tomar la iniciativa",
+    "playerDead": "Este jugador fue derrotado",
+    "searchCards": "Busca cartas (Ctrl+Q) o simplemente empieza a escribir",
+    "swuResources": "Recursos de Star Wars Unlimited"
+  },
+  "aiTest": {
+    "title": "Prueba del identificador de cartas",
+    "upload": "Sube una foto",
+    "hint": "Haz clic en una carta de la imagen para identificarla",
+    "identifying": "Identificando...",
+    "failed": "No se pudo identificar una carta en esa posición",
+    "card": "Carta",
+    "method": "Método",
+    "confidence": "Confianza",
+    "time": "Tiempo de procesamiento",
+    "otherMatches": "Otras coincidencias",
+    "methods": {
+      "artwork": "Reconocida por la ilustración",
+      "artwork_verified": "Reconocida por la ilustración y confirmada por coincidencia de puntos"
+    }
+  },
+  "errors": {
+    "required": "Este campo es obligatorio",
+    "invalidEmail": "Correo no válido",
+    "minLength": "Mínimo de {{min}} caracteres",
+    "maxLength": "Máximo de {{max}} caracteres",
+    "invalidRoomId": "ID de sala no válido",
+    "connectionFailed": "Falló la conexión",
+    "serverError": "Error del servidor",
+    "unknownError": "Error desconocido"
+  },
+  "common": {
+    "back": "Volver"
+  },
+  "forms": {
+    "required": "{{field}} es obligatorio.",
+    "invalidEmail": "Formato de correo no válido.",
+    "minLength": "{{field}} debe tener al menos {{n}} caracteres.",
+    "maxLength": "{{field}} no puede tener más de {{n}} caracteres.",
+    "fields": {
+      "email": "Correo",
+      "password": "Contraseña",
+      "confirm": "Confirmación",
+      "name": "Nombre",
+      "notes": "Notas"
+    }
+  },
+  "pages": {
+    "checkPassword": {
+      "placeholder": "ingresa la contraseña",
+      "submit": "Enviar"
+    },
+    "verifyEmail": {
+      "pending": "Verificando tu correo…",
+      "success": "¡Tu correo fue verificado!",
+      "error": "Token no válido o vencido. Pide un nuevo correo de verificación."
+    },
+    "resetPassword": {
+      "title": "Restablecer contraseña",
+      "send": "Restablecer contraseña",
+      "sent": "Te enviamos un correo para restablecerla.",
+      "newPassword": "Nueva contraseña",
+      "confirmPassword": "Confirmar contraseña",
+      "setNew": "Guardar nueva contraseña",
+      "done": "Tu contraseña fue restablecida.",
+      "invalidToken": "Token de restablecimiento no válido o ausente."
+    },
+    "userEdit": {
+      "title": "Editar perfil",
+      "save": "Guardar cambios",
+      "saved": "Perfil actualizado.",
+      "icon": "Ícono de perfil"
+    }
+  },
+  "news": {
+    "maintenanceOngoing": "El servidor está en mantenimiento y debería terminar a las {{time}}. Las partidas pueden no responder durante este tiempo.",
+    "maintenanceScheduled": "Mantenimiento del servidor programado para las {{time}}, durante 30 minutos. Las partidas pueden dejar de responder durante este tiempo."
+  },
+  "gameMessages": {
+    "setLeader": "eligió como líder a {{name}}",
+    "setBase": "eligió como base {{name}}",
+    "gainedInitiative": "tomó la iniciativa",
+    "lostInitiative": "perdió la iniciativa",
+    "gainedResource": "ganó {{count}} recurso",
+    "gainedResources": "ganó {{count}} recursos",
+    "spentResource": "gastó {{count}} recurso",
+    "spentResources": "gastó {{count}} recursos",
+    "gaveAdmin": "le dio el admin a {{name}}",
+    "kicked": "expulsó a {{name}}",
+    "flippedCoin": "lanzó 1 moneda: {{coins}}",
+    "flippedCoins": "lanzó {{count}} monedas: {{coins}}",
+    "rolledDice": "tiró un D{{sides}}: {{results}}",
+    "coin": {
+      "heads": "cara",
+      "tails": "cruz"
+    },
+    "took_initiative": "tomó la iniciativa",
+    "took_plan": "tomó el marcador de plan",
+    "took_blast": "tomó el marcador de blast (1 de daño a la base de cada oponente)"
+  },
+  "serverErrors": {
+    "gameNotStarted": "La partida todavía no empezó. Iníciala primero.",
+    "onlyAdminsTurnOrder": "Solo el admin puede cambiar el orden de los jugadores.",
+    "cardSharedRecently": "Esa carta se compartió hace poco.",
+    "banned": "Fuiste vetado de esta sala.",
+    "invalidPassword": "Contraseña incorrecta.",
+    "noSpectators": "Esta sala no permite espectadores.",
+    "notAllowed": "No puedes hacer eso.",
+    "playerNotFound": "Jugador no encontrado.",
+    "notAdmin": "Solo el admin puede hacer eso.",
+    "roomNameRequired": "El nombre de la sala es obligatorio.",
+    "inappropriateRoomName": "Nombre de sala inapropiado.",
+    "counterNotInFormat": "Ese marcador no se usa en este formato."
+  },
+  "formats": {
+    "premier": "Premier",
+    "eternal": "Eternal",
+    "twinsuns": "Twin Suns"
+  },
+  "landing": {
+    "cta": "Ir a las salas",
+    "ctaBig": "Crear o entrar a una sala",
+    "tagline": "Juega Star Wars Unlimited a distancia por webcam.",
+    "description": "Toma tu mazo, reúne a tus amigos y entra a la Cantina: ahí encontrarás todas las herramientas para jugar tus partidas de forma práctica y dinámica.",
+    "featuresTitle": "Qué hay en la Cantina",
+    "features": {
+      "video": {
+        "title": "Video y audio",
+        "text": "Cámara y micrófono directo entre los jugadores, en el navegador."
+      },
+      "recognition": {
+        "title": "Lectura de cartas",
+        "text": "Haz clic en una carta del video para reconocerla y ver su imagen en digital."
+      },
+      "history": {
+        "title": "Historial de cartas",
+        "text": "Las cartas leídas quedan en un panel lateral, y puedes compartir una lectura con toda la mesa."
+      },
+      "keywords": {
+        "title": "Guía de palabras clave",
+        "text": "Shielded, Ambush, Restore y las demás: las reglas de cada palabra clave de la carta, como información adicional."
+      },
+      "header": {
+        "title": "Líder, base y daño",
+        "text": "Cada jugador muestra su líder y su base, y el daño en la base es visible para todos."
+      },
+      "rooms": {
+        "title": "Salas",
+        "text": "Públicas o privadas con contraseña, con enlace de invitación y espectadores si quieres."
+      },
+      "formats": {
+        "title": "Formatos",
+        "text": "Premier y Eternal para 2 jugadores, Twin Suns para hasta 4."
+      },
+      "camera": {
+        "title": "Ajustes de cámara",
+        "text": "Gira el video 180° para ver las cartas derechas, refleja la imagen o cambia los ajustes disponibles de tu webcam."
+      }
+    },
+    "howTitle": "Cómo jugar",
+    "how": {
+      "1": "Crea una sala, elige el formato y escribe tu nombre.",
+      "2": "Comparte el enlace de la sala con tu oponente.",
+      "3": "Apunta la webcam a la mesa, define tu líder y tu base, y buena partida."
+    },
+    "backHome": "Volver al inicio"
+  },
+  "footer": {
+    "contact": "Contacto:",
+    "fanProject": "Cantina SWU es un proyecto de fans, gratuito y no oficial, sin vínculo con Lucasfilm Ltd., Disney ni Fantasy Flight Games. Star Wars: Unlimited, las cartas y sus imágenes pertenecen a sus respectivos dueños."
+  }
+}
