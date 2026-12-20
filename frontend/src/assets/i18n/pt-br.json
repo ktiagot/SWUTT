@@ -287,7 +287,6 @@
     },
     "lifeTotal": {
       "damage": "Dano na base",
-      "takeInitiative": "Tomar Iniciativa",
       "damageHelp": "Dano na base: − / + (Shift = 5), roda do mouse ou setas ↑ ↓",
       "addDamage": "Adicionar dano",
       "removeDamage": "Remover dano",
@@ -397,6 +396,24 @@
         "wheelDamage": "Sobre o dano da base: para cima adiciona 1, para baixo remove 1",
         "shiftClick": "Nos botões − e + do dano: muda 5 de uma vez"
       }
+    },
+    "counters": {
+      "take": {
+        "initiative": "Pegar Iniciativa",
+        "plan": "Pegar Plano",
+        "blast": "Pegar Blast"
+      },
+      "short": {
+        "initiative": "Iniciativa",
+        "plan": "Plano",
+        "blast": "Blast"
+      },
+      "holds": {
+        "initiative": "Está com a iniciativa",
+        "plan": "Está com o marcador de plano",
+        "blast": "Está com o marcador de blast"
+      },
+      "blastHint": "Pegar Blast: 1 de dano na base de cada oponente"
     }
   },
   "tooltips": {
@@ -504,7 +521,10 @@
     "coin": {
       "heads": "cara",
       "tails": "coroa"
-    }
+    },
+    "took_initiative": "pegou a iniciativa",
+    "took_plan": "pegou o marcador de plano",
+    "took_blast": "pegou o marcador de blast (1 de dano na base de cada oponente)"
   },
   "serverErrors": {
     "gameNotStarted": "A partida ainda não começou. Inicie a partida.",
@@ -517,7 +537,8 @@
     "playerNotFound": "Jogador não encontrado.",
     "notAdmin": "Só o admin pode fazer isso.",
     "roomNameRequired": "Informe o nome da sala.",
-    "inappropriateRoomName": "Nome de sala impróprio."
+    "inappropriateRoomName": "Nome de sala impróprio.",
+    "counterNotInFormat": "Esse marcador não é usado neste formato."
   },
   "formats": {
     "premier": "Premier",

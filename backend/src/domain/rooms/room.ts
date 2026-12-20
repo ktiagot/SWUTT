@@ -423,6 +423,9 @@ export class Room {
           }
           historyEvent.value = event.payload.card.name;
           break;
+        case GameEvent.ClaimCounter:
+          historyEvent.value = event.payload?.counter;
+          break;
         case GameEvent.ModifyResources:
           historyEvent.value = event.payload.amount;
           historyEvent.currentValue = event.callingPlayer.resources;

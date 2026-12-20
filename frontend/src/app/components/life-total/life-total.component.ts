@@ -10,7 +10,7 @@ import { TooltipDirective } from '../../directives/tooltip.directive';
 import { GameService } from '../../services/game/game.service';
 import { CardSearchService } from '../../services/search/card-search.service';
 import { IPlayer } from '../../interfaces/IPlayer';
-import { GameEvent } from '../../interfaces/IGame';
+import { GameEvent, TableCounter } from '../../interfaces/IGame';
 import { ITableCard, TableCardKind } from '../../interfaces/ITableCard';
 
 interface PickerState {
@@ -121,6 +121,51 @@ export class LifeTotalComponent implements AfterViewInit, OnDestroy {
   /** Base damage reached the base's HP. */
   get defeated(): boolean {
     return this.baseHp > 0 && this.player.lifeTotal >= this.baseHp;
+  }
+
+  // ---- table counters (initiative; Twin Suns also plan and blast) ---------
+
+  static readonly COUNTER_IMAGES: Record<TableCounter, string> = {
+    initiative: '/initiative-counter.png',
+    plan: '/plan-counter.png',
+    blast: '/blast-counter.png',
+  };
+
+  counterImage(counter: TableCounter): string {
+    return LifeTotalComponent.COUNTER_IMAGES[counter];
+  }
+
+  /** Counters of the room's format. */
+  private get formatCounters(): TableCounter[] {
+    return this.gameService.counters ?? [];
+  }
+
+  private holds(counter: TableCounter): boolean {
+    return this.gameService.room?.game?.counters?.[counter] === this.player?.id;
+  }
+
+  /** Counters this player holds (shown next to the name for everyone). */
+  get heldCounters(): TableCounter[] {
+    return this.formatCounters.filter((c) => this.holds(c));
+  }
+
+  /** Counters this player can still take (own header only). */
+  get claimableCounters(): TableCounter[] {
+    return this.formatCounters.filter((c) => !this.holds(c));
+  }
+
+  /** Only the initiative exists in this format: the button gets the full "Pegar Iniciativa" label. */
+  get singleCounter(): boolean {
+    return this.formatCounters.length === 1;
+  }
+
+  claim(counter: TableCounter): void {
+    this.webRtc.sendGameEvent({ event: GameEvent.ClaimCounter, payload: { counter } });
+  }
+
+  /** The base just took automatic damage (another player took the blast counter). */
+  get autoDamaged(): boolean {
+    return this.gameService.autoDamaged?.has(this.player?.id) ?? false;
   }
 
   togglePanel(): void {

@@ -287,7 +287,6 @@
     },
     "lifeTotal": {
       "damage": "Base damage",
-      "takeInitiative": "Take Initiative",
       "damageHelp": "Base damage: − / + (Shift = 5), mouse wheel or ↑ ↓ keys",
       "addDamage": "Add damage",
       "removeDamage": "Remove damage",
@@ -397,6 +396,24 @@
         "wheelDamage": "Over the base damage: up adds 1, down removes 1",
         "shiftClick": "On the damage − and + buttons: changes 5 at a time"
       }
+    },
+    "counters": {
+      "take": {
+        "initiative": "Take Initiative",
+        "plan": "Take Plan",
+        "blast": "Take Blast"
+      },
+      "short": {
+        "initiative": "Initiative",
+        "plan": "Plan",
+        "blast": "Blast"
+      },
+      "holds": {
+        "initiative": "Has the initiative",
+        "plan": "Has the plan counter",
+        "blast": "Has the blast counter"
+      },
+      "blastHint": "Take Blast: 1 damage to each opponent's base"
     }
   },
   "tooltips": {
@@ -504,7 +521,10 @@
     "coin": {
       "heads": "heads",
       "tails": "tails"
-    }
+    },
+    "took_initiative": "took the initiative",
+    "took_plan": "took the plan counter",
+    "took_blast": "took the blast counter (1 damage to each opponent's base)"
   },
   "serverErrors": {
     "gameNotStarted": "The game has not started yet. Please start the game.",
@@ -517,7 +537,8 @@
     "playerNotFound": "Player not found",
     "notAdmin": "Only the admin can do that",
     "roomNameRequired": "Room name required",
-    "inappropriateRoomName": "Inappropriate Room Name"
+    "inappropriateRoomName": "Inappropriate Room Name",
+    "counterNotInFormat": "That counter is not used in this format"
   },
   "formats": {
     "premier": "Premier",

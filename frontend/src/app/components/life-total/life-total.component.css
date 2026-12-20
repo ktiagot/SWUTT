@@ -6,3 +6,33 @@
   cursor: pointer;
   user-select: none;
 }
+
+.counter-btn {
+  cursor: pointer;
+  user-select: none;
+}
+
+/* Automatic damage (blast counter): a short red glow that fades out */
+.auto-damage-glow {
+  animation: auto-damage-glow 1.8s ease-out;
+}
+
+@keyframes auto-damage-glow {
+  0%,
+  25% {
+    border-color: rgb(239 68 68 / 0.9);
+    box-shadow:
+      0 0 0 1px rgb(239 68 68 / 0.6),
+      0 0 14px rgb(239 68 68 / 0.55);
+  }
+  100% {
+    box-shadow: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .auto-damage-glow {
+    animation: none;
+    border-color: rgb(239 68 68 / 0.9);
+  }
+}

@@ -40,7 +40,19 @@ export enum GameEvent {
   SetLeader = 19,
   SetBase = 20,
   ModifyResources = 21,
+  /** Take a table counter (initiative; Twin Suns also plan and blast). payload: { counter } */
+  ClaimCounter = 22,
 }
+
+/** Counters a player can take; only one player holds each. */
+export type TableCounter = 'initiative' | 'plan' | 'blast';
+
+/** Counters per format (Twin Suns adds plan and blast). */
+export const FORMAT_COUNTERS: Record<string, TableCounter[]> = {
+  premier: ['initiative'],
+  eternal: ['initiative'],
+  twinsuns: ['initiative', 'plan', 'blast'],
+};
 
 // Preserve order of enums!
 export enum GameType {

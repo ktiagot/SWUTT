@@ -15,6 +15,7 @@ const EXACT: Record<string, string> = {
   'Could not find player': 'playerNotFound',
   'Room name required': 'roomNameRequired',
   'Inappropriate Room Name': 'inappropriateRoomName',
+  'That counter is not used in this format': 'counterNotInFormat',
 };
 
 export function serverErrorKey(message: string): { key: string; params?: Record<string, string> } {

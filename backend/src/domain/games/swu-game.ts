@@ -7,6 +7,8 @@ import {
   GameType,
   IGameEvent,
   PlayerProperties,
+  FORMAT_COUNTERS,
+  TableCounter,
 } from '../interfaces/IGame';
 import { Player } from '../users/player';
 import { Room } from '../rooms/room';
@@ -35,6 +37,8 @@ export class SWUGame extends Game {
   bases: Map<string, ISWUCard>; // Player bases (keyed by player ID)
   leaders: Map<string, ISWUCard>; // Player leaders (keyed by player ID)
   initiatives: Map<string, boolean>; // Who has initiative (keyed by player ID)
+  /** Holder (player id) of each table counter: initiative, and in Twin Suns plan and blast. */
+  counters: Partial<Record<TableCounter, string>> = {};
 
   constructor() {
     super();
@@ -63,6 +67,9 @@ export class SWUGame extends Game {
     this.bases = toMap<ISWUCard>(this.bases);
     this.leaders = toMap<ISWUCard>(this.leaders);
     this.initiatives = toMap<boolean>(this.initiatives);
+    if (!this.counters || typeof this.counters !== 'object') {
+      this.counters = {};
+    }
   }
 
   /**
@@ -94,6 +101,8 @@ export class SWUGame extends Game {
         return this.modifyResources(gameEvent);
       case GameEvent.ToggleInitiative:
         return this.toggleInitiative(gameEvent);
+      case GameEvent.ClaimCounter:
+        return this.claimCounter(gameEvent, room);
       default:
         // Delegate to base Game class for common events
         return super.event(gameEvent, room);
@@ -112,10 +121,7 @@ export class SWUGame extends Game {
     const updated = super.modifyPlayerProperty(gameEvent, room);
     if (gameEvent.payload?.property === PlayerProperties.lifeTotal) {
       const player = gameEvent.callingPlayer;
-      // Cards come from the frontend search ("hp"); ISWUCard names it hitPoints
-      const base = this.bases.get(player.id) as (ISWUCard & { hp?: number }) | undefined;
-      const baseHp = Number(base?.hp ?? base?.hitPoints) || 0;
-      player.isDead = baseHp > 0 && player.lifeTotal >= baseHp;
+      player.isDead = this.isDefeated(player);
     }
     return updated;
   }
@@ -173,6 +179,52 @@ export class SWUGame extends Game {
   }
 
   /**
+   * The calling player takes a counter from whoever had it (one holder each).
+   * Taking the blast counter (Twin Suns) deals 1 damage to each opponent's base.
+   * Taking a counter you already hold does nothing.
+   */
+  claimCounter(
+    gameEvent: IGameEvent,
+    room: Room,
+  ): { counters: Partial<Record<TableCounter, string>>; players?: Player[]; damaged?: string[] } {
+    const counter = gameEvent.payload?.counter as TableCounter;
+    const allowed = FORMAT_COUNTERS[room.format] ?? FORMAT_COUNTERS.premier;
+    if (!allowed.includes(counter)) {
+      throw new GameError(
+        GameErrorType.GenericWarning,
+        'That counter is not used in this format',
+        GameErrorSeverity.Warning,
+      );
+    }
+
+    const player = gameEvent.callingPlayer;
+    if (this.counters[counter] === player.id) {
+      return { counters: this.counters };
+    }
+    this.counters = { ...this.counters, [counter]: player.id };
+    this.addGameMessage(`took the ${counter} counter`, gameEvent, `took_${counter}`);
+
+    if (counter !== 'blast') {
+      return { counters: this.counters };
+    }
+
+    const opponents = room.players.filter((p) => p.id !== player.id);
+    for (const opponent of opponents) {
+      opponent.lifeTotal = (Number(opponent.lifeTotal) || 0) + 1;
+      opponent.isDead = this.isDefeated(opponent);
+    }
+    return { counters: this.counters, players: room.players, damaged: opponents.map((p) => p.id) };
+  }
+
+  /** Base damage reached the base's HP (only when the base is set). */
+  private isDefeated(player: Player): boolean {
+    // Cards come from the frontend search ("hp"); ISWUCard names it hitPoints
+    const base = this.bases.get(player.id) as (ISWUCard & { hp?: number }) | undefined;
+    const baseHp = Number(base?.hp ?? base?.hitPoints) || 0;
+    return baseHp > 0 && player.lifeTotal >= baseHp;
+  }
+
+  /**
    * Modify a player's resources
    */
   modifyResources(gameEvent: IGameEvent): number {
@@ -213,6 +265,7 @@ export class SWUGame extends Game {
     // Reset SWU-specific state
     this.bases.clear();
     this.leaders.clear();
+    this.counters = {};
 
     // Reset initiatives for all players
     room.players.forEach((player) => {

@@ -1,5 +1,5 @@
 import { IPlayingCard } from '../../interfaces/IPlayingCard';
-import { GameType } from '../../interfaces/IGame';
+import { GameType, TableCounter } from '../../interfaces/IGame';
 import { ITableCard } from '../../interfaces/ITableCard';
 
 export class Game {
@@ -16,4 +16,6 @@ export class Game {
   /** SWU: each player's leader and base (keyed by player id), as sent by the server. */
   leaders?: Record<string, ITableCard>;
   bases?: Record<string, ITableCard>;
+  /** SWU: holder (player id) of each table counter. */
+  counters?: Partial<Record<TableCounter, string>>;
 }

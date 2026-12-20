@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { IRoom, PasswordCheckResponse } from '../../interfaces/IRoom';
 import { IPlayer } from '../../interfaces/IPlayer';
-import { GameType } from '../../interfaces/IGame';
+import { FORMAT_COUNTERS, GameType, TableCounter } from '../../interfaces/IGame';
 import { Game } from '../../classes/game/game';
 import { HttpClient } from '@angular/common/http';
 import { environment } from '../../../environments/environment';
@@ -14,7 +14,24 @@ import { Observable } from 'rxjs';
 export class GameService {
   public room!: IRoom;
 
+  /** Players whose base just took automatic damage (blast counter); their header glows briefly. */
+  readonly autoDamaged = new Set<string>();
+  static readonly AUTO_DAMAGE_GLOW_MS = 1800;
+
   constructor(private http: HttpClient) {}
+
+  /** Counters used by the room's format (Twin Suns: initiative, plan, blast). */
+  get counters(): TableCounter[] {
+    return FORMAT_COUNTERS[this.room?.format || 'premier'] ?? FORMAT_COUNTERS['premier'];
+  }
+
+  /** Mark players as automatically damaged for a short glow. */
+  flashAutoDamage(playerIds: string[] | undefined): void {
+    for (const id of playerIds ?? []) {
+      this.autoDamaged.add(id);
+      setTimeout(() => this.autoDamaged.delete(id), GameService.AUTO_DAMAGE_GLOW_MS);
+    }
+  }
 
   public setRoom(room: IRoom) {
     if (room.game?.gameType) {

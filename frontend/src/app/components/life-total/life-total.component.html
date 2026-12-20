@@ -3,6 +3,7 @@
   <div
     class="flex items-stretch rounded border border-white/10 bg-black/60 backdrop-blur-sm text-base-content shadow"
     [class.border-error]="defeated"
+    [class.auto-damage-glow]="autoDamaged"
   >
     <div
       class="flex items-center px-1"
@@ -39,16 +40,47 @@
       </button>
     </div>
 
-    <div class="flex flex-col justify-center min-w-0 max-w-[24rem] border-l border-white/10 pl-2 pr-3 py-1">
+    <!-- Take a counter (own header only); the one you hold shows next to your name -->
+    <div *ngIf="editable && claimableCounters.length" class="flex items-center gap-1 border-l border-white/10 px-1.5">
       <button
+        *ngFor="let counter of claimableCounters"
         type="button"
-        class="text-sm font-semibold text-left truncate"
-        [ngClass]="editable ? 'hover:text-primary cursor-pointer' : 'cursor-default'"
-        [attr.aria-expanded]="editable ? panelOpen : null"
-        (click)="togglePanel()"
+        class="counter-btn flex items-center gap-1 rounded border border-white/15 bg-black/40 px-1.5 py-1 text-[11px] font-semibold uppercase tracking-wide text-base-content/80 hover:border-primary hover:text-base-content"
+        [attr.aria-label]="'components.counters.take.' + counter | translate"
+        [appTooltip]="
+          (counter === 'blast' ? 'components.counters.blastHint' : 'components.counters.take.' + counter) | translate
+        "
+        [tooltipDirection]="'bottom'"
+        (click)="claim(counter)"
       >
-        {{ player.name }}
+        <img [src]="counterImage(counter)" alt="" class="h-5 w-auto" />
+        <span>{{
+          (singleCounter ? 'components.counters.take.' : 'components.counters.short.') + counter | translate
+        }}</span>
       </button>
+    </div>
+
+    <div class="flex flex-col justify-center min-w-0 max-w-[24rem] border-l border-white/10 pl-2 pr-3 py-1">
+      <div class="flex items-center gap-1.5 min-w-0">
+        <button
+          type="button"
+          class="text-sm font-semibold text-left truncate"
+          [ngClass]="editable ? 'hover:text-primary cursor-pointer' : 'cursor-default'"
+          [attr.aria-expanded]="editable ? panelOpen : null"
+          (click)="togglePanel()"
+        >
+          {{ player.name }}
+        </button>
+        <!-- Counters held by this player, visible to everyone -->
+        <img
+          *ngFor="let counter of heldCounters"
+          [src]="counterImage(counter)"
+          [alt]="'components.counters.holds.' + counter | translate"
+          [appTooltip]="'components.counters.holds.' + counter | translate"
+          [tooltipDirection]="'bottom'"
+          class="h-5 w-auto shrink-0"
+        />
+      </div>
       <div class="text-xs italic truncate text-base-content/80">
         <ng-container *ngIf="leader || base; else noTableCards">
           <!-- Hover shows the card; on your own header a click opens the edit panel -->

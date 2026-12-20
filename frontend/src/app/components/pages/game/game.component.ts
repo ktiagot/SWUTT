@@ -4,7 +4,7 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
 import { Subscription } from 'rxjs';
 import { TooltipDirective } from '../../../directives/tooltip.directive';
-import { GameEvent, IGameEvent, LocalGameEvent } from '../../../interfaces/IGame';
+import { GameEvent, IClaimCounterResponse, IGameEvent, LocalGameEvent } from '../../../interfaces/IGame';
 import { IPlayer, IUser, UserType } from '../../../interfaces/IPlayer';
 import { IKickPlayerResponse, IRoom, PasswordCheckResponse } from '../../../interfaces/IRoom';
 import { AlertsService } from '../../../services/alerts/alerts.service';
@@ -207,6 +207,15 @@ export class GameComponent implements OnInit, OnDestroy {
       case GameEvent.ToggleInitiative:
         this.updatePlayers(event.response);
         break;
+      case GameEvent.ClaimCounter: {
+        const claimed: IClaimCounterResponse = event.response;
+        if (this.gameService.room.game && claimed?.counters) {
+          this.gameService.room.game.counters = { ...claimed.counters };
+        }
+        this.updatePlayers(claimed?.players ?? []);
+        this.gameService.flashAutoDamage(claimed?.damaged);
+        break;
+      }
       case GameEvent.SetLeader:
         this.setTableCard('leaders', event);
         break;
