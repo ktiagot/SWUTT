@@ -18,6 +18,9 @@ export class KeywordGuideModalComponent {
   @Input() keywords: KeywordEntry[] = [];
   @Output() closed = new EventEmitter<void>();
 
+  /** Official PDF the guide was taken from. */
+  readonly rulesUrl = 'https://cdn.svc.asmodee.net/production-payload-swu/media/SWH_Comp_Rules_v9_0.pdf';
+
   constructor(private translate: TranslateService) {}
 
   /** Text in the site language (Portuguese translation or the original English). */

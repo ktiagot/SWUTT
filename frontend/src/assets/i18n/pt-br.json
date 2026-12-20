@@ -372,7 +372,8 @@
     "keywordGuide": {
       "title": "Keywords da carta",
       "close": "Fechar",
-      "source": "Fonte: Star Wars: Unlimited Comprehensive Rules v9.0 (Keywords). Tradução não oficial; o texto em inglês das regras prevalece."
+      "sourceLabel": "Fonte:",
+      "sourceNote": "(Keywords). Tradução não oficial; o texto em inglês das regras prevalece."
     },
     "shortcuts": {
       "button": "Atalhos",
