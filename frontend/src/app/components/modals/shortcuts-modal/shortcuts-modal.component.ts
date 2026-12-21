@@ -26,7 +26,6 @@ export class ShortcutsModalComponent {
   readonly keyboard: Shortcut[] = [
     { keys: ['↑'], action: 'components.shortcuts.actions.addDamage' },
     { keys: ['↓'], action: 'components.shortcuts.actions.removeDamage' },
-    { keys: ['/'], action: 'components.shortcuts.actions.searchCards' },
     { keys: ['components.shortcuts.keys.anyLetter'], action: 'components.shortcuts.actions.typeToSearch' },
     { keys: ['Esc'], action: 'components.shortcuts.actions.close' },
   ];

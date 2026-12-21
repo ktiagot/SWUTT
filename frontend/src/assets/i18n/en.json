@@ -37,7 +37,7 @@
       "cardSearch": "Card Search",
       "shareLink": "Share Link",
       "cardHistory": "History",
-      "cardSearchHint": "Look up any card by name to view and share it (/ key)",
+      "cardSearchHint": "Look up any card by name to view and share it. In a game, just start typing the name.",
       "hideHistory": "Hide history",
       "showHistory": "Show history"
     },
@@ -311,11 +311,7 @@
       },
       "remove": "Remove",
       "searching": "Searching...",
-      "noResults": "No cards found",
-      "change": {
-        "leader": "Change leader...",
-        "base": "Change base..."
-      }
+      "noResults": "No cards found"
     },
     "propertyCounter": {
       "setToZero": "Set to 0"
@@ -404,8 +400,7 @@
       "actions": {
         "addDamage": "Add 1 damage to your base",
         "removeDamage": "Remove 1 damage from your base",
-        "searchCards": "Search cards",
-        "typeToSearch": "Start searching for a card with that letter",
+        "typeToSearch": "Search cards: start typing any card name",
         "close": "Close windows and panels",
         "wheelDamage": "Over the base damage: up adds 1, down removes 1",
         "shiftClick": "On the damage − and + buttons: changes 5 at a time"
@@ -442,7 +437,7 @@
     "clickOptions": "Click to see more options",
     "takeInitiative": "Take The Initiative",
     "playerDead": "This player is dead",
-    "searchCards": "Search cards (/ key) or just start typing",
+    "searchCards": "Search cards: start typing any card name",
     "swuResources": "Star Wars Unlimited Resources"
   },
   "aiTest": {

@@ -37,7 +37,7 @@
       "cardSearch": "Buscar cartas",
       "shareLink": "Compartir enlace",
       "cardHistory": "Historial",
-      "cardSearchHint": "Busca cualquier carta por su nombre para verla y compartirla (tecla /)",
+      "cardSearchHint": "Busca cualquier carta por su nombre para verla y compartirla. En la partida, basta con empezar a escribir el nombre.",
       "hideHistory": "Ocultar historial",
       "showHistory": "Mostrar historial"
     },
@@ -311,11 +311,7 @@
       },
       "remove": "Quitar",
       "searching": "Buscando...",
-      "noResults": "No se encontraron cartas",
-      "change": {
-        "leader": "Cambiar líder...",
-        "base": "Cambiar base..."
-      }
+      "noResults": "No se encontraron cartas"
     },
     "propertyCounter": {
       "setToZero": "Poner en 0"
@@ -404,8 +400,7 @@
       "actions": {
         "addDamage": "Añadir 1 de daño a tu base",
         "removeDamage": "Quitar 1 de daño de tu base",
-        "searchCards": "Buscar cartas",
-        "typeToSearch": "Empezar a buscar una carta con esa letra",
+        "typeToSearch": "Buscar cartas: empieza a escribir el nombre de cualquier carta",
         "close": "Cerrar ventanas y paneles",
         "wheelDamage": "Sobre el daño de la base: arriba añade 1, abajo quita 1",
         "shiftClick": "En los botones − y + del daño: cambia de 5 en 5"
@@ -442,7 +437,7 @@
     "clickOptions": "Haz clic para ver más opciones",
     "takeInitiative": "Tomar la iniciativa",
     "playerDead": "Este jugador fue derrotado",
-    "searchCards": "Busca cartas (tecla /) o simplemente empieza a escribir",
+    "searchCards": "Buscar cartas: empieza a escribir el nombre de cualquier carta",
     "swuResources": "Recursos de Star Wars Unlimited"
   },
   "aiTest": {
