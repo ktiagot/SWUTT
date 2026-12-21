@@ -210,21 +210,15 @@
       "item": 12,
       "en": {
         "summary": "Resolves like the triggered ability: \"When Played/When Deployed/When Created: Give a Shield token to this unit.\"",
-        "rules": [
-          "Shielded resolves in the same window as any \"When Played\" abilities on the unit."
-        ]
+        "rules": ["Shielded resolves in the same window as any \"When Played\" abilities on the unit."]
       },
       "pt-br": {
         "summary": "Resolve como a habilidade disparada: \"When Played/When Deployed/When Created: dê um Shield token a esta unit.\"",
-        "rules": [
-          "Shielded resolve na mesma janela de qualquer habilidade \"When Played\" da unit."
-        ]
+        "rules": ["Shielded resolve na mesma janela de qualquer habilidade \"When Played\" da unit."]
       },
       "es": {
         "summary": "Se resuelve como la habilidad desencadenada: \"When Played/When Deployed/When Created: dale un Shield token a esta unit.\"",
-        "rules": [
-          "Shielded se resuelve en la misma ventana que las habilidades \"When Played\" de la unit."
-        ]
+        "rules": ["Shielded se resuelve en la misma ventana que las habilidades \"When Played\" de la unit."]
       }
     },
     {
@@ -536,15 +530,11 @@
       },
       "pt-br": {
         "summary": "Um Shield token é um token upgrade com o traço ARMOR que dá +0 power e +0 HP e tem o texto: \"Se dano for causado à unit anexada, previna esse dano. Se o fizer, derrote um Shield token nela.\"",
-        "rules": [
-          "Se a unit tiver vários Shield tokens, só um é derrotado por instância de dano."
-        ]
+        "rules": ["Se a unit tiver vários Shield tokens, só um é derrotado por instância de dano."]
       },
       "es": {
         "summary": "Un Shield token es un token upgrade con el rasgo ARMOR que da +0 power y +0 HP y tiene el texto: \"Si se fuera a infligir daño a la unit anexada, evita ese daño. Si lo haces, derrota un Shield token en ella.\"",
-        "rules": [
-          "Si la unit tiene varios Shield tokens, solo se derrota uno por cada instancia de daño."
-        ]
+        "rules": ["Si la unit tiene varios Shield tokens, solo se derrota uno por cada instancia de daño."]
       }
     },
     {
