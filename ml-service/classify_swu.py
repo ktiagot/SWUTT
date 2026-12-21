@@ -28,6 +28,8 @@ from swu_config import (
     EMBEDDING_DIM,
     EXCLUDED_VARIANTS,
     EXPOSURE_RETRY,
+    FOIL_TWINS,
+    SKIP_FOIL_WITH_PLAIN,
     LOWRES_EMBEDDINGS_PATH,
     USE_LOWRES_INDEX,
     VERIFY_CANDIDATES,
@@ -560,24 +562,42 @@ class SWUCardClassifier:
         return similarities
 
     def _excluded_mask(self) -> np.ndarray | None:
-        """Rows of printings in EXCLUDED_VARIANTS (e.g. Serialized Prestige), or None.
+        """Rows of printings never returned, or None.
 
-        Serialized Prestige is the Standard Prestige art plus a "000/250" stamp,
-        so it scores the same and often wins; nobody plays with it, so it is
-        never returned. The card itself is still found through its other printings.
+        - Variants in EXCLUDED_VARIANTS (Serialized Prestige: the Standard Prestige
+          art plus a "000/250" stamp, so it scored the same and often won).
+        - With SKIP_FOIL_WITH_PLAIN, a foil printing when the same card also has
+          the same art without the foil (FOIL_TWINS). Foil-only cards (many Weekly
+          Play promos) stay, so no card disappears.
+        The card itself is still found through its other printings.
         """
         if not hasattr(self, "_excluded"):
             self._excluded = None
-            if EXCLUDED_VARIANTS and self.store.card_ids:
-                mask = np.array(
-                    [
-                        self.catalog.get(cid.removesuffix("_back")).get("variant") in EXCLUDED_VARIANTS
-                        for cid in self.store.card_ids
-                    ]
+            if not self.store.card_ids:
+                return None
+            variants_of: dict[str, set[str]] = {}
+            for card in self.catalog.cards.values():
+                canonical = card.get("canonical_id") or card.get("id")
+                variants_of.setdefault(canonical, set()).add(card.get("variant", ""))
+
+            def excluded(cid: str) -> bool:
+                card = self.catalog.get(cid.removesuffix("_back"))
+                variant = card.get("variant")
+                if variant in EXCLUDED_VARIANTS:
+                    return True
+                twin = FOIL_TWINS.get(variant) if SKIP_FOIL_WITH_PLAIN else None
+                canonical = card.get("canonical_id") or card.get("id")
+                return twin is not None and twin in variants_of.get(canonical, set())
+
+            mask = np.array([excluded(cid) for cid in self.store.card_ids])
+            if mask.any() and not mask.all():
+                self._excluded = mask
+                logger.info(
+                    "Ignoring %d printings (variants %s; foils with a plain twin: %s)",
+                    int(mask.sum()),
+                    sorted(EXCLUDED_VARIANTS),
+                    SKIP_FOIL_WITH_PLAIN,
                 )
-                if mask.any() and not mask.all():
-                    self._excluded = mask
-                    logger.info("Ignoring %d printings of variants %s", int(mask.sum()), sorted(EXCLUDED_VARIANTS))
         return self._excluded
 
     def classify(

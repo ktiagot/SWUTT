@@ -29,6 +29,17 @@ EXCLUDED_VARIANTS = frozenset(
     v.strip() for v in os.environ.get("EXCLUDED_VARIANTS", "Serialized Prestige").split(",") if v.strip()
 )
 
+# A foil printing has the same art as its plain twin plus the foil sheen; the
+# history should show the plain one. Foils are skipped only when the same card
+# has the twin, so foil-only promos (Weekly Play, GG bases) are still found.
+SKIP_FOIL_WITH_PLAIN = _env_bool("SKIP_FOIL_WITH_PLAIN", "true")
+FOIL_TWINS = {
+    "Standard Foil": "Standard",
+    "Hyperspace Foil": "Hyperspace",
+    "Foil Prestige": "Standard Prestige",
+    "Weekly Play Foil": "Weekly Play",
+}
+
 # Companion index of the artwork region only (scripts/build_art_index.py).
 # Score = (1 - ART_WEIGHT) * whole card + ART_WEIGHT * artwork. Off by default:
 # on real frames it helped some cards and hurt others; SIFT verification
