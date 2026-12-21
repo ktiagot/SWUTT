@@ -23,7 +23,7 @@ import { CardHistoryPanelComponent } from '../../card-history-panel/card-history
 import { ShortcutsModalComponent } from '../../modals/shortcuts-modal/shortcuts-modal.component';
 import { NgIconComponent, provideIcons } from '@ng-icons/core';
 import { bootstrapDice5, bootstrapKeyboard } from '@ng-icons/bootstrap-icons';
-import { SetupModalComponent } from '../../modals/setup-modal/setup-modal.component';
+import { DiceRollComponent } from '../../dice-roll/dice-roll.component';
 import { MatchTimerComponent } from '../../match-timer/match-timer.component';
 
 @Component({
@@ -44,7 +44,7 @@ import { MatchTimerComponent } from '../../match-timer/match-timer.component';
     LanguageToggleComponent,
     CardHistoryPanelComponent,
     ShortcutsModalComponent,
-    SetupModalComponent,
+    DiceRollComponent,
     MatchTimerComponent,
     NgIconComponent,
   ],
@@ -65,8 +65,27 @@ export class GameComponent implements OnInit, OnDestroy {
   cardHistory: any[] = [];
   showCardHistory: boolean = true;
   showShortcuts: boolean = false;
-  /** "Start the game" panel: draw who chooses the first player, then the setup steps. */
-  showSetup: boolean = false;
+  /** "Start game" is shown until the first player is chosen (every format). */
+  get canStartGame(): boolean {
+    return !this.initialLoad && !!this.gameService.room?.game && !this.gameService.room.game.setupDoneAt;
+  }
+
+  /** Someone won the D20 and still has to choose who starts. */
+  get chooserId(): string | undefined {
+    return this.gameService.room?.game?.firstChooser;
+  }
+
+  /** "Start game": every player rolls a D20 (server side). */
+  startGameRoll(): void {
+    if (!this.chooserId) {
+      this.webRTC.sendGameEvent({ event: GameEvent.DrawFirstChooser });
+    }
+  }
+
+  /** The D20 winner gives the initiative (the timer starts in Premier/Eternal). */
+  chooseFirstPlayer(playerId: string): void {
+    this.webRTC.sendGameEvent({ event: GameEvent.ChooseFirstPlayer, payload: { playerId } });
+  }
 
   get localPlayer() {
     return this.gameService.getPlayerById(this.localPlayerId) ?? null;
@@ -209,6 +228,7 @@ export class GameComponent implements OnInit, OnDestroy {
           this.gameService.room.game.counters = event.response.game.counters || {};
           this.gameService.room.game.firstChooser = event.response.game.firstChooser;
           this.gameService.room.game.matchStartedAt = event.response.game.matchStartedAt;
+          this.gameService.room.game.setupDoneAt = event.response.game.setupDoneAt;
         }
         break;
       case GameEvent.EndCurrentTurn:
@@ -230,17 +250,21 @@ export class GameComponent implements OnInit, OnDestroy {
         if (this.gameService.room.game) {
           this.gameService.room.game.firstChooser = event.response?.chooserId;
         }
-        // Everyone sees the draw and the setup steps
-        this.showSetup = true;
+        // Everyone sees the D20 rolls; the winner's header glows green
+        this.gameService.diceRoll = {
+          rolls: event.response?.rolls || [],
+          winnerId: event.response?.chooserId,
+          at: Date.now(),
+        };
         break;
       case GameEvent.ChooseFirstPlayer:
         if (this.gameService.room.game) {
           this.gameService.room.game.firstChooser = undefined;
           this.gameService.room.game.counters = { ...(event.response?.counters || {}) };
           this.gameService.room.game.matchStartedAt = event.response?.matchStartedAt;
+          this.gameService.room.game.setupDoneAt = event.response?.setupDoneAt;
         }
         this.gameService.setServerClock(event.response?.serverNow);
-        this.showSetup = true;
         break;
       case GameEvent.SetLeader:
         // Twin Suns: slot 1 is the player's second leader

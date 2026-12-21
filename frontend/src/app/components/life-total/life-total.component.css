@@ -30,9 +30,32 @@
   }
 }
 
+/* Won the "Start game" D20 and is choosing who starts: a soft green pulse until they choose */
+.chooser-glow {
+  animation: chooser-glow 1.6s ease-in-out infinite;
+}
+
+@keyframes chooser-glow {
+  0%,
+  100% {
+    border-color: rgb(34 197 94 / 0.45);
+    box-shadow: 0 0 6px rgb(34 197 94 / 0.25);
+  }
+  50% {
+    border-color: rgb(34 197 94 / 0.9);
+    box-shadow:
+      0 0 0 1px rgb(34 197 94 / 0.5),
+      0 0 14px rgb(34 197 94 / 0.5);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .auto-damage-glow {
     animation: none;
     border-color: rgb(239 68 68 / 0.9);
+  }
+  .chooser-glow {
+    animation: none;
+    border-color: rgb(34 197 94 / 0.9);
   }
 }

@@ -48,11 +48,8 @@ class LanguageToggleStubComponent {}
 @Component({ selector: 'app-match-timer', standalone: true, template: '' })
 class MatchTimerStubComponent {}
 
-@Component({ selector: 'app-setup-modal', standalone: true, template: '' })
-class SetupModalStubComponent {
-  @Input() localPlayerId = '';
-  @Output() closed = new EventEmitter<void>();
-}
+@Component({ selector: 'app-dice-roll', standalone: true, template: '' })
+class DiceRollStubComponent {}
 
 @Component({ selector: 'app-card-history-panel', standalone: true, template: '' })
 class CardHistoryPanelStubComponent {
@@ -163,7 +160,7 @@ describe('GameComponent — Removed Components & Essential Controls', () => {
             LanguageToggleStubComponent,
             CardHistoryPanelStubComponent,
             MatchTimerStubComponent,
-            SetupModalStubComponent,
+            DiceRollStubComponent,
             NgIconComponent,
           ],
         },

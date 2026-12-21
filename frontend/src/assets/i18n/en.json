@@ -428,27 +428,10 @@
     },
     "setup": {
       "button": "Start game",
-      "title": "Start game",
-      "close": "Close",
-      "whoStarts": "Who starts",
-      "drawHelp": "By the rules, a random player is drawn and chooses who begins the game with the Initiative (it can be themselves).",
-      "draw": "Draw",
-      "drawn": "{{name}} was drawn and chooses who starts with the Initiative.",
+      "won": "{{name}} won and chooses who starts.",
+      "choose": "You won! Who starts with the Initiative?",
       "iStart": "I start",
-      "giveTo": "{{name}} starts",
-      "waiting": "Waiting for {{name}} to choose…",
-      "starts": "{{name}} starts with the Initiative.",
-      "stepsTitle": "Setup",
-      "steps": {
-        "draw": "Shuffle your decks and draw 6 cards.",
-        "mulligan": "Mulligan (only once): the player with the Initiative decides first. Whoever does it shuffles their hand into the deck and draws 6 new cards, and must keep them.",
-        "mulliganMulti": "Mulligan (only once): the player with the Initiative decides first, then the others clockwise. Whoever does it shuffles their hand into the deck and draws 6 new cards, and must keep them.",
-        "resource": "Each player puts exactly 2 cards from their hand as resources, facedown and ready.",
-        "twinSuns": "Twin Suns: the Blast and Plan counters go to the centre of the table, available.",
-        "timer": "The 55-minute timer starts when the Initiative is chosen.",
-        "firstAction": "The player with the Initiative takes the first action."
-      },
-      "source": "Source: Comprehensive Rules v9.0, 5.2 (Setup), 11.2 and 12.4."
+      "giveTo": "{{name}} starts"
     },
     "matchTimer": {
       "tooltip": "Match time (55 minutes). In red: extra time."
@@ -563,7 +546,7 @@
     "took_initiative": "took the initiative",
     "took_plan": "took the plan counter",
     "took_blast": "took the blast counter (1 damage to each opponent's base)",
-    "drewFirstChooser": "was drawn to choose who starts",
+    "drewFirstChooser": "rolled {{value}} on the D20 and chooses who starts",
     "choseFirstPlayer": "chose {{name}} to start with the Initiative"
   },
   "serverErrors": {
@@ -581,7 +564,8 @@
     "counterNotInFormat": "That counter is not used in this format",
     "secondLeaderTwinSuns": "Only Twin Suns has a second leader",
     "firstPlayerDrawn": "The first player was already drawn",
-    "onlyDrawnChooses": "Only the drawn player can choose who starts"
+    "onlyDrawnChooses": "Only the drawn player can choose who starts",
+    "gameAlreadyStarted": "The game has already started"
   },
   "formats": {
     "premier": "Premier",

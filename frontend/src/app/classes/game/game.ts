@@ -24,4 +24,6 @@ export class Game {
   firstChooser?: string;
   /** Premier/Eternal: when the 55-minute match timer started (ISO, server clock). */
   matchStartedAt?: string;
+  /** Every format: when the first player was chosen (hides "Start game"). */
+  setupDoneAt?: string;
 }

@@ -99,13 +99,13 @@
   <!-- Premier/Eternal match timer (shown once the first player is chosen) -->
   <app-match-timer></app-match-timer>
 
-  <!-- Start of the game: draw who chooses the first player + setup steps -->
+  <!-- Start of the game: everyone rolls a D20; gone once the first player is chosen -->
   <button
+    *ngIf="canStartGame"
     type="button"
     class="btn btn-sm btn-plain gap-1"
-    aria-haspopup="dialog"
-    [attr.aria-expanded]="showSetup"
-    (click)="showSetup = true"
+    [disabled]="!!chooserId"
+    (click)="startGameRoll()"
   >
     <ng-icon name="bootstrapDice5" size="16" class="block leading-none"></ng-icon>
     <span>{{ 'components.setup.button' | translate }}</span>
@@ -132,7 +132,30 @@
 <app-password-modal (joinGame)="loadIntoGame($event)" (goBackEvent)="goBack()"></app-password-modal>
 <app-report-user-modal></app-report-user-modal>
 <app-shortcuts-modal *ngIf="showShortcuts" (closed)="showShortcuts = false"></app-shortcuts-modal>
-<app-setup-modal *ngIf="showSetup" [localPlayerId]="localPlayerId" (closed)="showSetup = false"></app-setup-modal>
+<app-dice-roll></app-dice-roll>
+
+<!-- D20 winner: choose who starts with the initiative (only they see it) -->
+<div
+  *ngIf="chooserId && chooserId === localPlayerId"
+  class="fixed bottom-20 left-1/2 -translate-x-1/2 z-40 flex flex-wrap items-center justify-center gap-2 rounded border border-success/60 bg-base-200/95 px-3 py-2 text-sm shadow-xl"
+  role="group"
+  [attr.aria-label]="'components.setup.choose' | translate"
+>
+  <img src="/initiative-counter.png" alt="" class="h-6 w-auto" />
+  <span class="font-semibold">{{ 'components.setup.choose' | translate }}</span>
+  <button
+    *ngFor="let player of gameService.room.players"
+    type="button"
+    class="btn btn-xs btn-plain"
+    (click)="chooseFirstPlayer(player.id)"
+  >
+    {{
+      player.id === localPlayerId
+        ? ('components.setup.iStart' | translate)
+        : ('components.setup.giveTo' | translate: { name: player.name })
+    }}
+  </button>
+</div>
 
 <div
   *ngIf="!localStorageService.hasUserInteractedWithSite"

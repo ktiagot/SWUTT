@@ -18,6 +18,7 @@ const EXACT: Record<string, string> = {
   'That counter is not used in this format': 'counterNotInFormat',
   'Only Twin Suns has a second leader': 'secondLeaderTwinSuns',
   'The first player was already drawn': 'firstPlayerDrawn',
+  'The game has already started': 'gameAlreadyStarted',
   'Only the drawn player can choose who starts': 'onlyDrawnChooses',
 };
 

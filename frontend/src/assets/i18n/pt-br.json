@@ -428,27 +428,10 @@
     },
     "setup": {
       "button": "Começar partida",
-      "title": "Começar partida",
-      "close": "Fechar",
-      "whoStarts": "Quem começa",
-      "drawHelp": "Pelas regras, um jogador é sorteado e escolhe quem começa a partida com a Initiative (pode ser ele mesmo).",
-      "draw": "Sortear",
-      "drawn": "{{name}} foi sorteado e escolhe quem começa com a Initiative.",
+      "won": "{{name}} ganhou e escolhe quem começa.",
+      "choose": "Você ganhou! Quem começa com a Initiative?",
       "iStart": "Eu começo",
-      "giveTo": "{{name}} começa",
-      "waiting": "Esperando {{name}} escolher…",
-      "starts": "{{name}} começa com a Initiative.",
-      "stepsTitle": "Preparação",
-      "steps": {
-        "draw": "Embaralhem os decks e comprem 6 cartas.",
-        "mulligan": "Mulligan (uma vez só): quem tem a Initiative decide primeiro. Quem faz embaralha a mão no deck e compra 6 novas, e precisa ficar com elas.",
-        "mulliganMulti": "Mulligan (uma vez só): quem tem a Initiative decide primeiro e depois os outros, em sentido horário. Quem faz embaralha a mão no deck e compra 6 novas, e precisa ficar com elas.",
-        "resource": "Cada jogador coloca exatamente 2 cartas da mão como recursos, viradas para baixo e prontas.",
-        "twinSuns": "Twin Suns: os marcadores Blast e Plan ficam no centro da mesa, disponíveis.",
-        "timer": "O timer de 55 minutos começa quando a Initiative é escolhida.",
-        "firstAction": "Quem tem a Initiative faz a primeira ação."
-      },
-      "source": "Fonte: Comprehensive Rules v9.0, 5.2 (Setup), 11.2 e 12.4."
+      "giveTo": "{{name}} começa"
     },
     "matchTimer": {
       "tooltip": "Tempo da partida (55 minutos). Em vermelho: tempo extra."
@@ -563,7 +546,7 @@
     "took_initiative": "pegou a iniciativa",
     "took_plan": "pegou o marcador de Plan",
     "took_blast": "pegou o marcador de blast (1 de dano na base de cada oponente)",
-    "drewFirstChooser": "foi sorteado para escolher quem começa",
+    "drewFirstChooser": "tirou {{value}} no D20 e escolhe quem começa",
     "choseFirstPlayer": "escolheu {{name}} para começar com a Initiative"
   },
   "serverErrors": {
@@ -580,8 +563,9 @@
     "inappropriateRoomName": "Nome de sala impróprio.",
     "counterNotInFormat": "Esse marcador não é usado neste formato.",
     "secondLeaderTwinSuns": "Só o Twin Suns tem um segundo líder.",
-    "firstPlayerDrawn": "O sorteio já foi feito; espere o jogador sorteado escolher.",
-    "onlyDrawnChooses": "Só o jogador sorteado pode escolher quem começa."
+    "firstPlayerDrawn": "O D20 já foi rolado; espere quem ganhou escolher.",
+    "onlyDrawnChooses": "Só o jogador sorteado pode escolher quem começa.",
+    "gameAlreadyStarted": "A partida já começou."
   },
   "formats": {
     "premier": "Premier",

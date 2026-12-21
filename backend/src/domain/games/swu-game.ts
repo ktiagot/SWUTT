@@ -47,6 +47,8 @@ export class SWUGame extends Game {
   firstChooser?: string;
   /** Premier/Eternal: when the match timer started (ISO, server clock), set when the first player is chosen. */
   matchStartedAt?: string;
+  /** Every format: when the first player was chosen (the "Start game" button goes away). */
+  setupDoneAt?: string;
 
   constructor() {
     super();
@@ -253,11 +255,17 @@ export class SWUGame extends Game {
 
   /**
    * Setup, rule 5.2.1c (also multiplayer 11.2.1 and Twin Suns 12.4): a random
-   * player is drawn and then decides who begins the game with the initiative.
-   * A new draw is refused while the drawn player is still in the room and has
-   * not chosen yet.
+   * player decides who begins the game with the initiative. Every player rolls
+   * a D20; players tied for the highest roll again until one wins.
+   * Refused once the game has started, or while the winner has not chosen yet.
    */
-  drawFirstChooser(gameEvent: IGameEvent, room: Room): { chooserId: string } {
+  drawFirstChooser(
+    gameEvent: IGameEvent,
+    room: Room,
+  ): { chooserId: string; rolls: { playerId: string; value: number }[] } {
+    if (this.setupDoneAt) {
+      throw new GameError(GameErrorType.GenericWarning, 'The game has already started', GameErrorSeverity.Warning);
+    }
     if (this.firstChooser && room.players.some((p) => p.id === this.firstChooser)) {
       throw new GameError(
         GameErrorType.GenericWarning,
@@ -268,12 +276,27 @@ export class SWUGame extends Game {
     if (room.players.length === 0) {
       throw new GameError(GameErrorType.GenericWarning, 'Player not found', GameErrorSeverity.Warning);
     }
-    const chooser = room.players[Math.floor(Math.random() * room.players.length)];
-    this.firstChooser = chooser.id;
-    this.addGameMessage(`${chooser.name} was drawn to choose who starts`, gameEvent, 'drewFirstChooser', {
+
+    const d20 = () => 1 + Math.floor(Math.random() * 20);
+    const rolls = new Map(room.players.map((p) => [p.id, d20()]));
+    // Tied for the highest roll: only those roll again (the final value is shown)
+    for (;;) {
+      const best = Math.max(...rolls.values());
+      const tied = [...rolls.entries()].filter(([, v]) => v === best).map(([id]) => id);
+      if (tied.length === 1) {
+        this.firstChooser = tied[0];
+        break;
+      }
+      tied.forEach((id) => rolls.set(id, d20()));
+    }
+
+    const chooser = room.players.find((p) => p.id === this.firstChooser)!;
+    const values = [...rolls.values()].join(', ');
+    this.addGameMessage(`rolled D20 (${values}): ${chooser.name} chooses who starts`, gameEvent, 'drewFirstChooser', {
       name: chooser.name,
+      value: rolls.get(chooser.id)!,
     });
-    return { chooserId: chooser.id };
+    return { chooserId: chooser.id, rolls: room.players.map((p) => ({ playerId: p.id, value: rolls.get(p.id)! })) };
   }
 
   /**
@@ -287,6 +310,7 @@ export class SWUGame extends Game {
     counters: Partial<Record<TableCounter, string>>;
     firstPlayerId: string;
     matchStartedAt?: string;
+    setupDoneAt: string;
     serverNow: string;
   } {
     if (!this.firstChooser || this.firstChooser !== gameEvent.callingPlayer.id) {
@@ -305,11 +329,18 @@ export class SWUGame extends Game {
     // Premier/Eternal: the match timer (55 minutes) starts now; Twin Suns has none
     const now = new Date().toISOString();
     this.matchStartedAt = TIMED_FORMATS.includes(room.format) ? now : undefined;
+    this.setupDoneAt = now;
     this.addGameMessage(`gave the initiative to ${first.name}`, gameEvent, 'choseFirstPlayer', {
       name: first.name,
     });
     // serverNow lets clients correct their clock when counting the timer
-    return { counters: this.counters, firstPlayerId: first.id, matchStartedAt: this.matchStartedAt, serverNow: now };
+    return {
+      counters: this.counters,
+      firstPlayerId: first.id,
+      matchStartedAt: this.matchStartedAt,
+      setupDoneAt: now,
+      serverNow: now,
+    };
   }
 
   /** Base damage reached the base's HP (only when the base is set). */
@@ -365,6 +396,7 @@ export class SWUGame extends Game {
     this.counters = {};
     this.firstChooser = undefined;
     this.matchStartedAt = undefined;
+    this.setupDoneAt = undefined;
 
     // Reset initiatives for all players
     room.players.forEach((player) => {
