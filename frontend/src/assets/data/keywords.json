@@ -22,7 +22,7 @@
           "Uma unit com Ambush continua entrando em jogo exhausted como qualquer outra unit (que não seja líder) e não pode atacar se não houver units inimigas que ela possa atacar.",
           "Ambush resolve na mesma janela de qualquer habilidade \"When Played\" da unit.",
           "Um ataque causado por Ambush é resolvido como qualquer outro ataque, com todos os mesmos passos.",
-          "Um ataque causado por Ambush resolve no mesmo turno em que a unit entrou em jogo, como uma habilidade aninhada. Se o jogador ativo resolver Ambush antes de outras habilidades disparadas ao mesmo tempo, essas outras só resolvem depois do ataque de Ambush e de qualquer habilidade disparada durante esse ataque."
+          "Um ataque causado por Ambush resolve no mesmo turno em que a unit entrou em jogo, como uma habilidade dentro de outra (nested). Se o jogador ativo resolver Ambush antes de outras habilidades disparadas ao mesmo tempo, essas outras só resolvem depois do ataque de Ambush e de qualquer habilidade disparada durante esse ataque."
         ]
       },
       "es": {
@@ -32,7 +32,7 @@
           "Una unit con Ambush igual entra en juego exhausted como cualquier otra unit (que no sea líder) y no puede atacar si no hay units enemigas a las que pueda atacar.",
           "Ambush se resuelve en la misma ventana que las habilidades \"When Played\" de la unit.",
           "Un ataque causado por Ambush se resuelve como cualquier otro ataque, con todos los mismos pasos.",
-          "Un ataque causado por Ambush se resuelve en el mismo turno en que la unit con Ambush entró en juego, como habilidad anidada. Si el jugador activo elige resolver Ambush antes que otras habilidades desencadenadas simultáneas, esas otras habilidades no se resuelven hasta que terminen el ataque de Ambush y las habilidades desencadenadas durante ese ataque."
+          "Un ataque causado por Ambush se resuelve en el mismo turno en que la unit con Ambush entró en juego, como una habilidad dentro de otra (nested). Si el jugador activo elige resolver Ambush antes que otras habilidades desencadenadas simultáneas, esas otras habilidades no se resuelven hasta que terminen el ataque de Ambush y las habilidades desencadenadas durante ese ataque."
         ]
       }
     },
@@ -398,13 +398,13 @@
         ]
       },
       "pt-br": {
-        "summary": "Igual à habilidade constante: \"Esta unit não pode ser atacada se foi jogada/implantada/criada nesta fase.\"",
+        "summary": "Igual à habilidade constante: \"Esta unit não pode ser atacada se foi jogada, teve o deploy ou foi criada nesta fase.\"",
         "rules": [
           "Se uma unit tiver Hidden e Sentinel, ela pode ser atacada, porque habilidades não impedem que units com Sentinel sejam atacadas."
         ]
       },
       "es": {
-        "summary": "Igual que la habilidad constante: \"Esta unit no puede ser atacada si fue jugada/desplegada/creada en esta fase.\"",
+        "summary": "Igual que la habilidad constante: \"Esta unit no puede ser atacada si fue jugada, se le hizo deploy o fue creada en esta fase.\"",
         "rules": [
           "Si una unit tiene Hidden y Sentinel, puede ser atacada, porque las habilidades no pueden impedir que se ataque a units con Sentinel."
         ]
@@ -423,19 +423,19 @@
         ]
       },
       "pt-br": {
-        "summary": "Resolve como a habilidade disparada: \"Quando você implantar um líder: você pode jogar esta carta da sua resource zone pagando o custo dela, substituindo-a pela carta do topo do seu deck. Esta habilidade fica ativa enquanto a carta é um recurso.\"",
+        "summary": "Resolve como a habilidade disparada: \"Quando você fizer o deploy de um líder: você pode jogar esta carta da sua resource zone pagando o custo dela, substituindo-a pela carta do topo do seu deck. Esta habilidade fica ativa enquanto a carta é um recurso.\"",
         "rules": [
-          "Você pode jogar quantas cartas com Plot quiser da resource zone ao implantar um líder. Depois de implantar, mostre ao oponente cada carta com Plot que pretende jogar e jogue uma de cada vez, na ordem que quiser. As habilidades disparadas por uma carta com Plot precisam ser resolvidas antes de jogar a próxima.",
+          "Você pode jogar quantas cartas com Plot quiser da resource zone ao fazer o deploy de um líder. Depois do deploy, mostre ao oponente cada carta com Plot que pretende jogar e jogue uma de cada vez, na ordem que quiser. As habilidades disparadas por uma carta com Plot precisam ser resolvidas antes de jogar a próxima.",
           "Ao entrar em jogo, a carta jogada com Plot é substituída na resource zone pela carta do topo do deck. As duas entram em jogo ao mesmo tempo, e o novo recurso entra exhausted.",
-          "A carta com Plot precisa já estar na resource zone quando o líder é implantado para poder disparar. Se a carta que entra no lugar dela também tiver Plot, ela não pode ser jogada na mesma implantação."
+          "A carta com Plot precisa já estar na resource zone quando você faz o deploy do líder para poder disparar. Se a carta que entra no lugar dela também tiver Plot, ela não pode ser jogada no mesmo deploy."
         ]
       },
       "es": {
-        "summary": "Se resuelve como la habilidad desencadenada: \"Cuando despliegues un líder: puedes jugar esta carta desde tu resource zone pagando su coste, reemplazándola por la carta superior de tu mazo. Esta habilidad está activa mientras esta carta sea un recurso.\"",
+        "summary": "Se resuelve como la habilidad desencadenada: \"Cuando hagas deploy de un líder: puedes jugar esta carta desde tu resource zone pagando su coste, reemplazándola por la carta superior de tu mazo. Esta habilidad está activa mientras esta carta sea un recurso.\"",
         "rules": [
-          "Puedes jugar cualquier cantidad de cartas con Plot desde tu resource zone al desplegar un líder. Después de desplegarlo, muestra a tu oponente cada carta con Plot que piensas jugar y luego juégalas de a una, en el orden que quieras. Las habilidades desencadenadas al jugar una carta con Plot deben resolverse antes de jugar la siguiente.",
+          "Puedes jugar cualquier cantidad de cartas con Plot desde tu resource zone al hacer deploy de un líder. Después del deploy, muestra a tu oponente cada carta con Plot que piensas jugar y luego juégalas de a una, en el orden que quieras. Las habilidades desencadenadas al jugar una carta con Plot deben resolverse antes de jugar la siguiente.",
           "Al entrar en juego, una carta jugada con Plot se reemplaza en la resource zone por la carta superior del mazo del jugador. Las dos cartas se consideran entradas en juego al mismo tiempo. El nuevo recurso entra exhausted.",
-          "Una carta con Plot ya debe estar en la resource zone cuando se despliega un líder para que su habilidad pueda desencadenarse. Si la carta de reemplazo de la parte superior del mazo tiene Plot, no puede jugarse en la misma acción de desplegar el líder."
+          "Una carta con Plot ya debe estar en la resource zone cuando se hace deploy de un líder para que su habilidad pueda desencadenarse. Si la carta de reemplazo de la parte superior del mazo tiene Plot, no puede jugarse en el mismo deploy del líder."
         ]
       }
     },
@@ -458,7 +458,7 @@
           "Várias instâncias de Support não se acumulam. Se uma unit ganhar Support mais de uma vez, você só pode atacar com uma unit uma vez.",
           "Support resolve na mesma janela de qualquer habilidade \"When Played\" da unit.",
           "Um ataque causado por Support é resolvido como qualquer outro ataque, com todos os mesmos passos.",
-          "Um ataque causado por Support resolve no mesmo turno em que a unit entrou em jogo, como uma habilidade aninhada. Se o jogador ativo resolver Support antes de outras habilidades disparadas ao mesmo tempo, essas outras só resolvem depois do ataque de Support e de qualquer habilidade disparada durante esse ataque."
+          "Um ataque causado por Support resolve no mesmo turno em que a unit entrou em jogo, como uma habilidade dentro de outra (nested). Se o jogador ativo resolver Support antes de outras habilidades disparadas ao mesmo tempo, essas outras só resolvem depois do ataque de Support e de qualquer habilidade disparada durante esse ataque."
         ]
       },
       "es": {
@@ -467,7 +467,7 @@
           "Varias instancias de Support no se acumulan. Si una unit obtiene Support varias veces, solo puedes atacar con una unit una vez.",
           "Support se resuelve en la misma ventana que las habilidades \"When Played\" de la unit.",
           "Un ataque causado por Support se resuelve como cualquier otro ataque, con todos los mismos pasos.",
-          "Un ataque causado por Support se resuelve en el mismo turno en que la unit con Support entró en juego, como habilidad anidada. Si el jugador activo elige resolver Support antes que otras habilidades desencadenadas simultáneas, esas otras habilidades no se resuelven hasta que terminen el ataque de Support y las habilidades desencadenadas durante ese ataque."
+          "Un ataque causado por Support se resuelve en el mismo turno en que la unit con Support entró en juego, como una habilidad dentro de otra (nested). Si el jugador activo elige resolver Support antes que otras habilidades desencadenadas simultáneas, esas otras habilidades no se resuelven hasta que terminen el ataque de Support y las habilidades desencadenadas durante ese ataque."
         ]
       }
     },
@@ -862,18 +862,18 @@
       "pt-br": {
         "summary": "Quando uma unit \"captura\" outra, coloque-a virada para baixo sob a unit que capturou, removendo todo o dano dela e derrotando todos os upgrades. A carta capturada sai de jogo e fica fora de jogo, mas continua sendo informação aberta.",
         "rules": [
-          "Uma unit que capturou units está \"guardando\" essas units.",
-          "Para \"resgatar\" (rescue) uma unit capturada, tire-a de baixo da unit que a guarda e devolva-a ao jogo exhausted, sob o controle do dono. Ela entra em jogo, mas não é jogada (não dispara \"When Played\").",
-          "Se a unit que guarda sair de jogo, todas as units guardadas por ela são resgatadas na hora.",
+          "Uma unit que capturou units está fazendo \"guarding\" dessas units.",
+          "Para \"resgatar\" (rescue) uma unit capturada, tire-a de baixo da unit que faz o guarding e devolva-a ao jogo exhausted, sob o controle do dono. Ela entra em jogo, mas não é jogada (não dispara \"When Played\").",
+          "Se a unit que faz o guarding sair de jogo, todas as units capturadas por ela são resgatadas na hora.",
           "Um token unit capturado é separado."
         ]
       },
       "es": {
         "summary": "Cuando una unit \"captura\" a otra, colócala boca abajo debajo de la unit que la capturó, quitándole todo el daño y derrotando todos sus upgrades. La carta capturada sale de juego y queda fuera de juego, pero sigue siendo información abierta.",
         "rules": [
-          "Una unit que capturó units está \"custodiando\" esas units.",
-          "Para \"rescatar\" (rescue) una unit capturada, sácala de debajo de la unit que la custodia y devuélvela al juego exhausted, bajo el control de su propietario. Entra en juego, pero no se juega (no desencadena \"When Played\").",
-          "Si la unit que custodia sale de juego, todas las units que custodiaba se rescatan de inmediato.",
+          "Una unit que capturó units está haciendo \"guarding\" de esas units.",
+          "Para \"rescatar\" (rescue) una unit capturada, sácala de debajo de la unit que hace el guarding y devuélvela al juego exhausted, bajo el control de su propietario. Entra en juego, pero no se juega (no desencadena \"When Played\").",
+          "Si la unit que hace el guarding sale de juego, todas las units que capturó se rescatan de inmediato.",
           "Un token unit capturado se separa."
         ]
       }

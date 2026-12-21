@@ -429,7 +429,7 @@
     "setup": {
       "button": "Começar partida",
       "won": "{{name}} ganhou e escolhe quem começa.",
-      "choose": "Você ganhou! Quem começa com a Initiative?",
+      "choose": "Você ganhou! Quem começa com a iniciativa?",
       "iStart": "Eu começo",
       "giveTo": "{{name}} começa",
       "needPlayers": "Precisa de pelo menos 2 jogadores na sala."
@@ -548,7 +548,7 @@
     "took_plan": "pegou o marcador de Plan",
     "took_blast": "pegou o marcador de blast (1 de dano na base de cada oponente)",
     "drewFirstChooser": "tirou {{value}} no D20 e escolhe quem começa",
-    "choseFirstPlayer": "escolheu {{name}} para começar com a Initiative"
+    "choseFirstPlayer": "escolheu {{name}} para começar com a iniciativa"
   },
   "serverErrors": {
     "gameNotStarted": "A partida ainda não começou. Inicie a partida.",
