@@ -1,9 +1,9 @@
-<div class="relative h-full glow overflow-hidden" [ngClass]="{ glow: player.isTakingTurn }">
+<div class="relative h-full overflow-hidden">
   <div class="flex justify-center h-full overflow-hidden">
     <video
       #videoElement
       autoplay
-      class="w-full h-full object-cover cursor-crosshair"
+      class="w-full h-full object-contain cursor-crosshair"
       [ngClass]="{ 'cursor-pointer': !loadingCardIdentification, 'cursor-wait': loadingCardIdentification }"
       (click)="onVideoClick($event)"
       (loadeddata)="hasRemoteVideo = true"
