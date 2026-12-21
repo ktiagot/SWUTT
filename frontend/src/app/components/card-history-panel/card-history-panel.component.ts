@@ -2,7 +2,7 @@ import { Component, EventEmitter, HostListener, Input, OnDestroy, Output } from 
 import { NgFor, NgIf } from '@angular/common';
 import { TranslatePipe } from '@ngx-translate/core';
 import { Subscription } from 'rxjs';
-import { KeywordEntry, KeywordService } from '../../services/keywords/keyword.service';
+import { GuideCard, hasGuideInfo, KeywordEntry, KeywordService } from '../../services/keywords/keyword.service';
 import { KeywordGuideModalComponent } from '../modals/keyword-guide-modal/keyword-guide-modal.component';
 import { TooltipDirective } from '../../directives/tooltip.directive';
 
@@ -39,12 +39,12 @@ export class CardHistoryPanelComponent implements OnDestroy {
 
   constructor(private keywordService: KeywordService) {}
 
-  /** The cards API listed keywords for this card. */
-  hasKeywords(card: { keywords?: unknown } | null | undefined): boolean {
-    return Array.isArray(card?.keywords) && card.keywords.length > 0;
+  /** The card has keywords (cards API) or mentions tokens: show "Additional information". */
+  hasKeywords(card: GuideCard | null | undefined): boolean {
+    return hasGuideInfo(card);
   }
 
-  openKeywordGuide(card: { keywords?: string[]; name?: string; title?: string }): void {
+  openKeywordGuide(card: GuideCard & { name?: string; title?: string }): void {
     this.guideSub?.unsubscribe();
     this.guideSub = this.keywordService.forCard(card).subscribe((keywords) => {
       this.guide = keywords.length ? { cardName: this.getCardName(card), keywords } : null;

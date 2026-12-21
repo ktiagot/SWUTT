@@ -384,7 +384,7 @@
       "title": "Palabras clave de la carta",
       "close": "Cerrar",
       "sourceLabel": "Fuente:",
-      "sourceNote": "(Keywords). Traducción no oficial; prevalece el texto en inglés de las reglas."
+      "sourceNote": "(Keywords y Tokens). Traducción no oficial; prevalece el texto en inglés de las reglas."
     },
     "shortcuts": {
       "button": "Atajos",

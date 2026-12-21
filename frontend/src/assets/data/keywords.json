@@ -1,5 +1,5 @@
 {
-  "source": "Star Wars: Unlimited Comprehensive Rules v9.0, Abilities and Effects, Keywords (5-21)",
+  "source": "Star Wars: Unlimited Comprehensive Rules v9.0, Abilities and Effects, Keywords (5-21), Tokens (3.7)",
   "keywords": [
     {
       "id": "ambush",
@@ -497,6 +497,279 @@
           "Las mejoras con Fortify solo pueden anexarse a tu base, no a unidades ni a bases enemigas. Ignoran las restricciones de las mejoras basadas en unidades, como necesitar una unidad válida en juego.",
           "Las mejoras con Fortify pueden otorgar habilidades a la base en la que están y pueden ser derrotadas por habilidades que derroten mejoras."
         ]
+      }
+    }
+  ],
+  "tokens": [
+    {
+      "id": "token",
+      "name": "Token",
+      "item": 1,
+      "en": {
+        "summary": "A token is a type of card that doesn't start the game in a player's deck. If a token has a second type, such as a \"token upgrade\" or \"token unit,\" it has the same formatting as and is governed by the same rules as its non-token card type.",
+        "rules": [
+          "Tokens are set aside at the start of the game. They cannot be shuffled into decks, discarded, or enter out-of-play zones. Tokens are \"created\" rather than \"played\" (they don't trigger abilities that depend on a card being played), but are still considered to enter play when created and leave play when defeated. Tokens are considered to have a cost of 0.",
+          "Keywords can be given to token units and apply as they would to a normal unit. Keywords that trigger like a \"When Played\" ability instead trigger like a \"When Created\" ability on a token unit.",
+          "When an ability instructs a player to \"give\" or \"distribute\" token upgrades, they take that number of set-aside tokens and attach them to the unit(s). The tokens are considered \"created,\" and all enter play simultaneously.",
+          "If a token would leave play for any reason (to a hand, discard pile...), set it aside instead (it is still considered to have left play).",
+          "There is no limit on tokens available to a player. A player may substitute any available object (such as dice) for a token."
+        ]
+      },
+      "pt-br": {
+        "summary": "Um token é um tipo de carta que não começa a partida no baralho do jogador. Se o token tem um segundo tipo, como \"token de melhoria\" ou \"token de unidade\", ele tem o mesmo formato e segue as mesmas regras desse tipo de carta.",
+        "rules": [
+          "Os tokens ficam separados no início da partida. Não podem ser embaralhados no baralho, descartados nem entrar em zonas fora de jogo. Tokens são \"criados\", não \"jogados\" (não disparam habilidades que dependem de uma carta ser jogada), mas contam como entrando em jogo ao serem criados e saindo de jogo ao serem derrotados. Tokens têm custo 0.",
+          "Palavras-chave dadas a tokens de unidade funcionam como numa unidade normal. As que disparam como \"Ao Ser Jogada\" (When Played) disparam como \"Ao Ser Criada\" (When Created) num token de unidade.",
+          "Quando uma habilidade manda \"dar\" ou \"distribuir\" tokens de melhoria, o jogador pega essa quantidade de tokens separados e os anexa à(s) unidade(s). Os tokens contam como \"criados\" e entram em jogo ao mesmo tempo.",
+          "Se um token for sair de jogo por qualquer motivo (para a mão, pilha de descarte...), ele é separado (ainda conta como tendo saído de jogo).",
+          "Não há limite de tokens disponíveis. O jogador pode usar qualquer objeto (como dados) no lugar de um token."
+        ]
+      },
+      "es": {
+        "summary": "Un token es un tipo de carta que no empieza la partida en el mazo del jugador. Si el token tiene un segundo tipo, como \"token de mejora\" o \"token de unidad\", tiene el mismo formato y sigue las mismas reglas que ese tipo de carta.",
+        "rules": [
+          "Los tokens se separan al inicio de la partida. No pueden barajarse en el mazo, descartarse ni entrar en zonas fuera de juego. Los tokens se \"crean\", no se \"juegan\" (no desencadenan habilidades que dependen de que se juegue una carta), pero cuentan como que entran en juego al crearse y salen de juego al ser derrotados. Los tokens tienen coste 0.",
+          "Las palabras clave dadas a tokens de unidad funcionan como en una unidad normal. Las que se desencadenan como \"Al jugarse\" (When Played) se desencadenan como \"Al crearse\" (When Created) en un token de unidad.",
+          "Cuando una habilidad indica \"dar\" o \"repartir\" tokens de mejora, el jugador toma esa cantidad de tokens separados y los anexa a la(s) unidad(es). Los tokens cuentan como \"creados\" y entran en juego al mismo tiempo.",
+          "Si un token fuera a salir de juego por cualquier motivo (a la mano, pila de descarte...), se separa (sigue contando como que salió de juego).",
+          "No hay límite de tokens disponibles. El jugador puede usar cualquier objeto (como dados) en lugar de un token."
+        ]
+      }
+    },
+    {
+      "id": "experience",
+      "name": "Experience token",
+      "item": 5,
+      "match": "\\bexperience tokens?\\b",
+      "en": {
+        "summary": "An Experience token is a type of token upgrade with the LEARNED trait that gives the unit it is attached to +1 power and +1 HP. If a unit has multiple Experience tokens attached, it receives bonus power and HP from each.",
+        "rules": []
+      },
+      "pt-br": {
+        "summary": "Um token de Experiência (Experience) é um token de melhoria com o traço LEARNED que dá +1 de poder e +1 de PV à unidade em que está anexado. Com vários anexados, a unidade recebe o bônus de cada um.",
+        "rules": []
+      },
+      "es": {
+        "summary": "Un token de Experiencia (Experience) es un token de mejora con el rasgo LEARNED que da +1 de poder y +1 de PV a la unidad a la que está anexado. Con varios anexados, la unidad recibe el bono de cada uno.",
+        "rules": []
+      }
+    },
+    {
+      "id": "shield",
+      "name": "Shield token",
+      "item": 6,
+      "match": "\\bshield tokens?\\b",
+      "en": {
+        "summary": "A Shield token is a type of token upgrade with the ARMOR trait that gives the attached unit +0 power and +0 HP and has the text: \"If damage would be dealt to attached unit, prevent that damage. If you do, defeat a Shield token on it.\"",
+        "rules": [
+          "If a unit has multiple Shield tokens attached to it, only one Shield token is defeated per instance of damage."
+        ]
+      },
+      "pt-br": {
+        "summary": "Um token de Escudo (Shield) é um token de melhoria com o traço ARMOR que dá +0 de poder e +0 de PV e tem o texto: \"Se dano for causado à unidade anexada, previna esse dano. Se o fizer, derrote um token de Escudo nela.\"",
+        "rules": ["Se a unidade tiver vários tokens de Escudo, só um é derrotado por instância de dano."]
+      },
+      "es": {
+        "summary": "Un token de Escudo (Shield) es un token de mejora con el rasgo ARMOR que da +0 de poder y +0 de PV y tiene el texto: \"Si se fuera a infligir daño a la unidad anexada, evita ese daño. Si lo haces, derrota una ficha de Escudo en ella.\"",
+        "rules": ["Si la unidad tiene varios tokens de Escudo, solo se derrota uno por cada instancia de daño."]
+      }
+    },
+    {
+      "id": "battledroid",
+      "name": "Battle Droid token",
+      "item": 7,
+      "match": "\\bbattle droid tokens?\\b",
+      "en": {
+        "summary": "A Battle Droid token is a type of token unit: a ground unit with the SEPARATIST, DROID, and TROOPER traits, a Villainy aspect icon, 1 power, and 1 HP.",
+        "rules": []
+      },
+      "pt-br": {
+        "summary": "Um token de Battle Droid é um token de unidade: unidade terrestre com os traços SEPARATIST, DROID e TROOPER, ícone de aspecto Vilania (Villainy), 1 de poder e 1 de PV.",
+        "rules": []
+      },
+      "es": {
+        "summary": "Un token de Battle Droid es un token de unidad: unidad terrestre con los rasgos SEPARATIST, DROID y TROOPER, icono de aspecto Villanía (Villainy), 1 de poder y 1 de PV.",
+        "rules": []
+      }
+    },
+    {
+      "id": "clonetrooper",
+      "name": "Clone Trooper token",
+      "item": 8,
+      "match": "\\bclone trooper tokens?\\b",
+      "en": {
+        "summary": "A Clone Trooper token is a type of token unit: a ground unit with the REPUBLIC, CLONE, and TROOPER traits, a Heroism aspect icon, 2 power, and 2 HP.",
+        "rules": []
+      },
+      "pt-br": {
+        "summary": "Um token de Clone Trooper é um token de unidade: unidade terrestre com os traços REPUBLIC, CLONE e TROOPER, ícone de aspecto Heroísmo (Heroism), 2 de poder e 2 de PV.",
+        "rules": []
+      },
+      "es": {
+        "summary": "Un token de Clone Trooper es un token de unidad: unidad terrestre con los rasgos REPUBLIC, CLONE y TROOPER, icono de aspecto Heroísmo (Heroism), 2 de poder y 2 de PV.",
+        "rules": []
+      }
+    },
+    {
+      "id": "tiefighter",
+      "name": "TIE Fighter token",
+      "item": 9,
+      "match": "\\btie fighter tokens?\\b",
+      "en": {
+        "summary": "A TIE Fighter token is a type of token unit: a space unit with the VEHICLE and FIGHTER traits, a Villainy aspect icon, 1 power, and 1 HP.",
+        "rules": []
+      },
+      "pt-br": {
+        "summary": "Um token de TIE Fighter é um token de unidade: unidade espacial com os traços VEHICLE e FIGHTER, ícone de aspecto Vilania (Villainy), 1 de poder e 1 de PV.",
+        "rules": []
+      },
+      "es": {
+        "summary": "Un token de TIE Fighter es un token de unidad: unidad espacial con los rasgos VEHICLE y FIGHTER, icono de aspecto Villanía (Villainy), 1 de poder y 1 de PV.",
+        "rules": []
+      }
+    },
+    {
+      "id": "xwing",
+      "name": "X-Wing token",
+      "item": 10,
+      "match": "\\bx-wing tokens?\\b",
+      "en": {
+        "summary": "An X-Wing token is a type of token unit: a space unit with the VEHICLE and FIGHTER traits, a Heroism aspect icon, 2 power, and 2 HP.",
+        "rules": []
+      },
+      "pt-br": {
+        "summary": "Um token de X-Wing é um token de unidade: unidade espacial com os traços VEHICLE e FIGHTER, ícone de aspecto Heroísmo (Heroism), 2 de poder e 2 de PV.",
+        "rules": []
+      },
+      "es": {
+        "summary": "Un token de X-Wing es un token de unidad: unidad espacial con los rasgos VEHICLE y FIGHTER, icono de aspecto Heroísmo (Heroism), 2 de poder y 2 de PV.",
+        "rules": []
+      }
+    },
+    {
+      "id": "force",
+      "name": "Force token",
+      "item": 11,
+      "match": "\\bforce tokens?\\b|\\buse the force\\b|\\bthe force is with you\\b",
+      "en": {
+        "summary": "A Force token is a type of token with name \"The Force,\" subtype \"Force Token,\" and no traits. A player's Force token is created in their base zone. A player can't control more than one Force token.",
+        "rules": []
+      },
+      "pt-br": {
+        "summary": "Um token da Força (Force) é um token com nome \"The Force\", subtipo \"Force Token\" e sem traços. O token da Força de um jogador é criado na zona da base dele. Um jogador não pode controlar mais de um token da Força.",
+        "rules": []
+      },
+      "es": {
+        "summary": "Un token de la Fuerza (Force) es un token con nombre \"The Force\", subtipo \"Force Token\" y sin rasgos. El token de la Fuerza de un jugador se crea en su zona de base. Un jugador no puede controlar más de un token de la Fuerza.",
+        "rules": []
+      }
+    },
+    {
+      "id": "spy",
+      "name": "Spy token",
+      "item": 12,
+      "match": "\\bspy tokens?\\b",
+      "en": {
+        "summary": "A Spy token is a type of token unit: a ground unit with the OFFICIAL trait, no aspect icons, 0 power, 2 HP, and Raid 2.",
+        "rules": []
+      },
+      "pt-br": {
+        "summary": "Um token de Spy é um token de unidade: unidade terrestre com o traço OFFICIAL, sem ícones de aspecto, 0 de poder, 2 de PV e Raid 2.",
+        "rules": []
+      },
+      "es": {
+        "summary": "Un token de Spy es un token de unidad: unidad terrestre con el rasgo OFFICIAL, sin iconos de aspecto, 0 de poder, 2 de PV y Raid 2.",
+        "rules": []
+      }
+    },
+    {
+      "id": "credit",
+      "name": "Credit token",
+      "item": 13,
+      "match": "\\bcredit tokens?\\b",
+      "en": {
+        "summary": "A Credit token is a type of token with name \"Credit,\" subtype \"Credit Token,\" the Supply trait, and the ability: \"While paying resources, you may defeat this token. If you do, pay 1 less.\" Credit tokens are created in a player's resource zone but are not resources.",
+        "rules": []
+      },
+      "pt-br": {
+        "summary": "Um token de Crédito (Credit) é um token com nome \"Credit\", subtipo \"Credit Token\", traço Supply e a habilidade: \"Ao pagar recursos, você pode derrotar este token. Se o fizer, pague 1 a menos.\" Tokens de Crédito são criados na zona de recursos do jogador, mas não são recursos.",
+        "rules": []
+      },
+      "es": {
+        "summary": "Un token de Crédito (Credit) es un token con nombre \"Credit\", subtipo \"Credit Token\", rasgo Supply y la habilidad: \"Al pagar recursos, puedes derrotar este token. Si lo haces, paga 1 menos.\" Los tokens de Crédito se crean en la zona de recursos del jugador, pero no son recursos.",
+        "rules": []
+      }
+    },
+    {
+      "id": "mandalorian",
+      "name": "Mandalorian token",
+      "item": 14,
+      "match": "\\bmandalorian tokens?\\b",
+      "en": {
+        "summary": "A Mandalorian token is a type of token unit: a ground unit with the MANDALORIAN trait, a Vigilance aspect icon, 2 power, 2 HP, and Shielded.",
+        "rules": []
+      },
+      "pt-br": {
+        "summary": "Um token de Mandalorian é um token de unidade: unidade terrestre com o traço MANDALORIAN, ícone de aspecto Vigilância (Vigilance), 2 de poder, 2 de PV e Shielded.",
+        "rules": []
+      },
+      "es": {
+        "summary": "Un token de Mandalorian es un token de unidad: unidad terrestre con el rasgo MANDALORIAN, icono de aspecto Vigilancia (Vigilance), 2 de poder, 2 de PV y Shielded.",
+        "rules": []
+      }
+    },
+    {
+      "id": "advantage",
+      "name": "Advantage token",
+      "item": 15,
+      "match": "\\badvantage tokens?\\b",
+      "en": {
+        "summary": "An Advantage token is a type of token upgrade with the INNATE trait that gives the attached unit +1 power and +0 HP and has the text: \"When attached unit's attack or defense ends: Defeat this upgrade.\"",
+        "rules": []
+      },
+      "pt-br": {
+        "summary": "Um token de Vantagem (Advantage) é um token de melhoria com o traço INNATE que dá +1 de poder e +0 de PV e tem o texto: \"Quando o ataque ou a defesa da unidade anexada terminar: derrote esta melhoria.\"",
+        "rules": []
+      },
+      "es": {
+        "summary": "Un token de Ventaja (Advantage) es un token de mejora con el rasgo INNATE que da +1 de poder y +0 de PV y tiene el texto: \"Cuando termine el ataque o la defensa de la unidad anexada: derrota esta mejora.\"",
+        "rules": []
+      }
+    },
+    {
+      "id": "weakness",
+      "name": "Weakness token",
+      "item": 16,
+      "match": "\\bweakness tokens?\\b",
+      "en": {
+        "summary": "A Weakness token is a type of token upgrade with the Condition trait that gives the attached unit -1 power and -1 HP. If a unit has multiple Weakness tokens attached, it has lowered power and HP from each.",
+        "rules": []
+      },
+      "pt-br": {
+        "summary": "Um token de Fraqueza (Weakness) é um token de melhoria com o traço Condition que dá -1 de poder e -1 de PV à unidade anexada. Com vários anexados, a unidade perde poder e PV por cada um.",
+        "rules": []
+      },
+      "es": {
+        "summary": "Un token de Debilidad (Weakness) es un token de mejora con el rasgo Condition que da -1 de poder y -1 de PV a la unidad anexada. Con varios anexados, la unidad pierde poder y PV por cada uno.",
+        "rules": []
+      }
+    },
+    {
+      "id": "beast",
+      "name": "Beast token",
+      "item": 17,
+      "match": "\\bbeast tokens?\\b",
+      "en": {
+        "summary": "A Beast token is a type of token unit: a ground unit with the Creature trait, no aspect icons, 3 power, and 3 HP.",
+        "rules": []
+      },
+      "pt-br": {
+        "summary": "Um token de Beast é um token de unidade: unidade terrestre com o traço Creature, sem ícones de aspecto, 3 de poder e 3 de PV.",
+        "rules": []
+      },
+      "es": {
+        "summary": "Un token de Beast es un token de unidad: unidad terrestre con el rasgo Creature, sin iconos de aspecto, 3 de poder y 3 de PV.",
+        "rules": []
       }
     }
   ]

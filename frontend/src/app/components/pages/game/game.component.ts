@@ -268,6 +268,9 @@ export class GameComponent implements OnInit, OnDestroy {
       backImageUrl: card.backImageUrl,
       scannedSide: card.scannedSide,
       classificationConfidence: card.classificationConfidence,
+      // So the receivers also get "Additional information" (keyword and token rules)
+      keywords: card.keywords?.length ? card.keywords : undefined,
+      text: card.text || undefined,
     };
     Object.keys(payload).forEach((k) => payload[k] === undefined && delete payload[k]);
     return payload;
