@@ -454,13 +454,23 @@ export class UserStreamComponent implements OnDestroy, AfterViewInit {
       return;
     }
 
-    // Map the click to frame pixels (object-cover crops part of the frame),
-    // then normalise to 0..1 of the captured frame.
+    // Map the click to frame pixels (object-contain shows the whole frame, with
+    // bars when the tile has another shape), then normalise to 0..1 of the frame.
     const framePoint = elementToFrame(
       event.clientX - rect.left,
       event.clientY - rect.top,
       readVideoLayout(videoElement),
     );
+    // A click on the black bars is outside the picture: nothing to identify
+    if (
+      framePoint.x < 0 ||
+      framePoint.y < 0 ||
+      framePoint.x > videoElement.videoWidth ||
+      framePoint.y > videoElement.videoHeight
+    ) {
+      this.finishCardIdentification();
+      return;
+    }
     const normalizedX = Math.min(1, Math.max(0, framePoint.x / videoElement.videoWidth));
     const normalizedY = Math.min(1, Math.max(0, framePoint.y / videoElement.videoHeight));
 
