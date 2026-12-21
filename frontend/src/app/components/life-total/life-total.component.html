@@ -60,7 +60,7 @@
       </button>
     </div>
 
-    <div class="flex flex-col justify-center min-w-0 max-w-[24rem] border-l border-white/10 pl-2 pr-3 py-1">
+    <div class="flex flex-col justify-center min-w-0 max-w-[32rem] border-l border-white/10 pl-2 pr-3 py-1">
       <button
         type="button"
         class="text-sm font-semibold text-left truncate"
@@ -82,7 +82,8 @@
               (mouseleave)="hidePreview()"
               (click)="hidePreview(); togglePanel()"
             >
-              {{ label(current) }}
+              <!-- Twin Suns (2 leaders + base): names only, so the three fit on one line -->
+              {{ tableCards.length > 2 ? current.name : label(current) }}
             </button>
             <span *ngIf="!last" class="text-base-content/40"> / </span>
           </ng-container>
@@ -145,7 +146,13 @@
           (click)="clear(kind)"
         >
           <span class="text-base-content/70">✕</span>
-          <span class="truncate">{{ label(current) }}</span>
+          <!-- Name and subtitle on their own lines, so a long leader is still readable -->
+          <span class="min-w-0 leading-tight" [attr.title]="label(current)">
+            <span class="block truncate">{{ current.name }}</span>
+            <span *ngIf="current.subtitle" class="block truncate text-[11px] text-base-content/70">{{
+              current.subtitle
+            }}</span>
+          </span>
         </button>
 
         <!-- Search only while empty: to change, remove the current card (✕) and pick another -->
