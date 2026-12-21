@@ -16,6 +16,7 @@ const EXACT: Record<string, string> = {
   'Room name required': 'roomNameRequired',
   'Inappropriate Room Name': 'inappropriateRoomName',
   'That counter is not used in this format': 'counterNotInFormat',
+  'Only Twin Suns has a second leader': 'secondLeaderTwinSuns',
 };
 
 export function serverErrorKey(message: string): { key: string; params?: Record<string, string> } {

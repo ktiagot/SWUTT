@@ -198,6 +198,7 @@ export class GameComponent implements OnInit, OnDestroy {
           this.gameService.room.game.active = event.response.game.active;
           // SWU clears leaders/bases on a new game
           this.gameService.room.game.leaders = event.response.game.leaders || {};
+          this.gameService.room.game.leaders2 = event.response.game.leaders2 || {};
           this.gameService.room.game.bases = event.response.game.bases || {};
         }
         break;
@@ -217,7 +218,8 @@ export class GameComponent implements OnInit, OnDestroy {
         break;
       }
       case GameEvent.SetLeader:
-        this.setTableCard('leaders', event);
+        // Twin Suns: slot 1 is the player's second leader
+        this.setTableCard(event.payload?.slot === 1 ? 'leaders2' : 'leaders', event);
         break;
       case GameEvent.SetBase:
         this.setTableCard('bases', event);
@@ -323,7 +325,7 @@ export class GameComponent implements OnInit, OnDestroy {
   };
 
   /** A player's leader or base changed (response = the card, or null when removed). */
-  private setTableCard(field: 'leaders' | 'bases', event: IGameEvent): void {
+  private setTableCard(field: 'leaders' | 'leaders2' | 'bases', event: IGameEvent): void {
     const game = this.gameService.room?.game;
     const playerId = event.callingPlayer?.id;
     if (!game || !playerId) {

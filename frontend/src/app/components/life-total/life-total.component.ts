@@ -38,12 +38,20 @@ export class LifeTotalComponent implements AfterViewInit, OnDestroy {
   @Input() editable!: boolean;
   @Input() id!: string;
 
-  readonly kinds: TableCardKind[] = ['leader', 'base'];
+  private static readonly ALL_KINDS: TableCardKind[] = ['leader', 'leader2', 'base'];
+  /** Fixed arrays: *ngFor would rebuild the search inputs if a new array came on every check. */
+  private static readonly ONE_LEADER: TableCardKind[] = ['leader', 'base'];
   panelOpen = false;
   pickers: Record<TableCardKind, PickerState> = {
     leader: { query: '', results: [], searching: false, search$: new Subject<string>() },
+    leader2: { query: '', results: [], searching: false, search$: new Subject<string>() },
     base: { query: '', results: [], searching: false, search$: new Subject<string>() },
   };
+
+  /** Table cards of the room's format: Twin Suns players have two leaders. */
+  get kinds(): TableCardKind[] {
+    return this.gameService.room?.format === 'twinsuns' ? LifeTotalComponent.ALL_KINDS : LifeTotalComponent.ONE_LEADER;
+  }
 
   /** Card shown on hover (fixed position next to the label). */
   preview: ITableCard | null = null;
@@ -58,7 +66,7 @@ export class LifeTotalComponent implements AfterViewInit, OnDestroy {
     private cardSearch: CardSearchService,
     private host: ElementRef<HTMLElement>,
   ) {
-    for (const kind of this.kinds) {
+    for (const kind of LifeTotalComponent.ALL_KINDS) {
       const picker = this.pickers[kind];
       this.subscriptions.add(
         picker.search$
@@ -66,7 +74,7 @@ export class LifeTotalComponent implements AfterViewInit, OnDestroy {
             debounceTime(300),
             distinctUntilChanged(),
             tap(() => (picker.searching = true)),
-            switchMap((q) => this.cardSearch.searchTableCards(q, kind === 'leader' ? 'Leader' : 'Base')),
+            switchMap((q) => this.cardSearch.searchTableCards(q, kind === 'base' ? 'Base' : 'Leader')),
           )
           .subscribe((results) => {
             picker.results = results.slice(0, 8);
@@ -100,12 +108,22 @@ export class LifeTotalComponent implements AfterViewInit, OnDestroy {
     return this.gameService.room?.game?.leaders?.[this.player?.id];
   }
 
+  /** Twin Suns second leader (only read in that format). */
+  get leader2(): ITableCard | undefined {
+    return this.kinds.includes('leader2') ? this.gameService.room?.game?.leaders2?.[this.player?.id] : undefined;
+  }
+
   get base(): ITableCard | undefined {
     return this.gameService.room?.game?.bases?.[this.player?.id];
   }
 
   card(kind: TableCardKind): ITableCard | undefined {
-    return kind === 'leader' ? this.leader : this.base;
+    return kind === 'leader' ? this.leader : kind === 'leader2' ? this.leader2 : this.base;
+  }
+
+  /** Cards set by the player, in header order (leader, second leader, base). */
+  get tableCards(): ITableCard[] {
+    return this.kinds.map((k) => this.card(k)).filter((c): c is ITableCard => !!c);
   }
 
   /** "Name, Subtitle" for leaders, "Name" for bases. */
@@ -196,8 +214,8 @@ export class LifeTotalComponent implements AfterViewInit, OnDestroy {
 
   private send(kind: TableCardKind, card: ITableCard | null): void {
     this.webRtc.sendGameEvent({
-      event: kind === 'leader' ? GameEvent.SetLeader : GameEvent.SetBase,
-      payload: { card },
+      event: kind === 'base' ? GameEvent.SetBase : GameEvent.SetLeader,
+      payload: kind === 'leader2' ? { card, slot: 1 } : { card },
     });
   }
 

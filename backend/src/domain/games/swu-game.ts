@@ -36,6 +36,7 @@ export class SWUGame extends Game {
   // SWU-specific game state
   bases: Map<string, ISWUCard>; // Player bases (keyed by player ID)
   leaders: Map<string, ISWUCard>; // Player leaders (keyed by player ID)
+  leaders2: Map<string, ISWUCard>; // Twin Suns: each player's second leader (keyed by player ID)
   initiatives: Map<string, boolean>; // Who has initiative (keyed by player ID)
   /** Holder (player id) of each table counter: initiative, and in Twin Suns plan and blast. */
   counters: Partial<Record<TableCounter, string>> = {};
@@ -44,6 +45,7 @@ export class SWUGame extends Game {
     super();
     this.bases = new Map();
     this.leaders = new Map();
+    this.leaders2 = new Map();
     this.initiatives = new Map();
     this.startingLifeTotal = 0; // SWU: damage starts at 0 and goes up
   }
@@ -57,6 +59,7 @@ export class SWUGame extends Game {
       ...this,
       bases: Object.fromEntries(this.bases),
       leaders: Object.fromEntries(this.leaders),
+      leaders2: Object.fromEntries(this.leaders2),
       initiatives: Object.fromEntries(this.initiatives),
     };
   }
@@ -66,6 +69,7 @@ export class SWUGame extends Game {
     super.hydrate();
     this.bases = toMap<ISWUCard>(this.bases);
     this.leaders = toMap<ISWUCard>(this.leaders);
+    this.leaders2 = toMap<ISWUCard>(this.leaders2);
     this.initiatives = toMap<boolean>(this.initiatives);
     if (!this.counters || typeof this.counters !== 'object') {
       this.counters = {};
@@ -94,7 +98,7 @@ export class SWUGame extends Game {
   public event(gameEvent: IGameEvent, room: Room): any {
     switch (gameEvent.event) {
       case GameEvent.SetLeader:
-        return this.setLeader(gameEvent);
+        return this.setLeader(gameEvent, room);
       case GameEvent.SetBase:
         return this.setBase(gameEvent);
       case GameEvent.ModifyResources:
@@ -127,9 +131,20 @@ export class SWUGame extends Game {
   }
 
   /**
-   * Set (payload.card) or clear (payload.card = null) a player's leader card
+   * Set (payload.card) or clear (payload.card = null) a player's leader card.
+   * Twin Suns players have two leaders: payload.slot = 1 is the second one.
    */
-  setLeader(gameEvent: IGameEvent): ISWUCard | null {
+  setLeader(gameEvent: IGameEvent, room?: Room): ISWUCard | null {
+    if (gameEvent.payload?.slot === 1) {
+      if (room?.format !== 'twinsuns') {
+        throw new GameError(
+          GameErrorType.GenericWarning,
+          'Only Twin Suns has a second leader',
+          GameErrorSeverity.Warning,
+        );
+      }
+      return this.setTableCard(gameEvent, this.leaders2, 'second leader', 'setLeader');
+    }
     return this.setTableCard(gameEvent, this.leaders, 'leader', 'setLeader');
   }
 
@@ -274,6 +289,7 @@ export class SWUGame extends Game {
     // Reset SWU-specific state
     this.bases.clear();
     this.leaders.clear();
+    this.leaders2.clear();
     this.counters = {};
 
     // Reset initiatives for all players

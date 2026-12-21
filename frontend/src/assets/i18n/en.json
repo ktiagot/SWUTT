@@ -307,11 +307,13 @@
       "base": "Base",
       "add": {
         "leader": "+ Add leader",
-        "base": "+ Add base"
+        "base": "+ Add base",
+        "leader2": "+ Add second leader"
       },
       "remove": "Remove",
       "searching": "Searching...",
-      "noResults": "No cards found"
+      "noResults": "No cards found",
+      "leader2": "Second leader"
     },
     "propertyCounter": {
       "setToZero": "Set to 0"
@@ -547,7 +549,8 @@
     "notAdmin": "Only the admin can do that",
     "roomNameRequired": "Room name required",
     "inappropriateRoomName": "Inappropriate Room Name",
-    "counterNotInFormat": "That counter is not used in this format"
+    "counterNotInFormat": "That counter is not used in this format",
+    "secondLeaderTwinSuns": "Only Twin Suns has a second leader"
   },
   "formats": {
     "premier": "Premier",

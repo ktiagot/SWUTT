@@ -307,11 +307,13 @@
       "base": "Base",
       "add": {
         "leader": "+ Añadir líder",
-        "base": "+ Añadir base"
+        "base": "+ Añadir base",
+        "leader2": "+ Añadir segundo líder"
       },
       "remove": "Quitar",
       "searching": "Buscando...",
-      "noResults": "No se encontraron cartas"
+      "noResults": "No se encontraron cartas",
+      "leader2": "Segundo líder"
     },
     "propertyCounter": {
       "setToZero": "Poner en 0"
@@ -547,7 +549,8 @@
     "notAdmin": "Solo el admin puede hacer eso.",
     "roomNameRequired": "El nombre de la sala es obligatorio.",
     "inappropriateRoomName": "Nombre de sala inapropiado.",
-    "counterNotInFormat": "Ese marcador no se usa en este formato."
+    "counterNotInFormat": "Ese marcador no se usa en este formato.",
+    "secondLeaderTwinSuns": "Solo Twin Suns tiene un segundo líder."
   },
   "formats": {
     "premier": "Premier",

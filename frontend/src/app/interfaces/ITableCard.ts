@@ -1,5 +1,5 @@
 /** Leader or base a player keeps on the table all game (shown in their header). */
-export type TableCardKind = 'leader' | 'base';
+export type TableCardKind = 'leader' | 'leader2' | 'base';
 
 /** Slim card stored in the room for every player (sent to the server and to the other players). */
 export interface ITableCard {
