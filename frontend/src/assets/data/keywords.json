@@ -16,23 +16,23 @@
         ]
       },
       "pt-br": {
-        "summary": "Resolve como a habilidade disparada: \"When Played/When Deployed/When Created: se houver uma unidade inimiga que esta unidade possa atacar, esta unidade pode atacar essa unidade inimiga, mesmo se estiver exaurida.\"",
+        "summary": "Resolve como a habilidade disparada: \"When Played/When Deployed/When Created: se houver uma unit inimiga que esta unit possa atacar, esta unit pode atacar essa unit inimiga, mesmo se estiver exhausted.\"",
         "rules": [
-          "Várias instâncias de Ambush não se acumulam. Se uma unidade ganhar Ambush mais de uma vez, ela só pode atacar uma unidade uma vez.",
-          "Uma unidade com Ambush continua entrando em jogo exaurida como qualquer outra unidade (que não seja líder) e não pode atacar se não houver unidades inimigas que ela possa atacar.",
-          "Ambush resolve na mesma janela de qualquer habilidade \"When Played\" da unidade.",
+          "Várias instâncias de Ambush não se acumulam. Se uma unit ganhar Ambush mais de uma vez, ela só pode atacar uma unit uma vez.",
+          "Uma unit com Ambush continua entrando em jogo exhausted como qualquer outra unit (que não seja líder) e não pode atacar se não houver units inimigas que ela possa atacar.",
+          "Ambush resolve na mesma janela de qualquer habilidade \"When Played\" da unit.",
           "Um ataque causado por Ambush é resolvido como qualquer outro ataque, com todos os mesmos passos.",
-          "Um ataque causado por Ambush resolve no mesmo turno em que a unidade entrou em jogo, como uma habilidade aninhada. Se o jogador ativo resolver Ambush antes de outras habilidades disparadas ao mesmo tempo, essas outras só resolvem depois do ataque de Ambush e de qualquer habilidade disparada durante esse ataque."
+          "Um ataque causado por Ambush resolve no mesmo turno em que a unit entrou em jogo, como uma habilidade aninhada. Se o jogador ativo resolver Ambush antes de outras habilidades disparadas ao mesmo tempo, essas outras só resolvem depois do ataque de Ambush e de qualquer habilidade disparada durante esse ataque."
         ]
       },
       "es": {
-        "summary": "Se resuelve como la habilidad desencadenada: \"Al jugarse/Al desplegarse/Al crearse (When Played/When Deployed/When Created): si hay una unidad enemiga a la que esta unidad pueda atacar, esta unidad puede atacar a esa unidad enemiga, aunque esté agotada.\"",
+        "summary": "Se resuelve como la habilidad desencadenada: \"When Played/When Deployed/When Created: si hay una unit enemiga a la que esta unit pueda atacar, esta unit puede atacar a esa unit enemiga, aunque esté exhausted.\"",
         "rules": [
-          "Varias instancias de Ambush no se acumulan. Si una unidad obtiene Ambush varias veces, solo puede atacar a una unidad una vez.",
-          "Una unidad con Ambush igual entra en juego agotada como cualquier otra unidad (que no sea líder) y no puede atacar si no hay unidades enemigas a las que pueda atacar.",
-          "Ambush se resuelve en la misma ventana que las habilidades \"Al jugarse\" (When Played) de la unidad.",
+          "Varias instancias de Ambush no se acumulan. Si una unit obtiene Ambush varias veces, solo puede atacar a una unit una vez.",
+          "Una unit con Ambush igual entra en juego exhausted como cualquier otra unit (que no sea líder) y no puede atacar si no hay units enemigas a las que pueda atacar.",
+          "Ambush se resuelve en la misma ventana que las habilidades \"When Played\" de la unit.",
           "Un ataque causado por Ambush se resuelve como cualquier otro ataque, con todos los mismos pasos.",
-          "Un ataque causado por Ambush se resuelve en el mismo turno en que la unidad con Ambush entró en juego, como habilidad anidada. Si el jugador activo elige resolver Ambush antes que otras habilidades desencadenadas simultáneas, esas otras habilidades no se resuelven hasta que terminen el ataque de Ambush y las habilidades desencadenadas durante ese ataque."
+          "Un ataque causado por Ambush se resuelve en el mismo turno en que la unit con Ambush entró en juego, como habilidad anidada. Si el jugador activo elige resolver Ambush antes que otras habilidades desencadenadas simultáneas, esas otras habilidades no se resuelven hasta que terminen el ataque de Ambush y las habilidades desencadenadas durante ese ataque."
         ]
       }
     },
@@ -49,19 +49,19 @@
         ]
       },
       "pt-br": {
-        "summary": "Igual à habilidade constante: \"Esta unidade recebe +1/+0 para cada dano nela.\"",
+        "summary": "Igual à habilidade constante: \"Esta unit recebe +1/+0 para cada dano nela.\"",
         "rules": [
-          "Várias instâncias de Grit não se acumulam. Se uma unidade com Grit ganhar Grit de novo, o poder dela não muda.",
-          "Quando uma unidade com Grit causa e recebe dano ao mesmo tempo (ou seja, em combate), ela só recebe o poder extra do novo dano depois que todo o dano for causado. Exemplo: uma unidade 2/2 com Grit e sem dano defende contra um atacante 1/3; ela causa só 2 de dano ao atacante nesse combate, mesmo recebendo 1 de dano e terminando o combate com 3 de poder e 1 de HP restante.",
-          "Se uma habilidade deixa uma unidade causar dano de combate antes da outra, a segunda precisa sobreviver ao dano para revidar. Nesse caso, se a segunda tiver Grit, ela recebe o poder extra do dano que acabou de sofrer. Exemplo: o jogador ativo joga Shoot First (SOR #217) e ataca com Battlefield Marine (SOR #095) a Baze Malbus (SOR #065) do oponente. Battlefield Marine causa o dano primeiro, então Baze recebe 4 de dano. Por ter Grit, Baze recebe +4/+0 e causa 6 de dano de volta, derrotando Battlefield Marine."
+          "Várias instâncias de Grit não se acumulam. Se uma unit com Grit ganhar Grit de novo, o power dela não muda.",
+          "Quando uma unit com Grit causa e recebe dano ao mesmo tempo (ou seja, em combate), ela só recebe o power extra do novo dano depois que todo o dano for causado. Exemplo: uma unit 2/2 com Grit e sem dano defende contra um atacante 1/3; ela causa só 2 de dano ao atacante nesse combate, mesmo recebendo 1 de dano e terminando o combate com 3 power e 1 de HP restante.",
+          "Se uma habilidade deixa uma unit causar dano de combate antes da outra, a segunda precisa sobreviver ao dano para revidar. Nesse caso, se a segunda tiver Grit, ela recebe o power extra do dano que acabou de sofrer. Exemplo: o jogador ativo joga Shoot First (SOR #217) e ataca com Battlefield Marine (SOR #095) a Baze Malbus (SOR #065) do oponente. Battlefield Marine causa o dano primeiro, então Baze recebe 4 de dano. Por ter Grit, Baze recebe +4/+0 e causa 6 de dano de volta, derrotando Battlefield Marine."
         ]
       },
       "es": {
-        "summary": "Igual que la habilidad constante: \"Esta unidad obtiene +1/+0 por cada daño que tenga.\"",
+        "summary": "Igual que la habilidad constante: \"Esta unit obtiene +1/+0 por cada daño que tenga.\"",
         "rules": [
-          "Varias instancias de Grit no se acumulan. Si una unidad que ya tiene Grit vuelve a obtenerlo, su poder no cambia.",
-          "Cuando una unidad con Grit inflige y recibe daño al mismo tiempo (es decir, en combate), no obtiene poder extra por el nuevo daño hasta que se haya infligido todo el daño. Por ejemplo: si una unidad 2/2 con Grit y sin daño defiende contra un atacante 1/3, la unidad con Grit solo inflige 2 de daño al atacante en ese combate, aunque reciba 1 de daño de combate y termine el combate con 3 de poder y 1 PV restante.",
-          "Si una habilidad permite que una unidad inflija su daño de combate antes que otra, la unidad que inflige el daño en segundo lugar debe sobrevivir a ese daño antes de devolver su daño de combate a la primera. En ese caso, si la segunda unidad tiene Grit, recibe poder extra por el daño que acaba de recibir. Por ejemplo: el jugador activo juega Shoot First (SOR #217) y ataca con su Battlefield Marine (SOR #095), eligiendo como defensora a Baze Malbus (SOR #065) del oponente. Battlefield Marine inflige primero su daño de combate, así que Baze recibe 4 de daño. Como tiene Grit, Baze obtiene +4/+0 y devuelve 6 de daño de combate a Battlefield Marine, que es derrotada."
+          "Varias instancias de Grit no se acumulan. Si una unit que ya tiene Grit vuelve a obtenerlo, su power no cambia.",
+          "Cuando una unit con Grit inflige y recibe daño al mismo tiempo (es decir, en combate), no obtiene power extra por el nuevo daño hasta que se haya infligido todo el daño. Por ejemplo: si una unit 2/2 con Grit y sin daño defiende contra un atacante 1/3, la unit con Grit solo inflige 2 de daño al atacante en ese combate, aunque reciba 1 de daño de combate y termine el combate con 3 power y 1 HP restante.",
+          "Si una habilidad permite que una unit inflija su daño de combate antes que otra, la unit que inflige el daño en segundo lugar debe sobrevivir a ese daño antes de devolver su daño de combate a la primera. En ese caso, si la segunda unit tiene Grit, recibe power extra por el daño que acaba de recibir. Por ejemplo: el jugador activo juega Shoot First (SOR #217) y ataca con su Battlefield Marine (SOR #095), eligiendo como defensora a Baze Malbus (SOR #065) del oponente. Battlefield Marine inflige primero su daño de combate, así que Baze recibe 4 de daño. Como tiene Grit, Baze obtiene +4/+0 y devuelve 6 de daño de combate a Battlefield Marine, que es derrotada."
         ]
       }
     },
@@ -80,23 +80,23 @@
         ]
       },
       "pt-br": {
-        "summary": "Igual à habilidade constante: \"Enquanto ataca, esta unidade causa seu dano de combate excedente à base do jogador defensor.\" Exemplo: uma unidade com 5 de poder e Overwhelm ataca uma unidade inimiga com 3 de HP restante; ela derrota a unidade e causa 2 de dano à base inimiga.",
+        "summary": "Igual à habilidade constante: \"Enquanto ataca, esta unit causa seu dano de combate excedente à base do jogador defensor.\" Exemplo: uma unit com 5 power e Overwhelm ataca uma unit inimiga com 3 de HP restante; ela derrota a unit e causa 2 de dano à base inimiga.",
         "rules": [
           "Várias instâncias de Overwhelm não se acumulam.",
-          "O atacante com Overwhelm causa dano de combate à unidade defensora e à base inimiga ao mesmo tempo. Se a unidade defensora não for derrotada por esse dano, nenhum dano vai para a base.",
-          "Quando o dano excedente de Overwhelm atinge a base, conta como dano de combate à base, mas a unidade não é considerada como tendo atacado a base.",
-          "Se um marcador de Shield na unidade defensora impedir o dano de combate do atacante com Overwhelm, nenhum dano é causado à base inimiga.",
-          "Se a unidade defensora sair de jogo antes do dano de combate (por exemplo, por uma habilidade \"On Attack\"), todo o dano de combate do atacante conta como excedente e vai para a base inimiga, mas a unidade não é considerada como tendo atacado a base."
+          "O atacante com Overwhelm causa dano de combate à unit defensora e à base inimiga ao mesmo tempo. Se a unit defensora não for derrotada por esse dano, nenhum dano vai para a base.",
+          "Quando o dano excedente de Overwhelm atinge a base, conta como dano de combate à base, mas a unit não é considerada como tendo atacado a base.",
+          "Se um Shield token na unit defensora impedir o dano de combate do atacante com Overwhelm, nenhum dano é causado à base inimiga.",
+          "Se a unit defensora sair de jogo antes do dano de combate (por exemplo, por uma habilidade \"On Attack\"), todo o dano de combate do atacante conta como excedente e vai para a base inimiga, mas a unit não é considerada como tendo atacado a base."
         ]
       },
       "es": {
-        "summary": "Igual que la habilidad constante: \"Mientras ataca, esta unidad inflige su daño de combate sobrante a la base del jugador defensor.\" Por ejemplo, si una unidad con 5 de poder y Overwhelm ataca a una unidad enemiga con 3 PV restantes, la derrota e inflige 2 de daño a la base enemiga.",
+        "summary": "Igual que la habilidad constante: \"Mientras ataca, esta unit inflige su daño de combate sobrante a la base del jugador defensor.\" Por ejemplo, si una unit con 5 power y Overwhelm ataca a una unit enemiga con 3 HP restantes, la derrota e inflige 2 de daño a la base enemiga.",
         "rules": [
           "Varias instancias de Overwhelm no se acumulan.",
-          "Un atacante con Overwhelm inflige daño de combate a la unidad defensora y a la base enemiga al mismo tiempo. Si ese daño de combate no fuera a derrotar a la unidad defensora, no se asigna daño a la base del jugador defensor.",
+          "Un atacante con Overwhelm inflige daño de combate a la unit defensora y a la base enemiga al mismo tiempo. Si ese daño de combate no fuera a derrotar a la unit defensora, no se asigna daño a la base del jugador defensor.",
           "Cuando un atacante con Overwhelm inflige daño sobrante a una base, se considera que infligió daño de combate a la base, pero no que atacó esa base.",
-          "Si una ficha de Escudo de la unidad defensora evita el daño de combate de un atacante con Overwhelm, no se inflige daño a la base enemiga.",
-          "Si la unidad defensora sale del juego antes de que el atacante con Overwhelm inflija su daño de combate (por ejemplo, por una habilidad \"Al atacar\" / On Attack), todo el daño de combate del atacante se considera sobrante y se inflige a la base enemiga, aunque no se considera que la unidad atacó esa base."
+          "Si un Shield token de la unit defensora evita el daño de combate de un atacante con Overwhelm, no se inflige daño a la base enemiga.",
+          "Si la unit defensora sale del juego antes de que el atacante con Overwhelm inflija su daño de combate (por ejemplo, por una habilidad \"On Attack\"), todo el daño de combate del atacante se considera sobrante y se inflige a la base enemiga, aunque no se considera que la unit atacó esa base."
         ]
       }
     },
@@ -113,19 +113,19 @@
         ]
       },
       "pt-br": {
-        "summary": "Igual à habilidade constante: \"Enquanto ataca, esta unidade recebe +X de poder\", onde X é o número depois de \"Raid\".",
+        "summary": "Igual à habilidade constante: \"Enquanto ataca, esta unit recebe +X power\", onde X é o número depois de \"Raid\".",
         "rules": [
-          "Várias instâncias de Raid se acumulam: os números de cada Raid são somados e, ao atacar, a unidade recebe o total como poder extra. Exemplo: uma unidade com Raid 1 de uma fonte que ganha Raid 2 de outra tem Raid 3 e recebe +3/+0 enquanto ataca.",
-          "O poder extra de Raid vale durante o ataque e acaba quando o ataque termina, pela mesma duração das habilidades \"While this unit is attacking\".",
-          "Se a unidade ganhar ou perder Raid durante um ataque, o poder dela é ajustado na hora para o valor atual de Raid."
+          "Várias instâncias de Raid se acumulam: os números de cada Raid são somados e, ao atacar, a unit recebe o total como power extra. Exemplo: uma unit com Raid 1 de uma fonte que ganha Raid 2 de outra tem Raid 3 e recebe +3/+0 enquanto ataca.",
+          "O power extra de Raid vale durante o ataque e acaba quando o ataque termina, pela mesma duração das habilidades \"While this unit is attacking\".",
+          "Se a unit ganhar ou perder Raid durante um ataque, o power dela é ajustado na hora para o valor atual de Raid."
         ]
       },
       "es": {
-        "summary": "Igual que la habilidad constante: \"Mientras ataca, esta unidad obtiene +X de poder\", donde X es el número que sigue a \"Raid\".",
+        "summary": "Igual que la habilidad constante: \"Mientras ataca, esta unit obtiene +X power\", donde X es el número que sigue a \"Raid\".",
         "rules": [
-          "Varias instancias de Raid se acumulan. Si una unidad que ya tiene Raid obtiene otro Raid, los números de cada instancia se suman y, al atacar, la unidad obtiene poder extra igual al total. Por ejemplo, si una unidad tiene Raid 1 de una fuente y obtiene Raid 2 de otra, se considera que tiene Raid 3 y obtiene +3/+0 mientras ataca.",
-          "Un atacante obtiene el poder extra de Raid durante el ataque y lo pierde cuando el ataque termina, igual que las habilidades \"Mientras esta unidad ataca\".",
-          "Si una unidad obtiene o pierde Raid durante un ataque, su poder se ajusta de inmediato a su valor actual de Raid."
+          "Varias instancias de Raid se acumulan. Si una unit que ya tiene Raid obtiene otro Raid, los números de cada instancia se suman y, al atacar, la unit obtiene power extra igual al total. Por ejemplo, si una unit tiene Raid 1 de una fuente y obtiene Raid 2 de otra, se considera que tiene Raid 3 y obtiene +3/+0 mientras ataca.",
+          "Un atacante obtiene el power extra de Raid durante el ataque y lo pierde cuando el ataque termina, igual que las habilidades \"While this unit is attacking\".",
+          "Si una unit obtiene o pierde Raid durante un ataque, su power se ajusta de inmediato a su valor actual de Raid."
         ]
       }
     },
@@ -142,13 +142,13 @@
       "pt-br": {
         "summary": "Resolve como a habilidade disparada: \"On Attack: cure X de dano da sua base\", onde X é o número depois de \"Restore\".",
         "rules": [
-          "Várias instâncias de Restore se acumulam: os números são somados e, ao atacar, a unidade cura o total. Exemplo: uma unidade com Restore 1 de uma fonte que ganha Restore 2 de outra tem Restore 3 e cura 3 de dano da base do seu controlador ao atacar."
+          "Várias instâncias de Restore se acumulam: os números são somados e, ao atacar, a unit cura o total. Exemplo: uma unit com Restore 1 de uma fonte que ganha Restore 2 de outra tem Restore 3 e cura 3 de dano da base do seu controlador ao atacar."
         ]
       },
       "es": {
-        "summary": "Se resuelve como la habilidad desencadenada: \"Al atacar (On Attack): cura X de daño de tu base\", donde X es el número que sigue a \"Restore\".",
+        "summary": "Se resuelve como la habilidad desencadenada: \"On Attack: cura X de daño de tu base\", donde X es el número que sigue a \"Restore\".",
         "rules": [
-          "Varias instancias de Restore se acumulan. Si una unidad que ya tiene Restore obtiene otro Restore, los números de cada instancia se suman y, al atacar, la unidad cura daño igual al total. Por ejemplo, si una unidad tiene Restore 1 de una fuente y obtiene Restore 2 de otra, se considera que tiene Restore 3 y cura 3 de daño de la base de su controlador al atacar."
+          "Varias instancias de Restore se acumulan. Si una unit que ya tiene Restore obtiene otro Restore, los números de cada instancia se suman y, al atacar, la unit cura daño igual al total. Por ejemplo, si una unit tiene Restore 1 de una fuente y obtiene Restore 2 de otra, se considera que tiene Restore 3 y cura 3 de daño de la base de su controlador al atacar."
         ]
       }
     },
@@ -163,15 +163,15 @@
         ]
       },
       "pt-br": {
-        "summary": "Duas habilidades. Uma constante: \"Você pode ignorar Sentinel ao escolher o que esta unidade ataca.\" E uma disparada: \"On Attack: derrote todos os marcadores de Shield da unidade defensora.\"",
+        "summary": "Duas habilidades. Uma constante: \"Você pode ignorar Sentinel ao escolher o que esta unit ataca.\" E uma disparada: \"On Attack: derrote todos os Shield tokens da unit defensora.\"",
         "rules": [
-          "\"Ignorar\" Sentinel significa escolher a unidade ou base atacada como se nenhuma unidade inimiga na arena do atacante tivesse Sentinel. As unidades inimigas não perdem Sentinel enquanto ele é ignorado."
+          "\"Ignorar\" Sentinel significa escolher a unit ou base atacada como se nenhuma unit inimiga na arena do atacante tivesse Sentinel. As units inimigas não perdem Sentinel enquanto ele é ignorado."
         ]
       },
       "es": {
-        "summary": "Dos habilidades. Una constante: \"Puedes ignorar Sentinel al elegir qué ataca esta unidad.\" Y una desencadenada: \"Al atacar (On Attack): derrota todas las fichas de Escudo de la unidad defensora.\"",
+        "summary": "Dos habilidades. Una constante: \"Puedes ignorar Sentinel al elegir qué ataca esta unit.\" Y una desencadenada: \"On Attack: derrota todos los Shield tokens de la unit defensora.\"",
         "rules": [
-          "\"Ignorar\" Sentinel significa elegir la unidad o base atacada como si ninguna unidad enemiga en la arena del atacante tuviera Sentinel. Las unidades enemigas no pierden Sentinel mientras se ignora."
+          "\"Ignorar\" Sentinel significa elegir la unit o base atacada como si ninguna unit enemiga en la arena del atacante tuviera Sentinel. Las units enemigas no pierden Sentinel mientras se ignora."
         ]
       }
     },
@@ -188,19 +188,19 @@
         ]
       },
       "pt-br": {
-        "summary": "Igual à habilidade constante: \"Unidades nesta arena não podem atacar suas unidades sem Sentinel nem sua base. Habilidades que esta unidade tem ou ganha não podem impedir que ela seja atacada.\"",
+        "summary": "Igual à habilidade constante: \"Units nesta arena não podem atacar suas units sem Sentinel nem sua base. Habilidades que esta unit tem ou ganha não podem impedir que ela seja atacada.\"",
         "rules": [
-          "Ao atacar, depois de exaurir o atacante, o jogador verifica se há unidades inimigas com Sentinel na arena do atacante. Se houver uma ou mais, ele não pode escolher uma unidade sem Sentinel como defensora (a não ser que o atacante tenha Saboteur). Se o oponente tiver várias unidades com Sentinel nessa arena, o atacante escolhe qualquer uma delas.",
-          "Se o atacante tiver Saboteur, seu controlador ignora Sentinel nas unidades inimigas da arena do atacante e pode atacar qualquer unidade da mesma arena ou a base do oponente. (As unidades inimigas não perdem Sentinel enquanto ele é ignorado.)",
-          "Se uma unidade tiver Sentinel e uma habilidade que diz que ela \"não pode ser atacada\", Sentinel prevalece e ela pode ser atacada."
+          "Ao atacar, depois de exaurir o atacante, o jogador verifica se há units inimigas com Sentinel na arena do atacante. Se houver uma ou mais, ele não pode escolher uma unit sem Sentinel como defensora (a não ser que o atacante tenha Saboteur). Se o oponente tiver várias units com Sentinel nessa arena, o atacante escolhe qualquer uma delas.",
+          "Se o atacante tiver Saboteur, seu controlador ignora Sentinel nas units inimigas da arena do atacante e pode atacar qualquer unit da mesma arena ou a base do oponente. (As units inimigas não perdem Sentinel enquanto ele é ignorado.)",
+          "Se uma unit tiver Sentinel e uma habilidade que diz que ela \"não pode ser atacada\", Sentinel prevalece e ela pode ser atacada."
         ]
       },
       "es": {
-        "summary": "Igual que la habilidad constante: \"Las unidades de esta arena no pueden atacar a tus unidades sin Sentinel ni a tu base. Las habilidades que esta unidad tenga u obtenga no pueden impedir que sea atacada.\"",
+        "summary": "Igual que la habilidad constante: \"Las units de esta arena no pueden atacar a tus units sin Sentinel ni a tu base. Las habilidades que esta unit tenga u obtenga no pueden impedir que sea atacada.\"",
         "rules": [
-          "Cuando un jugador ataca, después de agotar al atacante, comprueba si hay unidades enemigas con Sentinel en la arena del atacante. Si hay una o más, no puede elegir como defensora a una unidad sin Sentinel (salvo que el atacante tenga Saboteur). Si el oponente controla varias unidades con Sentinel en esa arena, el atacante puede elegir cualquiera de ellas como defensora.",
-          "Si el atacante tiene la palabra clave Saboteur, su controlador ignora Sentinel en las unidades enemigas de la arena del atacante y puede atacar a cualquier unidad de esa arena o a la base del oponente. (Las unidades enemigas no pierden Sentinel mientras se ignora.)",
-          "Si una unidad tiene Sentinel y una habilidad por la que \"no puede ser atacada\", Sentinel tiene prioridad y esa unidad puede ser atacada."
+          "Cuando un jugador ataca, después de agotar al atacante, comprueba si hay units enemigas con Sentinel en la arena del atacante. Si hay una o más, no puede elegir como defensora a una unit sin Sentinel (salvo que el atacante tenga Saboteur). Si el oponente controla varias units con Sentinel en esa arena, el atacante puede elegir cualquiera de ellas como defensora.",
+          "Si el atacante tiene la palabra clave Saboteur, su controlador ignora Sentinel en las units enemigas de la arena del atacante y puede atacar a cualquier unit de esa arena o a la base del oponente. (Las units enemigas no pierden Sentinel mientras se ignora.)",
+          "Si una unit tiene Sentinel y una habilidad por la que \"no puede ser atacada\", Sentinel tiene prioridad y esa unit puede ser atacada."
         ]
       }
     },
@@ -213,14 +213,12 @@
         "rules": ["Shielded resolves in the same window as any \"When Played\" abilities on the unit."]
       },
       "pt-br": {
-        "summary": "Resolve como a habilidade disparada: \"When Played/When Deployed/When Created: dê um marcador de Shield a esta unidade.\"",
-        "rules": ["Shielded resolve na mesma janela de qualquer habilidade \"When Played\" da unidade."]
+        "summary": "Resolve como a habilidade disparada: \"When Played/When Deployed/When Created: dê um Shield token a esta unit.\"",
+        "rules": ["Shielded resolve na mesma janela de qualquer habilidade \"When Played\" da unit."]
       },
       "es": {
-        "summary": "Se resuelve como la habilidad desencadenada: \"Al jugarse/Al desplegarse/Al crearse (When Played/When Deployed/When Created): dale una ficha de Escudo a esta unidad.\"",
-        "rules": [
-          "Shielded se resuelve en la misma ventana que las habilidades \"Al jugarse\" (When Played) de la unidad."
-        ]
+        "summary": "Se resuelve como la habilidad desencadenada: \"When Played/When Deployed/When Created: dale un Shield token a esta unit.\"",
+        "rules": ["Shielded se resuelve en la misma ventana que las habilidades \"When Played\" de la unit."]
       }
     },
     {
@@ -241,23 +239,23 @@
       "pt-br": {
         "summary": "Vem seguido de um traço e um texto de habilidade; resolve como a habilidade disparada: \"When Defeated/When Captured: resolva a habilidade a seguir\", só que essa habilidade é considerada controlada por um oponente.",
         "rules": [
-          "Cada Bounty de uma unidade é uma habilidade independente. Uma unidade pode ter vários Bounty e pode receber o mesmo Bounty mais de uma vez.",
-          "Bounty resolve na mesma janela de qualquer habilidade \"When Defeated\" ou \"When Captured\" da unidade.",
+          "Cada Bounty de uma unit é uma habilidade independente. Uma unit pode ter vários Bounty e pode receber o mesmo Bounty mais de uma vez.",
+          "Bounty resolve na mesma janela de qualquer habilidade \"When Defeated\" ou \"When Captured\" da unit.",
           "\"Coletar um Bounty\" é resolver uma habilidade Bounty disparada.",
           "Resolver um Bounty é opcional. Quem escolhe não resolver não é considerado como tendo coletado esse Bounty.",
-          "Bounty é sempre resolvido por um oponente de quem controla a unidade. Se um jogador derrotar ou capturar a própria unidade com Bounty, ele escolhe um oponente para resolvê-lo.",
-          "Com mais de dois jogadores, o oponente que derrotou ou capturou a unidade com Bounty é quem pode coletá-lo."
+          "Bounty é sempre resolvido por um oponente de quem controla a unit. Se um jogador derrotar ou capturar a própria unit com Bounty, ele escolhe um oponente para resolvê-lo.",
+          "Com mais de dois jogadores, o oponente que derrotou ou capturou a unit com Bounty é quem pode coletá-lo."
         ]
       },
       "es": {
-        "summary": "Va seguida de un guion y un texto de habilidad; se resuelve como la habilidad desencadenada: \"Al ser derrotada/Al ser capturada (When Defeated/When Captured): resuelve la siguiente habilidad\", salvo que la habilidad desencadenada se considera controlada por un oponente.",
+        "summary": "Va seguida de un guion y un texto de habilidad; se resuelve como la habilidad desencadenada: \"When Defeated/When Captured: resuelve la siguiente habilidad\", salvo que la habilidad desencadenada se considera controlada por un oponente.",
         "rules": [
-          "Cada habilidad Bounty de una unidad se considera independiente. Una unidad puede tener varias habilidades Bounty y puede recibir la misma habilidad Bounty varias veces.",
-          "Bounty se resuelve en la misma ventana que las habilidades \"Al ser derrotada\" o \"Al ser capturada\" de la unidad.",
+          "Cada habilidad Bounty de una unit se considera independiente. Una unit puede tener varias habilidades Bounty y puede recibir la misma habilidad Bounty varias veces.",
+          "Bounty se resuelve en la misma ventana que las habilidades \"When Defeated\" o \"When Captured\" de la unit.",
           "\"Cobrar una Bounty\" es resolver una habilidad Bounty desencadenada.",
           "Resolver una habilidad Bounty es opcional. Si un jugador elige no resolverla, no se considera que cobró esa Bounty.",
-          "Las habilidades Bounty siempre las resuelve un oponente del jugador que controla la unidad con Bounty. Si un jugador derrota o captura su propia unidad con Bounty, debe elegir a un oponente para que la resuelva.",
-          "Si juegan más de dos jugadores, el oponente que derrota o captura la unidad con Bounty debe ser el elegido para poder cobrarla."
+          "Las habilidades Bounty siempre las resuelve un oponente del jugador que controla la unit con Bounty. Si un jugador derrota o captura su propia unit con Bounty, debe elegir a un oponente para que la resuelva.",
+          "Si juegan más de dos jugadores, el oponente que derrota o captura la unit con Bounty debe ser el elegido para poder cobrarla."
         ]
       }
     },
@@ -279,29 +277,29 @@
         ]
       },
       "pt-br": {
-        "summary": "Igual à habilidade constante: \"Você pode jogar esta carta da sua zona de recursos pagando o custo Y em vez do custo impresso, substituindo-a pela carta do topo do seu deck. Esta habilidade fica ativa enquanto a carta é um recurso\", onde Y é o custo entre colchetes depois de \"Smuggle\". O pagamento segue as regras normais de custo, incluindo penalidades de aspecto.",
+        "summary": "Igual à habilidade constante: \"Você pode jogar esta carta da sua resource zone pagando o custo Y em vez do custo impresso, substituindo-a pela carta do topo do seu deck. Esta habilidade fica ativa enquanto a carta é um recurso\", onde Y é o custo entre colchetes depois de \"Smuggle\". O pagamento segue as regras normais de custo, incluindo penalidades de aspecto.",
         "rules": [
-          "Cada Smuggle de uma unidade é uma habilidade independente. Uma unidade pode ter vários Smuggle.",
+          "Cada Smuggle de uma unit é uma habilidade independente. Uma unit pode ter vários Smuggle.",
           "Jogar uma carta com Smuggle é uma ação \"Play a Card\" modificada, que dispensa a exigência de jogar a carta da mão.",
-          "Na zona de recursos, um recurso cuja face virada para baixo tem Smuggle é considerado com Smuggle. Em jogo, a carta continua com Smuggle. Um Smuggle numa carta virada para baixo é informação oculta para os oponentes.",
-          "Como a carta continua na zona de recursos enquanto os custos são pagos, ela pode ser exaurida para ajudar a pagar o próprio custo de Smuggle.",
-          "Uma unidade ou upgrade jogado com Smuggle entra em jogo e é considerado jogado. As habilidades \"When Played\" disparam. Se for unidade, entra exaurida. Se for evento, vai para o descarte do dono.",
-          "Ao entrar em jogo, a carta jogada com Smuggle é substituída na zona de recursos pela carta do topo do deck. As duas entram em jogo ao mesmo tempo, e o novo recurso entra exaurido.",
-          "Dá para usar Smuggle mesmo com o deck vazio. Nesse caso a carta não é substituída na zona de recursos, não conta como tentativa de comprar de um deck vazio e a base não recebe dano.",
-          "Ao jogar uma carta da zona de recursos com Smuggle, as habilidades dela que ficam ativas enquanto é jogada se ativam normalmente no Passo 1 da ação \"Play a Card\"."
+          "Na resource zone, um recurso cuja face virada para baixo tem Smuggle é considerado com Smuggle. Em jogo, a carta continua com Smuggle. Um Smuggle numa carta virada para baixo é informação oculta para os oponentes.",
+          "Como a carta continua na resource zone enquanto os custos são pagos, ela pode ser exhausted para ajudar a pagar o próprio custo de Smuggle.",
+          "Uma unit ou upgrade jogado com Smuggle entra em jogo e é considerado jogado. As habilidades \"When Played\" disparam. Se for unit, entra exhausted. Se for evento, vai para o descarte do dono.",
+          "Ao entrar em jogo, a carta jogada com Smuggle é substituída na resource zone pela carta do topo do deck. As duas entram em jogo ao mesmo tempo, e o novo recurso entra exhausted.",
+          "Dá para usar Smuggle mesmo com o deck vazio. Nesse caso a carta não é substituída na resource zone, não conta como tentativa de comprar de um deck vazio e a base não recebe dano.",
+          "Ao jogar uma carta da resource zone com Smuggle, as habilidades dela que ficam ativas enquanto é jogada se ativam normalmente no Passo 1 da ação \"Play a Card\"."
         ]
       },
       "es": {
-        "summary": "Igual que la habilidad constante: \"Puedes jugar esta carta desde tu zona de recursos pagando el coste Y en lugar de su coste impreso, reemplazándola por la carta superior de tu mazo. Esta habilidad está activa mientras esta carta sea un recurso\", donde Y es el coste entre corchetes que sigue a \"Smuggle\". Pagar este coste sigue todas las reglas normales de pago, incluidas las penalizaciones de aspecto que lo modifiquen.",
+        "summary": "Igual que la habilidad constante: \"Puedes jugar esta carta desde tu resource zone pagando el coste Y en lugar de su coste impreso, reemplazándola por la carta superior de tu mazo. Esta habilidad está activa mientras esta carta sea un recurso\", donde Y es el coste entre corchetes que sigue a \"Smuggle\". Pagar este coste sigue todas las reglas normales de pago, incluidas las penalizaciones de aspecto que lo modifiquen.",
         "rules": [
-          "Cada habilidad Smuggle de una unidad se considera independiente. Una unidad puede tener varias habilidades Smuggle.",
-          "Jugar una carta con Smuggle se considera una acción \"Jugar una carta\" modificada, que anula la restricción de que la carta deba jugarse desde la mano.",
-          "Mientras está en la zona de recursos, un recurso cuyo lado boca abajo tiene Smuggle se considera que tiene Smuggle. Una vez en juego, la carta sigue considerándose con Smuggle. Una habilidad Smuggle en una carta boca abajo es información oculta para los oponentes.",
-          "Como la carta sigue en la zona de recursos mientras se pagan los costes, una carta con Smuggle puede agotarse para ayudar a pagar su propio coste de Smuggle.",
-          "Una unidad o mejora jugada con Smuggle se considera que entra en juego y que se juega. Se desencadenan sus habilidades \"Al jugarse\". Si es una unidad, entra en juego agotada. Si es un evento, va a la pila de descarte de su propietario.",
-          "Al entrar en juego, una carta jugada con Smuggle se reemplaza en la zona de recursos por la carta superior del mazo del jugador. Las dos cartas se consideran entradas en juego al mismo tiempo. El nuevo recurso entra agotado.",
-          "Un jugador puede usar Smuggle aunque su mazo esté vacío. En ese caso, no reemplaza la carta en su zona de recursos, no se considera que intentó robar de un mazo vacío y no pone daño en su base.",
-          "Al jugar una carta desde tu zona de recursos con Smuggle, las habilidades de la carta que están activas mientras se juega se activan como de costumbre en el Paso 1 de la acción \"Jugar una carta\"."
+          "Cada habilidad Smuggle de una unit se considera independiente. Una unit puede tener varias habilidades Smuggle.",
+          "Jugar una carta con Smuggle se considera una acción \"Play a Card\" modificada, que anula la restricción de que la carta deba jugarse desde la mano.",
+          "Mientras está en la resource zone, un recurso cuyo lado boca abajo tiene Smuggle se considera que tiene Smuggle. Una vez en juego, la carta sigue considerándose con Smuggle. Una habilidad Smuggle en una carta boca abajo es información oculta para los oponentes.",
+          "Como la carta sigue en la resource zone mientras se pagan los costes, una carta con Smuggle puede agotarse para ayudar a pagar su propio coste de Smuggle.",
+          "Una unit o upgrade jugada con Smuggle se considera que entra en juego y que se juega. Se desencadenan sus habilidades \"When Played\". Si es una unit, entra en juego exhausted. Si es un evento, va a la pila de descarte de su propietario.",
+          "Al entrar en juego, una carta jugada con Smuggle se reemplaza en la resource zone por la carta superior del mazo del jugador. Las dos cartas se consideran entradas en juego al mismo tiempo. El nuevo recurso entra exhausted.",
+          "Un jugador puede usar Smuggle aunque su mazo esté vacío. En ese caso, no reemplaza la carta en su resource zone, no se considera que intentó robar de un mazo vacío y no pone daño en su base.",
+          "Al jugar una carta desde tu resource zone con Smuggle, las habilidades de la carta que están activas mientras se juega se activan como de costumbre en el Paso 1 de la acción \"Play a Card\"."
         ]
       }
     },
@@ -317,17 +315,17 @@
         ]
       },
       "pt-br": {
-        "summary": "Vem seguido de um traço e um texto de habilidade; igual à habilidade constante: \"Enquanto você controlar 3 ou mais unidades, esta carta ganha a habilidade a seguir.\"",
+        "summary": "Vem seguido de um traço e um texto de habilidade; igual à habilidade constante: \"Enquanto você controlar 3 ou mais units, esta carta ganha a habilidade a seguir.\"",
         "rules": [
-          "Cada Coordinate de uma unidade é uma habilidade independente. Uma unidade pode ter vários Coordinate.",
-          "Uma unidade com Coordinate continua tendo Coordinate quando seu controlador tem 2 unidades ou menos, mesmo com a habilidade depois de Coordinate inativa."
+          "Cada Coordinate de uma unit é uma habilidade independente. Uma unit pode ter vários Coordinate.",
+          "Uma unit com Coordinate continua tendo Coordinate quando seu controlador tem 2 units ou menos, mesmo com a habilidade depois de Coordinate inativa."
         ]
       },
       "es": {
-        "summary": "Va seguida de un guion y un texto de habilidad; igual que la habilidad constante: \"Mientras controles 3 o más unidades, esta carta obtiene la siguiente habilidad.\"",
+        "summary": "Va seguida de un guion y un texto de habilidad; igual que la habilidad constante: \"Mientras controles 3 o más units, esta carta obtiene la siguiente habilidad.\"",
         "rules": [
-          "Cada habilidad Coordinate de una unidad se considera independiente. Una unidad puede tener varias habilidades Coordinate.",
-          "Una unidad con Coordinate sigue considerándose con Coordinate mientras su controlador controle 2 unidades o menos, aunque la habilidad que sigue a Coordinate esté inactiva."
+          "Cada habilidad Coordinate de una unit se considera independiente. Una unit puede tener varias habilidades Coordinate.",
+          "Una unit con Coordinate sigue considerándose con Coordinate mientras su controlador controle 2 units o menos, aunque la habilidad que sigue a Coordinate esté inactiva."
         ]
       }
     },
@@ -344,19 +342,19 @@
         ]
       },
       "pt-br": {
-        "summary": "Igual à habilidade constante: \"Ao jogar esta carta, você pode derrotar até X unidades aliadas. Para cada unidade derrotada assim, esta carta custa 2 a menos\", onde X é o número depois de Exploit.",
+        "summary": "Igual à habilidade constante: \"Ao jogar esta carta, você pode derrotar até X units aliadas. Para cada unit derrotada assim, esta carta custa 2 a menos\", onde X é o número depois de Exploit.",
         "rules": [
-          "Várias instâncias de Exploit se acumulam: os números são somados e, ao jogar a carta, você pode derrotar unidades aliadas até o total.",
+          "Várias instâncias de Exploit se acumulam: os números são somados e, ao jogar a carta, você pode derrotar units aliadas até o total.",
           "Exploit é usado no Passo 3 da ação \"Play a Card\": determinar o(s) custo(s).",
-          "Habilidades disparadas ao derrotar unidades com Exploit (por exemplo, \"When Defeated\") só resolvem depois que a ação \"Play a Card\" termina, junto com as habilidades \"When Played\" da unidade."
+          "Habilidades disparadas ao derrotar units com Exploit (por exemplo, \"When Defeated\") só resolvem depois que a ação \"Play a Card\" termina, junto com as habilidades \"When Played\" da unit."
         ]
       },
       "es": {
-        "summary": "Igual que la habilidad constante: \"Al jugar esta carta, puedes derrotar hasta X unidades amigas. Por cada unidad derrotada así, esta carta cuesta 2 menos\", donde X es el número que sigue a Exploit.",
+        "summary": "Igual que la habilidad constante: \"Al jugar esta carta, puedes derrotar hasta X units amigas. Por cada unit derrotada así, esta carta cuesta 2 menos\", donde X es el número que sigue a Exploit.",
         "rules": [
-          "Varias instancias de Exploit se acumulan. Si una carta que ya tiene Exploit obtiene otro Exploit, los números de cada instancia se suman y, al jugar la carta, se pueden derrotar unidades amigas hasta el total.",
-          "Exploit se usa en el Paso 3 de la acción \"Jugar una carta\": determinar el coste o los costes.",
-          "Las habilidades que se desencadenan al derrotar unidades con Exploit (por ejemplo, \"Al ser derrotada\") se resuelven solo cuando termina la acción \"Jugar una carta\", al mismo tiempo que las habilidades \"Al jugarse\" de la unidad."
+          "Varias instancias de Exploit se acumulan. Si una carta que ya tiene Exploit obtiene otro Exploit, los números de cada instancia se suman y, al jugar la carta, se pueden derrotar units amigas hasta el total.",
+          "Exploit se usa en el Paso 3 de la acción \"Play a Card\": determinar el coste o los costes.",
+          "Las habilidades que se desencadenan al derrotar units con Exploit (por ejemplo, \"When Defeated\") se resuelven solo cuando termina la acción \"Play a Card\", al mismo tiempo que las habilidades \"When Played\" de la unit."
         ]
       }
     },
@@ -373,19 +371,19 @@
         ]
       },
       "pt-br": {
-        "summary": "Igual à habilidade constante: \"Você pode jogar esta unidade como upgrade numa unidade VEHICLE aliada que não tenha upgrade PILOT, pagando o custo Y em vez do custo impresso\", onde Y é o custo entre colchetes depois de \"Piloting\". O pagamento segue as regras normais de custo, incluindo penalidades de aspecto.",
+        "summary": "Igual à habilidade constante: \"Você pode jogar esta unit como upgrade numa unit VEHICLE aliada que não tenha upgrade PILOT, pagando o custo Y em vez do custo impresso\", onde Y é o custo entre colchetes depois de \"Piloting\". O pagamento segue as regras normais de custo, incluindo penalidades de aspecto.",
         "rules": [
-          "Cada Piloting de uma unidade é uma habilidade independente. Uma unidade pode ter vários Piloting.",
-          "Uma carta com Piloting conta como upgrade para habilidades que mandam \"jogar um upgrade\". Se a instrução for \"jogar um upgrade\" ou \"jogar uma carta que não seja unidade\", o jogador pode jogar a unidade com Piloting como upgrade. Se for \"jogar uma unidade\", não pode jogá-la como upgrade (mas pode como unidade). Se for \"jogar uma carta\", pode jogá-la como unidade ou upgrade.",
-          "Unidades com Piloting continuam sendo unidades fora de jogo. Habilidades que lidam especificamente com upgrades fora de jogo (por exemplo, \"procure um upgrade no seu deck e compre-o\") não interagem com unidades com Piloting, exceto como descrito acima."
+          "Cada Piloting de uma unit é uma habilidade independente. Uma unit pode ter vários Piloting.",
+          "Uma carta com Piloting conta como upgrade para habilidades que mandam \"jogar um upgrade\". Se a instrução for \"jogar um upgrade\" ou \"jogar uma carta que não seja unit\", o jogador pode jogar a unit com Piloting como upgrade. Se for \"jogar uma unit\", não pode jogá-la como upgrade (mas pode como unit). Se for \"jogar uma carta\", pode jogá-la como unit ou upgrade.",
+          "Units com Piloting continuam sendo units fora de jogo. Habilidades que lidam especificamente com upgrades fora de jogo (por exemplo, \"procure um upgrade no seu deck e compre-o\") não interagem com units com Piloting, exceto como descrito acima."
         ]
       },
       "es": {
-        "summary": "Igual que la habilidad constante: \"Puedes jugar esta unidad como mejora sobre una unidad VEHICLE amiga que no tenga una mejora PILOT, pagando el coste Y en lugar de su coste impreso\", donde Y es el coste entre corchetes que sigue a \"Piloting\". Pagar este coste sigue todas las reglas normales de pago, incluidas las penalizaciones de aspecto que lo modifiquen.",
+        "summary": "Igual que la habilidad constante: \"Puedes jugar esta unit como upgrade sobre una unit VEHICLE amiga que no tenga un upgrade PILOT, pagando el coste Y en lugar de su coste impreso\", donde Y es el coste entre corchetes que sigue a \"Piloting\". Pagar este coste sigue todas las reglas normales de pago, incluidas las penalizaciones de aspecto que lo modifiquen.",
         "rules": [
-          "Cada habilidad Piloting de una unidad se considera independiente. Una unidad puede tener varias habilidades Piloting.",
-          "Una carta con Piloting se considera una mejora para las habilidades que indican \"jugar una mejora\". Si se indica \"jugar una mejora\" o \"jugar una carta que no sea unidad\", el jugador puede jugar una unidad con Piloting como mejora usando Piloting. Si se indica \"jugar una unidad\", no puede jugarla como mejora (aunque sí como unidad). Si se indica \"jugar una carta\", puede jugarla como unidad o como mejora.",
-          "Las unidades con Piloting siguen considerándose unidades mientras están en zonas fuera de juego. Las habilidades que interactúan específicamente con mejoras en zonas fuera de juego (por ejemplo, \"Busca una mejora en tu mazo y róbala\") no interactúan con unidades con Piloting, salvo lo indicado arriba."
+          "Cada habilidad Piloting de una unit se considera independiente. Una unit puede tener varias habilidades Piloting.",
+          "Una carta con Piloting se considera un upgrade para las habilidades que indican \"jugar un upgrade\". Si se indica \"jugar un upgrade\" o \"jugar una carta que no sea unit\", el jugador puede jugar una unit con Piloting como upgrade usando Piloting. Si se indica \"jugar una unit\", no puede jugarla como upgrade (aunque sí como unit). Si se indica \"jugar una carta\", puede jugarla como unit o como upgrade.",
+          "Las units con Piloting siguen considerándose units mientras están en zonas fuera de juego. Las habilidades que interactúan específicamente con upgrades en zonas fuera de juego (por ejemplo, \"Busca un upgrade en tu mazo y róbalo\") no interactúan con units con Piloting, salvo lo indicado arriba."
         ]
       }
     },
@@ -400,15 +398,15 @@
         ]
       },
       "pt-br": {
-        "summary": "Igual à habilidade constante: \"Esta unidade não pode ser atacada se foi jogada/implantada/criada nesta fase.\"",
+        "summary": "Igual à habilidade constante: \"Esta unit não pode ser atacada se foi jogada/implantada/criada nesta fase.\"",
         "rules": [
-          "Se uma unidade tiver Hidden e Sentinel, ela pode ser atacada, porque habilidades não impedem que unidades com Sentinel sejam atacadas."
+          "Se uma unit tiver Hidden e Sentinel, ela pode ser atacada, porque habilidades não impedem que units com Sentinel sejam atacadas."
         ]
       },
       "es": {
-        "summary": "Igual que la habilidad constante: \"Esta unidad no puede ser atacada si fue jugada/desplegada/creada en esta fase.\"",
+        "summary": "Igual que la habilidad constante: \"Esta unit no puede ser atacada si fue jugada/desplegada/creada en esta fase.\"",
         "rules": [
-          "Si una unidad tiene Hidden y Sentinel, puede ser atacada, porque las habilidades no pueden impedir que se ataque a unidades con Sentinel."
+          "Si una unit tiene Hidden y Sentinel, puede ser atacada, porque las habilidades no pueden impedir que se ataque a units con Sentinel."
         ]
       }
     },
@@ -425,19 +423,19 @@
         ]
       },
       "pt-br": {
-        "summary": "Resolve como a habilidade disparada: \"Quando você implantar um líder: você pode jogar esta carta da sua zona de recursos pagando o custo dela, substituindo-a pela carta do topo do seu deck. Esta habilidade fica ativa enquanto a carta é um recurso.\"",
+        "summary": "Resolve como a habilidade disparada: \"Quando você implantar um líder: você pode jogar esta carta da sua resource zone pagando o custo dela, substituindo-a pela carta do topo do seu deck. Esta habilidade fica ativa enquanto a carta é um recurso.\"",
         "rules": [
-          "Você pode jogar quantas cartas com Plot quiser da zona de recursos ao implantar um líder. Depois de implantar, mostre ao oponente cada carta com Plot que pretende jogar e jogue uma de cada vez, na ordem que quiser. As habilidades disparadas por uma carta com Plot precisam ser resolvidas antes de jogar a próxima.",
-          "Ao entrar em jogo, a carta jogada com Plot é substituída na zona de recursos pela carta do topo do deck. As duas entram em jogo ao mesmo tempo, e o novo recurso entra exaurido.",
-          "A carta com Plot precisa já estar na zona de recursos quando o líder é implantado para poder disparar. Se a carta que entra no lugar dela também tiver Plot, ela não pode ser jogada na mesma implantação."
+          "Você pode jogar quantas cartas com Plot quiser da resource zone ao implantar um líder. Depois de implantar, mostre ao oponente cada carta com Plot que pretende jogar e jogue uma de cada vez, na ordem que quiser. As habilidades disparadas por uma carta com Plot precisam ser resolvidas antes de jogar a próxima.",
+          "Ao entrar em jogo, a carta jogada com Plot é substituída na resource zone pela carta do topo do deck. As duas entram em jogo ao mesmo tempo, e o novo recurso entra exhausted.",
+          "A carta com Plot precisa já estar na resource zone quando o líder é implantado para poder disparar. Se a carta que entra no lugar dela também tiver Plot, ela não pode ser jogada na mesma implantação."
         ]
       },
       "es": {
-        "summary": "Se resuelve como la habilidad desencadenada: \"Cuando despliegues un líder: puedes jugar esta carta desde tu zona de recursos pagando su coste, reemplazándola por la carta superior de tu mazo. Esta habilidad está activa mientras esta carta sea un recurso.\"",
+        "summary": "Se resuelve como la habilidad desencadenada: \"Cuando despliegues un líder: puedes jugar esta carta desde tu resource zone pagando su coste, reemplazándola por la carta superior de tu mazo. Esta habilidad está activa mientras esta carta sea un recurso.\"",
         "rules": [
-          "Puedes jugar cualquier cantidad de cartas con Plot desde tu zona de recursos al desplegar un líder. Después de desplegarlo, muestra a tu oponente cada carta con Plot que piensas jugar y luego juégalas de a una, en el orden que quieras. Las habilidades desencadenadas al jugar una carta con Plot deben resolverse antes de jugar la siguiente.",
-          "Al entrar en juego, una carta jugada con Plot se reemplaza en la zona de recursos por la carta superior del mazo del jugador. Las dos cartas se consideran entradas en juego al mismo tiempo. El nuevo recurso entra agotado.",
-          "Una carta con Plot ya debe estar en la zona de recursos cuando se despliega un líder para que su habilidad pueda desencadenarse. Si la carta de reemplazo de la parte superior del mazo tiene Plot, no puede jugarse en la misma acción de desplegar el líder."
+          "Puedes jugar cualquier cantidad de cartas con Plot desde tu resource zone al desplegar un líder. Después de desplegarlo, muestra a tu oponente cada carta con Plot que piensas jugar y luego juégalas de a una, en el orden que quieras. Las habilidades desencadenadas al jugar una carta con Plot deben resolverse antes de jugar la siguiente.",
+          "Al entrar en juego, una carta jugada con Plot se reemplaza en la resource zone por la carta superior del mazo del jugador. Las dos cartas se consideran entradas en juego al mismo tiempo. El nuevo recurso entra exhausted.",
+          "Una carta con Plot ya debe estar en la resource zone cuando se despliega un líder para que su habilidad pueda desencadenarse. Si la carta de reemplazo de la parte superior del mazo tiene Plot, no puede jugarse en la misma acción de desplegar el líder."
         ]
       }
     },
@@ -455,21 +453,21 @@
         ]
       },
       "pt-br": {
-        "summary": "Resolve como a habilidade disparada: \"When Played/When Deployed/When Created: você pode atacar com outra unidade. Se fizer isso, ela ganha as outras habilidades desta unidade durante esse ataque.\"",
+        "summary": "Resolve como a habilidade disparada: \"When Played/When Deployed/When Created: você pode atacar com outra unit. Se fizer isso, ela ganha as outras habilidades desta unit durante esse ataque.\"",
         "rules": [
-          "Várias instâncias de Support não se acumulam. Se uma unidade ganhar Support mais de uma vez, você só pode atacar com uma unidade uma vez.",
-          "Support resolve na mesma janela de qualquer habilidade \"When Played\" da unidade.",
+          "Várias instâncias de Support não se acumulam. Se uma unit ganhar Support mais de uma vez, você só pode atacar com uma unit uma vez.",
+          "Support resolve na mesma janela de qualquer habilidade \"When Played\" da unit.",
           "Um ataque causado por Support é resolvido como qualquer outro ataque, com todos os mesmos passos.",
-          "Um ataque causado por Support resolve no mesmo turno em que a unidade entrou em jogo, como uma habilidade aninhada. Se o jogador ativo resolver Support antes de outras habilidades disparadas ao mesmo tempo, essas outras só resolvem depois do ataque de Support e de qualquer habilidade disparada durante esse ataque."
+          "Um ataque causado por Support resolve no mesmo turno em que a unit entrou em jogo, como uma habilidade aninhada. Se o jogador ativo resolver Support antes de outras habilidades disparadas ao mesmo tempo, essas outras só resolvem depois do ataque de Support e de qualquer habilidade disparada durante esse ataque."
         ]
       },
       "es": {
-        "summary": "Se resuelve como la habilidad desencadenada: \"Al jugarse/Al desplegarse/Al crearse (When Played/When Deployed/When Created): puedes atacar con otra unidad. Si lo haces, esa unidad obtiene las demás habilidades de esta unidad durante este ataque.\"",
+        "summary": "Se resuelve como la habilidad desencadenada: \"When Played/When Deployed/When Created: puedes atacar con otra unit. Si lo haces, esa unit obtiene las demás habilidades de esta unit durante este ataque.\"",
         "rules": [
-          "Varias instancias de Support no se acumulan. Si una unidad obtiene Support varias veces, solo puedes atacar con una unidad una vez.",
-          "Support se resuelve en la misma ventana que las habilidades \"Al jugarse\" (When Played) de la unidad.",
+          "Varias instancias de Support no se acumulan. Si una unit obtiene Support varias veces, solo puedes atacar con una unit una vez.",
+          "Support se resuelve en la misma ventana que las habilidades \"When Played\" de la unit.",
           "Un ataque causado por Support se resuelve como cualquier otro ataque, con todos los mismos pasos.",
-          "Un ataque causado por Support se resuelve en el mismo turno en que la unidad con Support entró en juego, como habilidad anidada. Si el jugador activo elige resolver Support antes que otras habilidades desencadenadas simultáneas, esas otras habilidades no se resuelven hasta que terminen el ataque de Support y las habilidades desencadenadas durante ese ataque."
+          "Un ataque causado por Support se resuelve en el mismo turno en que la unit con Support entró en juego, como habilidad anidada. Si el jugador activo elige resolver Support antes que otras habilidades desencadenadas simultáneas, esas otras habilidades no se resuelven hasta que terminen el ataque de Support y las habilidades desencadenadas durante ese ataque."
         ]
       }
     },
@@ -487,55 +485,20 @@
       "pt-br": {
         "summary": "Igual à restrição de anexar \"Anexe à sua base.\"",
         "rules": [
-          "Upgrades com Fortify só podem ser anexados à sua base, não a unidades nem a bases inimigas. Eles ignoram restrições de upgrade ligadas a unidades, como precisar de uma unidade válida em jogo.",
+          "Upgrades com Fortify só podem ser anexados à sua base, não a units nem a bases inimigas. Eles ignoram restrições de upgrade ligadas a units, como precisar de uma unit válida em jogo.",
           "Upgrades com Fortify podem dar habilidades à base em que estão e podem ser derrotados por habilidades que derrotam upgrades."
         ]
       },
       "es": {
         "summary": "Igual que la restricción de anexión \"Anéxala a tu base.\"",
         "rules": [
-          "Las mejoras con Fortify solo pueden anexarse a tu base, no a unidades ni a bases enemigas. Ignoran las restricciones de las mejoras basadas en unidades, como necesitar una unidad válida en juego.",
-          "Las mejoras con Fortify pueden otorgar habilidades a la base en la que están y pueden ser derrotadas por habilidades que derroten mejoras."
+          "Los upgrades con Fortify solo pueden anexarse a tu base, no a units ni a bases enemigas. Ignoran las restricciones de los upgrades basadas en units, como necesitar una unit válida en juego.",
+          "Los upgrades con Fortify pueden otorgar habilidades a la base en la que están y pueden ser derrotados por habilidades que derroten upgrades."
         ]
       }
     }
   ],
   "tokens": [
-    {
-      "id": "token",
-      "name": "Token",
-      "item": 1,
-      "en": {
-        "summary": "A token is a type of card that doesn't start the game in a player's deck. If a token has a second type, such as a \"token upgrade\" or \"token unit,\" it has the same formatting as and is governed by the same rules as its non-token card type.",
-        "rules": [
-          "Tokens are set aside at the start of the game. They cannot be shuffled into decks, discarded, or enter out-of-play zones. Tokens are \"created\" rather than \"played\" (they don't trigger abilities that depend on a card being played), but are still considered to enter play when created and leave play when defeated. Tokens are considered to have a cost of 0.",
-          "Keywords can be given to token units and apply as they would to a normal unit. Keywords that trigger like a \"When Played\" ability instead trigger like a \"When Created\" ability on a token unit.",
-          "When an ability instructs a player to \"give\" or \"distribute\" token upgrades, they take that number of set-aside tokens and attach them to the unit(s). The tokens are considered \"created,\" and all enter play simultaneously.",
-          "If a token would leave play for any reason (to a hand, discard pile...), set it aside instead (it is still considered to have left play).",
-          "There is no limit on tokens available to a player. A player may substitute any available object (such as dice) for a token."
-        ]
-      },
-      "pt-br": {
-        "summary": "Um token é um tipo de carta que não começa a partida no baralho do jogador. Se o token tem um segundo tipo, como \"token de melhoria\" ou \"token de unidade\", ele tem o mesmo formato e segue as mesmas regras desse tipo de carta.",
-        "rules": [
-          "Os tokens ficam separados no início da partida. Não podem ser embaralhados no baralho, descartados nem entrar em zonas fora de jogo. Tokens são \"criados\", não \"jogados\" (não disparam habilidades que dependem de uma carta ser jogada), mas contam como entrando em jogo ao serem criados e saindo de jogo ao serem derrotados. Tokens têm custo 0.",
-          "Palavras-chave dadas a tokens de unidade funcionam como numa unidade normal. As que disparam como \"Ao Ser Jogada\" (When Played) disparam como \"Ao Ser Criada\" (When Created) num token de unidade.",
-          "Quando uma habilidade manda \"dar\" ou \"distribuir\" tokens de melhoria, o jogador pega essa quantidade de tokens separados e os anexa à(s) unidade(s). Os tokens contam como \"criados\" e entram em jogo ao mesmo tempo.",
-          "Se um token for sair de jogo por qualquer motivo (para a mão, pilha de descarte...), ele é separado (ainda conta como tendo saído de jogo).",
-          "Não há limite de tokens disponíveis. O jogador pode usar qualquer objeto (como dados) no lugar de um token."
-        ]
-      },
-      "es": {
-        "summary": "Un token es un tipo de carta que no empieza la partida en el mazo del jugador. Si el token tiene un segundo tipo, como \"token de mejora\" o \"token de unidad\", tiene el mismo formato y sigue las mismas reglas que ese tipo de carta.",
-        "rules": [
-          "Los tokens se separan al inicio de la partida. No pueden barajarse en el mazo, descartarse ni entrar en zonas fuera de juego. Los tokens se \"crean\", no se \"juegan\" (no desencadenan habilidades que dependen de que se juegue una carta), pero cuentan como que entran en juego al crearse y salen de juego al ser derrotados. Los tokens tienen coste 0.",
-          "Las palabras clave dadas a tokens de unidad funcionan como en una unidad normal. Las que se desencadenan como \"Al jugarse\" (When Played) se desencadenan como \"Al crearse\" (When Created) en un token de unidad.",
-          "Cuando una habilidad indica \"dar\" o \"repartir\" tokens de mejora, el jugador toma esa cantidad de tokens separados y los anexa a la(s) unidad(es). Los tokens cuentan como \"creados\" y entran en juego al mismo tiempo.",
-          "Si un token fuera a salir de juego por cualquier motivo (a la mano, pila de descarte...), se separa (sigue contando como que salió de juego).",
-          "No hay límite de tokens disponibles. El jugador puede usar cualquier objeto (como dados) en lugar de un token."
-        ]
-      }
-    },
     {
       "id": "experience",
       "name": "Experience token",
@@ -546,11 +509,11 @@
         "rules": []
       },
       "pt-br": {
-        "summary": "Um token de Experiência (Experience) é um token de melhoria com o traço LEARNED que dá +1 de poder e +1 de PV à unidade em que está anexado. Com vários anexados, a unidade recebe o bônus de cada um.",
+        "summary": "Um Experience token é um token upgrade com o traço LEARNED que dá +1 power e +1 HP à unit em que está anexado. Com vários anexados, a unit recebe o bônus de cada um.",
         "rules": []
       },
       "es": {
-        "summary": "Un token de Experiencia (Experience) es un token de mejora con el rasgo LEARNED que da +1 de poder y +1 de PV a la unidad a la que está anexado. Con varios anexados, la unidad recibe el bono de cada uno.",
+        "summary": "Un Experience token es un token upgrade con el rasgo LEARNED que da +1 power y +1 HP a la unit a la que está anexado. Con varios anexados, la unit recibe el bono de cada uno.",
         "rules": []
       }
     },
@@ -566,12 +529,12 @@
         ]
       },
       "pt-br": {
-        "summary": "Um token de Escudo (Shield) é um token de melhoria com o traço ARMOR que dá +0 de poder e +0 de PV e tem o texto: \"Se dano for causado à unidade anexada, previna esse dano. Se o fizer, derrote um token de Escudo nela.\"",
-        "rules": ["Se a unidade tiver vários tokens de Escudo, só um é derrotado por instância de dano."]
+        "summary": "Um Shield token é um token upgrade com o traço ARMOR que dá +0 power e +0 HP e tem o texto: \"Se dano for causado à unit anexada, previna esse dano. Se o fizer, derrote um Shield token nela.\"",
+        "rules": ["Se a unit tiver vários Shield tokens, só um é derrotado por instância de dano."]
       },
       "es": {
-        "summary": "Un token de Escudo (Shield) es un token de mejora con el rasgo ARMOR que da +0 de poder y +0 de PV y tiene el texto: \"Si se fuera a infligir daño a la unidad anexada, evita ese daño. Si lo haces, derrota una ficha de Escudo en ella.\"",
-        "rules": ["Si la unidad tiene varios tokens de Escudo, solo se derrota uno por cada instancia de daño."]
+        "summary": "Un Shield token es un token upgrade con el rasgo ARMOR que da +0 power y +0 HP y tiene el texto: \"Si se fuera a infligir daño a la unit anexada, evita ese daño. Si lo haces, derrota un Shield token en ella.\"",
+        "rules": ["Si la unit tiene varios Shield tokens, solo se derrota uno por cada instancia de daño."]
       }
     },
     {
@@ -584,11 +547,11 @@
         "rules": []
       },
       "pt-br": {
-        "summary": "Um token de Battle Droid é um token de unidade: unidade terrestre com os traços SEPARATIST, DROID e TROOPER, ícone de aspecto Vilania (Villainy), 1 de poder e 1 de PV.",
+        "summary": "Um Battle Droid token é um token unit: Ground unit com os traços SEPARATIST, DROID e TROOPER, ícone de aspecto Villainy, 1 power e 1 HP.",
         "rules": []
       },
       "es": {
-        "summary": "Un token de Battle Droid es un token de unidad: unidad terrestre con los rasgos SEPARATIST, DROID y TROOPER, icono de aspecto Villanía (Villainy), 1 de poder y 1 de PV.",
+        "summary": "Un Battle Droid token es un token unit: Ground unit con los rasgos SEPARATIST, DROID y TROOPER, icono de aspecto Villainy, 1 power y 1 HP.",
         "rules": []
       }
     },
@@ -602,11 +565,11 @@
         "rules": []
       },
       "pt-br": {
-        "summary": "Um token de Clone Trooper é um token de unidade: unidade terrestre com os traços REPUBLIC, CLONE e TROOPER, ícone de aspecto Heroísmo (Heroism), 2 de poder e 2 de PV.",
+        "summary": "Um Clone Trooper token é um token unit: Ground unit com os traços REPUBLIC, CLONE e TROOPER, ícone de aspecto Heroism, 2 power e 2 HP.",
         "rules": []
       },
       "es": {
-        "summary": "Un token de Clone Trooper es un token de unidad: unidad terrestre con los rasgos REPUBLIC, CLONE y TROOPER, icono de aspecto Heroísmo (Heroism), 2 de poder y 2 de PV.",
+        "summary": "Un Clone Trooper token es un token unit: Ground unit con los rasgos REPUBLIC, CLONE y TROOPER, icono de aspecto Heroism, 2 power y 2 HP.",
         "rules": []
       }
     },
@@ -620,11 +583,11 @@
         "rules": []
       },
       "pt-br": {
-        "summary": "Um token de TIE Fighter é um token de unidade: unidade espacial com os traços VEHICLE e FIGHTER, ícone de aspecto Vilania (Villainy), 1 de poder e 1 de PV.",
+        "summary": "Um TIE Fighter token é um token unit: Space unit com os traços VEHICLE e FIGHTER, ícone de aspecto Villainy, 1 power e 1 HP.",
         "rules": []
       },
       "es": {
-        "summary": "Un token de TIE Fighter es un token de unidad: unidad espacial con los rasgos VEHICLE y FIGHTER, icono de aspecto Villanía (Villainy), 1 de poder y 1 de PV.",
+        "summary": "Un TIE Fighter token es un token unit: Space unit con los rasgos VEHICLE y FIGHTER, icono de aspecto Villainy, 1 power y 1 HP.",
         "rules": []
       }
     },
@@ -638,11 +601,11 @@
         "rules": []
       },
       "pt-br": {
-        "summary": "Um token de X-Wing é um token de unidade: unidade espacial com os traços VEHICLE e FIGHTER, ícone de aspecto Heroísmo (Heroism), 2 de poder e 2 de PV.",
+        "summary": "Um X-Wing token é um token unit: Space unit com os traços VEHICLE e FIGHTER, ícone de aspecto Heroism, 2 power e 2 HP.",
         "rules": []
       },
       "es": {
-        "summary": "Un token de X-Wing es un token de unidad: unidad espacial con los rasgos VEHICLE y FIGHTER, icono de aspecto Heroísmo (Heroism), 2 de poder y 2 de PV.",
+        "summary": "Un X-Wing token es un token unit: Space unit con los rasgos VEHICLE y FIGHTER, icono de aspecto Heroism, 2 power y 2 HP.",
         "rules": []
       }
     },
@@ -656,11 +619,11 @@
         "rules": []
       },
       "pt-br": {
-        "summary": "Um token da Força (Force) é um token com nome \"The Force\", subtipo \"Force Token\" e sem traços. O token da Força de um jogador é criado na zona da base dele. Um jogador não pode controlar mais de um token da Força.",
+        "summary": "Um Force token é um token com nome \"The Force\", subtipo \"Force Token\" e sem traços. O Force token de um jogador é criado na base zone dele. Um jogador não pode controlar mais de um Force token.",
         "rules": []
       },
       "es": {
-        "summary": "Un token de la Fuerza (Force) es un token con nombre \"The Force\", subtipo \"Force Token\" y sin rasgos. El token de la Fuerza de un jugador se crea en su zona de base. Un jugador no puede controlar más de un token de la Fuerza.",
+        "summary": "Un Force token es un token con nombre \"The Force\", subtipo \"Force Token\" y sin rasgos. El Force token de un jugador se crea en su base zone. Un jugador no puede controlar más de un Force token.",
         "rules": []
       }
     },
@@ -674,11 +637,11 @@
         "rules": []
       },
       "pt-br": {
-        "summary": "Um token de Spy é um token de unidade: unidade terrestre com o traço OFFICIAL, sem ícones de aspecto, 0 de poder, 2 de PV e Raid 2.",
+        "summary": "Um Spy token é um token unit: Ground unit com o traço OFFICIAL, sem ícones de aspecto, 0 power, 2 HP e Raid 2.",
         "rules": []
       },
       "es": {
-        "summary": "Un token de Spy es un token de unidad: unidad terrestre con el rasgo OFFICIAL, sin iconos de aspecto, 0 de poder, 2 de PV y Raid 2.",
+        "summary": "Un Spy token es un token unit: Ground unit con el rasgo OFFICIAL, sin iconos de aspecto, 0 power, 2 HP y Raid 2.",
         "rules": []
       }
     },
@@ -692,11 +655,11 @@
         "rules": []
       },
       "pt-br": {
-        "summary": "Um token de Crédito (Credit) é um token com nome \"Credit\", subtipo \"Credit Token\", traço Supply e a habilidade: \"Ao pagar recursos, você pode derrotar este token. Se o fizer, pague 1 a menos.\" Tokens de Crédito são criados na zona de recursos do jogador, mas não são recursos.",
+        "summary": "Um Credit token é um token com nome \"Credit\", subtipo \"Credit Token\", traço Supply e a habilidade: \"Ao pagar recursos, você pode derrotar este token. Se o fizer, pague 1 a menos.\" Credit tokens são criados na resource zone do jogador, mas não são recursos.",
         "rules": []
       },
       "es": {
-        "summary": "Un token de Crédito (Credit) es un token con nombre \"Credit\", subtipo \"Credit Token\", rasgo Supply y la habilidad: \"Al pagar recursos, puedes derrotar este token. Si lo haces, paga 1 menos.\" Los tokens de Crédito se crean en la zona de recursos del jugador, pero no son recursos.",
+        "summary": "Un Credit token es un token con nombre \"Credit\", subtipo \"Credit Token\", rasgo Supply y la habilidad: \"Al pagar recursos, puedes derrotar este token. Si lo haces, paga 1 menos.\" Los Credit tokens se crean en la resource zone del jugador, pero no son recursos.",
         "rules": []
       }
     },
@@ -710,11 +673,11 @@
         "rules": []
       },
       "pt-br": {
-        "summary": "Um token de Mandalorian é um token de unidade: unidade terrestre com o traço MANDALORIAN, ícone de aspecto Vigilância (Vigilance), 2 de poder, 2 de PV e Shielded.",
+        "summary": "Um Mandalorian token é um token unit: Ground unit com o traço MANDALORIAN, ícone de aspecto Vigilance, 2 power, 2 HP e Shielded.",
         "rules": []
       },
       "es": {
-        "summary": "Un token de Mandalorian es un token de unidad: unidad terrestre con el rasgo MANDALORIAN, icono de aspecto Vigilancia (Vigilance), 2 de poder, 2 de PV y Shielded.",
+        "summary": "Un Mandalorian token es un token unit: Ground unit con el rasgo MANDALORIAN, icono de aspecto Vigilance, 2 power, 2 HP y Shielded.",
         "rules": []
       }
     },
@@ -728,11 +691,11 @@
         "rules": []
       },
       "pt-br": {
-        "summary": "Um token de Vantagem (Advantage) é um token de melhoria com o traço INNATE que dá +1 de poder e +0 de PV e tem o texto: \"Quando o ataque ou a defesa da unidade anexada terminar: derrote esta melhoria.\"",
+        "summary": "Um Advantage token é um token upgrade com o traço INNATE que dá +1 power e +0 HP e tem o texto: \"Quando o ataque ou a defesa da unit anexada terminar: derrote este upgrade.\"",
         "rules": []
       },
       "es": {
-        "summary": "Un token de Ventaja (Advantage) es un token de mejora con el rasgo INNATE que da +1 de poder y +0 de PV y tiene el texto: \"Cuando termine el ataque o la defensa de la unidad anexada: derrota esta mejora.\"",
+        "summary": "Un Advantage token es un token upgrade con el rasgo INNATE que da +1 power y +0 HP y tiene el texto: \"Cuando termine el ataque o la defensa de la unit anexada: derrota este upgrade.\"",
         "rules": []
       }
     },
@@ -746,11 +709,11 @@
         "rules": []
       },
       "pt-br": {
-        "summary": "Um token de Fraqueza (Weakness) é um token de melhoria com o traço Condition que dá -1 de poder e -1 de PV à unidade anexada. Com vários anexados, a unidade perde poder e PV por cada um.",
+        "summary": "Um Weakness token é um token upgrade com o traço Condition que dá -1 power e -1 HP à unit anexada. Com vários anexados, a unit perde poder e HP por cada um.",
         "rules": []
       },
       "es": {
-        "summary": "Un token de Debilidad (Weakness) es un token de mejora con el rasgo Condition que da -1 de poder y -1 de PV a la unidad anexada. Con varios anexados, la unidad pierde poder y PV por cada uno.",
+        "summary": "Un Weakness token es un token upgrade con el rasgo Condition que da -1 power y -1 HP a la unit anexada. Con varios anexados, la unit pierde poder y HP por cada uno.",
         "rules": []
       }
     },
@@ -764,11 +727,11 @@
         "rules": []
       },
       "pt-br": {
-        "summary": "Um token de Beast é um token de unidade: unidade terrestre com o traço Creature, sem ícones de aspecto, 3 de poder e 3 de PV.",
+        "summary": "Um Beast token é um token unit: Ground unit com o traço Creature, sem ícones de aspecto, 3 power e 3 HP.",
         "rules": []
       },
       "es": {
-        "summary": "Un token de Beast es un token de unidad: unidad terrestre con el rasgo Creature, sin iconos de aspecto, 3 de poder y 3 de PV.",
+        "summary": "Un Beast token es un token unit: Ground unit con el rasgo Creature, sin iconos de aspecto, 3 power y 3 HP.",
         "rules": []
       }
     }

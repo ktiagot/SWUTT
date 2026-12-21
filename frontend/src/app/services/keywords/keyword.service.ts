@@ -45,9 +45,6 @@ export function keywordId(name: string): string {
   return first.toLowerCase().replace(/[^a-z]/g, '');
 }
 
-/** Id of the general "Token" entry (rules 3.7.1-3.7.4), shown before the specific tokens. */
-export const GENERAL_TOKEN_ID = 'token';
-
 /**
  * Tokens the card mentions: "X-Wing token", "an Experience token"... in its
  * text, plus the Shield token of the Shielded keyword.
@@ -56,7 +53,7 @@ export function tokenIdsFor(card: GuideCard | null | undefined, tokens: TokenEnt
   const text = card?.text || '';
   const keywords = (card?.keywords || []).map(keywordId);
   return tokens
-    .filter((t) => t.id !== GENERAL_TOKEN_ID && !!t.match)
+    .filter((t) => !!t.match)
     .filter((t) => new RegExp(t.match!, 'i').test(text) || (t.id === 'shield' && keywords.includes('shielded')))
     .map((t) => t.id);
 }
@@ -91,7 +88,7 @@ export class KeywordService {
 
   /**
    * Keyword rules in the order of the rules document, without duplicates, then
-   * the general token rules and each token the card mentions.
+   * each token the card mentions (only the specific token, not the general rules).
    */
   forCard(card: GuideCard | null | undefined): Observable<KeywordEntry[]> {
     const ids = Array.from(new Set((card?.keywords || []).map(keywordId).filter(Boolean)));
@@ -105,12 +102,8 @@ export class KeywordService {
           .filter((k): k is KeywordEntry => !!k)
           .sort((a, b) => a.item - b.item);
         const tokenIds = tokenIdsFor(card, tokens);
-        if (tokenIds.length === 0) {
-          return keywordRules;
-        }
-        const general = tokens.find((t) => t.id === GENERAL_TOKEN_ID);
         const found = tokens.filter((t) => tokenIds.includes(t.id)).sort((a, b) => a.item - b.item);
-        return [...keywordRules, ...(general ? [general] : []), ...found];
+        return [...keywordRules, ...found];
       }),
     );
   }
