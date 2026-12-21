@@ -431,7 +431,8 @@
       "won": "{{name}} won and chooses who starts.",
       "choose": "You won! Who starts with the Initiative?",
       "iStart": "I start",
-      "giveTo": "{{name}} starts"
+      "giveTo": "{{name}} starts",
+      "needPlayers": "At least 2 players are needed to start"
     },
     "matchTimer": {
       "tooltip": "Match time (55 minutes). In red: extra time."
@@ -565,7 +566,8 @@
     "secondLeaderTwinSuns": "Only Twin Suns has a second leader",
     "firstPlayerDrawn": "The first player was already drawn",
     "onlyDrawnChooses": "Only the drawn player can choose who starts",
-    "gameAlreadyStarted": "The game has already started"
+    "gameAlreadyStarted": "The game has already started",
+    "needPlayers": "At least 2 players are needed to start"
   },
   "formats": {
     "premier": "Premier",

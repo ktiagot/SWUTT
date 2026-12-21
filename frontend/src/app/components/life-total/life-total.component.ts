@@ -181,12 +181,6 @@ export class LifeTotalComponent implements AfterViewInit, OnDestroy {
     this.webRtc.sendGameEvent({ event: GameEvent.ClaimCounter, payload: { counter } });
   }
 
-  /** This player won the "Start game" D20 and is choosing who starts (green pulse). */
-  get choosingFirstPlayer(): boolean {
-    const id = this.gameService.room?.game?.firstChooser;
-    return !!id && id === this.player?.id;
-  }
-
   /** The base just took automatic damage (another player took the blast counter). */
   get autoDamaged(): boolean {
     return this.gameService.autoDamaged?.has(this.player?.id) ?? false;

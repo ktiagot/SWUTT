@@ -19,7 +19,7 @@ const HOLD_MS = 3500;
   template: `
     <div
       *ngIf="visible"
-      class="dice-roll fixed left-1/2 top-1/3 -translate-x-1/2 -translate-y-1/2 z-[60] rounded border border-base-300 bg-base-200/95 px-5 py-4 shadow-2xl"
+      class="dice-roll fixed center-play top-1/3 -translate-x-1/2 -translate-y-1/2 z-[60] rounded border border-base-300 bg-base-200/95 px-5 py-4 shadow-2xl"
       role="status"
       aria-live="polite"
     >
@@ -59,7 +59,15 @@ export class DiceRollComponent implements DoCheck, OnDestroy {
     const roll = this.gameService.diceRoll;
     if (!roll || roll.at === this.shownAt) return;
     this.shownAt = roll.at;
-    this.start(roll);
+    // Only a fresh roll of this room: not one kept from the previous room or already shown
+    const room = this.gameService.room;
+    const players = room?.players ?? [];
+    const fresh = Date.now() - roll.at < SPIN_MS + HOLD_MS;
+    const sameRoom = !roll.roomId || roll.roomId === room?.id;
+    const knownPlayers = roll.rolls.length > 0 && roll.rolls.every((r) => players.some((p) => p.id === r.playerId));
+    if (fresh && sameRoom && knownPlayers) {
+      this.start(roll);
+    }
   }
 
   ngOnDestroy(): void {

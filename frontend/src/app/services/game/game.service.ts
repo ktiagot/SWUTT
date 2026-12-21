@@ -26,7 +26,13 @@ export class GameService {
   }
 
   /** Last "Start game" D20 roll, shown to every player for a few seconds (null = hidden). */
-  diceRoll: { rolls: { playerId: string; value: number }[]; winnerId: string; at: number } | null = null;
+  diceRoll: {
+    rolls: { playerId: string; value: number }[];
+    winnerId: string;
+    at: number;
+    /** Room the roll belongs to. */
+    roomId?: string;
+  } | null = null;
 
   /** Server clock minus this browser's clock (ms), so the match timer is the same for everyone. */
   serverClockOffset = 0;
@@ -57,6 +63,11 @@ export class GameService {
       room.game = Object.assign(newGame, room.game);
     }
 
+    // This service outlives the room: a new room must not replay the last one's dice or glows
+    if (this.room?.id !== room.id) {
+      this.diceRoll = null;
+      this.autoDamaged.clear();
+    }
     this.room = room;
   }
 

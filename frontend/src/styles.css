@@ -70,6 +70,19 @@
   }
 }
 
+/* Notices centred on the play area: the match page sets --history-w to the
+   history panel width while it is open (0 otherwise), so "centre" is the
+   centre of the videos, not of the whole window. */
+@layer utilities {
+  .center-play {
+    left: calc(50% - var(--history-w, 0px) / 2);
+  }
+  .inset-play {
+    left: 0;
+    right: var(--history-w, 0px);
+  }
+}
+
 @layer components {
   /* Small monospaced uppercase label (eyebrows, table heads, tags) */
   .label-mono {

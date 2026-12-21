@@ -1,4 +1,5 @@
-<div class="fixed top-0 inset-x-0 m-4 space-y-2 flex flex-col items-center pointer-events-none z-50">
+<!-- inset-play: centred on the play area (leaves out the open history panel) -->
+<div class="fixed top-0 inset-play m-4 space-y-2 flex flex-col items-center pointer-events-none z-50">
   <div
     *ngFor="let alert of alertService.getAlerts()"
     [ngClass]="{

@@ -273,8 +273,12 @@ export class SWUGame extends Game {
         GameErrorSeverity.Warning,
       );
     }
-    if (room.players.length === 0) {
-      throw new GameError(GameErrorType.GenericWarning, 'Player not found', GameErrorSeverity.Warning);
+    if (room.players.length < 2) {
+      throw new GameError(
+        GameErrorType.GenericWarning,
+        'At least 2 players are needed to start',
+        GameErrorSeverity.Warning,
+      );
     }
 
     const d20 = () => 1 + Math.floor(Math.random() * 20);

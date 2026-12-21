@@ -431,7 +431,8 @@
       "won": "{{name}} ganó y elige quién empieza.",
       "choose": "¡Ganaste! ¿Quién empieza con la Initiative?",
       "iStart": "Empiezo yo",
-      "giveTo": "Empieza {{name}}"
+      "giveTo": "Empieza {{name}}",
+      "needPlayers": "Se necesitan al menos 2 jugadores en la sala."
     },
     "matchTimer": {
       "tooltip": "Tiempo de partida (55 minutos). En rojo: tiempo extra."
@@ -565,7 +566,8 @@
     "secondLeaderTwinSuns": "Solo Twin Suns tiene un segundo líder.",
     "firstPlayerDrawn": "El D20 ya se tiró; espera a que quien ganó elija.",
     "onlyDrawnChooses": "Solo el jugador sorteado puede elegir quién empieza.",
-    "gameAlreadyStarted": "La partida ya empezó."
+    "gameAlreadyStarted": "La partida ya empezó.",
+    "needPlayers": "Se necesitan al menos 2 jugadores en la sala."
   },
   "formats": {
     "premier": "Premier",

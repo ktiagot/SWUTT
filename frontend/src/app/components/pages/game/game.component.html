@@ -63,7 +63,7 @@
 <!-- Twin Suns with seats still free: a small note over the toolbar -->
 <div
   *ngIf="missingPlayers > 0 && !waitingForOpponent"
-  class="fixed bottom-20 left-1/2 -translate-x-1/2 z-40 flex items-center gap-3 rounded border border-base-300 bg-base-200/95 px-3 py-1.5 text-sm"
+  class="fixed bottom-20 center-play -translate-x-1/2 z-40 flex items-center gap-3 rounded border border-base-300 bg-base-200/95 px-3 py-1.5 text-sm"
   role="status"
 >
   <span>{{ 'game.waiting.morePlayers' | translate: { count: missingPlayers } }}</span>
@@ -104,7 +104,9 @@
     *ngIf="canStartGame"
     type="button"
     class="btn btn-sm btn-plain gap-1"
-    [disabled]="!!chooserId"
+    [disabled]="!!chooserId || !enoughPlayersToStart"
+    [appTooltip]="(enoughPlayersToStart ? '' : 'components.setup.needPlayers') | translate"
+    [tooltipDirection]="'top'"
     (click)="startGameRoll()"
   >
     <ng-icon name="bootstrapDice5" size="16" class="block leading-none"></ng-icon>
@@ -137,7 +139,7 @@
 <!-- D20 winner: choose who starts with the initiative (only they see it) -->
 <div
   *ngIf="chooserId && chooserId === localPlayerId"
-  class="fixed bottom-20 left-1/2 -translate-x-1/2 z-40 flex flex-wrap items-center justify-center gap-2 rounded border border-success/60 bg-base-200/95 px-3 py-2 text-sm shadow-xl"
+  class="chooser-glow fixed bottom-20 center-play -translate-x-1/2 z-40 flex flex-wrap items-center justify-center gap-2 rounded border border-success/60 bg-base-200/95 px-3 py-2 text-sm shadow-xl"
   role="group"
   [attr.aria-label]="'components.setup.choose' | translate"
 >

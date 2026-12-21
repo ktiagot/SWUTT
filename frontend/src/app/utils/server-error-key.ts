@@ -19,6 +19,7 @@ const EXACT: Record<string, string> = {
   'Only Twin Suns has a second leader': 'secondLeaderTwinSuns',
   'The first player was already drawn': 'firstPlayerDrawn',
   'The game has already started': 'gameAlreadyStarted',
+  'At least 2 players are needed to start': 'needPlayers',
   'Only the drawn player can choose who starts': 'onlyDrawnChooses',
 };
 

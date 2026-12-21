@@ -70,6 +70,11 @@ export class GameComponent implements OnInit, OnDestroy {
     return !this.initialLoad && !!this.gameService.room?.game && !this.gameService.room.game.setupDoneAt;
   }
 
+  /** The D20 needs at least 2 players in the room. */
+  get enoughPlayersToStart(): boolean {
+    return (this.gameService.room?.players?.length ?? 0) >= 2;
+  }
+
   /** Someone won the D20 and still has to choose who starts. */
   get chooserId(): string | undefined {
     return this.gameService.room?.game?.firstChooser;
@@ -77,7 +82,7 @@ export class GameComponent implements OnInit, OnDestroy {
 
   /** "Start game": every player rolls a D20 (server side). */
   startGameRoll(): void {
-    if (!this.chooserId) {
+    if (!this.chooserId && this.enoughPlayersToStart) {
       this.webRTC.sendGameEvent({ event: GameEvent.DrawFirstChooser });
     }
   }
@@ -109,6 +114,7 @@ export class GameComponent implements OnInit, OnDestroy {
   }
 
   ngOnInit() {
+    this.syncHistoryWidth();
     this.roomId = this.route.snapshot.queryParamMap.get('id')!;
     const previousRoomId = this.localStorageService.roomId;
     const hasSetSpectator = this.localStorageService.hasSetSpectator;
@@ -196,6 +202,8 @@ export class GameComponent implements OnInit, OnDestroy {
   }
 
   ngOnDestroy(): void {
+    // Outside the match (lobby, home) notices centre on the whole window again
+    document.documentElement.style.removeProperty('--history-w');
     this.subscriptions.unsubscribe();
   }
 
@@ -255,6 +263,7 @@ export class GameComponent implements OnInit, OnDestroy {
           rolls: event.response?.rolls || [],
           winnerId: event.response?.chooserId,
           at: Date.now(),
+          roomId: this.gameService.room?.id,
         };
         break;
       case GameEvent.ChooseFirstPlayer:
@@ -457,7 +466,13 @@ export class GameComponent implements OnInit, OnDestroy {
 
   toggleCardHistory = () => {
     this.showCardHistory = !this.showCardHistory;
+    this.syncHistoryWidth();
   };
+
+  /** Notices centre on the play area: tell the CSS how wide the open history panel is (w-52 = 13rem). */
+  private syncHistoryWidth(): void {
+    document.documentElement.style.setProperty('--history-w', this.showCardHistory ? '13rem' : '0px');
+  }
 
   openCardSearch = () => {
     this.cardList.openSearchModal();
