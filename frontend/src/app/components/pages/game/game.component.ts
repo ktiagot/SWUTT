@@ -373,6 +373,18 @@ export class GameComponent implements OnInit, OnDestroy {
     this.localStorageService.setUserInteractedWithSite(true);
   };
 
+  /** Only one player in the room (shows the "waiting for opponent" panel). */
+  get waitingForOpponent(): boolean {
+    return !this.initialLoad && this.gameService.room?.players?.length === 1;
+  }
+
+  /** Seats still free (Twin Suns can start with 2 of 4). */
+  get missingPlayers(): number {
+    const room = this.gameService.room;
+    if (!room?.players || this.initialLoad) return 0;
+    return Math.max(0, (room.maxPlayers || 2) - room.players.length);
+  }
+
   copyUrl() {
     const currentUrl = window.location.href;
     navigator.clipboard
@@ -447,7 +459,8 @@ export class GameComponent implements OnInit, OnDestroy {
    *   4 players: 2×2 grid (50% width, 50% height each)
    */
   computeFlexStyles(i: number): { [key: string]: string } {
-    const n = this.gameService.room.players.length;
+    // Alone in the room: lay out 2 slots, the second one is the "waiting for opponent" panel
+    const n = this.waitingForOpponent ? 2 : this.gameService.room.players.length;
 
     let topCount: number, bottomCount: number;
     switch (n) {

@@ -37,7 +37,7 @@
       "cardSearch": "Buscar Cartas",
       "shareLink": "Compartilhar Link",
       "cardHistory": "Histórico",
-      "cardSearchHint": "Procure qualquer carta pelo nome para ver e compartilhar (Ctrl+Q)",
+      "cardSearchHint": "Procure qualquer carta pelo nome para ver e compartilhar (tecla /)",
       "hideHistory": "Ocultar histórico",
       "showHistory": "Mostrar histórico"
     },
@@ -87,9 +87,22 @@
       "bestQuality": "Máxima disponível",
       "currentResolution": "Resolução atual",
       "identifyingCard": "Identificando carta...",
-      "settings": "Configurações da câmera (espelhar, girar 180°, qualidade)"
+      "settings": "Configurações da câmera (espelhar, girar 180°, qualidade)",
+      "camera": {
+        "notFound": "Nenhuma câmera encontrada. Conecte uma webcam e clique em Tentar de novo.",
+        "denied": "O navegador bloqueou a câmera. Libere o acesso no cadeado ao lado do endereço do site e clique em Tentar de novo.",
+        "inUse": "A câmera está sendo usada por outro programa. Feche esse programa e clique em Tentar de novo.",
+        "waitingVideo": "O vídeo de {{name}} ainda não chegou. Se continuar assim, peça para conferir a câmera.",
+        "retry": "Tentar de novo"
+      }
     },
-    "joinError": "Erro ao entrar na partida: {{error}}"
+    "joinError": "Erro ao entrar na partida: {{error}}",
+    "waiting": {
+      "title": "Esperando oponente",
+      "text": "Mande o link da sala para quem vai jogar com você. A partida aparece aqui quando a pessoa entrar.",
+      "copyLink": "Copiar link da sala",
+      "morePlayers": "Faltam {{count}} jogador(es) para completar a mesa."
+    }
   },
   "modals": {
     "password": {
@@ -341,7 +354,9 @@
       "sharedBy": "de {{name}}",
       "lowConfidence": "Baixa confiança",
       "unitSide": "lado unidade",
-      "additionalInfo": "Informação adicional"
+      "additionalInfo": "Informação adicional",
+      "enlarge": "Ampliar carta",
+      "closeZoom": "Fechar carta ampliada"
     },
     "swuCard": {
       "loadingImage": "Carregando imagem...",
@@ -427,7 +442,7 @@
     "clickOptions": "Clique para ver mais opções",
     "takeInitiative": "Tomar a Iniciativa",
     "playerDead": "Este jogador está morto",
-    "searchCards": "Buscar cartas (ctrl+q) ou comece a digitar",
+    "searchCards": "Buscar cartas (tecla /) ou comece a digitar",
     "swuResources": "Recursos Star Wars Unlimited"
   },
   "aiTest": {

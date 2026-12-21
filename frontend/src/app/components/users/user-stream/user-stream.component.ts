@@ -42,6 +42,9 @@ import { PropertyCounterComponent } from '../../property-counter/property-counte
 import { TranslatePipe } from '@ngx-translate/core';
 import { elementToFrame, readVideoLayout } from '../../../utils/video-coords';
 
+/** Why the own camera is not showing. */
+export type CameraProblem = 'notFound' | 'denied' | 'inUse';
+
 @Component({
   selector: 'app-user-stream',
   standalone: true,
@@ -90,6 +93,10 @@ export class UserStreamComponent implements OnDestroy, AfterViewInit {
   videoQuality: string;
   isMutedSelf: boolean = false;
   isVideoOff: boolean = false;
+  /** Own camera could not start (shown over the black video, with "Try again"). */
+  cameraProblem: CameraProblem | null = null;
+  /** Another player's video has arrived. */
+  hasRemoteVideo: boolean = false;
   loadingCardIdentification: boolean = false;
   boundingBox: any;
   /** Video shown upside down (180°); saved for the local camera. */
@@ -171,21 +178,51 @@ export class UserStreamComponent implements OnDestroy, AfterViewInit {
   }
 
   initLocalStream() {
-    this.webRTC.initLocalStream(this.selectedVideoDeviceId, this.selectedAudioDeviceId).then((stream) => {
-      if (this.video.nativeElement) {
-        this.video.nativeElement.srcObject = stream;
-        this.video.nativeElement.muted = true; // Mute local video to prevent echo
-      }
-
-      navigator.mediaDevices.enumerateDevices().then((devices) => {
-        this.audioInputDevices = devices.filter((device) => device.kind === 'audioinput');
-        this.videoInputDevices = devices.filter((device) => device.kind === 'videoinput');
+    this.webRTC
+      .initLocalStream(this.selectedVideoDeviceId, this.selectedAudioDeviceId)
+      .then((stream) => {
+        this.cameraProblem = stream?.getVideoTracks().length ? null : 'denied';
+        this.onLocalStream(stream);
+      })
+      .catch((err) => {
+        this.cameraProblem = UserStreamComponent.cameraProblemFor(err);
+        this.logger.error('Could not start the camera', err);
       });
+  }
 
-      //check if we have saved a mic muted preference
-      const isMicMuted = this.localStorageService.isMicMuted;
-      this.isMutedSelf = isMicMuted && isMicMuted == 'true' ? true : false;
+  /** Why the browser gave no camera, from the getUserMedia error. */
+  static cameraProblemFor(err: unknown): CameraProblem {
+    const name = (err as { name?: string })?.name;
+    if (name === 'NotAllowedError' || name === 'PermissionDeniedError' || name === 'SecurityError') return 'denied';
+    if (name === 'NotReadableError' || name === 'TrackStartError' || name === 'AbortError') return 'inUse';
+    return 'notFound';
+  }
+
+  /** "Try again" on the camera message: asks the browser again and sends the camera to the other players. */
+  retryCamera(): void {
+    this.cameraProblem = null;
+    this.webRTC
+      .changeDevice(this.selectedVideoDeviceId, this.selectedAudioDeviceId)
+      .then(() => this.initLocalStream())
+      .catch((err) => {
+        this.cameraProblem = UserStreamComponent.cameraProblemFor(err);
+      });
+  }
+
+  private onLocalStream(stream: MediaStream | null) {
+    if (this.video.nativeElement) {
+      this.video.nativeElement.srcObject = stream;
+      this.video.nativeElement.muted = true; // Mute local video to prevent echo
+    }
+
+    navigator.mediaDevices.enumerateDevices().then((devices) => {
+      this.audioInputDevices = devices.filter((device) => device.kind === 'audioinput');
+      this.videoInputDevices = devices.filter((device) => device.kind === 'videoinput');
     });
+
+    //check if we have saved a mic muted preference
+    const isMicMuted = this.localStorageService.isMicMuted;
+    this.isMutedSelf = isMicMuted && isMicMuted == 'true' ? true : false;
   }
 
   streamAdded = (id: string, stream: MediaStream, user: IUser) => {
@@ -202,6 +239,8 @@ export class UserStreamComponent implements OnDestroy, AfterViewInit {
   };
 
   setStream = (stream: MediaStream | null) => {
+    // The video element's loadeddata/playing events also set it (tracks can arrive after the stream)
+    this.hasRemoteVideo = this.hasRemoteVideo || !!stream?.getVideoTracks().length;
     if (this.video.nativeElement && stream) {
       this.video.nativeElement.srcObject = stream;
       this.video.nativeElement.volume = this.volume;

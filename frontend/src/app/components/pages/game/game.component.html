@@ -17,6 +17,23 @@
         >
         </app-user-stream>
       </div>
+
+      <!-- Alone in the room: the opponent's slot explains what to do instead of staying empty -->
+      <div
+        *ngIf="waitingForOpponent"
+        class="waiting-slot bg-base-100 overflow-hidden flex items-center justify-center p-6 border-l border-base-300"
+        [style.order]="1"
+        [ngStyle]="computeFlexStyles(1)"
+        role="status"
+      >
+        <div class="max-w-sm text-center space-y-4">
+          <p class="font-heading text-3xl text-base-content">{{ 'game.waiting.title' | translate }}</p>
+          <p class="text-base-content/70 leading-relaxed">{{ 'game.waiting.text' | translate }}</p>
+          <button type="button" class="btn btn-holo" (click)="copyUrl()">
+            {{ 'game.waiting.copyLink' | translate }}
+          </button>
+        </div>
+      </div>
     </div>
   </div>
 </div>
@@ -42,6 +59,18 @@
   (share)="shareFromHistory($event)"
   (search)="openCardSearch()"
 ></app-card-history-panel>
+
+<!-- Twin Suns with seats still free: a small note over the toolbar -->
+<div
+  *ngIf="missingPlayers > 0 && !waitingForOpponent"
+  class="fixed bottom-20 left-1/2 -translate-x-1/2 z-40 flex items-center gap-3 rounded border border-base-300 bg-base-200/95 px-3 py-1.5 text-sm"
+  role="status"
+>
+  <span>{{ 'game.waiting.morePlayers' | translate: { count: missingPlayers } }}</span>
+  <button type="button" class="btn btn-xs btn-holo" (click)="copyUrl()">
+    {{ 'game.waiting.copyLink' | translate }}
+  </button>
+</div>
 
 <!-- Floating Toolbar (bottom-center) -->
 <div

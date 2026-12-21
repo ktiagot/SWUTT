@@ -109,7 +109,8 @@ router.get('/swu-cards', async (req: any, res: any) => {
   // Optional card type (leader/base pickers); anything else is ignored
   const type = ['Leader', 'Base'].includes(req.query.type) ? req.query.type : '';
   try {
-    const query = `name=${encodeURIComponent(name)}&limit=${type ? 50 : 20}${type ? `&type=${type}` : ''}`;
+    // 50 printings: the frontend keeps one per card, so 20 hid distinct cards behind Foil/Hyperspace copies
+    const query = `name=${encodeURIComponent(name)}&limit=50${type ? `&type=${type}` : ''}`;
     const response = await axios.get(`https://www.swuapi.com/cards?${query}`, {
       timeout: 8000,
     });

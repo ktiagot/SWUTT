@@ -36,9 +36,10 @@ export class CardSearchService {
       return of({ data: [] });
     }
     const params = new HttpParams().set('name', query);
+    // One result per card: the same card in Foil, Hyperspace, Showcase... looked like duplicates
     return this.http
-      .get<any[]>(environment.socketUrl + '/swu-cards', { params })
-      .pipe(map((cards) => ({ data: cards || [] })));
+      .get<SearchResultCard[]>(environment.socketUrl + '/swu-cards', { params })
+      .pipe(map((cards) => ({ data: CardSearchService.firstPrintings(cards || []) })));
   }
 
   /**
@@ -57,11 +58,19 @@ export class CardSearchService {
   }
 
   private static collapsePrintings(cards: SearchResultCard[]): ITableCard[] {
+    return CardSearchService.firstPrintings(cards).map((c) => CardSearchService.toTableCard(c));
+  }
+
+  /**
+   * One printing per card (same name and subtitle), the Standard one preferred,
+   * keeping the order in which the cards first appear.
+   */
+  static firstPrintings<T extends SearchResultCard>(cards: T[]): T[] {
     const rank = (v: string | undefined) => {
       const i = VARIANT_ORDER.indexOf(v || '');
       return i < 0 ? VARIANT_ORDER.length : i;
     };
-    const best = new Map<string, SearchResultCard>();
+    const best = new Map<string, T>();
     for (const card of cards) {
       const key = `${card.name}|${card.subtitle || ''}`;
       const current = best.get(key);
@@ -69,7 +78,7 @@ export class CardSearchService {
         best.set(key, card);
       }
     }
-    return Array.from(best.values()).map((c) => CardSearchService.toTableCard(c));
+    return Array.from(best.values());
   }
 
   /** Only what the header and the other players need. */

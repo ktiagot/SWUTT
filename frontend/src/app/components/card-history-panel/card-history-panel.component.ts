@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnDestroy, Output } from '@angular/core';
+import { Component, EventEmitter, HostListener, Input, OnDestroy, Output } from '@angular/core';
 import { NgFor, NgIf } from '@angular/common';
 import { TranslatePipe } from '@ngx-translate/core';
 import { Subscription } from 'rxjs';
@@ -28,6 +28,14 @@ export class CardHistoryPanelComponent implements OnDestroy {
   /** Open keyword guide (null = closed). */
   guide: { cardName: string; keywords: KeywordEntry[] } | null = null;
   private guideSub?: Subscription;
+
+  /** Card shown enlarged over the page (null = closed). */
+  zoomed: any = null;
+
+  @HostListener('document:keydown.escape')
+  closeZoom(): void {
+    this.zoomed = null;
+  }
 
   constructor(private keywordService: KeywordService) {}
 

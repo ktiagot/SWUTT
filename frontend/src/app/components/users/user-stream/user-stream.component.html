@@ -6,6 +6,8 @@
       class="w-full h-full object-cover cursor-crosshair"
       [ngClass]="{ 'cursor-pointer': !loadingCardIdentification, 'cursor-wait': loadingCardIdentification }"
       (click)="onVideoClick($event)"
+      (loadeddata)="hasRemoteVideo = true"
+      (playing)="hasRemoteVideo = true"
       [muted]="localStream || muted"
     ></video>
     <div
@@ -15,6 +17,24 @@
       {{ 'game.stream.identifyingCard' | translate }}
     </div>
     <app-bounding-box *ngIf="boundingBox" [boundingBox]="boundingBox" [videoElement]="videoElement"></app-bounding-box>
+
+    <!-- Instead of a black screen: why there is no video -->
+    <div
+      *ngIf="localStream ? cameraProblem : !hasRemoteVideo"
+      class="no-video-msg absolute inset-0 z-10 flex flex-col items-center justify-center gap-3 p-6 pt-20 text-center"
+      role="status"
+    >
+      <ng-icon name="bootstrapCameraVideoOffFill" size="36" class="text-base-content/40"></ng-icon>
+      <p class="max-w-sm text-sm text-base-content/80 leading-relaxed">
+        {{
+          (localStream ? 'game.stream.camera.' + cameraProblem : 'game.stream.camera.waitingVideo')
+            | translate: { name: player.name }
+        }}
+      </p>
+      <button *ngIf="localStream" type="button" class="btn btn-sm btn-holo" (click)="retryCamera()">
+        {{ 'game.stream.camera.retry' | translate }}
+      </button>
+    </div>
   </div>
   <!-- Status bar -->
   <div class="flex flex-col absolute right-2 bottom-2" id="statusBar">

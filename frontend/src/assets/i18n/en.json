@@ -37,7 +37,7 @@
       "cardSearch": "Card Search",
       "shareLink": "Share Link",
       "cardHistory": "History",
-      "cardSearchHint": "Look up any card by name to view and share it (Ctrl+Q)",
+      "cardSearchHint": "Look up any card by name to view and share it (/ key)",
       "hideHistory": "Hide history",
       "showHistory": "Show history"
     },
@@ -87,9 +87,22 @@
       "bestQuality": "Best available",
       "currentResolution": "Current resolution",
       "identifyingCard": "Identifying card...",
-      "settings": "Camera settings (mirror, rotate 180°, quality)"
+      "settings": "Camera settings (mirror, rotate 180°, quality)",
+      "camera": {
+        "notFound": "No camera found. Plug in a webcam and click Try again.",
+        "denied": "The browser blocked the camera. Allow access in the padlock next to the site address and click Try again.",
+        "inUse": "The camera is being used by another program. Close that program and click Try again.",
+        "waitingVideo": "{{name}}'s video hasn't arrived yet. If it stays like this, ask them to check their camera.",
+        "retry": "Try again"
+      }
     },
-    "joinError": "Error joining game: {{error}}"
+    "joinError": "Error joining game: {{error}}",
+    "waiting": {
+      "title": "Waiting for opponent",
+      "text": "Send the room link to whoever is playing with you. The game shows up here when they join.",
+      "copyLink": "Copy room link",
+      "morePlayers": "{{count}} more player(s) needed to fill the table."
+    }
   },
   "modals": {
     "password": {
@@ -341,7 +354,9 @@
       "sharedBy": "from {{name}}",
       "lowConfidence": "Low confidence",
       "unitSide": "unit side",
-      "additionalInfo": "Additional information"
+      "additionalInfo": "Additional information",
+      "enlarge": "Enlarge card",
+      "closeZoom": "Close enlarged card"
     },
     "swuCard": {
       "loadingImage": "Loading image...",
@@ -427,7 +442,7 @@
     "clickOptions": "Click to see more options",
     "takeInitiative": "Take The Initiative",
     "playerDead": "This player is dead",
-    "searchCards": "Search cards (ctrl+q) or just start typing",
+    "searchCards": "Search cards (/ key) or just start typing",
     "swuResources": "Star Wars Unlimited Resources"
   },
   "aiTest": {

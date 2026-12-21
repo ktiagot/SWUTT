@@ -23,7 +23,16 @@
       [class.border-steel]="card.sharedBy"
       [class.border-base-300]="!card.sharedBy"
     >
-      <img *ngIf="getImageUrl(card)" [src]="getImageUrl(card)" [alt]="getCardName(card)" class="w-full rounded-sm" />
+      <!-- Click to see the card large enough to read -->
+      <button
+        *ngIf="getImageUrl(card)"
+        type="button"
+        class="zoom-btn block w-full cursor-zoom-in"
+        [attr.aria-label]="('components.cardHistory.enlarge' | translate) + ': ' + getCardName(card)"
+        (click)="zoomed = card"
+      >
+        <img [src]="getImageUrl(card)" [alt]="getCardName(card)" class="w-full rounded-sm" />
+      </button>
       <p class="text-xs text-center text-base-content/80 mt-1 truncate">{{ getCardName(card) }}</p>
       <button
         *ngIf="hasKeywords(card)"
@@ -57,6 +66,35 @@
     <div *ngIf="cards.length === 0" class="text-xs text-center text-base-content/50 mt-8">
       {{ 'components.cardHistory.empty' | translate }}
     </div>
+  </div>
+</div>
+
+<!-- Enlarged card (both sides for double-sided cards); click anywhere or Esc closes it -->
+<div
+  *ngIf="zoomed"
+  class="card-zoom fixed inset-0 z-[70] flex items-center justify-center p-4"
+  role="dialog"
+  aria-modal="true"
+  [attr.aria-label]="getCardName(zoomed)"
+>
+  <button
+    type="button"
+    class="absolute inset-0 w-full h-full bg-black/80 cursor-zoom-out"
+    [attr.aria-label]="'components.cardHistory.closeZoom' | translate"
+    (click)="zoomed = null"
+  ></button>
+  <div class="relative flex flex-wrap items-start justify-center gap-3 pointer-events-none">
+    <img
+      [src]="getImageUrl(zoomed)"
+      [alt]="getCardName(zoomed)"
+      class="block h-auto w-auto max-h-[85vh] max-w-[90vw] md:max-w-[min(48rem,90vw)] object-contain rounded-xl shadow-2xl"
+    />
+    <img
+      *ngIf="zoomed.backImageUrl"
+      [src]="zoomed.backImageUrl"
+      alt=""
+      class="block h-auto w-auto max-h-[85vh] max-w-[90vw] md:max-w-[min(30rem,90vw)] object-contain rounded-xl shadow-2xl"
+    />
   </div>
 </div>
 

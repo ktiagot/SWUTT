@@ -18,6 +18,14 @@ export class InputService {
   }
 
   private handleKeyboardEvent(event: KeyboardEvent) {
+    // "/" opens the card search (Ctrl+Q closed the browser on some systems).
+    // preventDefault: Firefox uses "/" for its quick find bar.
+    if (event.key === '/' && !event.ctrlKey && !event.altKey && !event.metaKey) {
+      event.preventDefault();
+      this.inputEventSubject.next({ action: UserInputAction.JumpToSearch });
+      return;
+    }
+
     // If user is typing letters/numbers/punctuation
     if (event.key.length === 1 && event.key !== ' ' && !event.ctrlKey && !event.altKey && !event.metaKey) {
       // Send StartTyping with the pressed key
@@ -38,11 +46,6 @@ export class InputService {
         break;
       case 'r':
         this.inputEventSubject.next({ action: UserInputAction.Transcribe });
-        break;
-      case 'q':
-        if (event.ctrlKey || event.altKey) {
-          this.inputEventSubject.next({ action: UserInputAction.JumpToSearch });
-        }
         break;
     }
   }
