@@ -31,6 +31,8 @@ interface KeywordFile {
   source: string;
   keywords: KeywordEntry[];
   tokens?: TokenEntry[];
+  /** Triggers (7.6) and terms (8.33-8.38) found in the card text, same shape as tokens. */
+  terms?: TokenEntry[];
 }
 
 /** Card fields used to pick the rules: API keyword names and the ability text (both sides). */
@@ -64,8 +66,12 @@ export function tokenIdsFor(card: GuideCard | null | undefined, tokens: TokenEnt
  */
 export function hasGuideInfo(card: GuideCard | null | undefined): boolean {
   if (Array.isArray(card?.keywords) && card!.keywords.length > 0) return true;
-  return /\btokens?\b|\buse the force\b|\bthe force is with you\b/i.test(card?.text || '');
+  return GUIDE_TEXT.test(card?.text || '');
 }
+
+/** Words in a card text that have an entry (tokens, triggers 7.6, terms 8.33-8.38). */
+const GUIDE_TEXT =
+  /\btokens?\b|\buse the force\b|\bthe force is with you\b|\bwhen played\b|\bwhen defeated\b|\bon attack\b|\bon defense\b|\battack ends\b|\bcaptur\w*\b|\brescue\w*\b|\bindirect damage\b|\bdisclose\w*\b/i;
 
 /**
  * Rules for the "Additional information" guide of a recognised card: its
@@ -73,22 +79,26 @@ export function hasGuideInfo(card: GuideCard | null | undefined): boolean {
  */
 @Injectable({ providedIn: 'root' })
 export class KeywordService {
-  private readonly file$: Observable<{ byId: Map<string, KeywordEntry>; tokens: TokenEntry[] }>;
+  private readonly file$: Observable<{ byId: Map<string, KeywordEntry>; tokens: TokenEntry[]; terms: TokenEntry[] }>;
 
   constructor(http: HttpClient) {
     this.file$ = http.get<KeywordFile>('assets/data/keywords.json').pipe(
       map((file) => ({
         byId: new Map((file?.keywords || []).map((k) => [k.id, k])),
         tokens: file?.tokens || [],
+        terms: file?.terms || [],
       })),
-      catchError(() => of({ byId: new Map<string, KeywordEntry>(), tokens: [] as TokenEntry[] })),
+      catchError(() =>
+        of({ byId: new Map<string, KeywordEntry>(), tokens: [] as TokenEntry[], terms: [] as TokenEntry[] }),
+      ),
       shareReplay(1),
     );
   }
 
   /**
    * Keyword rules in the order of the rules document, without duplicates, then
-   * each token the card mentions (only the specific token, not the general rules).
+   * the triggers/terms in the card text (When Played, Capture...), then each
+   * token the card mentions (only the specific token, not the general rules).
    */
   forCard(card: GuideCard | null | undefined): Observable<KeywordEntry[]> {
     const ids = Array.from(new Set((card?.keywords || []).map(keywordId).filter(Boolean)));
@@ -96,14 +106,16 @@ export class KeywordService {
       return of([]);
     }
     return this.file$.pipe(
-      map(({ byId, tokens }) => {
+      map(({ byId, tokens, terms }) => {
         const keywordRules = ids
           .map((id) => byId.get(id))
           .filter((k): k is KeywordEntry => !!k)
           .sort((a, b) => a.item - b.item);
-        const tokenIds = tokenIdsFor(card, tokens);
-        const found = tokens.filter((t) => tokenIds.includes(t.id)).sort((a, b) => a.item - b.item);
-        return [...keywordRules, ...found];
+        const pick = (list: TokenEntry[]) => {
+          const found = tokenIdsFor(card, list);
+          return list.filter((t) => found.includes(t.id)).sort((a, b) => a.item - b.item);
+        };
+        return [...keywordRules, ...pick(terms), ...pick(tokens)];
       }),
     );
   }

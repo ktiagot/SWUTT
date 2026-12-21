@@ -20,4 +20,8 @@ export class Game {
   bases?: Record<string, ITableCard>;
   /** SWU: holder (player id) of each table counter. */
   counters?: Partial<Record<TableCounter, string>>;
+  /** SWU setup: player drawn to decide who starts with the initiative (until they choose). */
+  firstChooser?: string;
+  /** Premier/Eternal: when the 55-minute match timer started (ISO, server clock). */
+  matchStartedAt?: string;
 }

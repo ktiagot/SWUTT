@@ -96,6 +96,21 @@
     <span>{{ 'game.toolbar.cardHistory' | translate }}</span>
   </button>
 
+  <!-- Premier/Eternal match timer (shown once the first player is chosen) -->
+  <app-match-timer></app-match-timer>
+
+  <!-- Start of the game: draw who chooses the first player + setup steps -->
+  <button
+    type="button"
+    class="btn btn-sm btn-plain gap-1"
+    aria-haspopup="dialog"
+    [attr.aria-expanded]="showSetup"
+    (click)="showSetup = true"
+  >
+    <ng-icon name="bootstrapDice5" size="16" class="block leading-none"></ng-icon>
+    <span>{{ 'components.setup.button' | translate }}</span>
+  </button>
+
   <!-- Keyboard / mouse shortcuts -->
   <button
     type="button"
@@ -117,6 +132,7 @@
 <app-password-modal (joinGame)="loadIntoGame($event)" (goBackEvent)="goBack()"></app-password-modal>
 <app-report-user-modal></app-report-user-modal>
 <app-shortcuts-modal *ngIf="showShortcuts" (closed)="showShortcuts = false"></app-shortcuts-modal>
+<app-setup-modal *ngIf="showSetup" [localPlayerId]="localPlayerId" (closed)="showSetup = false"></app-setup-modal>
 
 <div
   *ngIf="!localStorageService.hasUserInteractedWithSite"

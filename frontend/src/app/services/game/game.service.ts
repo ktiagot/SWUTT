@@ -25,6 +25,21 @@ export class GameService {
     return FORMAT_COUNTERS[this.room?.format || 'premier'] ?? FORMAT_COUNTERS['premier'];
   }
 
+  /** Server clock minus this browser's clock (ms), so the match timer is the same for everyone. */
+  serverClockOffset = 0;
+
+  setServerClock(serverNow: string | undefined): void {
+    const server = serverNow ? Date.parse(serverNow) : NaN;
+    if (!Number.isNaN(server)) {
+      this.serverClockOffset = server - Date.now();
+    }
+  }
+
+  /** Now on the server clock (ms). */
+  serverNow(): number {
+    return Date.now() + this.serverClockOffset;
+  }
+
   /** Mark players as automatically damaged for a short glow. */
   flashAutoDamage(playerIds: string[] | undefined): void {
     for (const id of playerIds ?? []) {

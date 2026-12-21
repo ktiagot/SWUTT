@@ -42,6 +42,10 @@ export enum GameEvent {
   ModifyResources = 21,
   /** Take a table counter (initiative; Twin Suns also plan and blast). payload: { counter } */
   ClaimCounter = 22,
+  /** Setup (5.2.1c): randomly choose the player who decides who starts with the initiative. */
+  DrawFirstChooser = 23,
+  /** Setup: the drawn player gives the initiative to someone (themselves included). payload: { playerId } */
+  ChooseFirstPlayer = 24,
 }
 
 /** Counters a player can take; only one player holds each. */

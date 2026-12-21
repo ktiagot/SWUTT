@@ -24,6 +24,10 @@ export enum GameEvent {
   SetBase = 20,
   ModifyResources = 21,
   ClaimCounter = 22,
+  /** Setup: draw the player who decides who starts with the initiative. */
+  DrawFirstChooser = 23,
+  /** Setup: the drawn player gives the initiative. payload: { playerId } */
+  ChooseFirstPlayer = 24,
 }
 
 /** Counters a player can take; only one player holds each. */

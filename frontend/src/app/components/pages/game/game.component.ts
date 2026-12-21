@@ -22,7 +22,9 @@ import { LanguageToggleComponent } from '../../language-toggle/language-toggle.c
 import { CardHistoryPanelComponent } from '../../card-history-panel/card-history-panel.component';
 import { ShortcutsModalComponent } from '../../modals/shortcuts-modal/shortcuts-modal.component';
 import { NgIconComponent, provideIcons } from '@ng-icons/core';
-import { bootstrapKeyboard } from '@ng-icons/bootstrap-icons';
+import { bootstrapDice5, bootstrapKeyboard } from '@ng-icons/bootstrap-icons';
+import { SetupModalComponent } from '../../modals/setup-modal/setup-modal.component';
+import { MatchTimerComponent } from '../../match-timer/match-timer.component';
 
 @Component({
   selector: 'app-game',
@@ -42,11 +44,13 @@ import { bootstrapKeyboard } from '@ng-icons/bootstrap-icons';
     LanguageToggleComponent,
     CardHistoryPanelComponent,
     ShortcutsModalComponent,
+    SetupModalComponent,
+    MatchTimerComponent,
     NgIconComponent,
   ],
   templateUrl: './game.component.html',
   styleUrl: './game.component.css',
-  viewProviders: [provideIcons({ bootstrapKeyboard })],
+  viewProviders: [provideIcons({ bootstrapKeyboard, bootstrapDice5 })],
 })
 export class GameComponent implements OnInit, OnDestroy {
   @ViewChild(PasswordModalComponent) passwordModal!: PasswordModalComponent;
@@ -61,6 +65,8 @@ export class GameComponent implements OnInit, OnDestroy {
   cardHistory: any[] = [];
   showCardHistory: boolean = true;
   showShortcuts: boolean = false;
+  /** "Start the game" panel: draw who chooses the first player, then the setup steps. */
+  showSetup: boolean = false;
 
   get localPlayer() {
     return this.gameService.getPlayerById(this.localPlayerId) ?? null;
@@ -200,6 +206,9 @@ export class GameComponent implements OnInit, OnDestroy {
           this.gameService.room.game.leaders = event.response.game.leaders || {};
           this.gameService.room.game.leaders2 = event.response.game.leaders2 || {};
           this.gameService.room.game.bases = event.response.game.bases || {};
+          this.gameService.room.game.counters = event.response.game.counters || {};
+          this.gameService.room.game.firstChooser = event.response.game.firstChooser;
+          this.gameService.room.game.matchStartedAt = event.response.game.matchStartedAt;
         }
         break;
       case GameEvent.EndCurrentTurn:
@@ -217,6 +226,22 @@ export class GameComponent implements OnInit, OnDestroy {
         this.gameService.flashAutoDamage(claimed?.damaged);
         break;
       }
+      case GameEvent.DrawFirstChooser:
+        if (this.gameService.room.game) {
+          this.gameService.room.game.firstChooser = event.response?.chooserId;
+        }
+        // Everyone sees the draw and the setup steps
+        this.showSetup = true;
+        break;
+      case GameEvent.ChooseFirstPlayer:
+        if (this.gameService.room.game) {
+          this.gameService.room.game.firstChooser = undefined;
+          this.gameService.room.game.counters = { ...(event.response?.counters || {}) };
+          this.gameService.room.game.matchStartedAt = event.response?.matchStartedAt;
+        }
+        this.gameService.setServerClock(event.response?.serverNow);
+        this.showSetup = true;
+        break;
       case GameEvent.SetLeader:
         // Twin Suns: slot 1 is the player's second leader
         this.setTableCard(event.payload?.slot === 1 ? 'leaders2' : 'leaders', event);

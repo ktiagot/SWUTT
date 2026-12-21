@@ -14,6 +14,9 @@ import { Player } from '../users/player';
 import { Room } from '../rooms/room';
 import { ISWUCard } from '../interfaces/ISWUCard';
 
+/** Formats with a match timer (started when the first player is chosen). */
+const TIMED_FORMATS = ['premier', 'eternal'];
+
 /** A Map from a Map, a plain object (as stored in JSON) or nothing. */
 function toMap<T>(value: unknown): Map<string, T> {
   if (value instanceof Map) {
@@ -40,6 +43,10 @@ export class SWUGame extends Game {
   initiatives: Map<string, boolean>; // Who has initiative (keyed by player ID)
   /** Holder (player id) of each table counter: initiative, and in Twin Suns plan and blast. */
   counters: Partial<Record<TableCounter, string>> = {};
+  /** Setup: player drawn to decide who starts with the initiative (until they choose). */
+  firstChooser?: string;
+  /** Premier/Eternal: when the match timer started (ISO, server clock), set when the first player is chosen. */
+  matchStartedAt?: string;
 
   constructor() {
     super();
@@ -107,6 +114,10 @@ export class SWUGame extends Game {
         return this.toggleInitiative(gameEvent);
       case GameEvent.ClaimCounter:
         return this.claimCounter(gameEvent, room);
+      case GameEvent.DrawFirstChooser:
+        return this.drawFirstChooser(gameEvent, room);
+      case GameEvent.ChooseFirstPlayer:
+        return this.chooseFirstPlayer(gameEvent, room);
       default:
         // Delegate to base Game class for common events
         return super.event(gameEvent, room);
@@ -240,6 +251,67 @@ export class SWUGame extends Game {
     return { counters: this.counters, players: room.players, damaged: opponents.map((p) => p.id) };
   }
 
+  /**
+   * Setup, rule 5.2.1c (also multiplayer 11.2.1 and Twin Suns 12.4): a random
+   * player is drawn and then decides who begins the game with the initiative.
+   * A new draw is refused while the drawn player is still in the room and has
+   * not chosen yet.
+   */
+  drawFirstChooser(gameEvent: IGameEvent, room: Room): { chooserId: string } {
+    if (this.firstChooser && room.players.some((p) => p.id === this.firstChooser)) {
+      throw new GameError(
+        GameErrorType.GenericWarning,
+        'The first player was already drawn',
+        GameErrorSeverity.Warning,
+      );
+    }
+    if (room.players.length === 0) {
+      throw new GameError(GameErrorType.GenericWarning, 'Player not found', GameErrorSeverity.Warning);
+    }
+    const chooser = room.players[Math.floor(Math.random() * room.players.length)];
+    this.firstChooser = chooser.id;
+    this.addGameMessage(`${chooser.name} was drawn to choose who starts`, gameEvent, 'drewFirstChooser', {
+      name: chooser.name,
+    });
+    return { chooserId: chooser.id };
+  }
+
+  /**
+   * The drawn player gives the initiative to any player (themselves included).
+   * The table counters start fresh: Blast and Plan in the centre (12.4.1b).
+   */
+  chooseFirstPlayer(
+    gameEvent: IGameEvent,
+    room: Room,
+  ): {
+    counters: Partial<Record<TableCounter, string>>;
+    firstPlayerId: string;
+    matchStartedAt?: string;
+    serverNow: string;
+  } {
+    if (!this.firstChooser || this.firstChooser !== gameEvent.callingPlayer.id) {
+      throw new GameError(
+        GameErrorType.GenericWarning,
+        'Only the drawn player can choose who starts',
+        GameErrorSeverity.Warning,
+      );
+    }
+    const first = room.players.find((p) => p.id === gameEvent.payload?.playerId);
+    if (!first) {
+      throw new GameError(GameErrorType.GenericWarning, 'Player not found', GameErrorSeverity.Warning);
+    }
+    this.firstChooser = undefined;
+    this.counters = { initiative: first.id };
+    // Premier/Eternal: the match timer (55 minutes) starts now; Twin Suns has none
+    const now = new Date().toISOString();
+    this.matchStartedAt = TIMED_FORMATS.includes(room.format) ? now : undefined;
+    this.addGameMessage(`gave the initiative to ${first.name}`, gameEvent, 'choseFirstPlayer', {
+      name: first.name,
+    });
+    // serverNow lets clients correct their clock when counting the timer
+    return { counters: this.counters, firstPlayerId: first.id, matchStartedAt: this.matchStartedAt, serverNow: now };
+  }
+
   /** Base damage reached the base's HP (only when the base is set). */
   private isDefeated(player: Player): boolean {
     // Cards come from the frontend search ("hp"); ISWUCard names it hitPoints
@@ -291,6 +363,8 @@ export class SWUGame extends Game {
     this.leaders.clear();
     this.leaders2.clear();
     this.counters = {};
+    this.firstChooser = undefined;
+    this.matchStartedAt = undefined;
 
     // Reset initiatives for all players
     room.players.forEach((player) => {

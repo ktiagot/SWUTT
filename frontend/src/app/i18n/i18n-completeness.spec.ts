@@ -66,7 +66,8 @@ describe('i18n Completeness', () => {
     // - Numbers and format strings
     // - Short universal tokens (HP, etc.)
     const allowlist = new Set([
-      'Blast', // Twin Suns counter name
+      'Blast', // Twin Suns counter names (kept in English)
+      'Plan',
       'Email',
       'Layout',
       'HP',

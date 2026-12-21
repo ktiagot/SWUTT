@@ -17,6 +17,8 @@ const EXACT: Record<string, string> = {
   'Inappropriate Room Name': 'inappropriateRoomName',
   'That counter is not used in this format': 'counterNotInFormat',
   'Only Twin Suns has a second leader': 'secondLeaderTwinSuns',
+  'The first player was already drawn': 'firstPlayerDrawn',
+  'Only the drawn player can choose who starts': 'onlyDrawnChooses',
 };
 
 export function serverErrorKey(message: string): { key: string; params?: Record<string, string> } {

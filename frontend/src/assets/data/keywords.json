@@ -1,5 +1,5 @@
 {
-  "source": "Star Wars: Unlimited Comprehensive Rules v9.0, Abilities and Effects, Keywords (5-21), Tokens (3.7)",
+  "source": "Star Wars: Unlimited Comprehensive Rules v9.0, Abilities and Effects, Keywords (5-21), Tokens (3.7), Triggered abilities (7.6), Additional rules (8.33-8.38)",
   "keywords": [
     {
       "id": "ambush",
@@ -613,7 +613,7 @@
       "id": "force",
       "name": "Force token",
       "item": 11,
-      "match": "\\bforce tokens?\\b|\\buse the force\\b|\\bthe force is with you\\b",
+      "match": "\\bforce tokens?\\b",
       "en": {
         "summary": "A Force token is a type of token with name \"The Force,\" subtype \"Force Token,\" and no traits. A player's Force token is created in their base zone. A player can't control more than one Force token.",
         "rules": []
@@ -733,6 +733,233 @@
       "es": {
         "summary": "Un Beast token es un token unit: Ground unit con el rasgo Creature, sin iconos de aspecto, 3 power y 3 HP.",
         "rules": []
+      }
+    }
+  ],
+  "terms": [
+    {
+      "id": "whenplayed",
+      "name": "When Played",
+      "item": 7613,
+      "match": "\\bwhen played\\b",
+      "en": {
+        "summary": "Triggers when the card it's on is played, and resolves after the card's cost is paid and it is put into play.",
+        "rules": [
+          "\"When Played\" abilities, Ambush and Shielded all resolve in the same timing window, in the order the card's controller chooses.",
+          "Keywords that resolve like \"When Played\" abilities are not considered \"When Played\" abilities."
+        ]
+      },
+      "pt-br": {
+        "summary": "Dispara quando a carta em que está é jogada e resolve depois que o custo é pago e a carta entra em jogo.",
+        "rules": [
+          "Habilidades \"When Played\", Ambush e Shielded resolvem na mesma janela, na ordem que o controlador da carta escolher.",
+          "Palavras-chave que resolvem como \"When Played\" não são consideradas habilidades \"When Played\"."
+        ]
+      },
+      "es": {
+        "summary": "Se desencadena cuando se juega la carta en la que está y se resuelve después de pagar el coste y de que la carta entre en juego.",
+        "rules": [
+          "Las habilidades \"When Played\", Ambush y Shielded se resuelven en la misma ventana, en el orden que elija el controlador de la carta.",
+          "Las palabras clave que se resuelven como \"When Played\" no se consideran habilidades \"When Played\"."
+        ]
+      }
+    },
+    {
+      "id": "whendefeated",
+      "name": "When Defeated",
+      "item": 7614,
+      "match": "\\bwhen defeated\\b",
+      "en": {
+        "summary": "Triggers when the card it's on is defeated, and resolves after the card is removed from play and placed in its owner's discard pile (or set aside, if a token).",
+        "rules": [
+          "It is resolved by the player that controlled the card when it was defeated.",
+          "Keywords that resolve like \"When Defeated\" abilities (such as Bounty) are not considered \"When Defeated\" abilities."
+        ]
+      },
+      "pt-br": {
+        "summary": "Dispara quando a carta em que está é derrotada e resolve depois que ela sai de jogo e vai para a pilha de descarte do dono (ou é separada, se for token).",
+        "rules": [
+          "Quem resolve é o jogador que controlava a carta quando ela foi derrotada.",
+          "Palavras-chave que resolvem como \"When Defeated\" (como Bounty) não são consideradas habilidades \"When Defeated\"."
+        ]
+      },
+      "es": {
+        "summary": "Se desencadena cuando la carta en la que está es derrotada y se resuelve después de que sale de juego y va a la pila de descarte de su propietario (o se separa, si es un token).",
+        "rules": [
+          "La resuelve el jugador que controlaba la carta cuando fue derrotada.",
+          "Las palabras clave que se resuelven como \"When Defeated\" (como Bounty) no se consideran habilidades \"When Defeated\"."
+        ]
+      }
+    },
+    {
+      "id": "onattack",
+      "name": "On Attack / On Defense",
+      "item": 7615,
+      "match": "\\bon attack\\b|\\bon defense\\b",
+      "en": {
+        "summary": "\"On Attack\" resolves when the unit it's on attacks, before that unit deals combat damage. \"On Defense\" resolves when the unit it's on is attacked, before it deals combat damage.",
+        "rules": [
+          "The attacker's \"On Attack\" and the defender's \"On Defense\" trigger at the same time.",
+          "Damage dealt by an \"On Attack\" or \"On Defense\" ability is not combat damage."
+        ]
+      },
+      "pt-br": {
+        "summary": "\"On Attack\" resolve quando a unit em que está ataca, antes de ela causar dano de combate. \"On Defense\" resolve quando a unit é atacada, antes de ela causar dano de combate.",
+        "rules": [
+          "O \"On Attack\" do atacante e o \"On Defense\" do defensor disparam ao mesmo tempo.",
+          "Dano causado por uma habilidade \"On Attack\" ou \"On Defense\" não é dano de combate."
+        ]
+      },
+      "es": {
+        "summary": "\"On Attack\" se resuelve cuando la unit en la que está ataca, antes de que inflija daño de combate. \"On Defense\" se resuelve cuando la unit es atacada, antes de que inflija daño de combate.",
+        "rules": [
+          "El \"On Attack\" del atacante y el \"On Defense\" del defensor se desencadenan al mismo tiempo.",
+          "El daño infligido por una habilidad \"On Attack\" u \"On Defense\" no es daño de combate."
+        ]
+      }
+    },
+    {
+      "id": "whenattackends",
+      "name": "When Attack Ends",
+      "item": 7616,
+      "match": "\\battack ends\\b",
+      "en": {
+        "summary": "Triggers when combat damage is dealt at the final step of an \"Attack With a Unit\" action.",
+        "rules": [
+          "It still triggers if the unit it's on is defeated by combat damage.",
+          "The attack has already ended when it resolves, so \"while attacking\" and \"while defending\" abilities are no longer active."
+        ]
+      },
+      "pt-br": {
+        "summary": "Dispara quando o dano de combate é causado no último passo da ação \"Attack With a Unit\".",
+        "rules": [
+          "Dispara mesmo se a unit em que está for derrotada pelo dano de combate.",
+          "Quando resolve, o ataque já terminou: habilidades \"while attacking\" e \"while defending\" não estão mais ativas."
+        ]
+      },
+      "es": {
+        "summary": "Se desencadena cuando se inflige el daño de combate en el último paso de la acción \"Attack With a Unit\".",
+        "rules": [
+          "Se desencadena aunque la unit en la que está sea derrotada por el daño de combate.",
+          "Cuando se resuelve, el ataque ya terminó: las habilidades \"while attacking\" y \"while defending\" ya no están activas."
+        ]
+      }
+    },
+    {
+      "id": "capture",
+      "name": "Capture",
+      "item": 8033,
+      "match": "\\bcaptur\\w*\\b|\\brescue\\w*\\b",
+      "en": {
+        "summary": "When a unit \"captures\" another unit, place it facedown under the capturing unit, removing all its damage and defeating all its upgrades. The captured card leaves play and is out-of-play, but is still open information.",
+        "rules": [
+          "A unit that has captured units is \"guarding\" them.",
+          "To \"rescue\" a captured unit, take it from under the guarding unit and return it to play exhausted under its owner's control. It enters play but is not played (no \"When Played\").",
+          "If a guarding unit leaves play, all units it guarded are rescued immediately.",
+          "A captured token unit is set aside instead."
+        ]
+      },
+      "pt-br": {
+        "summary": "Quando uma unit \"captura\" outra, coloque-a virada para baixo sob a unit que capturou, removendo todo o dano dela e derrotando todos os upgrades. A carta capturada sai de jogo e fica fora de jogo, mas continua sendo informação aberta.",
+        "rules": [
+          "Uma unit que capturou units está \"guardando\" essas units.",
+          "Para \"resgatar\" (rescue) uma unit capturada, tire-a de baixo da unit que a guarda e devolva-a ao jogo exhausted, sob o controle do dono. Ela entra em jogo, mas não é jogada (não dispara \"When Played\").",
+          "Se a unit que guarda sair de jogo, todas as units guardadas por ela são resgatadas na hora.",
+          "Um token unit capturado é separado."
+        ]
+      },
+      "es": {
+        "summary": "Cuando una unit \"captura\" a otra, colócala boca abajo debajo de la unit que la capturó, quitándole todo el daño y derrotando todos sus upgrades. La carta capturada sale de juego y queda fuera de juego, pero sigue siendo información abierta.",
+        "rules": [
+          "Una unit que capturó units está \"custodiando\" esas units.",
+          "Para \"rescatar\" (rescue) una unit capturada, sácala de debajo de la unit que la custodia y devuélvela al juego exhausted, bajo el control de su propietario. Entra en juego, pero no se juega (no desencadena \"When Played\").",
+          "Si la unit que custodia sale de juego, todas las units que custodiaba se rescatan de inmediato.",
+          "Un token unit capturado se separa."
+        ]
+      }
+    },
+    {
+      "id": "indirectdamage",
+      "name": "Indirect damage",
+      "item": 8035,
+      "match": "\\bindirect damage\\b",
+      "en": {
+        "summary": "To deal X indirect damage, choose a player. That player assigns X unpreventable damage, divided as they choose, among any of their units and their base.",
+        "rules": [
+          "It ignores effects that prevent damage, including Shield tokens (they are not defeated) and \"This unit can't be damaged\".",
+          "A player can't assign more indirect damage to a unit than its remaining HP.",
+          "It is still dealt by the player who controlled the ability (and by the unit, if it came from a unit's ability), and all of it is dealt at the same time."
+        ]
+      },
+      "pt-br": {
+        "summary": "Para causar X de indirect damage, escolha um jogador. Esse jogador distribui X de dano que não pode ser prevenido, como quiser, entre suas units e sua base.",
+        "rules": [
+          "Ignora efeitos que previnem dano, incluindo Shield tokens (que não são derrotados) e \"This unit can't be damaged\".",
+          "Não dá para atribuir a uma unit mais indirect damage do que o HP restante dela.",
+          "O dano continua sendo de quem controlava a habilidade (e da unit, se veio da habilidade de uma unit), e todo ele é causado ao mesmo tempo."
+        ]
+      },
+      "es": {
+        "summary": "Para infligir X de indirect damage, elige un jugador. Ese jugador reparte X de daño que no se puede prevenir, como quiera, entre sus units y su base.",
+        "rules": [
+          "Ignora los efectos que previenen daño, incluidos los Shield tokens (que no se derrotan) y \"This unit can't be damaged\".",
+          "No se puede asignar a una unit más indirect damage que su HP restante.",
+          "El daño sigue siendo de quien controlaba la habilidad (y de la unit, si vino de la habilidad de una unit), y todo se inflige al mismo tiempo."
+        ]
+      }
+    },
+    {
+      "id": "theforce",
+      "name": "The Force",
+      "item": 8037,
+      "match": "\\buse the force\\b|\\bthe force is with you\\b|\\bforce tokens?\\b",
+      "en": {
+        "summary": "\"The Force\" revolves around the Force token, created in a player's base zone. A player can only control one Force token at a time.",
+        "rules": [
+          "\"The Force is with you\": you create your Force token (ignore it if you already have one). Abilities that check whether \"the Force is with you\" are true while you control it.",
+          "\"Use the Force\": you may defeat your Force token; if you do, you used the Force. You can't use the Force without a Force token."
+        ]
+      },
+      "pt-br": {
+        "summary": "A \"The Force\" gira em torno do Force token, criado na base zone do jogador. Cada jogador só pode controlar um Force token por vez.",
+        "rules": [
+          "\"The Force is with you\": você cria seu Force token (ignore se já tiver um). Habilidades que verificam se \"the Force is with you\" são verdadeiras enquanto você o controla.",
+          "\"Use the Force\": você pode derrotar seu Force token; se fizer, usou a Force. Sem Force token, não dá para usar a Force."
+        ]
+      },
+      "es": {
+        "summary": "\"The Force\" gira en torno al Force token, que se crea en la base zone del jugador. Cada jugador solo puede controlar un Force token a la vez.",
+        "rules": [
+          "\"The Force is with you\": creas tu Force token (ignóralo si ya tienes uno). Las habilidades que comprueban si \"the Force is with you\" son ciertas mientras lo controles.",
+          "\"Use the Force\": puedes derrotar tu Force token; si lo haces, usaste la Force. Sin Force token, no puedes usar la Force."
+        ]
+      }
+    },
+    {
+      "id": "disclose",
+      "name": "Disclose",
+      "item": 8038,
+      "match": "\\bdisclose\\w*\\b",
+      "en": {
+        "summary": "To \"disclose\" some aspect icons, reveal any number of cards from your hand. If the revealed cards together have at least the aspect icons required, the rest of the ability resolves.",
+        "rules": [
+          "You may reveal more cards than needed.",
+          "If you can't meet the requirement, you are not considered to have revealed any cards for other abilities."
+        ]
+      },
+      "pt-br": {
+        "summary": "Para \"disclose\" ícones de aspecto, revele quantas cartas quiser da mão. Se juntas elas tiverem pelo menos os ícones pedidos, o resto da habilidade resolve.",
+        "rules": [
+          "Você pode revelar mais cartas que o necessário.",
+          "Se não cumprir o requisito, você não é considerado como tendo revelado cartas para outras habilidades."
+        ]
+      },
+      "es": {
+        "summary": "Para \"disclose\" iconos de aspecto, revela cuantas cartas quieras de tu mano. Si en conjunto tienen al menos los iconos pedidos, se resuelve el resto de la habilidad.",
+        "rules": [
+          "Puedes revelar más cartas de las necesarias.",
+          "Si no cumples el requisito, no se considera que revelaste cartas para otras habilidades."
+        ]
       }
     }
   ]
