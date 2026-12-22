@@ -74,8 +74,9 @@ services:
       # Time budget of the extended SIFT search (only clicks CLIP's top 40 can't
       # confirm). 1 vCPU checks ~50 cards/s, so 6 s covers ~300 candidates.
       - VERIFY_EXTENDED_BUDGET_S=${VERIFY_EXTENDED_BUDGET_S:-6}
-      # Beta: save frame/crops/scores of every click (empty = off). Use /app/debug;
-      # deploy/cron/cantina-debug-cleanup deletes clicks older than 14 days.
+      # Keep empty in production: the privacy policy says card frames are only
+      # processed and discarded. Setting it (e.g. /app/debug) saves frame/crops of
+      # every click for local debugging only.
       - DEBUG_DUMP_DIR=${DEBUG_DUMP_DIR:-}
     volumes:
       # Card index and weights copied from the dev machine (see deploy/README.md)
