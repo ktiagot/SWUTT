@@ -5,6 +5,7 @@ Models are module globals so tests can patch them (api_swu.classifier, ...).
 """
 
 import logging
+import os
 import time
 
 import cv2
@@ -19,6 +20,7 @@ from card_verifier import CardVerifier
 from classify_swu import EmbeddingStore, SWUCardClassifier
 from debug_dump import dump_click
 from detect_swu import SWUCardDetector
+from load_control import Busy, GateResult, RecognitionGate
 from preprocess import normalize_card_crop, warp_detected_quad
 from recognition import NO_DETECTION, CardRecognizer, build_classify_response
 from swu_config import (
@@ -33,6 +35,10 @@ from swu_config import (
     IMAGES_DIR,
     LOG_LEVEL,
     MAX_CARDS_PER_FRAME,
+    ML_BUSY_RETRY_S,
+    ML_MAX_PENDING,
+    ML_THREADS,
+    ML_WORKERS,
     MULTI_SCALE_RATIOS,
     SEGMENTER_ENABLED,
     TOP_N_MATCHES,
@@ -66,11 +72,27 @@ classifier: SWUCardClassifier | None = None
 embedding_store: EmbeddingStore | None = None
 segmenter = None  # card_segmenter.CardSegmenter
 
+# Heavy work (decode, detect, classify) runs here, one click at a time, bounded
+gate = RecognitionGate(max_pending=ML_MAX_PENDING)
+
+
+def _limit_threads() -> None:
+    """Torch/OpenCV threads per process: with several workers, share the cores."""
+    threads = ML_THREADS or (max(1, (os.cpu_count() or 1) // ML_WORKERS) if ML_WORKERS > 1 else 0)
+    if threads:
+        import torch
+
+        torch.set_num_threads(threads)
+        cv2.setNumThreads(threads)
+        logger.info("Using %d torch/OpenCV threads in this process (%d workers)", threads, ML_WORKERS)
+
 
 @app.on_event("startup")
 async def startup_event():
     """Load the card index, CLIP, FastSAM and the SIFT verifier."""
     global detector, classifier, embedding_store, segmenter
+
+    _limit_threads()
 
     try:
         embedding_store = EmbeddingStore(EMBEDDINGS_PATH, CARD_INDEX_PATH)
@@ -114,9 +136,24 @@ def _elapsed_ms(start: float) -> float:
     return (time.time() - start) * 1000
 
 
+async def _run_gated(fn, *args) -> GateResult:
+    """Run heavy work on the recognition thread; "busy" (503) when the queue is full."""
+    try:
+        return await gate.run(fn, *args)
+    except Busy:
+        snapshot = gate.snapshot()
+        logger.warning(
+            "Recognition busy: %d pending (limit %d), %d refused so far",
+            snapshot["pending"],
+            snapshot["max_pending"],
+            snapshot["rejected_busy"],
+        )
+        raise HTTPException(status_code=503, detail="busy", headers={"Retry-After": str(ML_BUSY_RETRY_S)}) from None
+
+
 @app.get("/health")
 async def health():
-    """Service status, model availability and configuration."""
+    """Service status, model availability, configuration and recent load."""
     ready = _classifier_ready()
     return {
         "status": "ok",
@@ -129,17 +166,13 @@ async def health():
         "embedding_model": f"clip-{CLIP_MODEL_NAME.lower()}",
         "operational_mode": "ready" if ready else "degraded",
         "num_embeddings": embedding_store.num_cards if embedding_store else 0,
+        "load": {"pid": os.getpid(), "workers": ML_WORKERS, **gate.snapshot()},
         "config": get_config(),
     }
 
 
-@app.post("/detect")
-async def detect(file: UploadFile = File(...)):
-    """Card outlines in the uploaded image."""
-    if detector is None:
-        raise HTTPException(status_code=503, detail="Detector unavailable")
-    image = decode_image(await file.read())
-
+def _detect_sync(contents: bytes) -> dict:
+    image = decode_image(contents)
     start = time.time()
     detections = detector.detect(image, max_det=MAX_CARDS_PER_FRAME)
     return {
@@ -149,18 +182,18 @@ async def detect(file: UploadFile = File(...)):
     }
 
 
-@app.post("/classify")
-async def classify(
-    file: UploadFile = File(...),
-    x: float = Form(...),
-    y: float = Form(...),
-):
-    """Identify the card at (x, y), given as fractions (0..1) of the frame size."""
-    if not _classifier_ready():
-        raise HTTPException(status_code=503, detail="Classifier unavailable")
+@app.post("/detect")
+async def detect(file: UploadFile = File(...)):
+    """Card outlines in the uploaded image."""
     if detector is None:
         raise HTTPException(status_code=503, detail="Detector unavailable")
-    image = decode_image(await file.read())
+    contents = await file.read()
+    return (await _run_gated(_detect_sync, contents)).value
+
+
+def _classify_sync(contents: bytes, x: float, y: float) -> tuple[dict, str]:
+    """The whole click: decode, find the card, recognise it. Returns (response, outcome)."""
+    image = decode_image(contents)
 
     start = time.time()
     h, w = image.shape[:2]
@@ -185,19 +218,41 @@ async def classify(
         dump_click(DEBUG_DUMP_DIR, image, abs_x, abs_y, trace, best, elapsed)
 
     if best is None:
-        return build_classify_response([], NO_DETECTION, elapsed)
+        return build_classify_response([], NO_DETECTION, elapsed), "none"
     matches, det = best
-    return build_classify_response(matches, det, elapsed)
+    outcome = "verified" if matches and matches[0].get("verified") else "unverified"
+    return build_classify_response(matches, det, elapsed), outcome
 
 
-@app.post("/detect-and-classify-all")
-async def detect_and_classify_all(file: UploadFile = File(...)):
-    """Detect every card outline in the image and classify each one."""
-    if detector is None:
-        raise HTTPException(status_code=503, detail="Detector unavailable")
+@app.post("/classify")
+async def classify(
+    file: UploadFile = File(...),
+    x: float = Form(...),
+    y: float = Form(...),
+):
+    """Identify the card at (x, y), given as fractions (0..1) of the frame size."""
     if not _classifier_ready():
         raise HTTPException(status_code=503, detail="Classifier unavailable")
-    image = decode_image(await file.read())
+    if detector is None:
+        raise HTTPException(status_code=503, detail="Detector unavailable")
+    contents = await file.read()
+
+    result = await _run_gated(_classify_sync, contents, x, y)
+    response, outcome = result.value
+    response["queue_wait_ms"] = round(result.wait_ms, 1)
+    # One line per click for capacity planning: no image and no player data
+    logger.info(
+        "classify run_ms=%.0f wait_ms=%.0f pending=%d outcome=%s",
+        result.run_ms,
+        result.wait_ms,
+        result.pending,
+        outcome,
+    )
+    return response
+
+
+def _classify_all_sync(contents: bytes) -> dict:
+    image = decode_image(contents)
 
     start = time.time()
     results = []
@@ -216,5 +271,17 @@ async def detect_and_classify_all(file: UploadFile = File(...)):
     }
 
 
+@app.post("/detect-and-classify-all")
+async def detect_and_classify_all(file: UploadFile = File(...)):
+    """Detect every card outline in the image and classify each one."""
+    if detector is None:
+        raise HTTPException(status_code=503, detail="Detector unavailable")
+    if not _classifier_ready():
+        raise HTTPException(status_code=503, detail="Classifier unavailable")
+    contents = await file.read()
+    return (await _run_gated(_classify_all_sync, contents)).value
+
+
 if __name__ == "__main__":
-    uvicorn.run("api_swu:app", host=API_HOST, port=API_PORT, log_level=LOG_LEVEL.lower())
+    # workers > 1: uvicorn starts that many processes, each with its own models
+    uvicorn.run("api_swu:app", host=API_HOST, port=API_PORT, workers=ML_WORKERS, log_level=LOG_LEVEL.lower())

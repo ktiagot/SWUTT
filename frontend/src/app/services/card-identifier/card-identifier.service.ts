@@ -1,7 +1,7 @@
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { Injectable } from '@angular/core';
-import { Observable, interval, Subject } from 'rxjs';
-import { switchMap, takeUntil } from 'rxjs/operators';
+import { Observable, interval, Subject, throwError, timer } from 'rxjs';
+import { retry, switchMap, takeUntil } from 'rxjs/operators';
 import { environment } from '../../../environments/environment';
 
 export interface BoundingBox {
@@ -78,7 +78,25 @@ export class CardIdentifierService {
     formData.append('y', y.toString());
 
     const url = `${environment.cardIdentifierUrl}/classify`;
-    return this.http.post<ClassificationResponse>(url, formData);
+    // "Busy" (503 detail "busy"): the server is recognising other cards; try once more
+    // after the wait it suggests (Retry-After), then give up with the busy error.
+    return this.http.post<ClassificationResponse>(url, formData).pipe(
+      retry({
+        count: 1,
+        delay: (error: unknown) => {
+          if (!CardIdentifierService.isBusy(error)) {
+            return throwError(() => error);
+          }
+          const seconds = Number((error as HttpErrorResponse).headers?.get('Retry-After')) || 3;
+          return timer(Math.min(10, Math.max(1, seconds)) * 1000);
+        },
+      }),
+    );
+  }
+
+  /** The recognition server refused the click because it is full ("busy", 503). */
+  static isBusy(error: unknown): boolean {
+    return error instanceof HttpErrorResponse && error.status === 503 && error.error?.detail === 'busy';
   }
 
   /**

@@ -158,9 +158,10 @@ class TestUnitNormalizationInvariant:
         norm_once = np.linalg.norm(normalized_once)
         norm_twice = np.linalg.norm(normalized_twice)
 
-        assert abs(norm_once - 1.0) < 1e-6
-        assert abs(norm_twice - 1.0) < 1e-6
-        assert np.allclose(normalized_once, normalized_twice, atol=1e-6), "Normalization should be idempotent"
+        # float32: tiny vectors lose a few 1e-6 of precision, so 1e-4 like the other norm tests
+        assert abs(norm_once - 1.0) < 1e-4
+        assert abs(norm_twice - 1.0) < 1e-4
+        assert np.allclose(normalized_once, normalized_twice, atol=1e-4), "Normalization should be idempotent"
 
 
 # --- Property 1: Embedding Dimension Invariant (updated for CLIP) ---

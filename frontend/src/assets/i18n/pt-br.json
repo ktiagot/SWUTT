@@ -285,7 +285,8 @@
     "urlCopied": "URL copiada para a área de transferência!",
     "accountCreated": "Conta criada com sucesso!",
     "reportSubmitted": "Denúncia enviada com sucesso.",
-    "issueSubmitted": "Problema reportado com sucesso. Obrigado."
+    "issueSubmitted": "Problema reportado com sucesso. Obrigado.",
+    "recognitionBusy": "O reconhecimento de cartas está cheio agora. Espere alguns segundos e clique na carta de novo."
   },
   "components": {
     "sidebar": {

@@ -285,7 +285,8 @@
     "urlCopied": "URL copied to clipboard!",
     "accountCreated": "Account created successfully!",
     "reportSubmitted": "Report submitted successfully.",
-    "issueSubmitted": "Issue reported successfully. Thank you."
+    "issueSubmitted": "Issue reported successfully. Thank you.",
+    "recognitionBusy": "Card recognition is busy right now. Wait a few seconds and click the card again."
   },
   "components": {
     "sidebar": {

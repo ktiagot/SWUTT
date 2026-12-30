@@ -78,13 +78,19 @@ services:
       # processed and discarded. Setting it (e.g. /app/debug) saves frame/crops of
       # every click for local debugging only.
       - DEBUG_DUMP_DIR=${DEBUG_DUMP_DIR:-}
+      # Recognition processes (see ml-service/load_control.py). Keep <= vCPUs: on a
+      # 1 vCPU VPS more processes only fight for the core. Each takes up to ~2.5 GB,
+      # so raise ML_MEM_LIMIT with it (e.g. 3 workers on 4 vCPU / 8 GB: 7500m).
+      - ML_WORKERS=${ML_WORKERS:-1}
+      # Clicks a process accepts at once; more get "busy" and the site retries once.
+      - ML_MAX_PENDING=${ML_MAX_PENDING:-6}
     volumes:
       # Card index and weights copied from the dev machine (see deploy/README.md)
       - ./ml-service/data:/app/data:ro
       - ./ml-service/models:/app/models:ro
       - ./ml-service/debug:/app/debug
       - ml-cache:/home/appuser/.cache
-    mem_limit: 2500m
+    mem_limit: ${ML_MEM_LIMIT:-2500m}
     logging: *logging
     networks: [cantina]
 

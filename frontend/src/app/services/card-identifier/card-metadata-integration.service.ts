@@ -243,7 +243,8 @@ export class CardMetadataIntegrationService implements OnDestroy {
         console.error('Error during card detection:', error);
         return of({
           success: false,
-          error: 'alerts.cardDetectionFailed',
+          // Still busy after the automatic retry: say so (it is not a recognition failure)
+          error: CardIdentifierService.isBusy(error) ? 'alerts.recognitionBusy' : 'alerts.cardDetectionFailed',
         });
       }),
     );

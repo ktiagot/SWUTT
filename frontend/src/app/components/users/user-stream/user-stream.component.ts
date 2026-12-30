@@ -515,7 +515,8 @@ export class UserStreamComponent implements OnDestroy, AfterViewInit {
                       this.logger.log('Using fallback card data from the Card Identifier');
                     }
                   } else {
-                    const notRecognized = result.error === 'alerts.cardNotRecognized';
+                    const notRecognized =
+                      result.error === 'alerts.cardNotRecognized' || result.error === 'alerts.recognitionBusy';
                     this.alertService.addAlert(
                       notRecognized ? 'warning' : 'error',
                       result.error || 'alerts.cardDetectionFailed',

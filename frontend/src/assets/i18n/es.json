@@ -285,7 +285,8 @@
     "urlCopied": "¡Enlace copiado al portapapeles!",
     "accountCreated": "¡Cuenta creada!",
     "reportSubmitted": "Reporte enviado.",
-    "issueSubmitted": "Problema reportado. Gracias."
+    "issueSubmitted": "Problema reportado. Gracias.",
+    "recognitionBusy": "El reconocimiento de cartas está lleno ahora. Espera unos segundos y vuelve a hacer clic en la carta."
   },
   "components": {
     "sidebar": {

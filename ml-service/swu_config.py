@@ -103,6 +103,19 @@ LOG_LEVEL = os.environ.get("LOG_LEVEL", "INFO")
 # Save frame, crops and scores of every /classify click here. Empty = off.
 DEBUG_DUMP_DIR = os.environ.get("DEBUG_DUMP_DIR", "").strip()
 
+# --- Load (see load_control.py) ---
+# Recognition processes. Each loads every model (~1.2 GB, growing toward ~2.5 GB with
+# the SIFT cache) and runs one click at a time, so keep it <= vCPUs and give the
+# container memory for all of them. 1 = the current single process.
+ML_WORKERS = max(1, int(os.environ.get("ML_WORKERS", "1")))
+# Clicks one process accepts at once (running + waiting); more are answered "busy" (503).
+ML_MAX_PENDING = max(1, int(os.environ.get("ML_MAX_PENDING", "6")))
+# Seconds the client is told to wait before retrying after "busy".
+ML_BUSY_RETRY_S = max(1, int(os.environ.get("ML_BUSY_RETRY_S", "3")))
+# Torch/OpenCV threads per process. 0 = library default, except with several
+# workers, where it becomes CPUs // workers so the processes do not fight for cores.
+ML_THREADS = max(0, int(os.environ.get("ML_THREADS", "0")))
+
 
 def get_config() -> dict:
     """Effective configuration, reported by /health."""
@@ -124,6 +137,8 @@ def get_config() -> dict:
         "unverified_min_confidence": UNVERIFIED_MIN_CONFIDENCE,
         "exposure_retry": EXPOSURE_RETRY,
         "segmenter_enabled": SEGMENTER_ENABLED,
+        "ml_workers": ML_WORKERS,
+        "ml_max_pending": ML_MAX_PENDING,
         "fastsam_imgsz": FASTSAM_IMGSZ,
         "card_aspect_ratio_min": CARD_ASPECT_RATIO_MIN,
         "card_aspect_ratio_max": CARD_ASPECT_RATIO_MAX,
